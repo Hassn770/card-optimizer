@@ -67,13 +67,17 @@ This project is being built in 21 daily steps.
 
 - [x] Day 1: repository and structure
 - [x] Day 2: database design
-- [ ] Day 3: MCC codes and categories
+- [x] Day 3: MCC codes and categories
 - [ ] Day 4: card data
 - [ ] Day 5: merchants and search
 - [ ] Day 6: recommendation engine
 - [ ] Day 7: tests
 - [ ] Phase 2 (Days 8-14): API, frontend, deployment
 - [ ] Phase 3 (Days 15-21): AI agent, polish
+
+## Data sources
+
+- MCC list: [greggles/mcc-codes](https://github.com/greggles/mcc-codes), released under The Unlicense (public domain).
 
 ## Disclaimer
 

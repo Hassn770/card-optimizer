@@ -1,0 +1,95 @@
+# Maps official MCC codes to the app's own categories.
+#
+# How to edit:
+#   - Each entry under "mcc" is one code ("5411") or a range ("5811-5814").
+#     Keep the quotes, so codes that start with zero stay intact.
+#   - A code may appear under one category only. The loader stops with an
+#     error if two categories claim the same code.
+#   - Any code not listed here falls into default_category.
+#   - After editing, run:  python -m backend.load_mcc
+#
+# These are our own grouping decisions, not bank data. A bank may group codes
+# differently for its cashback; that is recorded per card, not here.
+
+default_category: other
+
+categories:
+  - code: fuel
+    name_ar: وقود
+    name_en: Fuel
+    mcc:
+      - "5541"   # Service stations
+      - "5542"   # Automated fuel dispensers
+      - "5983"   # Fuel dealers
+
+  - code: groceries
+    name_ar: بقالة وسوبرماركت
+    name_en: Groceries
+    mcc:
+      - "5300"   # Wholesale clubs
+      - "5411"   # Grocery stores, supermarkets
+      - "5422"   # Meat provisioners
+      - "5441"   # Candy and confectionery stores
+      - "5451"   # Dairy products stores
+      - "5462"   # Bakeries
+      - "5499"   # Convenience stores and specialty markets
+
+  - code: dining
+    name_ar: مطاعم ومقاهي
+    name_en: Dining
+    mcc:
+      - "5811-5814"   # Caterers, restaurants, bars, fast food
+
+  - code: electronics
+    name_ar: إلكترونيات
+    name_en: Electronics
+    mcc:
+      - "4812"   # Telecommunication equipment and phone sales
+      - "5045"   # Computers and peripherals
+      - "5722"   # Household appliance stores
+      - "5732"   # Electronics stores
+      - "5734"   # Computer software stores
+
+  - code: fashion
+    name_ar: أزياء
+    name_en: Fashion
+    mcc:
+      - "5611-5699"   # Clothing, shoes and accessories stores
+      - "5944"        # Watch and jewelry stores
+      - "5948"        # Luggage and leather goods stores
+      - "5977"        # Cosmetic stores
+
+  - code: online_shopping
+    name_ar: تسوق إلكتروني
+    name_en: Online shopping
+    mcc:
+      - "5815-5818"   # Digital goods
+      - "5964-5969"   # Direct marketing (catalog and online merchants)
+
+  - code: travel
+    name_ar: سفر
+    name_en: Travel
+    mcc:
+      - "3000-3999"   # Individual airlines, car rental companies and hotels
+      - "4111"        # Local commuter transport
+      - "4112"        # Passenger railways
+      - "4121"        # Taxis and limousines
+      - "4131"        # Bus lines
+      - "4411"        # Cruise lines
+      - "4511"        # Airlines
+      - "4722"        # Travel agencies
+      - "7011"        # Hotels and lodging
+      - "7512"        # Car rental
+
+  # A property of the transaction (foreign currency), not of the merchant
+  # type, so no MCC can identify it. Kept so cards can have a cashback rule
+  # for it.
+  - code: international
+    name_ar: مشتريات دولية
+    name_en: International
+    mcc: []
+
+  - code: other
+    name_ar: أخرى
+    name_en: Other
+    mcc: []
