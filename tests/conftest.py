@@ -19,6 +19,9 @@ from backend.models import (
     Base,
     Card,
     CardExclusion,
+    CardFee,
+    CardNote,
+    CardSpendingLimit,
     CashbackRule,
     Category,
     MccCode,
@@ -62,6 +65,19 @@ def client():
         ]
         dining_card.exclusions = [
             CardExclusion(mcc="5541", description_ar="الوقود مستثنى", **SOURCE)
+        ]
+        dining_card.fees = [
+            CardFee(
+                fee_type="annual", amount=D("300"), unit="SAR",
+                source_url="https://example.com/fees", verified_at=date(2026, 11, 1),
+            )
+        ]
+        dining_card.spending_limits = [
+            CardSpendingLimit(limit_type="min_monthly_spend", amount_sar=D("1000"), **SOURCE)
+        ]
+        dining_card.notes = [
+            CardNote(kind="con", text_ar="رسوم سنوية", sort_order=1),
+            CardNote(kind="pro", text_ar="نسبة عالية في المطاعم", sort_order=1),
         ]
         flat_card = Card(
             id=2, bank=bank, name_ar="بطاقة ثابتة", name_en="Flat Card",

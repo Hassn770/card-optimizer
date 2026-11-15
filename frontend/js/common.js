@@ -1,0 +1,106 @@
+/*
+  Small helpers shared by every page, so each one is written once.
+*/
+
+const Ui = (function () {
+  // Create an element with a class and text in one line.
+  // Text always goes in through textContent, never innerHTML, so a name that
+  // comes from the server can never run as HTML.
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function money(value) {
+    return value + " ريال";
+  }
+
+  // "5.00" -> "5%", "2.50" -> "2.5%"
+  function percent(value) {
+    return Number(value) + "%";
+  }
+
+  // "2026-12-31" -> "31 ديسمبر 2026". Falls back to the raw text.
+  function formatDate(isoDate) {
+    const parts = String(isoDate).split("-").map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return isoDate;
+    try {
+      return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString(
+        "ar-u-ca-gregory-nu-latn",
+        { day: "numeric", month: "long", year: "numeric" }
+      );
+    } catch (error) {
+      return isoDate;
+    }
+  }
+
+  // Accept Arabic-Indic digits and the Arabic decimal mark, as a phone
+  // keyboard set to Arabic types them. Returns a string such as "250.5",
+  // or null if the text is not a valid amount. Zero is allowed here; pages
+  // that need more than zero check that themselves.
+  function parseAmount(text) {
+    const western = text
+      .trim()
+      .replace(/[٠-٩]/g, function (digit) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)); })
+      .replace(/[٫,]/g, ".");
+    if (!/^\d{1,7}(\.\d{1,2})?$/.test(western)) return null;
+    return western;
+  }
+
+  // One line saying where a fact came from and when we last checked it:
+  // "المصدر: example.com · آخر تحقق: 15 نوفمبر 2026"
+  function sourceLine(fact) {
+    const line = el("p", "source", "المصدر: ");
+    let url = null;
+    try {
+      url = new URL(fact.source_url);
+    } catch (error) {
+      // not a valid address
+    }
+    // Only real web links become clickable. This blocks "javascript:" links.
+    if (url && (url.protocol === "https:" || url.protocol === "http:")) {
+      const link = el("a", "source-link", url.hostname);
+      link.href = url.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer"; // the bank's site learns nothing about ours
+      line.appendChild(link);
+    } else {
+      line.appendChild(document.createTextNode("غير متوفر"));
+    }
+    line.appendChild(
+      document.createTextNode(" · آخر تحقق: " + formatDate(fact.verified_at))
+    );
+    return line;
+  }
+
+  // The ids of the user's cards that still exist on the server. A card that
+  // was removed from the database is dropped from the device as well.
+  // Makes no request when nothing is saved. Throws if the server is unreachable.
+  async function loadMyCardIds() {
+    const saved = CardStorage.load();
+    if (saved.length === 0) return [];
+
+    const banks = await Api.getBanks();
+    const existingIds = new Set();
+    banks.forEach(function (bank) {
+      bank.cards.forEach(function (card) { existingIds.add(card.id); });
+    });
+    const valid = saved.filter(function (id) { return existingIds.has(id); });
+    if (valid.length !== saved.length) {
+      CardStorage.save(valid);
+    }
+    return valid;
+  }
+
+  return {
+    el: el,
+    money: money,
+    percent: percent,
+    formatDate: formatDate,
+    parseAmount: parseAmount,
+    sourceLine: sourceLine,
+    loadMyCardIds: loadMyCardIds,
+  };
+})();

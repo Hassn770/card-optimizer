@@ -45,6 +45,18 @@ const Api = (function () {
       return request("/api/banks");
     },
 
+    getCard: function (cardId) {
+      return request("/api/cards/" + encodeURIComponent(cardId));
+    },
+
+    // monthlySpending is { categoryCode: "amount" }.
+    savings: function (cardIds, monthlySpending) {
+      return postJson("/api/savings", {
+        card_ids: cardIds,
+        monthly_spending: monthlySpending,
+      });
+    },
+
     getCategories: function () {
       return request("/api/categories");
     },

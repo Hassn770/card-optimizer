@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f5c4a">
+  <title>تفاصيل البطاقة</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title">تفاصيل البطاقة</h1>
+    <p class="app-subtitle">كل معلومة معها مصدرها وتاريخ آخر تحقق منها.</p>
+  </header>
+
+  <nav class="app-nav" aria-label="صفحات التطبيق">
+    <a class="nav-link" href="/">التوصية</a>
+    <a class="nav-link" href="/savings.html">التوفير</a>
+    <a class="nav-link" href="/cards.html">بطاقاتي</a>
+    <a class="nav-link" href="/about.html">عن التطبيق</a>
+  </nav>
+
+  <main class="page">
+    <a class="back-link" href="/cards.html">→ كل البطاقات</a>
+
+    <!-- Exactly one of these three blocks is visible at a time. -->
+    <div id="state-loading" class="state" aria-live="polite">
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-block"></div>
+      <div class="skeleton skeleton-row"></div>
+      <span class="visually-hidden">جارٍ تحميل البطاقة</span>
+    </div>
+
+    <div id="state-error" class="state state-message" role="alert" hidden>
+      <p class="state-title">تعذّر عرض البطاقة</p>
+      <p class="state-text">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" class="button" id="retry-button">إعادة المحاولة</button>
+    </div>
+
+    <div id="state-ready" hidden></div>
+  </main>
+
+  <footer class="app-footer">
+    الأرقام تقديرية وليست نصيحة مالية. تحقق دائماً من موقع بنكك.
+    <a href="/about.html">عن التطبيق</a>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/storage.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/card.js"></script>
+</body>
+</html>

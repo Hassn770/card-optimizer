@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f5c4a">
+  <title>كم أوفّر؟</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title">كم أوفّر؟</h1>
+    <p class="app-subtitle">اكتب صرفك الشهري التقريبي، ونحسب الفرق لو استخدمت أفضل بطاقة في كل فئة.</p>
+  </header>
+
+  <nav class="app-nav" aria-label="صفحات التطبيق">
+    <a class="nav-link" href="/">التوصية</a>
+    <a class="nav-link" href="/savings.html" aria-current="page">التوفير</a>
+    <a class="nav-link" href="/cards.html">بطاقاتي</a>
+    <a class="nav-link" href="/about.html">عن التطبيق</a>
+  </nav>
+
+  <main class="page">
+    <!-- Exactly one of these four blocks is visible at a time. -->
+    <div id="state-loading" class="state" aria-live="polite">
+      <div class="skeleton skeleton-row"></div>
+      <div class="skeleton skeleton-row"></div>
+      <div class="skeleton skeleton-row"></div>
+      <span class="visually-hidden">جارٍ التحميل</span>
+    </div>
+
+    <div id="state-error" class="state state-message" role="alert" hidden>
+      <p class="state-title">تعذّر تحميل الصفحة</p>
+      <p class="state-text">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" class="button" id="retry-button">إعادة المحاولة</button>
+    </div>
+
+    <div id="state-no-cards" class="state state-message" hidden>
+      <p class="state-title">اختر بطاقاتك أولاً</p>
+      <p class="state-text">نحتاج أن نعرف بطاقاتك لنحسب ما يمكن أن توفّره.</p>
+      <a class="button" href="/cards.html">اختيار بطاقاتي</a>
+    </div>
+
+    <div id="state-ready" hidden>
+      <p class="notice notice-privacy">
+        المبالغ التي تكتبها تُستخدم للحساب فقط ولا نحفظها. اترك الفئة التي لا تصرف فيها فارغة.
+      </p>
+
+      <form id="savings-form" novalidate>
+        <div id="category-fields"></div>
+        <p class="field-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="button button-block" id="submit-button">احسب التوفير</button>
+      </form>
+
+      <section id="results" class="results" aria-live="polite" hidden></section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    الأرقام تقديرية وليست نصيحة مالية. تحقق دائماً من موقع بنكك.
+    <a href="/about.html">عن التطبيق</a>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/storage.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/savings.js"></script>
+</body>
+</html>

@@ -37,45 +37,9 @@
     });
   }
 
-  // Small helper: create an element with a class and text in one line.
-  // Text always goes in through textContent, never innerHTML.
-  function el(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
-
-  function money(value) {
-    return value + " ريال";
-  }
-
-  // "2026-12-31" -> "31 ديسمبر 2026". Falls back to the raw text.
-  function formatDate(isoDate) {
-    const parts = String(isoDate).split("-").map(Number);
-    if (parts.length !== 3 || parts.some(Number.isNaN)) return isoDate;
-    try {
-      return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString(
-        "ar-u-ca-gregory-nu-latn",
-        { day: "numeric", month: "long", year: "numeric" }
-      );
-    } catch (error) {
-      return isoDate;
-    }
-  }
-
-  // Accept Arabic-Indic digits and the Arabic decimal mark, as a phone
-  // keyboard set to Arabic types them. Returns a string such as "250.5",
-  // or null if the text is not a valid positive amount.
-  function parseAmount(text) {
-    const western = text
-      .trim()
-      .replace(/[٠-٩]/g, function (digit) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)); })
-      .replace(/[٫,]/g, ".");
-    if (!/^\d{1,7}(\.\d{1,2})?$/.test(western)) return null;
-    if (Number(western) <= 0) return null;
-    return western;
-  }
+  const el = Ui.el;
+  const money = Ui.money;
+  const formatDate = Ui.formatDate;
 
   function showFormError(message) {
     formError.textContent = message;
@@ -186,6 +150,9 @@
     box.appendChild(el("p", "best-bank", result.bank_name_ar));
     box.appendChild(el("p", "best-amount", "تسترجع " + money(result.amount_returned_sar)));
     box.appendChild(el("p", "best-reason", result.reason));
+    const details = el("a", "best-details", "تفاصيل البطاقة ومصادرها");
+    details.href = "/card.html?id=" + result.card_id;
+    box.appendChild(details);
     if (result.applied_offer_id !== null && result.offer_title) {
       box.appendChild(renderOffer(result));
     }
@@ -363,7 +330,8 @@
     searchNumber++;
 
     const name = merchantInput.value.trim();
-    const amount = parseAmount(amountInput.value);
+    let amount = Ui.parseAmount(amountInput.value);
+    if (amount !== null && Number(amount) <= 0) amount = null;
     if (name.length === 0) {
       showFormError("اكتب اسم المتجر.");
       merchantInput.focus();
@@ -409,31 +377,13 @@
 
   async function loadPage() {
     show("loading");
-    const saved = CardStorage.load();
-    if (saved.length === 0) {
-      show("no-cards");
-      return;
-    }
-
-    // Check the saved ids against the server, so a card that was removed from
-    // the database is dropped here instead of failing the recommendation.
-    let banks;
     try {
-      banks = await Api.getBanks();
+      cardIds = await Ui.loadMyCardIds();
     } catch (error) {
       states.error.querySelector(".state-text").textContent = error.message;
       show("error");
       return;
     }
-    const existingIds = new Set();
-    banks.forEach(function (bank) {
-      bank.cards.forEach(function (card) { existingIds.add(card.id); });
-    });
-    cardIds = saved.filter(function (id) { return existingIds.has(id); });
-    if (cardIds.length !== saved.length) {
-      CardStorage.save(cardIds);
-    }
-
     show(cardIds.length === 0 ? "no-cards" : "ready");
   }
 

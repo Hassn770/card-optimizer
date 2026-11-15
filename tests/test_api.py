@@ -186,6 +186,48 @@ def test_broken_json_is_422_with_arabic_message(client):
     assert response.json()["detail"] == "البيانات المرسلة غير صحيحة: صيغة JSON غير صحيحة"
 
 
+# --------------------------------------------------------------- card details
+
+
+def test_card_details_carry_a_source_and_date_on_every_fact(client):
+    response = client.get("/api/cards/1")
+    assert response.status_code == 200
+    card = response.json()
+
+    assert card["name_en"] == "Dining Card"
+    assert card["bank_name_ar"] == "بنك تجريبي"
+    facts = [card] + card["cashback_rules"] + card["fees"] + card["spending_limits"] + card["exclusions"]
+    assert len(facts) == 6
+    for fact in facts:
+        assert fact["source_url"].startswith("https://")
+        assert fact["verified_at"]
+
+    # Each fact keeps its own source, not the card's.
+    assert card["fees"][0]["source_url"] == "https://example.com/fees"
+    assert card["fees"][0]["verified_at"] == "2026-11-01"
+
+
+def test_card_details_list_the_base_rate_first(client):
+    rules = client.get("/api/cards/1").json()["cashback_rules"]
+    assert [rule["category_code"] for rule in rules] == [None, "dining"]
+    assert rules[1]["category_name_ar"] == "مطاعم"
+    assert rules[1]["rate_percent"] == "5.00"
+    assert rules[1]["monthly_cap_sar"] == "100.00"
+
+
+def test_card_details_split_notes_into_pros_and_cons(client):
+    card = client.get("/api/cards/1").json()
+    assert card["pros"] == ["نسبة عالية في المطاعم"]
+    assert card["cons"] == ["رسوم سنوية"]
+    assert card["exclusions"][0]["mcc"] == "5541"
+
+
+def test_card_details_of_an_unknown_card_is_404_in_arabic(client):
+    response = client.get("/api/cards/999")
+    assert response.status_code == 404
+    assert response.json()["detail"] == "البطاقة غير موجودة"
+
+
 # ------------------------------------------------------------------- frontend
 
 
@@ -199,3 +241,5 @@ def test_home_is_the_recommendation_page_and_frontend_files_are_served(client):
     assert page.status_code == 200
     assert 'dir="rtl"' in page.text
     assert client.get("/js/storage.js").status_code == 200
+    for name in ("savings.html", "card.html", "about.html", "js/common.js"):
+        assert client.get("/" + name).status_code == 200, name

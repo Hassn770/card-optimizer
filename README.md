@@ -83,7 +83,8 @@ This project is being built in 21 daily steps.
 - [x] Day 9: user corrections and savings calculator
 - [x] Day 10: "My cards" page
 - [x] Day 11: recommendation page (merchant search, ranked cards, offers, category correction)
-- [ ] Days 12-14: savings page, deployment, usability test
+- [x] Day 12: savings page, card details with a source and date on every fact, About page
+- [ ] Days 13-14: deployment, usability test
 - [ ] Phase 3 (Days 15-21): AI agent, polish
 
 ## Data sources

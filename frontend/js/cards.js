@@ -87,7 +87,15 @@
         type.textContent = CARD_TYPE_LABELS[card.card_type] || card.card_type;
 
         label.append(checkbox, cardName, type);
-        item.appendChild(label);
+
+        // Outside the label, so tapping it opens the page instead of ticking.
+        const details = document.createElement("a");
+        details.className = "card-details-link";
+        details.href = "/card.html?id=" + card.id;
+        details.textContent = "التفاصيل";
+        details.setAttribute("aria-label", "تفاصيل " + card.name_ar);
+
+        item.append(label, details);
         list.appendChild(item);
       });
 

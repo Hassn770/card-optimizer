@@ -152,8 +152,25 @@ p {
   overflow: hidden;
 }
 
+.card-item {
+  display: flex;
+  align-items: stretch;
+}
+
 .card-item + .card-item {
   border-top: 1px solid var(--color-border);
+}
+
+.card-details-link {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-width: var(--tap);
+  padding: 0 var(--space-3);
+  color: var(--color-primary);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  border-inline-start: 1px solid var(--color-border);
 }
 
 /* The whole row is the label, so the whole row is tappable. */
@@ -161,6 +178,8 @@ p {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  flex: 1;
+  min-width: 0;
   min-height: var(--tap);
   padding: var(--space-3) var(--space-4);
   cursor: pointer;
@@ -211,8 +230,11 @@ p {
   align-items: center;
   justify-content: center;
   min-height: var(--tap);
+  padding: 0 var(--space-1);
   color: var(--color-text-muted);
+  font-size: 0.9375rem;
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
   border-bottom: 3px solid transparent;
 }
@@ -360,6 +382,13 @@ p {
 .best-reason,
 .best-saving {
   margin-top: var(--space-2);
+}
+
+.best-details {
+  display: inline-block;
+  padding: var(--space-2) 0;
+  color: inherit;
+  font-size: 0.9375rem;
 }
 
 .best-saving {
@@ -576,6 +605,140 @@ a.button {
 
 .save-count {
   font-weight: 700;
+}
+
+/* ---------- sources, card details, savings, about ---------- */
+
+.source {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.source-link,
+.prose a,
+.app-footer a {
+  color: var(--color-primary);
+}
+
+.detail-header {
+  margin-bottom: var(--space-5);
+}
+
+.detail-name {
+  font-size: 1.375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.detail-sub {
+  color: var(--color-text-muted);
+}
+
+.detail-section {
+  margin-bottom: var(--space-5);
+}
+
+.fact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.fact {
+  padding: var(--space-3) var(--space-4);
+}
+
+.fact + .fact {
+  border-top: 1px solid var(--color-border);
+}
+
+.fact-top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.fact-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fact-value {
+  flex: none;
+  font-weight: 700;
+}
+
+.fact-extra {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.saving-total {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.saving-amount {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.field-row .field-label {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-weight: 400;
+}
+
+.field-row .field-input {
+  flex: none;
+  width: 9rem;
+}
+
+.prose h2 {
+  font-size: 1.125rem;
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+.prose p + p {
+  margin-top: var(--space-2);
+}
+
+.prose ul {
+  margin: var(--space-2) 0 0;
+  padding-inline-start: var(--space-5);
+}
+
+.app-footer {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--space-4);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  text-align: center;
 }
 
 /* ---------- wider screens ---------- */

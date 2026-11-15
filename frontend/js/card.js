@@ -1,0 +1,145 @@
+/*
+  Card details page (card.html?id=3): every fact we hold about one card.
+  Under each fact is a line with its source link and the date we last
+  checked it, so the user can verify it at the bank themselves.
+*/
+
+(function () {
+  const el = Ui.el;
+  const money = Ui.money;
+
+  const CARD_TYPE_LABELS = { credit: "ائتمانية", mada: "مدى" };
+  const FEE_LABELS = {
+    annual: "الرسوم السنوية",
+    foreign_transaction: "رسوم العمليات الدولية",
+    cash_advance: "رسوم السحب النقدي",
+    late_payment: "رسوم التأخر في السداد",
+    card_replacement: "رسوم إصدار بدل فاقد",
+    other: "رسوم أخرى",
+  };
+  const LIMIT_LABELS = {
+    min_monthly_spend: "الحد الأدنى للصرف الشهري",
+    min_credit_limit: "أدنى حد ائتماني",
+    max_credit_limit: "أعلى حد ائتماني",
+    min_salary: "الحد الأدنى للراتب",
+    other: "حد آخر",
+  };
+
+  const states = {
+    loading: document.getElementById("state-loading"),
+    error: document.getElementById("state-error"),
+    ready: document.getElementById("state-ready"),
+  };
+
+  function show(name) {
+    Object.keys(states).forEach(function (key) {
+      states[key].hidden = key !== name;
+    });
+  }
+
+  // One fact: label and value on a line, an optional note, then its source.
+  function fact(label, value, extra, source) {
+    const item = el("li", "fact");
+    const top = el("div", "fact-top");
+    top.appendChild(el("span", "fact-label", label));
+    if (value) top.appendChild(el("span", "fact-value", value));
+    item.appendChild(top);
+    if (extra) item.appendChild(el("p", "fact-extra", extra));
+    if (source) item.appendChild(Ui.sourceLine(source));
+    return item;
+  }
+
+  function section(title, items) {
+    const box = el("section", "detail-section");
+    box.appendChild(el("h2", "section-title", title));
+    const list = el("ul", "fact-list");
+    items.forEach(function (item) { list.appendChild(item); });
+    box.appendChild(list);
+    return box;
+  }
+
+  function render(card) {
+    document.title = card.name_ar;
+    const page = states.ready;
+    page.replaceChildren();
+
+    const header = el("div", "detail-header");
+    header.append(
+      el("h2", "detail-name", card.name_ar),
+      el("p", "detail-sub",
+        card.bank_name_ar + " · " + (CARD_TYPE_LABELS[card.card_type] || card.card_type)),
+      Ui.sourceLine(card)
+    );
+    page.appendChild(header);
+
+    const rules = card.cashback_rules.map(function (rule) {
+      return fact(
+        rule.category_name_ar || "كل المشتريات الأخرى (النسبة الأساسية)",
+        Ui.percent(rule.rate_percent),
+        rule.monthly_cap_sar !== null
+          ? "بحد أقصى " + money(rule.monthly_cap_sar) + " شهرياً"
+          : "بلا حد شهري لهذه الفئة",
+        rule
+      );
+    });
+    if (card.total_monthly_cap_sar !== null) {
+      rules.push(fact("الحد الأقصى لمجموع الكاش باك شهرياً", money(card.total_monthly_cap_sar), null, card));
+    }
+    if (rules.length > 0) page.appendChild(section("الكاش باك", rules));
+
+    if (card.fees.length > 0) {
+      page.appendChild(section("الرسوم", card.fees.map(function (fee) {
+        const value = fee.unit === "percent" ? Ui.percent(fee.amount) : money(fee.amount);
+        return fact(FEE_LABELS[fee.fee_type] || fee.fee_type, value, null, fee);
+      })));
+    }
+
+    if (card.spending_limits.length > 0) {
+      page.appendChild(section("الحدود والشروط", card.spending_limits.map(function (limit) {
+        return fact(LIMIT_LABELS[limit.limit_type] || limit.limit_type, money(limit.amount_sar), null, limit);
+      })));
+    }
+
+    if (card.exclusions.length > 0) {
+      page.appendChild(section("مشتريات بلا كاش باك", card.exclusions.map(function (exclusion) {
+        return fact(exclusion.description_ar, null, null, exclusion);
+      })));
+    }
+
+    // Pros and cons are our opinion, not a bank fact, so they have no source.
+    if (card.pros.length > 0) {
+      page.appendChild(section("مزايا (رأينا)", card.pros.map(function (text) {
+        return fact(text, null, null, null);
+      })));
+    }
+    if (card.cons.length > 0) {
+      page.appendChild(section("عيوب (رأينا)", card.cons.map(function (text) {
+        return fact(text, null, null, null);
+      })));
+    }
+  }
+
+  async function loadPage() {
+    // The id comes from the address bar, so check it is a plain number.
+    const id = new URLSearchParams(window.location.search).get("id");
+    if (id === null || !/^\d{1,9}$/.test(id)) {
+      states.error.querySelector(".state-text").textContent = "رابط البطاقة غير صحيح.";
+      document.getElementById("retry-button").hidden = true;
+      show("error");
+      return;
+    }
+
+    show("loading");
+    try {
+      render(await Api.getCard(id));
+    } catch (error) {
+      states.error.querySelector(".state-text").textContent = error.message;
+      show("error");
+      return;
+    }
+    show("ready");
+  }
+
+  document.getElementById("retry-button").addEventListener("click", loadPage);
+  loadPage();
+})();

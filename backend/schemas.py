@@ -38,6 +38,65 @@ class BankOut(BaseModel):
     cards: list[CardOut]
 
 
+# --------------------------------------------------------------- card details
+#
+# Every fact below carries its own source_url and verified_at, so the page can
+# show "where this number came from and when we last checked it" next to it.
+
+
+class CashbackRuleOut(BaseModel):
+    category_code: Optional[str] = Field(description="null for the card's base rate.")
+    category_name_ar: Optional[str]
+    rate_percent: Decimal
+    monthly_cap_sar: Optional[Decimal]
+    source_url: str
+    verified_at: date
+
+
+class CardFeeOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    fee_type: str = Field(examples=["annual"])
+    amount: Decimal
+    unit: str = Field(examples=["SAR"])
+    source_url: str
+    verified_at: date
+
+
+class CardLimitOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    limit_type: str = Field(examples=["min_monthly_spend"])
+    amount_sar: Decimal
+    source_url: str
+    verified_at: date
+
+
+class CardExclusionOut(BaseModel):
+    description_ar: str
+    mcc: Optional[str]
+    category_name_ar: Optional[str]
+    source_url: str
+    verified_at: date
+
+
+class CardDetailOut(BaseModel):
+    id: int
+    name_ar: str
+    name_en: str
+    card_type: str
+    bank_name_ar: str
+    total_monthly_cap_sar: Optional[Decimal]
+    source_url: str
+    verified_at: date
+    cashback_rules: list[CashbackRuleOut] = Field(description="Base rate first.")
+    fees: list[CardFeeOut]
+    spending_limits: list[CardLimitOut]
+    exclusions: list[CardExclusionOut]
+    pros: list[str] = Field(description="Our opinion, not a bank fact, so no source.")
+    cons: list[str]
+
+
 # ------------------------------------------------------------------ merchants
 
 

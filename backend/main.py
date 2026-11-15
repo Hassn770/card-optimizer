@@ -22,12 +22,15 @@ from sqlalchemy.orm import Session, selectinload
 
 from backend.corrections import record_correction
 from backend.database import PROJECT_ROOT, SessionLocal
-from backend.models import Bank, Card, Category, Merchant, Offer
+from backend.models import Bank, Card, CashbackRule, Category, Merchant, Offer
 from backend.recommend import CardInfo, MerchantInfo, OfferInfo, RuleInfo, recommend
 from backend.rate_limit import RateLimiter
 from backend.savings import monthly_saving, purchase_saving
 from backend.schemas import (
     BankOut,
+    CardDetailOut,
+    CardExclusionOut,
+    CashbackRuleOut,
     CategoryOut,
     CategorySavingOut,
     CorrectionRequest,
@@ -237,6 +240,79 @@ def list_banks(session: Session = Depends(get_session)):
     for bank in banks:
         bank.cards.sort(key=lambda card: card.name_en)
     return banks
+
+
+@app.get(
+    "/api/cards/{card_id}",
+    response_model=CardDetailOut,
+    summary="Everything we know about one card, with sources",
+    responses={404: {"model": ErrorOut, "description": "No such card."}},
+)
+def card_details(card_id: int, session: Session = Depends(get_session)):
+    """Rates, caps, fees, limits and exclusions of one card.
+
+    Each fact comes with its own source link and the date we last checked it.
+    """
+    card = session.scalar(
+        select(Card)
+        .where(Card.id == card_id)
+        .options(
+            selectinload(Card.bank),
+            selectinload(Card.cashback_rules).selectinload(CashbackRule.category),
+            selectinload(Card.fees),
+            selectinload(Card.spending_limits),
+            selectinload(Card.exclusions),
+            selectinload(Card.notes),
+        )
+    )
+    if card is None:
+        raise HTTPException(status_code=404, detail="البطاقة غير موجودة")
+
+    category_names = {
+        category.id: category.name_ar for category in session.scalars(select(Category))
+    }
+    # Base rate (no category) first, then the highest rates.
+    rules = sorted(
+        card.cashback_rules,
+        key=lambda rule: (rule.category_id is not None, -rule.rate_percent),
+    )
+    notes = sorted(card.notes, key=lambda note: (note.sort_order, note.id))
+
+    return CardDetailOut(
+        id=card.id,
+        name_ar=card.name_ar,
+        name_en=card.name_en,
+        card_type=card.card_type,
+        bank_name_ar=card.bank.name_ar,
+        total_monthly_cap_sar=card.total_monthly_cap_sar,
+        source_url=card.source_url,
+        verified_at=card.verified_at,
+        cashback_rules=[
+            CashbackRuleOut(
+                category_code=rule.category.code if rule.category else None,
+                category_name_ar=rule.category.name_ar if rule.category else None,
+                rate_percent=rule.rate_percent,
+                monthly_cap_sar=rule.monthly_cap_sar,
+                source_url=rule.source_url,
+                verified_at=rule.verified_at,
+            )
+            for rule in rules
+        ],
+        fees=card.fees,
+        spending_limits=card.spending_limits,
+        exclusions=[
+            CardExclusionOut(
+                description_ar=exclusion.description_ar,
+                mcc=exclusion.mcc,
+                category_name_ar=category_names.get(exclusion.category_id),
+                source_url=exclusion.source_url,
+                verified_at=exclusion.verified_at,
+            )
+            for exclusion in card.exclusions
+        ],
+        pros=[note.text_ar for note in notes if note.kind == "pro"],
+        cons=[note.text_ar for note in notes if note.kind == "con"],
+    )
 
 
 @app.get(
