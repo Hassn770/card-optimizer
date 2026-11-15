@@ -80,7 +80,8 @@ This project is being built in 21 daily steps.
 - [x] Day 6: recommendation engine
 - [x] Day 7: tests
 - [x] Day 8: API
-- [ ] Days 9-14: corrections, frontend, deployment
+- [x] Day 9: user corrections and savings calculator
+- [ ] Days 10-14: frontend, deployment
 - [ ] Phase 3 (Days 15-21): AI agent, polish
 
 ## Data sources

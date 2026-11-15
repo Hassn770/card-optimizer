@@ -19,17 +19,27 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
+from backend.corrections import record_correction
 from backend.database import SessionLocal
 from backend.models import Bank, Card, Category, Merchant, Offer
 from backend.recommend import CardInfo, MerchantInfo, OfferInfo, RuleInfo, recommend
+from backend.rate_limit import RateLimiter
+from backend.savings import monthly_saving, purchase_saving
 from backend.schemas import (
     BankOut,
+    CategoryOut,
+    CategorySavingOut,
+    CorrectionRequest,
+    CorrectionResponse,
     ErrorOut,
     MerchantOut,
     MerchantSearchResult,
     RecommendationOut,
     RecommendationRequest,
     RecommendationResponse,
+    SavingsRequest,
+    SavingsResponse,
+    SingleCardTotalOut,
 )
 from backend.search import search_merchants
 
@@ -59,6 +69,32 @@ def get_today() -> date:
     return date.today()
 
 
+# At most 10 corrections per IP address per hour. See rate_limit.py for what
+# this does and does not protect against.
+correction_limiter = RateLimiter(max_events=10, window_seconds=3600)
+
+
+def load_cards_or_404(session: Session, card_ids: list[int]) -> list[Card]:
+    """The requested cards with their rules, or a 404 naming the missing ids."""
+    wanted_ids = list(dict.fromkeys(card_ids))  # drop duplicates, keep order
+    cards = session.scalars(
+        select(Card)
+        .where(Card.id.in_(wanted_ids))
+        .options(
+            selectinload(Card.cashback_rules),
+            selectinload(Card.exclusions),
+            selectinload(Card.bank),
+        )
+    ).all()
+    missing = sorted(set(wanted_ids) - {card.id for card in cards})
+    if missing:
+        raise HTTPException(
+            status_code=404,
+            detail="بطاقات غير موجودة: " + "، ".join(str(card_id) for card_id in missing),
+        )
+    return sorted(cards, key=lambda card: card.id)
+
+
 # ---------------------------------------------------------------------------
 # Validation errors in Arabic
 # ---------------------------------------------------------------------------
@@ -70,6 +106,9 @@ _FIELD_NAMES_AR = {
     "spent_this_month": "الصرف هذا الشهر",
     "q": "نص البحث",
     "limit": "عدد النتائج",
+    "category_code": "الفئة",
+    "device_id": "معرّف الجهاز",
+    "monthly_spending": "الصرف الشهري",
 }
 
 _ERROR_MESSAGES_AR = {
@@ -242,23 +281,7 @@ def create_recommendation(
         if merchant is None:
             raise HTTPException(status_code=404, detail="التاجر غير موجود")
 
-    # --- cards ---
-    wanted_ids = list(dict.fromkeys(body.card_ids))  # drop duplicates, keep order
-    cards = session.scalars(
-        select(Card)
-        .where(Card.id.in_(wanted_ids))
-        .options(
-            selectinload(Card.cashback_rules),
-            selectinload(Card.exclusions),
-            selectinload(Card.bank),
-        )
-    ).all()
-    missing = sorted(set(wanted_ids) - {card.id for card in cards})
-    if missing:
-        raise HTTPException(
-            status_code=404,
-            detail="بطاقات غير موجودة: " + "، ".join(str(card_id) for card_id in missing),
-        )
+    cards = load_cards_or_404(session, body.card_ids)
 
     # --- spending already made this month ---
     known_codes = set(category_codes.values())
@@ -295,6 +318,7 @@ def create_recommendation(
     return RecommendationResponse(
         merchant=to_merchant_out(merchant) if merchant else None,
         amount_sar=body.amount_sar,
+        saving_vs_other_cards_sar=purchase_saving(results),
         is_estimated=merchant is None or merchant.classification_source == "estimated",
         results=[
             RecommendationOut(
@@ -313,5 +337,113 @@ def create_recommendation(
                 promo_code=result.promo_code,
             )
             for result in results
+        ],
+    )
+
+
+@app.get("/api/categories", response_model=list[CategoryOut], summary="All categories")
+def list_categories(session: Session = Depends(get_session)):
+    """For the "correct this category" list and the savings form."""
+    return session.scalars(select(Category).order_by(Category.id)).all()
+
+
+@app.post(
+    "/api/merchants/{merchant_id}/corrections",
+    response_model=CorrectionResponse,
+    summary="Report the category your bank statement showed",
+    responses={404: {"model": ErrorOut}, 422: {"model": ErrorOut}, 429: {"model": ErrorOut}},
+)
+def create_correction(
+    merchant_id: int,
+    body: CorrectionRequest,
+    request: Request,
+    session: Session = Depends(get_session),
+):
+    """One vote per device per merchant; a repeat vote replaces the earlier one.
+
+    When 3 devices agree and hold two thirds of the votes, the merchant becomes
+    confirmed.
+    """
+    client_ip = request.client.host if request.client else "unknown"
+    if not correction_limiter.allow(client_ip):
+        # 429 = Too Many Requests
+        raise HTTPException(
+            status_code=429,
+            detail="أرسلت تصحيحات كثيرة خلال وقت قصير. حاول مرة أخرى بعد ساعة.",
+        )
+
+    merchant = session.get(Merchant, merchant_id)
+    if merchant is None:
+        raise HTTPException(status_code=404, detail="التاجر غير موجود")
+    category = session.scalar(select(Category).where(Category.code == body.category_code))
+    if category is None:
+        raise HTTPException(status_code=422, detail=f"فئة غير معروفة: {body.category_code}")
+
+    result = record_correction(session, merchant, category.id, body.device_id)
+
+    if result.became_confirmed:
+        message = "شكراً لك. اكتمل عدد التصحيحات المتطابقة وأصبح تصنيف التاجر مؤكداً."
+    elif result.votes_needed == 0:
+        message = "شكراً لك. تصنيف هذا التاجر مؤكد ويطابق تصحيحك."
+    else:
+        message = (
+            f"شكراً لك. سجّلنا تصحيحك، ونحتاج {result.votes_needed} "
+            "تصحيحاً مطابقاً إضافياً لتأكيد التصنيف."
+        )
+    return CorrectionResponse(
+        merchant=to_merchant_out(result.merchant),
+        message=message,
+        votes_for_category=result.votes_for_category,
+        votes_needed=result.votes_needed,
+        became_confirmed=result.became_confirmed,
+    )
+
+
+@app.post(
+    "/api/savings",
+    response_model=SavingsResponse,
+    summary="Monthly saving from always using the best card",
+    responses={404: {"model": ErrorOut}, 422: {"model": ErrorOut}},
+)
+def calculate_savings(body: SavingsRequest, session: Session = Depends(get_session)):
+    """Cashback only. Time-limited offers are not counted, because a monthly
+    budget per category does not say which merchant or which week."""
+    categories = session.scalars(select(Category)).all()
+    category_codes = {category.id: category.code for category in categories}
+    category_names = {category.code: category.name_ar for category in categories}
+
+    for code, amount in body.monthly_spending.items():
+        if code not in category_names:
+            raise HTTPException(status_code=422, detail=f"فئة غير معروفة: {code}")
+        if amount < 0:
+            raise HTTPException(status_code=422, detail="الصرف الشهري لا يمكن أن يكون سالباً")
+
+    cards = load_cards_or_404(session, body.card_ids)
+    card_names = {card.id: card.name_ar for card in cards}
+
+    result = monthly_saving(
+        [to_card_info(card, category_codes) for card in cards], body.monthly_spending
+    )
+    return SavingsResponse(
+        optimized_sar=result.optimized_sar,
+        baseline_sar=result.baseline_sar,
+        saving_sar=result.saving_sar,
+        yearly_saving_sar=result.yearly_saving_sar,
+        by_category=[
+            CategorySavingOut(
+                category_code=item.category,
+                category_name_ar=category_names[item.category],
+                spending_sar=item.spending_sar,
+                best_card_id=item.best_card_id,
+                best_card_name_ar=card_names.get(item.best_card_id),
+                returned_sar=item.returned_sar,
+            )
+            for item in result.by_category
+        ],
+        single_card_totals=[
+            SingleCardTotalOut(
+                card_id=card_id, card_name_ar=card_names[card_id], returned_sar=total
+            )
+            for card_id, total in result.single_card_totals.items()
         ],
     )

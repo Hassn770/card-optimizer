@@ -105,10 +105,86 @@ class RecommendationOut(BaseModel):
 class RecommendationResponse(BaseModel):
     merchant: Optional[MerchantOut]
     amount_sar: Decimal
+    saving_vs_other_cards_sar: Optional[Decimal] = Field(
+        description=(
+            "Best card's return minus the average of the user's other cards. "
+            "null when the user has fewer than two cards."
+        )
+    )
     is_estimated: bool = Field(
         description="True when the merchant's category is a guess or the merchant is unknown."
     )
     results: list[RecommendationOut] = Field(description="Best card first.")
+
+
+# ---------------------------------------------------------------- corrections
+
+
+class CorrectionRequest(BaseModel):
+    category_code: str = Field(
+        description="The category shown on the user's bank statement.",
+        examples=["dining"],
+    )
+    device_id: str = Field(
+        min_length=16,
+        max_length=100,
+        description="A random id the browser created once and keeps in localStorage.",
+        examples=["3f2b8c1e-7a4d-4e9b-9c55-0d1a2b3c4d5e"],
+    )
+
+
+class CorrectionResponse(BaseModel):
+    merchant: MerchantOut
+    message: str
+    votes_for_category: int
+    votes_needed: int = Field(description="More agreeing votes needed. 0 if confirmed.")
+    became_confirmed: bool
+
+
+class CategoryOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    code: str
+    name_ar: str
+    name_en: str
+
+
+# -------------------------------------------------------------------- savings
+
+
+class SavingsRequest(BaseModel):
+    card_ids: list[int] = Field(min_length=1, max_length=50, examples=[[1, 2]])
+    monthly_spending: dict[str, Decimal] = Field(
+        min_length=1,
+        description="Category code -> SAR spent in a typical month.",
+        examples=[{"dining": "1500", "groceries": "2000", "fuel": "400"}],
+    )
+
+
+class CategorySavingOut(BaseModel):
+    category_code: str
+    category_name_ar: str
+    spending_sar: Decimal
+    best_card_id: Optional[int]
+    best_card_name_ar: Optional[str]
+    returned_sar: Decimal
+
+
+class SingleCardTotalOut(BaseModel):
+    card_id: int
+    card_name_ar: str
+    returned_sar: Decimal
+
+
+class SavingsResponse(BaseModel):
+    optimized_sar: Decimal = Field(description="Monthly return using the best card each time.")
+    baseline_sar: Decimal = Field(
+        description="Average monthly return of using one single card for everything."
+    )
+    saving_sar: Decimal
+    yearly_saving_sar: Decimal
+    by_category: list[CategorySavingOut]
+    single_card_totals: list[SingleCardTotalOut]
 
 
 # --------------------------------------------------------------------- errors
