@@ -1,0 +1,51 @@
+name_ar,name_en,business_type,estimated_mcc,category,classification_source
+بنده,Panda,Supermarket,5411,groceries,estimated
+أسواق العثيم,Othaim Markets,Supermarket,5411,groceries,estimated
+الدانوب,Danube,Supermarket,5411,groceries,estimated
+أسواق التميمي,Tamimi Markets,Supermarket,5411,groceries,estimated
+كارفور,Carrefour,Hypermarket,5411,groceries,estimated
+لولو هايبر ماركت,Lulu Hypermarket,Hypermarket,5411,groceries,estimated
+أسواق المزرعة,Farm Superstores,Supermarket,5411,groceries,estimated
+بن داود,BinDawood,Supermarket,5411,groceries,estimated
+الدريس,Aldrees,Fuel station,5541,fuel,estimated
+ساسكو,SASCO,Fuel station,5541,fuel,estimated
+نفط,Naft,Fuel station,5541,fuel,estimated
+بترومين,Petromin,Car service,7538,other,estimated
+البيك,AlBaik,Fast food,5814,dining,estimated
+هرفي,Herfy,Fast food,5814,dining,estimated
+كودو,Kudu,Fast food,5814,dining,estimated
+ماكدونالدز,McDonald's,Fast food,5814,dining,estimated
+كنتاكي,KFC,Fast food,5814,dining,estimated
+برجر كنج,Burger King,Fast food,5814,dining,estimated
+مايسترو بيتزا,Maestro Pizza,Fast food,5814,dining,estimated
+شاورمر,Shawarmer,Fast food,5814,dining,estimated
+الطازج,Al Tazaj,Fast food,5814,dining,estimated
+الرومانسية,Al Romansiah,Restaurant,5812,dining,estimated
+ستاربكس,Starbucks,Coffee shop,5814,dining,estimated
+دانكن,Dunkin,Coffee shop,5814,dining,estimated
+بارنز,Barn's,Coffee shop,5814,dining,estimated
+هاف مليون,Half Million,Coffee shop,5814,dining,estimated
+هنقرستيشن,HungerStation,Food delivery app,5814,dining,estimated
+جاهز,Jahez,Food delivery app,5814,dining,estimated
+مرسول,Mrsool,Delivery app,5814,dining,estimated
+مكتبة جرير,Jarir Bookstore,Electronics and books,5732,electronics,estimated
+اكسترا,eXtra,Electronics store,5732,electronics,estimated
+المنيع,Almanea,Electronics store,5732,electronics,estimated
+سنتربوينت,Centrepoint,Clothing store,5651,fashion,estimated
+ماكس,Max,Clothing store,5651,fashion,estimated
+اتش اند ام,H&M,Clothing store,5651,fashion,estimated
+زارا,Zara,Clothing store,5651,fashion,estimated
+نمشي,Namshi,Online clothing store,5651,fashion,estimated
+شي إن,Shein,Online clothing store,5651,fashion,estimated
+نون,Noon,Online marketplace,5969,online_shopping,estimated
+أمازون,Amazon,Online marketplace,5969,online_shopping,estimated
+الخطوط السعودية,Saudia,Airline,3014,travel,estimated
+طيران ناس,flynas,Airline,4511,travel,estimated
+طيران أديل,flyadeal,Airline,4511,travel,estimated
+المسافر,Almosafer,Travel agency,4722,travel,estimated
+أوبر,Uber,Ride hailing,4121,travel,estimated
+كريم,Careem,Ride hailing,4121,travel,estimated
+صيدلية النهدي,Nahdi Pharmacy,Pharmacy,5912,other,estimated
+صيدلية الدواء,Al-Dawaa Pharmacy,Pharmacy,5912,other,estimated
+ايكيا,IKEA,Furniture store,5712,other,estimated
+ساكو,SACO,Hardware store,5251,other,estimated
