@@ -87,7 +87,8 @@ This project is being built in 21 daily steps.
 - [x] Day 13: deployed on Render (free plan) with a Neon PostgreSQL database:
       <https://card-optimizer-han2.onrender.com> (the first visit after 15 idle minutes
       takes about a minute to wake up). See [docs/deployment.md](docs/deployment.md)
-- [ ] Day 14: usability test
+- [ ] Day 14: usability test. The guide is ready ([docs/usability_test.md](docs/usability_test.md));
+      the five sessions are pending, and they need real cards on the site first
 - [ ] Phase 3 (Days 15-21): AI agent, polish
 
 ## Data sources
