@@ -71,7 +71,7 @@ This project is being built in 21 daily steps.
 - [ ] Day 4: card data (tooling done, real data for 10 cards pending)
 - [x] Day 5: merchants and search
 - [x] Day 6: recommendation engine
-- [ ] Day 7: tests
+- [x] Day 7: tests
 - [ ] Phase 2 (Days 8-14): API, frontend, deployment
 - [ ] Phase 3 (Days 15-21): AI agent, polish
 
