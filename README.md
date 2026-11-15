@@ -66,7 +66,7 @@ pip install -r requirements.txt
 This project is being built in 21 daily steps.
 
 - [x] Day 1: repository and structure
-- [ ] Day 2: database design
+- [x] Day 2: database design
 - [ ] Day 3: MCC codes and categories
 - [ ] Day 4: card data
 - [ ] Day 5: merchants and search
