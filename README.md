@@ -84,8 +84,9 @@ This project is being built in 21 daily steps.
 - [x] Day 10: "My cards" page
 - [x] Day 11: recommendation page (merchant search, ranked cards, offers, category correction)
 - [x] Day 12: savings page, card details with a source and date on every fact, About page
-- [ ] Day 13: deployment. Project is ready (`render.yaml`, PostgreSQL support, seed script,
-      [docs/deployment.md](docs/deployment.md)); the public URL is pending account setup
+- [x] Day 13: deployed on Render (free plan) with a Neon PostgreSQL database:
+      <https://card-optimizer-han2.onrender.com> (the first visit after 15 idle minutes
+      takes about a minute to wake up). See [docs/deployment.md](docs/deployment.md)
 - [ ] Day 14: usability test
 - [ ] Phase 3 (Days 15-21): AI agent, polish
 
