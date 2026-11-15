@@ -68,7 +68,7 @@ This project is being built in 21 daily steps.
 - [x] Day 1: repository and structure
 - [x] Day 2: database design
 - [x] Day 3: MCC codes and categories
-- [ ] Day 4: card data
+- [ ] Day 4: card data (tooling done, real data for 10 cards pending)
 - [ ] Day 5: merchants and search
 - [ ] Day 6: recommendation engine
 - [ ] Day 7: tests

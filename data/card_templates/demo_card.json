@@ -1,0 +1,78 @@
+{
+  "bank": {
+    "code": "DEMO",
+    "name_ar": "بنك تجريبي",
+    "name_en": "DEMO BANK",
+    "website_url": "https://example.com"
+  },
+  "card": {
+    "name_ar": "بطاقة تجريبية وهمية",
+    "name_en": "DEMO FAKE CARD",
+    "card_type": "credit",
+    "total_monthly_cap_sar": 300,
+    "source_url": "https://example.com/demo-card",
+    "verified_at": "2026-11-15"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://example.com/demo-card/cashback",
+      "verified_at": "2026-11-15"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 5,
+      "monthly_cap_sar": 100,
+      "source_url": "https://example.com/demo-card/cashback",
+      "verified_at": "2026-11-15"
+    },
+    {
+      "category": "fuel",
+      "rate_percent": 3,
+      "monthly_cap_sar": 50,
+      "source_url": "https://example.com/demo-card/cashback",
+      "verified_at": "2026-11-15"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 200,
+      "unit": "SAR",
+      "source_url": "https://example.com/demo-card/fees",
+      "verified_at": "2026-11-15"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2.5,
+      "unit": "percent",
+      "source_url": "https://example.com/demo-card/fees",
+      "verified_at": "2026-11-15"
+    }
+  ],
+  "spending_limits": [
+    {
+      "limit_type": "min_monthly_spend",
+      "amount_sar": 1000,
+      "source_url": "https://example.com/demo-card/terms.pdf",
+      "verified_at": "2026-11-15"
+    }
+  ],
+  "exclusions": [
+    {
+      "mcc": "9311",
+      "category": null,
+      "description_ar": "المدفوعات الحكومية والضرائب (مثال وهمي)",
+      "source_url": "https://example.com/demo-card/terms.pdf",
+      "verified_at": "2026-11-15"
+    }
+  ],
+  "pros": [
+    "ميزة وهمية للتجربة فقط"
+  ],
+  "cons": [
+    "عيب وهمي للتجربة فقط"
+  ]
+}

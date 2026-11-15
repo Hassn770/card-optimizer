@@ -1,0 +1,53 @@
+{
+  "bank": {
+    "code": "",
+    "name_ar": "",
+    "name_en": "",
+    "website_url": ""
+  },
+  "card": {
+    "name_ar": "",
+    "name_en": "",
+    "card_type": "credit OR mada",
+    "total_monthly_cap_sar": null,
+    "source_url": "",
+    "verified_at": "YYYY-MM-DD"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "source_url": "",
+      "verified_at": "YYYY-MM-DD"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 0,
+      "unit": "SAR OR percent",
+      "source_url": "",
+      "verified_at": "YYYY-MM-DD"
+    }
+  ],
+  "spending_limits": [
+    {
+      "limit_type": "min_monthly_spend",
+      "amount_sar": 0,
+      "source_url": "",
+      "verified_at": "YYYY-MM-DD"
+    }
+  ],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": null,
+      "description_ar": "",
+      "source_url": "",
+      "verified_at": "YYYY-MM-DD"
+    }
+  ],
+  "pros": [],
+  "cons": []
+}

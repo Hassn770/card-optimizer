@@ -1,0 +1,185 @@
+"""Save validated card JSON files into the database.
+
+Run from the project root (after python -m backend.load_mcc):
+    python -m backend.load_cards                      all files in data/cards/
+    python -m backend.load_cards path/to/card.json    specific files
+
+Every file is validated first. If any file has an error, nothing at all is
+saved: a half-loaded database is worse than an empty one.
+
+Idempotent: a bank is found by its code and a card by (bank, English name).
+An existing card keeps its row and id, and its rules, fees, limits, exclusions
+and notes are replaced by what the file says now.
+"""
+
+import sys
+from datetime import date
+from decimal import Decimal
+from typing import Optional
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from backend.database import SessionLocal, engine
+from backend.models import (
+    Bank,
+    Base,
+    Card,
+    CardExclusion,
+    CardFee,
+    CardNote,
+    CardSpendingLimit,
+    CashbackRule,
+    Category,
+)
+from backend.validate_cards import find_card_files, load_reference_data, validate_file
+
+
+def _money(value) -> Optional[Decimal]:
+    """JSON number -> Decimal, going through str so 2.5 does not become 2.4999..."""
+    return None if value is None else Decimal(str(value))
+
+
+def _source(item: dict) -> dict:
+    return {
+        "source_url": item["source_url"].strip(),
+        "verified_at": date.fromisoformat(item["verified_at"].strip()),
+    }
+
+
+def save_card(session: Session, data: dict, category_ids: dict[str, int]) -> str:
+    """Insert or update one card. Returns "inserted" or "updated"."""
+    bank_data = data["bank"]
+    bank = session.scalar(select(Bank).where(Bank.code == bank_data["code"]))
+    if bank is None:
+        bank = Bank(code=bank_data["code"])
+        session.add(bank)
+    bank.name_ar = bank_data["name_ar"]
+    bank.name_en = bank_data["name_en"]
+    bank.website_url = bank_data["website_url"]
+
+    card_data = data["card"]
+    card = None
+    if bank.id is not None:  # a brand-new bank cannot have cards yet
+        card = session.scalar(
+            select(Card).where(
+                Card.bank_id == bank.id, Card.name_en == card_data["name_en"]
+            )
+        )
+    action = "updated"
+    if card is None:
+        card = Card(bank=bank, name_en=card_data["name_en"])
+        session.add(card)
+        action = "inserted"
+
+    card.name_ar = card_data["name_ar"]
+    card.card_type = card_data["card_type"]
+    card.total_monthly_cap_sar = _money(card_data["total_monthly_cap_sar"])
+    card.source_url = _source(card_data)["source_url"]
+    card.verified_at = _source(card_data)["verified_at"]
+
+    # Replace the card's child rows with what the file says now.
+    # Emptying a list deletes its rows (the delete-orphan cascade on Card).
+    # The flush sends those DELETEs to the database right away. Without it,
+    # SQLAlchemy would send the new INSERTs first, and the new rule for
+    # "dining" would collide with the old one on the unique constraint.
+    if action == "updated":
+        for children in (
+            card.cashback_rules,
+            card.fees,
+            card.spending_limits,
+            card.exclusions,
+            card.notes,
+        ):
+            children.clear()
+        session.flush()
+
+    card.cashback_rules = [
+        CashbackRule(
+            category_id=category_ids[rule["category"]] if rule["category"] else None,
+            rate_percent=_money(rule["rate_percent"]),
+            monthly_cap_sar=_money(rule["monthly_cap_sar"]),
+            **_source(rule),
+        )
+        for rule in data["cashback_rules"]
+    ]
+    card.fees = [
+        CardFee(
+            fee_type=fee["fee_type"],
+            amount=_money(fee["amount"]),
+            unit=fee["unit"],
+            **_source(fee),
+        )
+        for fee in data["fees"]
+    ]
+    card.spending_limits = [
+        CardSpendingLimit(
+            limit_type=limit["limit_type"],
+            amount_sar=_money(limit["amount_sar"]),
+            **_source(limit),
+        )
+        for limit in data["spending_limits"]
+    ]
+    card.exclusions = [
+        CardExclusion(
+            mcc=exclusion["mcc"],
+            category_id=(
+                category_ids[exclusion["category"]] if exclusion["category"] else None
+            ),
+            description_ar=exclusion["description_ar"].strip(),
+            **_source(exclusion),
+        )
+        for exclusion in data["exclusions"]
+    ]
+    card.notes = [
+        CardNote(kind=kind, text_ar=text.strip(), sort_order=order)
+        for kind, key in (("pro", "pros"), ("con", "cons"))
+        for order, text in enumerate(data[key])
+    ]
+    session.flush()
+    return action
+
+
+def main() -> int:
+    paths = find_card_files(sys.argv[1:])
+    if not paths:
+        print("No card files found.")
+        return 1
+
+    # Step 1: validate everything before touching the database.
+    known_categories, known_mccs = load_reference_data()
+    today = date.today()
+    valid_files = []
+    failed = 0
+    for path in paths:
+        data, errors = validate_file(path, today, known_categories, known_mccs)
+        if errors:
+            failed += 1
+            print(f"INVALID  {path}  ({len(errors)} errors)")
+            for message in errors:
+                print(f"    - {message}")
+        else:
+            valid_files.append((path, data))
+    if failed:
+        print(f"\nNothing was saved: fix the {failed} invalid file(s) first.")
+        return 1
+
+    # Step 2: save everything in one transaction.
+    Base.metadata.create_all(engine)
+    with SessionLocal() as session:
+        category_ids = {c.code: c.id for c in session.scalars(select(Category))}
+        if not known_categories <= set(category_ids):
+            print("Categories are not in the database. Run: python -m backend.load_mcc")
+            return 1
+        for path, data in valid_files:
+            action = save_card(session, data, category_ids)
+            print(f"{action:<9}{path}")
+        session.commit()
+        total = len(session.scalars(select(Card)).all())
+
+    print(f"\nCards in database: {total}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

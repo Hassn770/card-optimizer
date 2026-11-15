@@ -1,0 +1,338 @@
+"""Validate card JSON files before anything is saved.
+
+Run from the project root:
+    python -m backend.validate_cards                      all files in data/cards/
+    python -m backend.validate_cards path/to/card.json    specific files
+
+validate_card() is a pure function: it receives the data, today's date and the
+known categories and MCC codes, and returns a list of error messages. An empty
+list means the file is valid. It collects every error instead of stopping at
+the first one, so a file can be fixed in one pass.
+"""
+
+import json
+import sys
+from datetime import date
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+from typing import Any, Optional
+
+from backend.database import PROJECT_ROOT
+from backend.load_mcc import MAPPING_PATH, MCC_CSV_PATH, load_mapping, read_mcc_rows
+
+CARDS_DIR = PROJECT_ROOT / "data" / "cards"
+
+MAX_AGE_DAYS = 60
+CARD_TYPES = {"credit", "mada"}
+FEE_UNITS = {"SAR", "percent"}
+FEE_TYPES = {
+    "annual",
+    "foreign_transaction",
+    "cash_advance",
+    "late_payment",
+    "card_replacement",
+    "other",
+}
+LIMIT_TYPES = {
+    "min_monthly_spend",
+    "min_credit_limit",
+    "max_credit_limit",
+    "min_salary",
+    "other",
+}
+
+MISSING = object()  # marks "key not present", which is different from null
+
+
+def to_decimal(value: Any) -> Optional[Decimal]:
+    """Convert a JSON number to Decimal. Returns None if it is not a number."""
+    # bool is a subclass of int in Python, so True would pass as 1.
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+        return None
+    try:
+        number = Decimal(str(value).strip())
+    except InvalidOperation:
+        return None
+    return number if number.is_finite() else None
+
+
+def to_date(value: Any) -> Optional[date]:
+    """Convert "2026-11-15" to a date. Returns None if it is not a valid date."""
+    if not isinstance(value, str):
+        return None
+    try:
+        return date.fromisoformat(value.strip())
+    except ValueError:
+        return None
+
+
+class _Checker:
+    """Collects errors, each prefixed with where in the file it was found."""
+
+    def __init__(self, today: date):
+        self.today = today
+        self.errors: list[str] = []
+
+    def error(self, where: str, message: str) -> None:
+        self.errors.append(f"{where}: {message}")
+
+    def get(self, obj: dict, key: str, where: str) -> Any:
+        """Return obj[key], or MISSING (and record an error) if the key is absent."""
+        if key not in obj:
+            self.error(where, f'missing field "{key}"')
+            return MISSING
+        return obj[key]
+
+    def text(self, obj: dict, key: str, where: str) -> None:
+        value = self.get(obj, key, where)
+        if value is MISSING:
+            return
+        if not isinstance(value, str) or not value.strip():
+            self.error(where, f'"{key}" must be non-empty text')
+
+    def choice(self, obj: dict, key: str, allowed: set, where: str) -> None:
+        value = self.get(obj, key, where)
+        if value is MISSING:
+            return
+        if not isinstance(value, str) or value not in allowed:
+            options = ", ".join(sorted(allowed))
+            self.error(where, f'"{key}" is {value!r}; it must be one of: {options}')
+
+    def amount(
+        self, obj: dict, key: str, where: str, *, nullable: bool = False
+    ) -> Optional[Decimal]:
+        """A money amount: a number that is not negative."""
+        value = self.get(obj, key, where)
+        if value is MISSING:
+            return None
+        if value is None:
+            if not nullable:
+                self.error(where, f'"{key}" cannot be null')
+            return None
+        number = to_decimal(value)
+        if number is None:
+            self.error(where, f'"{key}" is {value!r}; it must be a number')
+        elif number < 0:
+            self.error(where, f'"{key}" is {number}; it cannot be negative')
+        return number
+
+    def percent(self, obj: dict, key: str, where: str) -> None:
+        number = self.amount(obj, key, where)
+        if number is not None and number > 100:
+            self.error(where, f'"{key}" is {number}%; a rate cannot be above 100%')
+
+    def source(self, obj: dict, where: str) -> None:
+        """Every bank fact needs a source_url and a recent verified_at."""
+        url = obj.get("source_url")
+        if not isinstance(url, str) or not url.strip():
+            self.error(where, 'missing "source_url": every fact needs its source')
+        elif not url.startswith(("http://", "https://")):
+            self.error(where, f'"source_url" is {url!r}; it must start with https://')
+
+        raw = obj.get("verified_at")
+        if raw is None or raw == "":
+            self.error(where, 'missing "verified_at"')
+            return
+        verified = to_date(raw)
+        if verified is None:
+            self.error(where, f'"verified_at" is {raw!r}; use the form YYYY-MM-DD')
+            return
+        age = (self.today - verified).days
+        if age < 0:
+            self.error(where, f'"verified_at" is {verified}, which is in the future')
+        elif age > MAX_AGE_DAYS:
+            self.error(
+                where,
+                f'"verified_at" is {verified}, {age} days ago; data older than '
+                f"{MAX_AGE_DAYS} days must be checked again on the bank's website",
+            )
+
+
+def validate_card(
+    data: Any,
+    today: date,
+    known_categories: set[str],
+    known_mccs: set[str],
+) -> list[str]:
+    """Return every problem found in one card file. Empty list = valid."""
+    check = _Checker(today)
+
+    if not isinstance(data, dict):
+        return ["file: the top level must be a JSON object { ... }"]
+
+    # --- top-level sections ---
+    sections: dict[str, Any] = {}
+    for key, expected in (
+        ("bank", dict),
+        ("card", dict),
+        ("cashback_rules", list),
+        ("fees", list),
+        ("spending_limits", list),
+        ("exclusions", list),
+        ("pros", list),
+        ("cons", list),
+    ):
+        value = check.get(data, key, "file")
+        if value is MISSING:
+            continue
+        if not isinstance(value, expected):
+            kind = "an object { }" if expected is dict else "a list [ ]"
+            check.error("file", f'"{key}" must be {kind}')
+            continue
+        sections[key] = value
+
+    # --- bank ---
+    bank = sections.get("bank")
+    if bank is not None:
+        for key in ("code", "name_ar", "name_en", "website_url"):
+            check.text(bank, key, "bank")
+
+    # --- card ---
+    card = sections.get("card")
+    if card is not None:
+        check.text(card, "name_ar", "card")
+        check.text(card, "name_en", "card")
+        check.choice(card, "card_type", CARD_TYPES, "card")
+        check.amount(card, "total_monthly_cap_sar", "card", nullable=True)
+        check.source(card, "card")
+
+    # --- cashback rules ---
+    seen_categories: set = set()
+    for index, rule in enumerate(sections.get("cashback_rules", []), start=1):
+        where = f"cashback_rules[{index}]"
+        if not isinstance(rule, dict):
+            check.error(where, "must be an object { }")
+            continue
+        category = check.get(rule, "category", where)
+        if category is not MISSING:
+            if category is not None and (
+                not isinstance(category, str) or category not in known_categories
+            ):
+                options = ", ".join(sorted(known_categories))
+                check.error(
+                    where,
+                    f'unknown category {category!r}; use null for the base rate '
+                    f"or one of: {options}",
+                )
+            else:
+                if category in seen_categories:
+                    label = "the base rate (null)" if category is None else repr(category)
+                    check.error(where, f"a second rule for {label}; one rule per category")
+                seen_categories.add(category)
+        check.percent(rule, "rate_percent", where)
+        check.amount(rule, "monthly_cap_sar", where, nullable=True)
+        check.source(rule, where)
+
+    # --- fees ---
+    for index, fee in enumerate(sections.get("fees", []), start=1):
+        where = f"fees[{index}]"
+        if not isinstance(fee, dict):
+            check.error(where, "must be an object { }")
+            continue
+        check.choice(fee, "fee_type", FEE_TYPES, where)
+        check.choice(fee, "unit", FEE_UNITS, where)
+        if fee.get("unit") == "percent":
+            check.percent(fee, "amount", where)
+        else:
+            check.amount(fee, "amount", where)
+        check.source(fee, where)
+
+    # --- spending limits ---
+    for index, limit in enumerate(sections.get("spending_limits", []), start=1):
+        where = f"spending_limits[{index}]"
+        if not isinstance(limit, dict):
+            check.error(where, "must be an object { }")
+            continue
+        check.choice(limit, "limit_type", LIMIT_TYPES, where)
+        check.amount(limit, "amount_sar", where)
+        check.source(limit, where)
+
+    # --- exclusions ---
+    for index, exclusion in enumerate(sections.get("exclusions", []), start=1):
+        where = f"exclusions[{index}]"
+        if not isinstance(exclusion, dict):
+            check.error(where, "must be an object { }")
+            continue
+        mcc = check.get(exclusion, "mcc", where)
+        category = check.get(exclusion, "category", where)
+        if mcc is None and category is None:
+            check.error(
+                where,
+                'set "mcc" or "category"; an exclusion with neither cannot be '
+                "applied by the recommendation engine",
+            )
+        if mcc is not MISSING and mcc is not None and (
+            not isinstance(mcc, str) or mcc not in known_mccs
+        ):
+            check.error(where, f"unknown MCC {mcc!r}; it must be a 4-digit code in quotes")
+        if category is not MISSING and category is not None and (
+            not isinstance(category, str) or category not in known_categories
+        ):
+            check.error(where, f"unknown category {category!r}")
+        check.text(exclusion, "description_ar", where)
+        check.source(exclusion, where)
+
+    # --- pros and cons ---
+    for key in ("pros", "cons"):
+        for index, note in enumerate(sections.get(key, []), start=1):
+            if not isinstance(note, str) or not note.strip():
+                check.error(f"{key}[{index}]", "must be non-empty text")
+
+    return check.errors
+
+
+def load_reference_data() -> tuple[set[str], set[str]]:
+    """Known category codes and MCC codes, read from the Day 3 data files."""
+    categories, _, _ = load_mapping(MAPPING_PATH)
+    known_categories = {category["code"] for category in categories}
+    known_mccs = {mcc for mcc, _ in read_mcc_rows(MCC_CSV_PATH)}
+    return known_categories, known_mccs
+
+
+def validate_file(
+    path: Path, today: date, known_categories: set[str], known_mccs: set[str]
+) -> tuple[Any, list[str]]:
+    """Read and validate one file. Returns (data, errors)."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        return None, ["file: not found"]
+    except json.JSONDecodeError as error:
+        return None, [
+            f"file: not valid JSON (line {error.lineno}, column {error.colno}): {error.msg}"
+        ]
+    return data, validate_card(data, today, known_categories, known_mccs)
+
+
+def find_card_files(arguments: list[str]) -> list[Path]:
+    """Files named on the command line, or every .json file in data/cards/."""
+    if arguments:
+        return [Path(argument) for argument in arguments]
+    return sorted(CARDS_DIR.glob("*.json"))
+
+
+def main() -> int:
+    paths = find_card_files(sys.argv[1:])
+    if not paths:
+        print(f"No card files found in {CARDS_DIR}")
+        return 1
+
+    known_categories, known_mccs = load_reference_data()
+    today = date.today()
+    failed = 0
+    for path in paths:
+        _, errors = validate_file(path, today, known_categories, known_mccs)
+        if errors:
+            failed += 1
+            print(f"INVALID  {path}  ({len(errors)} errors)")
+            for message in errors:
+                print(f"    - {message}")
+        else:
+            print(f"OK       {path}")
+
+    print(f"\n{len(paths) - failed} valid, {failed} invalid")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
