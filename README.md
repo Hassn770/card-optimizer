@@ -1,0 +1,81 @@
+# Card Optimizer
+
+Which of the bank cards you already own should you use at this merchant?
+
+## The problem
+
+Saudi bank cards give different cashback rates depending on the merchant
+category, each with its own monthly cap, exclusions and time-limited offers.
+Most people own several cards and cannot remember which one pays back the most
+at a given shop, so they leave money on the table on every purchase.
+
+## What the app does
+
+A mobile-first, Arabic (RTL) web app. You pick the card products you own, type
+a merchant and an amount, and the app ranks your cards by the actual amount in
+SAR each one returns on that purchase, with the reason for each result.
+
+The app never asks for card numbers or any real banking data. You only choose
+card products from a list.
+
+## v1 scope
+
+1. **Card database** for 5 banks (SNB, Al Rajhi, SAB, Alinma, Banque Saudi
+   Fransi): cashback rate per category, monthly cap, fees, spending limits,
+   pros and cons, excluded transaction types. Every fact carries a source URL
+   and a "last verified" date.
+2. **Merchant classification by MCC** in three layers: the official MCC list,
+   an AI estimate (flagged as "estimated"), and user corrections that promote a
+   merchant to "confirmed".
+3. **Time-limited bank offers**: eligible cards, discount rate, maximum
+   discount, minimum spend, start and end dates, promo code, and whether the
+   offer stacks with regular cashback.
+4. **Recommendation engine** that ranks the user's cards by the amount returned
+   on a given purchase.
+5. **Savings calculator.**
+6. **AI agent** that reads bank offer pages and extracts offers as JSON. Nothing
+   is saved until a human reviews and approves it.
+
+## Tech stack
+
+- Python, FastAPI, SQLAlchemy
+- SQLite first, PostgreSQL later
+- pytest
+- Plain HTML, CSS and JavaScript frontend (Arabic, RTL, mobile-first)
+
+## Project structure
+
+| Folder      | What belongs there                                                  |
+| ----------- | ------------------------------------------------------------------- |
+| `backend/`  | Python code: database models, recommendation engine, later the API. |
+| `data/`     | Input data files: MCC list, card JSON files, merchants CSV, config. |
+| `tests/`    | pytest tests, kept apart from the code they test.                   |
+| `docs/`     | Design notes, such as the database schema and decisions.            |
+| `frontend/` | HTML, CSS and JavaScript pages served to the browser.               |
+
+## Run locally (Windows)
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+## Work in progress
+
+This project is being built in 21 daily steps.
+
+- [x] Day 1: repository and structure
+- [ ] Day 2: database design
+- [ ] Day 3: MCC codes and categories
+- [ ] Day 4: card data
+- [ ] Day 5: merchants and search
+- [ ] Day 6: recommendation engine
+- [ ] Day 7: tests
+- [ ] Phase 2 (Days 8-14): API, frontend, deployment
+- [ ] Phase 3 (Days 15-21): AI agent, polish
+
+## Disclaimer
+
+Results are estimates. The bank's own terms and conditions are the final
+reference.
