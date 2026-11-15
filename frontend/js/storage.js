@@ -71,3 +71,45 @@ const CardStorage = (function () {
 
   return { load: load, save: save, isAvailable: isAvailable };
 })();
+
+/*
+  A random id for this browser, used only so one device counts as one vote when
+  the user corrects a merchant's category. It says nothing about the person:
+  it is not a name, a phone number or a fingerprint, and clearing the browser
+  data replaces it with a new one.
+*/
+const DeviceId = (function () {
+  const KEY = "cardOptimizer.deviceId.v1";
+  let memoryId = null; // used when localStorage is unavailable
+
+  function create() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return window.crypto.randomUUID();
+    }
+    // Older browsers: 16 random bytes written as 32 hex characters.
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    return Array.from(bytes, function (byte) {
+      return byte.toString(16).padStart(2, "0");
+    }).join("");
+  }
+
+  function get() {
+    try {
+      const saved = window.localStorage.getItem(KEY);
+      if (typeof saved === "string" && saved.length >= 16 && saved.length <= 100) {
+        return saved;
+      }
+      const fresh = create();
+      window.localStorage.setItem(KEY, fresh);
+      return fresh;
+    } catch (error) {
+      if (memoryId === null) {
+        memoryId = create();
+      }
+      return memoryId;
+    }
+  }
+
+  return { get: get };
+})();

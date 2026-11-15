@@ -189,9 +189,11 @@ def test_broken_json_is_422_with_arabic_message(client):
 # ------------------------------------------------------------------- frontend
 
 
-def test_home_redirects_to_a_page_and_frontend_files_are_served(client):
-    home = client.get("/", follow_redirects=False)
-    assert home.status_code in (302, 307)
+def test_home_is_the_recommendation_page_and_frontend_files_are_served(client):
+    home = client.get("/")
+    assert home.status_code == 200
+    assert 'id="purchase-form"' in home.text
+    assert client.get("/js/index.js").status_code == 200
 
     page = client.get("/cards.html")
     assert page.status_code == 200

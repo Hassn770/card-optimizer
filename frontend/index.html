@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f5c4a">
+  <title>أي بطاقة أستخدم؟</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title">أي بطاقة أستخدم؟</h1>
+    <p class="app-subtitle">اكتب اسم المتجر والمبلغ، ونرتّب لك بطاقاتك من الأفضل.</p>
+  </header>
+
+  <nav class="app-nav" aria-label="صفحات التطبيق">
+    <a class="nav-link" href="/" aria-current="page">التوصية</a>
+    <a class="nav-link" href="/cards.html">بطاقاتي</a>
+  </nav>
+
+  <main class="page">
+    <!-- Exactly one of these four blocks is visible at a time. -->
+    <div id="state-loading" class="state" aria-live="polite">
+      <div class="skeleton skeleton-row"></div>
+      <div class="skeleton skeleton-row"></div>
+      <div class="skeleton skeleton-row"></div>
+      <span class="visually-hidden">جارٍ التحميل</span>
+    </div>
+
+    <div id="state-error" class="state state-message" role="alert" hidden>
+      <p class="state-title">تعذّر تحميل الصفحة</p>
+      <p class="state-text">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" class="button" id="retry-button">إعادة المحاولة</button>
+    </div>
+
+    <div id="state-no-cards" class="state state-message" hidden>
+      <p class="state-title">اختر بطاقاتك أولاً</p>
+      <p class="state-text">لا نستطيع ترشيح بطاقة قبل أن نعرف البطاقات التي تملكها.</p>
+      <a class="button" href="/cards.html">اختيار بطاقاتي</a>
+    </div>
+
+    <div id="state-ready" hidden>
+      <!-- novalidate: we show our own Arabic messages instead of the browser's. -->
+      <form id="purchase-form" class="purchase-form" novalidate>
+        <div class="field">
+          <label class="field-label" for="merchant-input">اسم المتجر</label>
+          <input class="field-input" id="merchant-input" type="search" autocomplete="off"
+                 autocapitalize="off" spellcheck="false" maxlength="100"
+                 placeholder="مثال: جرير أو Jarir">
+          <ul class="suggestions" id="suggestions" aria-label="متاجر مطابقة" hidden></ul>
+          <p class="field-hint" id="merchant-hint" aria-live="polite" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="amount-input">المبلغ بالريال</label>
+          <input class="field-input" id="amount-input" type="text" inputmode="decimal"
+                 autocomplete="off" maxlength="10" placeholder="مثال: 250">
+        </div>
+
+        <p class="field-error" id="form-error" role="alert" hidden></p>
+
+        <button type="submit" class="button button-block" id="submit-button">اعرض أفضل بطاقة</button>
+      </form>
+
+      <section id="results" class="results" aria-live="polite" hidden></section>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/storage.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>

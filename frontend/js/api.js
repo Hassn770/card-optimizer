@@ -44,5 +44,38 @@ const Api = (function () {
     getBanks: function () {
       return request("/api/banks");
     },
+
+    getCategories: function () {
+      return request("/api/categories");
+    },
+
+    searchMerchants: function (query) {
+      // encodeURIComponent makes Arabic letters and "&" safe inside a URL.
+      return request("/api/merchants/search?limit=5&q=" + encodeURIComponent(query));
+    },
+
+    // merchantId is null when the merchant is not in our list.
+    recommend: function (merchantId, amount, cardIds) {
+      return postJson("/api/recommendations", {
+        merchant_id: merchantId,
+        amount_sar: amount,
+        card_ids: cardIds,
+      });
+    },
+
+    sendCorrection: function (merchantId, categoryCode, deviceId) {
+      return postJson("/api/merchants/" + merchantId + "/corrections", {
+        category_code: categoryCode,
+        device_id: deviceId,
+      });
+    },
   };
+
+  function postJson(path, data) {
+    return request(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+  }
 })();

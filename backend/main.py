@@ -15,7 +15,7 @@ from typing import Iterator, Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
@@ -459,9 +459,5 @@ def calculate_savings(body: SavingsRequest, session: Session = Depends(get_sessi
 FRONTEND_DIR = PROJECT_ROOT / "frontend"
 
 
-@app.get("/", include_in_schema=False)
-def home():
-    return RedirectResponse("/cards.html")
-
-
-app.mount("/", StaticFiles(directory=FRONTEND_DIR), name="frontend")
+# html=True makes "/" serve frontend/index.html, the recommendation page.
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

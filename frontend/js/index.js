@@ -1,0 +1,442 @@
+/*
+  Recommendation page: the user types a merchant and an amount, and we show
+  their own cards ranked from best to worst for that purchase.
+
+  The ranking itself is done by the server (POST /api/recommendations). This
+  file only collects the input, calls the server and draws the answer.
+*/
+
+(function () {
+  const SEARCH_DELAY_MS = 250; // wait for a pause in typing before searching
+  const MIN_QUERY_LENGTH = 2;
+
+  const states = {
+    loading: document.getElementById("state-loading"),
+    error: document.getElementById("state-error"),
+    "no-cards": document.getElementById("state-no-cards"),
+    ready: document.getElementById("state-ready"),
+  };
+  const form = document.getElementById("purchase-form");
+  const merchantInput = document.getElementById("merchant-input");
+  const amountInput = document.getElementById("amount-input");
+  const suggestions = document.getElementById("suggestions");
+  const merchantHint = document.getElementById("merchant-hint");
+  const formError = document.getElementById("form-error");
+  const submitButton = document.getElementById("submit-button");
+  const results = document.getElementById("results");
+
+  let cardIds = [];
+  let selectedMerchant = null; // the merchant picked from the suggestions
+  let searchTimer = null;
+  let searchNumber = 0; // lets us ignore answers to searches that are out of date
+  let lastAmount = null; // the amount of the result on screen, for re-running
+
+  function show(name) {
+    Object.keys(states).forEach(function (key) {
+      states[key].hidden = key !== name;
+    });
+  }
+
+  // Small helper: create an element with a class and text in one line.
+  // Text always goes in through textContent, never innerHTML.
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function money(value) {
+    return value + " ريال";
+  }
+
+  // "2026-12-31" -> "31 ديسمبر 2026". Falls back to the raw text.
+  function formatDate(isoDate) {
+    const parts = String(isoDate).split("-").map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return isoDate;
+    try {
+      return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString(
+        "ar-u-ca-gregory-nu-latn",
+        { day: "numeric", month: "long", year: "numeric" }
+      );
+    } catch (error) {
+      return isoDate;
+    }
+  }
+
+  // Accept Arabic-Indic digits and the Arabic decimal mark, as a phone
+  // keyboard set to Arabic types them. Returns a string such as "250.5",
+  // or null if the text is not a valid positive amount.
+  function parseAmount(text) {
+    const western = text
+      .trim()
+      .replace(/[٠-٩]/g, function (digit) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)); })
+      .replace(/[٫,]/g, ".");
+    if (!/^\d{1,7}(\.\d{1,2})?$/.test(western)) return null;
+    if (Number(western) <= 0) return null;
+    return western;
+  }
+
+  function showFormError(message) {
+    formError.textContent = message;
+    formError.hidden = false;
+  }
+
+  function clearFormError() {
+    formError.hidden = true;
+  }
+
+  function showHint(message) {
+    merchantHint.textContent = message;
+    merchantHint.hidden = false;
+  }
+
+  function hideSuggestions() {
+    suggestions.hidden = true;
+    suggestions.replaceChildren();
+  }
+
+  // ---------------------------------------------------------------- search
+
+  function renderSuggestions(merchants) {
+    suggestions.replaceChildren();
+    merchants.forEach(function (merchant) {
+      const item = document.createElement("li");
+      // A real <button>, so it works with the keyboard and screen readers.
+      const button = el("button", "suggestion");
+      button.type = "button";
+      button.append(
+        el("span", "suggestion-name", merchant.name_ar),
+        el("span", "suggestion-detail", merchant.name_en + " · " + merchant.category_name_ar)
+      );
+      button.addEventListener("click", function () { selectMerchant(merchant); });
+      item.appendChild(button);
+      suggestions.appendChild(item);
+    });
+    suggestions.hidden = merchants.length === 0;
+  }
+
+  function selectMerchant(merchant) {
+    selectedMerchant = merchant;
+    merchantInput.value = merchant.name_ar;
+    hideSuggestions();
+    merchantHint.hidden = true;
+    clearFormError();
+    amountInput.focus();
+  }
+
+  async function runSearch(query) {
+    const myNumber = ++searchNumber;
+    let merchants;
+    try {
+      merchants = await Api.searchMerchants(query);
+    } catch (error) {
+      if (myNumber !== searchNumber) return;
+      hideSuggestions();
+      showHint("تعذّر البحث عن المتجر. " + error.message);
+      return;
+    }
+    // The user kept typing while we waited: a newer search is on its way.
+    if (myNumber !== searchNumber) return;
+
+    renderSuggestions(merchants);
+    if (merchants.length === 0) {
+      showHint("لم نجد هذا المتجر في قائمتنا. يمكنك المتابعة وسنحسب على النسبة الأساسية لكل بطاقة.");
+    } else {
+      merchantHint.hidden = true;
+    }
+  }
+
+  merchantInput.addEventListener("input", function () {
+    selectedMerchant = null; // any edit cancels the earlier choice
+    clearFormError();
+    clearTimeout(searchTimer);
+    searchNumber++; // cancel answers still on their way
+
+    const query = merchantInput.value.trim();
+    if (query.length < MIN_QUERY_LENGTH) {
+      hideSuggestions();
+      merchantHint.hidden = true;
+      return;
+    }
+    searchTimer = setTimeout(function () { runSearch(query); }, SEARCH_DELAY_MS);
+  });
+
+  // --------------------------------------------------------------- results
+
+  function renderOffer(result) {
+    const box = el("div", "offer");
+    box.appendChild(el("p", "offer-title", "عرض: " + result.offer_title));
+    if (result.promo_code) {
+      const line = el("p", "offer-line", "كود الخصم: ");
+      line.appendChild(el("strong", "promo-code", result.promo_code));
+      box.appendChild(line);
+    }
+    if (result.offer_end_date) {
+      box.appendChild(el("p", "offer-line", "ينتهي العرض في " + formatDate(result.offer_end_date)));
+    }
+    return box;
+  }
+
+  function renderBest(result, saving) {
+    const nothing = Number(result.amount_returned_sar) === 0;
+    const box = el("article", "best-card");
+    box.appendChild(el("p", "best-label", nothing ? "لا استرداد من أي بطاقة هنا" : "أفضل بطاقة"));
+    box.appendChild(el("h2", "best-name", result.card_name_ar));
+    box.appendChild(el("p", "best-bank", result.bank_name_ar));
+    box.appendChild(el("p", "best-amount", "تسترجع " + money(result.amount_returned_sar)));
+    box.appendChild(el("p", "best-reason", result.reason));
+    if (result.applied_offer_id !== null && result.offer_title) {
+      box.appendChild(renderOffer(result));
+    }
+    if (saving !== null && Number(saving) > 0) {
+      box.appendChild(
+        el("p", "best-saving", "أكثر بـ " + money(saving) + " من متوسط بطاقاتك الأخرى.")
+      );
+    }
+    return box;
+  }
+
+  function renderOthers(others) {
+    const section = el("section", "others");
+    section.appendChild(el("h2", "section-title", "بطاقاتك الأخرى"));
+    const list = el("ol", "other-list");
+    others.forEach(function (result) {
+      const item = el("li", "other-item");
+      const top = el("div", "other-top");
+      top.append(
+        el("span", "other-name", result.card_name_ar),
+        el("span", "other-amount", money(result.amount_returned_sar))
+      );
+      item.append(top, el("p", "other-reason", result.reason));
+      if (result.applied_offer_id !== null && result.offer_end_date) {
+        item.appendChild(
+          el("p", "other-reason", "ينتهي العرض في " + formatDate(result.offer_end_date))
+        );
+      }
+      list.appendChild(item);
+    });
+    section.appendChild(list);
+    return section;
+  }
+
+  function renderMerchantLine(data) {
+    const box = el("div", "merchant-summary");
+    if (data.merchant === null) {
+      box.appendChild(el("p", "merchant-line", "متجر غير موجود في قائمتنا · " + money(data.amount_sar)));
+      box.appendChild(
+        el("p", "notice notice-warning",
+          "لا نعرف تصنيف هذا المتجر، فالحساب على النسبة الأساسية لكل بطاقة. قد تحصل على أكثر إن كان المتجر ضمن فئة مميزة في بطاقتك.")
+      );
+      return box;
+    }
+
+    box.appendChild(
+      el("p", "merchant-line",
+        data.merchant.name_ar + " · " + data.merchant.category_name_ar + " · " + money(data.amount_sar))
+    );
+    if (data.is_estimated) {
+      const notice = el("div", "notice notice-warning");
+      notice.appendChild(
+        el("p", "", "تصنيف هذا المتجر تقديري، وقد يسجّله بنكك تحت فئة أخرى فيختلف الاسترداد.")
+      );
+      const button = el("button", "button button-quiet button-inline", "صحّح التصنيف");
+      button.type = "button";
+      button.addEventListener("click", function () {
+        button.hidden = true;
+        openCorrection(data.merchant, notice);
+      });
+      notice.appendChild(button);
+      box.appendChild(notice);
+    }
+    return box;
+  }
+
+  function renderResults(data) {
+    results.replaceChildren();
+    results.appendChild(renderMerchantLine(data));
+    if (data.results.length === 0) {
+      results.appendChild(el("p", "state-message", "لا توجد نتائج لهذه العملية."));
+    } else {
+      results.appendChild(renderBest(data.results[0], data.saving_vs_other_cards_sar));
+      if (data.results.length > 1) {
+        results.appendChild(renderOthers(data.results.slice(1)));
+      }
+    }
+    results.hidden = false;
+  }
+
+  function renderResultsLoading() {
+    results.replaceChildren(
+      el("div", "skeleton skeleton-block"),
+      el("div", "skeleton skeleton-row"),
+      el("span", "visually-hidden", "جارٍ حساب أفضل بطاقة")
+    );
+    results.hidden = false;
+  }
+
+  function renderResultsError(message, retry) {
+    const box = el("div", "state-message");
+    box.setAttribute("role", "alert");
+    const title = el("p", "state-title", "تعذّر حساب التوصية");
+    title.classList.add("is-danger");
+    const button = el("button", "button", "إعادة المحاولة");
+    button.type = "button";
+    button.addEventListener("click", retry);
+    box.append(title, el("p", "state-text", message), button);
+    results.replaceChildren(box);
+    results.hidden = false;
+  }
+
+  async function fetchRecommendation(merchant, amount) {
+    lastAmount = amount;
+    submitButton.disabled = true;
+    renderResultsLoading();
+    try {
+      const data = await Api.recommend(merchant ? merchant.id : null, amount, cardIds);
+      renderResults(data);
+    } catch (error) {
+      renderResultsError(error.message, function () { fetchRecommendation(merchant, amount); });
+    } finally {
+      submitButton.disabled = false;
+    }
+    results.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ------------------------------------------------------------ correction
+
+  // Opens a small form inside the "estimated" notice: pick the category your
+  // bank statement showed, and send it as one vote.
+  async function openCorrection(merchant, container) {
+    const panel = el("div", "correction");
+    const status = el("p", "correction-status", "جارٍ تحميل الفئات…");
+    panel.appendChild(status);
+    container.appendChild(panel);
+
+    let categories;
+    try {
+      categories = await Api.getCategories();
+    } catch (error) {
+      status.textContent = "تعذّر تحميل الفئات. " + error.message;
+      return;
+    }
+
+    const label = el("label", "field-label", "الفئة التي ظهرت في كشف حسابك");
+    const select = el("select", "field-input");
+    select.id = "correction-category";
+    label.htmlFor = select.id;
+    categories.forEach(function (category) {
+      const option = el("option", "", category.name_ar);
+      option.value = category.code;
+      option.selected = category.code === merchant.category_code;
+      select.appendChild(option);
+    });
+    const send = el("button", "button", "إرسال التصحيح");
+    send.type = "button";
+    status.textContent = "";
+    panel.replaceChildren(label, select, send, status);
+
+    send.addEventListener("click", async function () {
+      send.disabled = true;
+      status.textContent = "جارٍ الإرسال…";
+      try {
+        const answer = await Api.sendCorrection(merchant.id, select.value, DeviceId.get());
+        panel.replaceChildren(el("p", "correction-status", answer.message));
+        // Enough people agreed: the category changed, so the ranking may too.
+        if (answer.became_confirmed) {
+          selectedMerchant = answer.merchant;
+          fetchRecommendation(answer.merchant, lastAmount);
+        }
+      } catch (error) {
+        status.textContent = error.message;
+        send.disabled = false;
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------- submit
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault(); // stay on the page instead of reloading it
+    clearFormError();
+    clearTimeout(searchTimer);
+    searchNumber++;
+
+    const name = merchantInput.value.trim();
+    const amount = parseAmount(amountInput.value);
+    if (name.length === 0) {
+      showFormError("اكتب اسم المتجر.");
+      merchantInput.focus();
+      return;
+    }
+    if (amount === null) {
+      showFormError("اكتب مبلغاً صحيحاً أكبر من صفر، مثل 250 أو 99.50.");
+      amountInput.focus();
+      return;
+    }
+
+    let merchant = selectedMerchant;
+    if (merchant === null) {
+      // The user typed a name but did not pick from the list. Search once
+      // more: if we know similar merchants they must choose, so we never
+      // guess a merchant on their behalf.
+      let matches = [];
+      if (name.length >= MIN_QUERY_LENGTH) {
+        submitButton.disabled = true;
+        try {
+          matches = await Api.searchMerchants(name);
+        } catch (error) {
+          showFormError("تعذّر البحث عن المتجر. " + error.message);
+          return;
+        } finally {
+          submitButton.disabled = false;
+        }
+      }
+      if (matches.length > 0) {
+        renderSuggestions(matches);
+        merchantHint.hidden = true;
+        showFormError("اختر المتجر من القائمة.");
+        return;
+      }
+    }
+
+    hideSuggestions();
+    merchantHint.hidden = true;
+    fetchRecommendation(merchant, amount);
+  });
+
+  // ------------------------------------------------------------------ load
+
+  async function loadPage() {
+    show("loading");
+    const saved = CardStorage.load();
+    if (saved.length === 0) {
+      show("no-cards");
+      return;
+    }
+
+    // Check the saved ids against the server, so a card that was removed from
+    // the database is dropped here instead of failing the recommendation.
+    let banks;
+    try {
+      banks = await Api.getBanks();
+    } catch (error) {
+      states.error.querySelector(".state-text").textContent = error.message;
+      show("error");
+      return;
+    }
+    const existingIds = new Set();
+    banks.forEach(function (bank) {
+      bank.cards.forEach(function (card) { existingIds.add(card.id); });
+    });
+    cardIds = saved.filter(function (id) { return existingIds.has(id); });
+    if (cardIds.length !== saved.length) {
+      CardStorage.save(cardIds);
+    }
+
+    show(cardIds.length === 0 ? "no-cards" : "ready");
+  }
+
+  document.getElementById("retry-button").addEventListener("click", loadPage);
+  loadPage();
+})();
