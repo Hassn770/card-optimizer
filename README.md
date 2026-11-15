@@ -81,7 +81,8 @@ This project is being built in 21 daily steps.
 - [x] Day 7: tests
 - [x] Day 8: API
 - [x] Day 9: user corrections and savings calculator
-- [ ] Days 10-14: frontend, deployment
+- [x] Day 10: "My cards" page
+- [ ] Days 11-14: recommendation page, savings page, deployment
 - [ ] Phase 3 (Days 15-21): AI agent, polish
 
 ## Data sources

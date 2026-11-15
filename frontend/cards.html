@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f5c4a">
+  <title>بطاقاتي</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title">بطاقاتي</h1>
+    <p class="app-subtitle">اختر البطاقات التي تملكها لنرشّح لك الأفضل عند كل شراء.</p>
+  </header>
+
+  <main class="page">
+    <p class="notice notice-privacy">
+      اختيارك يُحفظ على جهازك فقط. لا نطلب رقم بطاقة ولا أي بيانات بنكية، ولا يصل
+      اختيارك إلى خادمنا.
+    </p>
+
+    <!-- Shown only if the browser refuses localStorage (e.g. some private modes). -->
+    <p class="notice notice-warning" id="storage-warning" hidden>
+      متصفحك لا يسمح بالحفظ على الجهاز، فسيُنسى اختيارك عند إغلاق الصفحة.
+    </p>
+
+    <!-- Exactly one of these four blocks is visible at a time. -->
+    <div id="state-loading" class="state" aria-live="polite">
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-row"></div>
+      <div class="skeleton skeleton-row"></div>
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-row"></div>
+      <span class="visually-hidden">جارٍ تحميل البطاقات</span>
+    </div>
+
+    <div id="state-error" class="state state-message" role="alert" hidden>
+      <p class="state-title">تعذّر تحميل البطاقات</p>
+      <p class="state-text">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" class="button" id="retry-button">إعادة المحاولة</button>
+    </div>
+
+    <div id="state-empty" class="state state-message" hidden>
+      <p class="state-title">لا توجد بطاقات بعد</p>
+      <p class="state-text">لم تُضف أي بطاقة إلى قاعدة البيانات حتى الآن.</p>
+    </div>
+
+    <form id="state-ready" hidden>
+      <div id="bank-list"></div>
+    </form>
+  </main>
+
+  <footer class="save-bar" id="save-bar" hidden>
+    <p class="save-count" id="selected-count" aria-live="polite"></p>
+    <button type="button" class="button button-quiet" id="clear-button">مسح الاختيار</button>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/storage.js"></script>
+  <script src="/js/cards.js"></script>
+</body>
+</html>

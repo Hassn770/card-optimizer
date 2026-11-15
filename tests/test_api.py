@@ -184,3 +184,16 @@ def test_broken_json_is_422_with_arabic_message(client):
 
     assert response.status_code == 422
     assert response.json()["detail"] == "البيانات المرسلة غير صحيحة: صيغة JSON غير صحيحة"
+
+
+# ------------------------------------------------------------------- frontend
+
+
+def test_home_redirects_to_a_page_and_frontend_files_are_served(client):
+    home = client.get("/", follow_redirects=False)
+    assert home.status_code in (302, 307)
+
+    page = client.get("/cards.html")
+    assert page.status_code == 200
+    assert 'dir="rtl"' in page.text
+    assert client.get("/js/storage.js").status_code == 200

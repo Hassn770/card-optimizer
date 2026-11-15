@@ -15,12 +15,13 @@ from typing import Iterator, Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from backend.corrections import record_correction
-from backend.database import SessionLocal
+from backend.database import PROJECT_ROOT, SessionLocal
 from backend.models import Bank, Card, Category, Merchant, Offer
 from backend.recommend import CardInfo, MerchantInfo, OfferInfo, RuleInfo, recommend
 from backend.rate_limit import RateLimiter
@@ -447,3 +448,20 @@ def calculate_savings(body: SavingsRequest, session: Session = Depends(get_sessi
             for card_id, total in result.single_card_totals.items()
         ],
     )
+
+
+# ---------------------------------------------------------------------------
+# The frontend: plain files served by the same app.
+# Mounted last, so every /api/... route above is matched first. Serving the
+# pages and the API from one address means the browser needs no CORS setup.
+# ---------------------------------------------------------------------------
+
+FRONTEND_DIR = PROJECT_ROOT / "frontend"
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return RedirectResponse("/cards.html")
+
+
+app.mount("/", StaticFiles(directory=FRONTEND_DIR), name="frontend")

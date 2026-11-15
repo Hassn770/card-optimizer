@@ -1,0 +1,315 @@
+/*
+  Mobile-first: the base rules below are for a phone. The single media query
+  at the bottom only adds room on wider screens.
+
+  RTL: the page is dir="rtl". Spacing uses "inline-start/end" instead of
+  left/right, so the layout follows the text direction on its own.
+
+  No web fonts and no images: nothing to download on a weak connection.
+*/
+
+:root {
+  --color-bg: #f4f6f5;
+  --color-surface: #ffffff;
+  --color-text: #17211e;
+  --color-text-muted: #56635f;
+  --color-border: #d9e0dd;
+  --color-primary: #0f5c4a;
+  --color-primary-text: #ffffff;
+  --color-primary-soft: #e3f1ec;
+  --color-warning-bg: #fff4d6;
+  --color-warning-text: #6b4a00;
+  --color-danger: #a12a2a;
+
+  --radius: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --tap: 48px; /* smallest comfortable touch target */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #101614;
+    --color-surface: #1a2320;
+    --color-text: #e8efec;
+    --color-text-muted: #a3b1ac;
+    --color-border: #2f3b37;
+    --color-primary: #3fbf9c;
+    --color-primary-text: #06231b;
+    --color-primary-soft: #183a31;
+    --color-warning-bg: #3d3210;
+    --color-warning-text: #f5dc94;
+    --color-danger: #ff9a9a;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  /* Room for the fixed save bar, so it never covers the last card. */
+  padding-bottom: 96px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- header ---------- */
+
+.app-header {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  padding: var(--space-5) var(--space-4);
+}
+
+.app-title {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.app-subtitle {
+  margin-top: var(--space-1);
+  opacity: 0.9;
+}
+
+/* ---------- page ---------- */
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.notice {
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  font-size: 0.9375rem;
+}
+
+.notice-privacy {
+  background: var(--color-primary-soft);
+}
+
+.notice-warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+/* ---------- bank groups ---------- */
+
+.bank {
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--space-5);
+}
+
+.bank-name {
+  padding: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+.card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.card-item + .card-item {
+  border-top: 1px solid var(--color-border);
+}
+
+/* The whole row is the label, so the whole row is tappable. */
+.card-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+}
+
+.card-option:has(input:checked) {
+  background: var(--color-primary-soft);
+}
+
+.card-option input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.card-option:has(input:focus-visible) {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+.card-name {
+  flex: 1;
+  min-width: 0; /* lets a long name wrap instead of pushing the badge out */
+}
+
+.card-type {
+  flex: none;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0 var(--space-2);
+}
+
+/* ---------- loading, error and empty states ---------- */
+
+.skeleton {
+  border-radius: var(--radius);
+  background: var(--color-border);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton-title {
+  width: 40%;
+  height: 20px;
+  margin-bottom: var(--space-2);
+}
+
+.skeleton-row {
+  height: var(--tap);
+  margin-bottom: var(--space-2);
+}
+
+.skeleton-row + .skeleton-title {
+  margin-top: var(--space-5);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+.state-message {
+  text-align: center;
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.state-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.state-text {
+  color: var(--color-text-muted);
+  margin: var(--space-1) 0 var(--space-4);
+}
+
+#state-error .state-title {
+  color: var(--color-danger);
+}
+
+/* ---------- buttons ---------- */
+
+.button {
+  min-height: var(--tap);
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button-quiet {
+  background: transparent;
+  color: var(--color-primary);
+  padding: 0 var(--space-3);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- fixed save bar ---------- */
+
+.save-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  /* env(...) keeps the bar above the home indicator on phones with a notch. */
+  padding: var(--space-2) var(--space-4) calc(var(--space-2) + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.save-count {
+  font-weight: 700;
+}
+
+/* ---------- wider screens ---------- */
+
+@media (min-width: 640px) {
+  .app-header {
+    text-align: center;
+  }
+
+  .save-bar {
+    justify-content: center;
+    gap: var(--space-5);
+  }
+}
