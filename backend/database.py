@@ -20,7 +20,12 @@ DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "card_optimizer.db"
 # without touching the code.
 DATABASE_URL = os.environ.get("DATABASE_URL", f"sqlite:///{DEFAULT_DB_PATH}")
 
-engine = create_engine(DATABASE_URL)
+# SQLite normally refuses to be used from a thread other than the one that
+# opened it. FastAPI handles requests in several threads, so that check is
+# turned off; each request still gets its own session, which keeps it safe.
+_connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+
+engine = create_engine(DATABASE_URL, connect_args=_connect_args)
 
 # A session is one conversation with the database: open it, do the work,
 # commit, close.

@@ -59,7 +59,14 @@ card products from a list.
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+python -m backend.load_mcc
+python -m backend.load_merchants
+python -m backend.load_cards
+uvicorn backend.main:app --reload
 ```
+
+Then open http://127.0.0.1:8000/docs to try the API, and run the tests with
+`python -m pytest`.
 
 ## Work in progress
 
@@ -72,7 +79,8 @@ This project is being built in 21 daily steps.
 - [x] Day 5: merchants and search
 - [x] Day 6: recommendation engine
 - [x] Day 7: tests
-- [ ] Phase 2 (Days 8-14): API, frontend, deployment
+- [x] Day 8: API
+- [ ] Days 9-14: corrections, frontend, deployment
 - [ ] Phase 3 (Days 15-21): AI agent, polish
 
 ## Data sources

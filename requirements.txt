@@ -1,8 +1,11 @@
-# Phase 1 only (Days 1-7): data and core logic.
-# FastAPI and uvicorn are added on Day 8, when the API is built.
-
+# Phase 1 (Days 1-7): data and core logic
 SQLAlchemy==2.1.8      # database models and queries (Day 2)
 PyYAML==6.0.3          # MCC-to-category mapping config file (Day 3)
 rapidfuzz==3.14.6      # fuzzy merchant search (Day 5)
 pytest==9.2.0          # tests (Day 7)
 pytest-cov==7.1.0      # test coverage report (Day 7)
+
+# Phase 2 (Days 8-14): API
+fastapi==0.163.1       # the web framework (Day 8)
+uvicorn==0.54.0        # the server that runs the FastAPI app (Day 8)
+httpx2==2.16.0         # needed by FastAPI's TestClient to test endpoints (Day 8)
