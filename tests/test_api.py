@@ -186,6 +186,26 @@ def test_broken_json_is_422_with_arabic_message(client):
     assert response.json()["detail"] == "البيانات المرسلة غير صحيحة: صيغة JSON غير صحيحة"
 
 
+# --------------------------------------------------------------------- health
+
+
+def test_health_answers_ok_when_the_database_is_reachable(client):
+    response = client.get("/api/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
+def test_hosted_postgres_urls_get_the_installed_driver():
+    from backend.database import with_driver
+
+    assert with_driver("postgres://u:p@host/db") == "postgresql+psycopg://u:p@host/db"
+    assert with_driver("postgresql://u:p@host/db?sslmode=require") == (
+        "postgresql+psycopg://u:p@host/db?sslmode=require"
+    )
+    assert with_driver("sqlite:///data/x.db") == "sqlite:///data/x.db"
+    assert with_driver("postgresql+psycopg://u:p@host/db") == "postgresql+psycopg://u:p@host/db"
+
+
 # --------------------------------------------------------------- card details
 
 

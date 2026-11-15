@@ -1,0 +1,25 @@
+# Render "Blueprint": tells Render how to build and run this app.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# There is no secret in this file. DATABASE_URL is marked "sync: false", which
+# means Render asks for its value in the dashboard and never stores it in git.
+
+services:
+  - type: web
+    name: card-optimizer
+    runtime: python
+    plan: free
+    region: frankfurt # the closest Render region to Saudi Arabia
+    # Runs once per deployment: install packages, then create the tables and
+    # load the MCC codes, merchants and cards into the database.
+    buildCommand: pip install -r requirements.txt && python -m backend.seed
+    # --host 0.0.0.0     listen on every network interface, not only localhost
+    # --port $PORT       Render chooses the port and passes it in this variable
+    # --proxy-headers    read the visitor's real IP from the header Render adds
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.9
+      - key: DATABASE_URL
+        sync: false

@@ -84,7 +84,9 @@ This project is being built in 21 daily steps.
 - [x] Day 10: "My cards" page
 - [x] Day 11: recommendation page (merchant search, ranked cards, offers, category correction)
 - [x] Day 12: savings page, card details with a source and date on every fact, About page
-- [ ] Days 13-14: deployment, usability test
+- [ ] Day 13: deployment. Project is ready (`render.yaml`, PostgreSQL support, seed script,
+      [docs/deployment.md](docs/deployment.md)); the public URL is pending account setup
+- [ ] Day 14: usability test
 - [ ] Phase 3 (Days 15-21): AI agent, polish
 
 ## Data sources

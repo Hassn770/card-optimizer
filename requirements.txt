@@ -1,5 +1,6 @@
 # Phase 1 (Days 1-7): data and core logic
 SQLAlchemy==2.1.8      # database models and queries (Day 2)
+psycopg[binary]==3.3.9 # PostgreSQL driver, used only in production (Day 13)
 PyYAML==6.0.3          # MCC-to-category mapping config file (Day 3)
 rapidfuzz==3.14.6      # fuzzy merchant search (Day 5)
 pytest==9.2.0          # tests (Day 7)

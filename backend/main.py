@@ -17,7 +17,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session, selectinload
 
 from backend.corrections import record_correction
@@ -229,6 +229,13 @@ def to_offer_info(offer: Offer) -> OfferInfo:
 # ---------------------------------------------------------------------------
 # Endpoints
 # ---------------------------------------------------------------------------
+
+
+@app.get("/api/health", summary="Is the app up and can it reach the database?")
+def health(session: Session = Depends(get_session)):
+    """The hosting platform calls this to decide whether the app is alive."""
+    session.execute(text("SELECT 1"))
+    return {"status": "ok"}
 
 
 @app.get("/api/banks", response_model=list[BankOut], summary="Banks and their cards")
