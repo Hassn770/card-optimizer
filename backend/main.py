@@ -10,7 +10,9 @@ the plain objects the engine expects, calls the Day 5 search and the Day 6
 recommendation function, and shapes the answer. No business rule lives here.
 """
 
+import os
 from datetime import date
+from decimal import Decimal
 from typing import Iterator, Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
@@ -78,6 +80,22 @@ def get_today() -> date:
 correction_limiter = RateLimiter(max_events=10, window_seconds=3600)
 
 
+# The header that holds the visitor's real IP, set by a proxy we trust. Empty
+# means "use the address of the direct connection". X-Forwarded-For is never
+# read: Render's proxy appends to it instead of replacing it, so its first
+# entry is whatever the visitor typed. On Render set CLIENT_IP_HEADER to
+# True-Client-IP (added by Cloudflare, which sits in front of Render).
+CLIENT_IP_HEADER = os.environ.get("CLIENT_IP_HEADER", "").strip().lower()
+
+
+def client_ip(request: Request) -> str:
+    if CLIENT_IP_HEADER:
+        value = request.headers.get(CLIENT_IP_HEADER, "").strip()
+        if value:
+            return value
+    return request.client.host if request.client else "unknown"
+
+
 def load_cards_or_404(session: Session, card_ids: list[int]) -> list[Card]:
     """The requested cards with their rules, or a 404 naming the missing ids."""
     wanted_ids = list(dict.fromkeys(card_ids))  # drop duplicates, keep order
@@ -87,6 +105,8 @@ def load_cards_or_404(session: Session, card_ids: list[int]) -> list[Card]:
         .options(
             selectinload(Card.cashback_rules),
             selectinload(Card.exclusions),
+            selectinload(Card.spending_limits),
+            selectinload(Card.fees),
             selectinload(Card.bank),
         )
     ).all()
@@ -206,6 +226,22 @@ def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
         excluded_categories=frozenset(
             category_codes[e.category_id] for e in card.exclusions if e.category_id
         ),
+        min_monthly_spend_sar=max(
+            (
+                limit.amount_sar
+                for limit in card.spending_limits
+                if limit.limit_type == "min_monthly_spend"
+            ),
+            default=None,
+        ),
+    )
+
+
+def annual_fee_sar(card: Card) -> Decimal:
+    """The card's annual fee in SAR, 0 when none is on file."""
+    return sum(
+        (fee.amount for fee in card.fees if fee.fee_type == "annual" and fee.unit == "SAR"),
+        Decimal("0"),
     )
 
 
@@ -419,6 +455,7 @@ def create_recommendation(
                 offer_title=offer_titles.get(result.applied_offer_id),
                 offer_end_date=result.offer_end_date,
                 promo_code=result.promo_code,
+                conditions=list(result.conditions),
             )
             for result in results
         ],
@@ -445,11 +482,10 @@ def create_correction(
 ):
     """One vote per device per merchant; a repeat vote replaces the earlier one.
 
-    When 3 devices agree and hold two thirds of the votes, the merchant becomes
-    confirmed.
+    Votes never change the merchant: a person reviews them with
+    python -m backend.review_corrections.
     """
-    client_ip = request.client.host if request.client else "unknown"
-    if not correction_limiter.allow(client_ip):
+    if not correction_limiter.allow(client_ip(request)):
         # 429 = Too Many Requests
         raise HTTPException(
             status_code=429,
@@ -465,15 +501,7 @@ def create_correction(
 
     result = record_correction(session, merchant, category.id, body.device_id)
 
-    if result.became_confirmed:
-        message = "شكراً لك. اكتمل عدد التصحيحات المتطابقة وأصبح تصنيف التاجر مؤكداً."
-    elif result.votes_needed == 0:
-        message = "شكراً لك. تصنيف هذا التاجر مؤكد ويطابق تصحيحك."
-    else:
-        message = (
-            f"شكراً لك. سجّلنا تصحيحك، ونحتاج {result.votes_needed} "
-            "تصحيحاً مطابقاً إضافياً لتأكيد التصنيف."
-        )
+    message = "شكراً لك. سجّلنا تصحيحك، وسنراجعه قبل تغيير تصنيف التاجر."
     return CorrectionResponse(
         merchant=to_merchant_out(result.merchant),
         message=message,
@@ -504,6 +532,7 @@ def calculate_savings(body: SavingsRequest, session: Session = Depends(get_sessi
 
     cards = load_cards_or_404(session, body.card_ids)
     card_names = {card.id: card.name_ar for card in cards}
+    annual_fees = {card.id: annual_fee_sar(card) for card in cards}
 
     result = monthly_saving(
         [to_card_info(card, category_codes) for card in cards], body.monthly_spending
@@ -526,7 +555,11 @@ def calculate_savings(body: SavingsRequest, session: Session = Depends(get_sessi
         ],
         single_card_totals=[
             SingleCardTotalOut(
-                card_id=card_id, card_name_ar=card_names[card_id], returned_sar=total
+                card_id=card_id,
+                card_name_ar=card_names[card_id],
+                returned_sar=total,
+                annual_fee_sar=annual_fees[card_id],
+                yearly_net_sar=total * 12 - annual_fees[card_id],
             )
             for card_id, total in result.single_card_totals.items()
         ],

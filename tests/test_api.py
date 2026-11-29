@@ -263,3 +263,90 @@ def test_home_is_the_recommendation_page_and_frontend_files_are_served(client):
     assert client.get("/js/storage.js").status_code == 200
     for name in ("savings.html", "card.html", "about.html", "js/common.js"):
         assert client.get("/" + name).status_code == 200, name
+
+
+# ---------------------------------------------------- conditions and fees
+
+
+def test_minimum_monthly_spend_is_stated_with_what_is_left(client):
+    body = client.post(
+        "/api/recommendations",
+        json={"merchant_id": 1, "amount_sar": "100", "card_ids": [1],
+              "spent_this_month": {"1": {"dining": "300"}}},
+    ).json()
+
+    # The dining card needs 1000 SAR a month; 300 recorded + 100 now = 400.
+    conditions = body["results"][0]["conditions"]
+    assert len(conditions) == 1
+    assert "1000" in conditions[0] and "600" in conditions[0]
+
+
+def test_minimum_monthly_spend_reached_says_so(client):
+    body = client.post(
+        "/api/recommendations",
+        json={"merchant_id": 1, "amount_sar": "100", "card_ids": [1],
+              "spent_this_month": {"1": {"other": "900"}}},
+    ).json()
+
+    assert "يحقق الشرط" in body["results"][0]["conditions"][0]
+
+
+def test_card_without_conditions_has_an_empty_list(client):
+    body = client.post(
+        "/api/recommendations",
+        json={"merchant_id": 1, "amount_sar": "100", "card_ids": [2]},
+    ).json()
+
+    assert body["results"][0]["conditions"] == []
+
+
+def test_savings_show_each_card_yearly_net_after_its_annual_fee(client):
+    body = client.post(
+        "/api/savings",
+        json={"card_ids": [1, 2], "monthly_spending": {"dining": "400"}},
+    ).json()
+
+    totals = {row["card_id"]: row for row in body["single_card_totals"]}
+    # Dining card: 5% of 400 = 20 a month, 240 a year, minus a 300 fee.
+    assert totals[1]["returned_sar"] == "20.00"
+    assert totals[1]["annual_fee_sar"] == "300.00"
+    assert totals[1]["yearly_net_sar"] == "-60.00"
+    # Flat card: 2% of 400 = 8 a month, no fee.
+    assert totals[2]["annual_fee_sar"] == "0"
+    assert totals[2]["yearly_net_sar"] == "96.00"
+
+
+# ------------------------------------------------------------- client IP
+
+
+def test_rate_limit_ignores_a_spoofed_x_forwarded_for(client):
+    from backend.main import correction_limiter
+
+    statuses = []
+    for number in range(correction_limiter.max_events + 1):
+        statuses.append(
+            client.post(
+                "/api/merchants/1/corrections",
+                headers={"X-Forwarded-For": f"10.0.0.{number}"},
+                json={"category_code": "fuel", "device_id": f"spoof-device-{number:04d}-x"},
+            ).status_code
+        )
+
+    # A fresh fake IP on every request must not reset the limit.
+    assert statuses[-1] == 429
+
+
+def test_client_ip_header_is_used_only_when_configured(monkeypatch):
+    from starlette.requests import Request
+
+    import backend.main as main
+
+    scope = {
+        "type": "http",
+        "headers": [(b"true-client-ip", b"203.0.113.7"), (b"x-forwarded-for", b"1.2.3.4")],
+        "client": ("10.1.1.1", 5000),
+    }
+    monkeypatch.setattr(main, "CLIENT_IP_HEADER", "")
+    assert main.client_ip(Request(scope)) == "10.1.1.1"
+    monkeypatch.setattr(main, "CLIENT_IP_HEADER", "true-client-ip")
+    assert main.client_ip(Request(scope)) == "203.0.113.7"

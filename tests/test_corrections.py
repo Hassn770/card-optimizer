@@ -64,19 +64,23 @@ def test_first_correction_is_recorded_but_does_not_confirm(client):
     assert body["merchant"]["category_code"] == "dining"  # unchanged
 
 
-def test_three_devices_agreeing_confirm_and_change_the_category(client):
-    vote(client, device_number=1)
-    vote(client, device_number=2)
-    body = vote(client, device_number=3).json()
+def test_three_agreeing_votes_do_not_change_the_merchant(client):
+    """Device ids come from the browser, so votes alone must never decide.
 
-    assert body["became_confirmed"] is True
+    One person with curl can invent three devices; before this rule, three
+    requests turned a restaurant into a petrol station for every user.
+    """
+    for number in (1, 2, 3):
+        body = vote(client, device_number=number).json()
+
+    assert body["became_confirmed"] is False
+    assert body["votes_for_category"] == 3
     assert body["votes_needed"] == 0
-    assert body["merchant"]["classification_source"] == "confirmed"
-    assert body["merchant"]["category_code"] == "fuel"
-    assert body["merchant"]["is_estimated"] is False
+    assert body["merchant"]["classification_source"] == "estimated"
+    assert body["merchant"]["category_code"] == "dining"
 
 
-def test_confirmed_category_is_used_by_the_recommendation(client):
+def test_votes_do_not_change_the_recommendation(client):
     for number in (1, 2, 3):
         vote(client, device_number=number)
 
@@ -85,17 +89,32 @@ def test_confirmed_category_is_used_by_the_recommendation(client):
         json={"merchant_id": 1, "amount_sar": "100", "card_ids": [1]},
     ).json()
 
-    # The merchant is now fuel, so the dining card pays its 1% base, not 5%.
-    assert body["is_estimated"] is False
-    assert body["results"][0]["amount_returned_sar"] == "1.00"
+    # Still dining: the dining card keeps paying 5%.
+    assert body["is_estimated"] is True
+    assert body["results"][0]["amount_returned_sar"] == "5.00"
 
 
-def test_three_devices_agreeing_with_our_estimate_confirm_it(client):
-    for number in (1, 2, 3):
-        body = vote(client, category="dining", device_number=number).json()
+def test_reviewer_approval_confirms_and_changes_the_category(client):
+    from backend.corrections import approve_category
+    from backend.main import app, get_session
+    from backend.models import Merchant
+
+    sessions = app.dependency_overrides[get_session]()
+    session = next(sessions)
+    approve_category(session, session.get(Merchant, 1), FUEL)
+    sessions.close()
+
+    body = client.post(
+        "/api/recommendations",
+        json={"merchant_id": 1, "amount_sar": "100", "card_ids": [1]},
+    ).json()
 
     assert body["merchant"]["classification_source"] == "confirmed"
-    assert body["merchant"]["category_code"] == "dining"
+    assert body["merchant"]["category_code"] == "fuel"
+    assert body["is_estimated"] is False
+    # Fuel is excluded on the dining card only by MCC 5541; the merchant's old
+    # MCC 5812 was dropped because it belongs to dining, so the base 1% applies.
+    assert body["results"][0]["amount_returned_sar"] == "1.00"
 
 
 def test_same_device_voting_three_times_counts_once(client):
@@ -123,7 +142,6 @@ def test_split_votes_do_not_confirm(client):
     for number in (3, 4, 5):
         body = vote(client, category="fuel", device_number=number).json()
 
-    # 3 fuel against 2 dining = 60%, below two thirds.
     assert body["merchant"]["classification_source"] == "estimated"
     assert body["became_confirmed"] is False
 

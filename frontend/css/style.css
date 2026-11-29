@@ -753,3 +753,15 @@ a.button {
     gap: var(--space-5);
   }
 }
+
+/* Small explanation under a fact, such as a card's yearly net after its fee. */
+.fact-note {
+  margin-top: var(--space-2);
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+/* This month's recorded spending, under the purchase form. */
+.spend-summary {
+  margin-top: var(--space-3);
+}

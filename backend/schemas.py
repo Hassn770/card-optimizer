@@ -159,6 +159,10 @@ class RecommendationOut(BaseModel):
     offer_title: Optional[str]
     offer_end_date: Optional[date]
     promo_code: Optional[str]
+    conditions: list[str] = Field(
+        default_factory=list,
+        description="Conditions for the cashback to be paid, such as a minimum monthly spend.",
+    )
 
 
 class RecommendationResponse(BaseModel):
@@ -196,8 +200,12 @@ class CorrectionResponse(BaseModel):
     merchant: MerchantOut
     message: str
     votes_for_category: int
-    votes_needed: int = Field(description="More agreeing votes needed. 0 if confirmed.")
-    became_confirmed: bool
+    votes_needed: int = Field(
+        description="More agreeing votes needed before a reviewer looks at it. 0 if enough."
+    )
+    became_confirmed: bool = Field(
+        description="Always false since votes no longer confirm a merchant on their own."
+    )
 
 
 class CategoryOut(BaseModel):
@@ -233,6 +241,10 @@ class SingleCardTotalOut(BaseModel):
     card_id: int
     card_name_ar: str
     returned_sar: Decimal
+    annual_fee_sar: Decimal = Field(description="0 when the card has no annual fee on file.")
+    yearly_net_sar: Decimal = Field(
+        description="12 x returned_sar minus the annual fee: is this card worth its fee?"
+    )
 
 
 class SavingsResponse(BaseModel):

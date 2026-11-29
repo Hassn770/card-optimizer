@@ -46,6 +46,9 @@ class CardInfo:
     total_monthly_cap_sar: Optional[Decimal] = None  # None = no card-level cap
     excluded_mccs: frozenset = frozenset()
     excluded_categories: frozenset = frozenset()
+    # Cashback is paid only if the card's total spending this month reaches
+    # this amount. None = no such condition.
+    min_monthly_spend_sar: Optional[Decimal] = None
 
 
 @dataclass(frozen=True)
@@ -83,6 +86,10 @@ class Recommendation:
     promo_code: Optional[str]
     is_estimated: bool  # the merchant's category is a guess
     merchant_known: bool
+    # Conditions the user must meet for the cashback to be paid, in Arabic.
+    # The engine cannot know the month's final spending, so it does not drop
+    # the cashback; it states the condition instead.
+    conditions: tuple = ()
 
 
 # --------------------------------------------------------------------------
@@ -179,7 +186,27 @@ def _evaluate_card(
         promo_code=best.offer.promo_code if best.offer else None,
         is_estimated=merchant is None or merchant.classification_source == "estimated",
         merchant_known=merchant is not None,
+        conditions=_conditions(card, spent, amount) if best.cashback > ZERO else (),
     )
+
+
+def _conditions(card: CardInfo, spent: Mapping[str, Decimal], amount: Decimal) -> tuple:
+    """The minimum-monthly-spend condition, with how far the user still is."""
+    minimum = card.min_monthly_spend_sar
+    if minimum is None or minimum <= ZERO:
+        return ()
+    total = sum((Decimal(v) for v in spent.values()), ZERO) + amount
+    text = f"الكاش باك مشروط بصرف {_format_money(minimum)} ريال على البطاقة خلال الشهر"
+    if total >= minimum:
+        return (f"{text}، وصرفك المسجّل مع هذه العملية يحقق الشرط",)
+    left = _round_down(minimum - total)
+    return (f"{text}. باقي {_format_money(left)} ريال لتحقيق الشرط",)
+
+
+def _format_money(value: Decimal) -> str:
+    """Decimal("1000.00") -> "1000", Decimal("12.50") -> "12.50"."""
+    value = _round_down(Decimal(value))
+    return str(value.to_integral_value()) if value == value.to_integral_value() else str(value)
 
 
 @dataclass
