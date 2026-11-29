@@ -15,11 +15,17 @@ services:
     buildCommand: pip install -r requirements.txt && python -m backend.seed
     # --host 0.0.0.0     listen on every network interface, not only localhost
     # --port $PORT       Render chooses the port and passes it in this variable
-    # --proxy-headers    read the visitor's real IP from the header Render adds
-    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    # No --proxy-headers: Render's proxy appends to X-Forwarded-For instead of
+    # replacing it, so trusting it let any visitor pick their own IP. The
+    # visitor's IP is read from CLIENT_IP_HEADER below (see backend/main.py).
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
       - key: PYTHON_VERSION
         value: 3.13.9
       - key: DATABASE_URL
         sync: false
+      # Set by Cloudflare, which sits in front of Render. Not yet verified on
+      # the live site: check the logs after deploying (docs/deployment.md).
+      - key: CLIENT_IP_HEADER
+        value: true-client-ip

@@ -12,6 +12,7 @@ An existing card keeps its row and id, and its rules, fees, limits, exclusions
 and notes are replaced by what the file says now.
 """
 
+import json
 import sys
 from datetime import date
 from decimal import Decimal
@@ -75,6 +76,7 @@ def save_card(session: Session, data: dict, category_ids: dict[str, int]) -> str
     card.name_ar = card_data["name_ar"]
     card.card_type = card_data["card_type"]
     card.total_monthly_cap_sar = _money(card_data["total_monthly_cap_sar"])
+    card.reward_type = card_data.get("reward_type") or None
     card.source_url = _source(card_data)["source_url"]
     card.verified_at = _source(card_data)["verified_at"]
 
@@ -99,6 +101,21 @@ def save_card(session: Session, data: dict, category_ids: dict[str, int]) -> str
             category_id=category_ids[rule["category"]] if rule["category"] else None,
             rate_percent=_money(rule["rate_percent"]),
             monthly_cap_sar=_money(rule["monthly_cap_sar"]),
+            per_transaction_cap_sar=_money(rule.get("per_transaction_cap_sar")),
+            min_transaction_sar=_money(rule.get("min_transaction_sar")),
+            cap_group=(rule.get("cap_group") or None),
+            tiers_json=(
+                json.dumps(
+                    [[str(t["min_monthly_spend_sar"]), str(t["rate_percent"])] for t in rule["tiers"]]
+                )
+                if rule.get("tiers")
+                else None
+            ),
+            merchants_json=(
+                json.dumps([m.strip() for m in rule["merchants"]], ensure_ascii=False)
+                if rule.get("merchants")
+                else None
+            ),
             **_source(rule),
         )
         for rule in data["cashback_rules"]

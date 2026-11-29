@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session
 
 from backend.database import PROJECT_ROOT, SessionLocal, engine
 from backend.load_mcc import read_text
+from backend.recommend import CATEGORY_FALLBACK
 from backend.models import Base, Category, MccCode, Merchant
 
 MERCHANTS_CSV_PATH = PROJECT_ROOT / "data" / "merchants.csv"
@@ -69,7 +70,11 @@ def check_rows(
         if mcc:
             if mcc not in mcc_category:
                 errors.append(f'{where}: MCC "{mcc}" is not in the MCC list')
-            elif mcc_category[mcc] != row["category"]:
+            elif mcc_category[mcc] != row["category"] and (
+                # A delivery app is MCC 5814 (dining) but has a category of its
+                # own that falls back to dining: both agree.
+                CATEGORY_FALLBACK.get(row["category"]) != mcc_category[mcc]
+            ):
                 errors.append(
                     f'{where}: MCC {mcc} belongs to "{mcc_category[mcc]}" in '
                     f'category_mapping.yaml, but the row says "{row["category"]}"'

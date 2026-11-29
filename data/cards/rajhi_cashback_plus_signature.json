@@ -1,0 +1,180 @@
+{
+  "bank": {
+    "code": "RAJHI",
+    "name_ar": "مصرف الراجحي",
+    "name_en": "Al Rajhi Bank",
+    "website_url": "https://www.alrajhibank.com.sa"
+  },
+  "card": {
+    "name_ar": "كاش باك بلس سيجنتشر الائتمانية",
+    "name_en": "Cashback Plus Signature Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": 500,
+    "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+    "verified_at": "2026-11-29"
+  },
+  "cashback_rules": [
+    {
+      "category": "food_delivery",
+      "rate_percent": 10,
+      "monthly_cap_sar": 200,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 10,
+      "monthly_cap_sar": 200,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 5,
+      "monthly_cap_sar": 200,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "international",
+      "rate_percent": 2,
+      "monthly_cap_sar": 200,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "fuel",
+      "rate_percent": 0.3,
+      "monthly_cap_sar": null,
+      "per_transaction_cap_sar": 0.25,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "telecom",
+      "rate_percent": 0.3,
+      "monthly_cap_sar": null,
+      "per_transaction_cap_sar": 0.25,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "education",
+      "rate_percent": 0.3,
+      "monthly_cap_sar": null,
+      "per_transaction_cap_sar": 0.25,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0.3,
+      "monthly_cap_sar": null,
+      "per_transaction_cap_sar": 0.25,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": null,
+      "rate_percent": 0.5,
+      "monthly_cap_sar": 200,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 517.5,
+      "unit": "SAR",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": "9311",
+      "category": null,
+      "description_ar": "الضرائب والمدفوعات الحكومية",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "9399",
+      "category": null,
+      "description_ar": "المدفوعات للخدمات الحكومية",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "9222",
+      "category": null,
+      "description_ar": "الغرامات",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "9211",
+      "category": null,
+      "description_ar": "المدفوعات القانونية",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "8398",
+      "category": null,
+      "description_ar": "التبرعات والمدفوعات للجهات الخيرية",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6011",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6010",
+      "category": null,
+      "description_ar": "السحب النقدي من الفروع",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "pros": [
+    "لا يوجد حد أدنى للصرف للحصول على الكاش باك",
+    "10% على المطاعم و10% على تطبيقات توصيل الطعام"
+  ],
+  "cons": [
+    "رسوم الإصدار والسنوية 450 ريال قبل ضريبة القيمة المضافة",
+    "مجموع الكاش باك لا يتجاوز 500 ريال شهرياً لكل العميل، وسقف 200 ريال لكل فئة",
+    "محطات الوقود 0.30% فقط بحد أقصى 0.25 ريال للعملية",
+    "الاتصالات والتعليم والنقل العام 0.30% بحد أقصى 0.25 ريال للعملية",
+    "السيارات ومكاتب العقار لها نسبة مخفضة أيضاً ولا يمثّلها التطبيق",
+    "لا كاش باك على شحن المحافظ الإلكترونية ولا سداد ولا تساهيل",
+    "الحد الأدنى لتحويل رصيد الكاش باك 50 ريال، وتنتهي صلاحيته بعد 24 شهراً"
+  ]
+}

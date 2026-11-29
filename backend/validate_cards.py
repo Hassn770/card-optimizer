@@ -11,6 +11,7 @@ the first one, so a file can be fixed in one pass.
 """
 
 import json
+import re
 import sys
 from datetime import date
 from decimal import Decimal, InvalidOperation
@@ -23,7 +24,7 @@ from backend.load_mcc import MAPPING_PATH, MCC_CSV_PATH, load_mapping, read_mcc_
 CARDS_DIR = PROJECT_ROOT / "data" / "cards"
 
 MAX_AGE_DAYS = 60
-CARD_TYPES = {"credit", "mada"}
+CARD_TYPES = {"credit", "mada", "prepaid"}
 FEE_UNITS = {"SAR", "percent"}
 FEE_TYPES = {
     "annual",
@@ -42,6 +43,35 @@ LIMIT_TYPES = {
 }
 
 MISSING = object()  # marks "key not present", which is different from null
+
+
+def check_optional_rule_fields(check: "_Checker", rule: dict, where: str) -> None:
+    """Fields only some cards need. Each may be left out."""
+    for key in ("per_transaction_cap_sar", "min_transaction_sar"):
+        if key in rule:
+            check.amount(rule, key, where, nullable=True)
+    group = rule.get("cap_group")
+    if group is not None and (not isinstance(group, str) or not group.strip()):
+        check.error(where, '"cap_group" must be non-empty text or null')
+    tiers = rule.get("tiers")
+    if tiers is not None:
+        if not isinstance(tiers, list) or not tiers:
+            check.error(where, '"tiers" must be a non-empty list or null')
+        else:
+            for number, tier in enumerate(tiers, start=1):
+                tier_where = f"{where}.tiers[{number}]"
+                if not isinstance(tier, dict):
+                    check.error(tier_where, "must be an object { }")
+                    continue
+                check.amount(tier, "min_monthly_spend_sar", tier_where)
+                check.percent(tier, "rate_percent", tier_where)
+    merchants = rule.get("merchants")
+    if merchants is not None and (
+        not isinstance(merchants, list)
+        or not merchants
+        or not all(isinstance(m, str) and m.strip() for m in merchants)
+    ):
+        check.error(where, '"merchants" must be a non-empty list of names or null')
 
 
 def to_decimal(value: Any) -> Optional[Decimal]:
@@ -194,6 +224,12 @@ def validate_card(
         check.text(card, "name_en", "card")
         check.choice(card, "card_type", CARD_TYPES, "card")
         check.amount(card, "total_monthly_cap_sar", "card", nullable=True)
+        if card.get("reward_type") not in (None, "cashback", "points"):
+            check.error("card", '"reward_type" must be "cashback" or "points"')
+        if card.get("reward_type") == "points":
+            # The rates of a points card are the points' cash value; the file
+            # must say what one point is worth and where that was read.
+            check.amount(card, "point_value_sar", "card")
         check.source(card, "card")
 
     # --- cashback rules ---
@@ -215,12 +251,15 @@ def validate_card(
                     f"or one of: {options}",
                 )
             else:
-                if category in seen_categories:
+                merchants = rule.get("merchants") or []
+                key = (category, tuple(sorted(str(m).lower() for m in merchants)) if isinstance(merchants, list) else ())
+                if key in seen_categories:
                     label = "the base rate (null)" if category is None else repr(category)
                     check.error(where, f"a second rule for {label}; one rule per category")
-                seen_categories.add(category)
+                seen_categories.add(key)
         check.percent(rule, "rate_percent", where)
         check.amount(rule, "monthly_cap_sar", where, nullable=True)
+        check_optional_rule_fields(check, rule, where)
         check.source(rule, where)
 
     # --- fees ---
@@ -302,6 +341,36 @@ def validate_file(
             f"file: not valid JSON (line {error.lineno}, column {error.colno}): {error.msg}"
         ]
     return data, validate_card(data, today, known_categories, known_mccs)
+
+
+WARN_DAYS_BEFORE_EXPIRY = 14
+
+
+def oldest_verified_dates(paths: list[Path]) -> list[tuple[Path, date]]:
+    """Each card file with the oldest "verified_at" found anywhere inside it."""
+    found = []
+    for path in paths:
+        text = path.read_text(encoding="utf-8")
+        dates = [to_date(d) for d in re.findall(r'"verified_at":\s*"([^"]+)"', text)]
+        dates = [d for d in dates if d is not None]
+        if dates:
+            found.append((path, min(dates)))
+    return found
+
+
+def expiry_warnings(paths: list[Path], today: date) -> list[str]:
+    """Files whose data will be too old to load within WARN_DAYS_BEFORE_EXPIRY days.
+
+    After MAX_AGE_DAYS a file is rejected at deploy time and its card stops
+    being updated, so this is the reminder to check the bank's site again.
+    """
+    messages = []
+    for path, oldest in oldest_verified_dates(paths):
+        days_left = MAX_AGE_DAYS - (today - oldest).days
+        if days_left <= WARN_DAYS_BEFORE_EXPIRY:
+            state = "EXPIRED" if days_left < 0 else f"expires in {days_left} days"
+            messages.append(f"{path.name}: verified {oldest}, {state}")
+    return messages
 
 
 def find_card_files(arguments: list[str]) -> list[Path]:

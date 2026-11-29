@@ -75,7 +75,7 @@ This project is being built in 21 daily steps.
 - [x] Day 1: repository and structure
 - [x] Day 2: database design
 - [x] Day 3: MCC codes and categories
-- [ ] Day 4: card data (tooling done, real data for 10 cards pending)
+- [x] Day 4: card data: 24 cards read from the banks' pages and T&C PDFs on 2026-11-29. 9 cashback cards (Al Rajhi 4, SNB 3, SAB 2) and 15 points cards (Alinma 6, SAB 5, SNB 4) whose rates are the points' published cash value. Al Rajhi Mokafaa and Bank Aljazira Ajwaa points are left out: neither bank publishes what a point is worth in riyals
 - [x] Day 5: merchants and search
 - [x] Day 6: recommendation engine
 - [x] Day 7: tests

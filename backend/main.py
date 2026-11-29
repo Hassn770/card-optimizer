@@ -10,7 +10,10 @@ the plain objects the engine expects, calls the Day 5 search and the Day 6
 recommendation function, and shapes the answer. No business rule lives here.
 """
 
+import json
+import os
 from datetime import date
+from decimal import Decimal
 from typing import Iterator, Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
@@ -78,6 +81,22 @@ def get_today() -> date:
 correction_limiter = RateLimiter(max_events=10, window_seconds=3600)
 
 
+# The header that holds the visitor's real IP, set by a proxy we trust. Empty
+# means "use the address of the direct connection". X-Forwarded-For is never
+# read: Render's proxy appends to it instead of replacing it, so its first
+# entry is whatever the visitor typed. On Render set CLIENT_IP_HEADER to
+# True-Client-IP (added by Cloudflare, which sits in front of Render).
+CLIENT_IP_HEADER = os.environ.get("CLIENT_IP_HEADER", "").strip().lower()
+
+
+def client_ip(request: Request) -> str:
+    if CLIENT_IP_HEADER:
+        value = request.headers.get(CLIENT_IP_HEADER, "").strip()
+        if value:
+            return value
+    return request.client.host if request.client else "unknown"
+
+
 def load_cards_or_404(session: Session, card_ids: list[int]) -> list[Card]:
     """The requested cards with their rules, or a 404 naming the missing ids."""
     wanted_ids = list(dict.fromkeys(card_ids))  # drop duplicates, keep order
@@ -87,6 +106,8 @@ def load_cards_or_404(session: Session, card_ids: list[int]) -> list[Card]:
         .options(
             selectinload(Card.cashback_rules),
             selectinload(Card.exclusions),
+            selectinload(Card.spending_limits),
+            selectinload(Card.fees),
             selectinload(Card.bank),
         )
     ).all()
@@ -186,6 +207,39 @@ def to_merchant_info(merchant: Merchant) -> MerchantInfo:
         category=merchant.category.code,
         mcc=merchant.mcc,
         classification_source=merchant.classification_source,
+        name=merchant.name_en,
+    )
+
+
+def engine_merchant(merchant: Optional[Merchant], is_international: bool):
+    """The merchant as the engine sees it for this purchase.
+
+    A foreign purchase earns each card's international rate whatever the
+    shop sells, so its category becomes "international". Its MCC is kept, so
+    an excluded MCC (cash, government) stays excluded abroad too.
+    """
+    if not is_international:
+        return to_merchant_info(merchant) if merchant else None
+    if merchant is None:
+        return MerchantInfo(id=0, category="international", mcc=None,
+                            classification_source="official")
+    info = to_merchant_info(merchant)
+    return MerchantInfo(id=info.id, category="international", mcc=info.mcc,
+                        classification_source="official", name=info.name)
+
+
+def to_rule_info(rule: CashbackRule, category_codes: dict[int, str]) -> RuleInfo:
+    tiers = json.loads(rule.tiers_json) if rule.tiers_json else []
+    merchants = json.loads(rule.merchants_json) if rule.merchants_json else []
+    return RuleInfo(
+        category=category_codes[rule.category_id] if rule.category_id else None,
+        rate_percent=rule.rate_percent,
+        monthly_cap_sar=rule.monthly_cap_sar,
+        per_transaction_cap_sar=rule.per_transaction_cap_sar,
+        min_transaction_sar=rule.min_transaction_sar,
+        cap_group=rule.cap_group,
+        tiers=tuple((Decimal(minimum), Decimal(rate)) for minimum, rate in tiers),
+        merchants=frozenset(name.strip().lower() for name in merchants),
     )
 
 
@@ -193,19 +247,34 @@ def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
     return CardInfo(
         id=card.id,
         name=card.name_ar,
-        rules=[
-            RuleInfo(
-                category=category_codes[rule.category_id] if rule.category_id else None,
-                rate_percent=rule.rate_percent,
-                monthly_cap_sar=rule.monthly_cap_sar,
-            )
-            for rule in card.cashback_rules
-        ],
+        rules=[to_rule_info(rule, category_codes) for rule in card.cashback_rules],
         total_monthly_cap_sar=card.total_monthly_cap_sar,
         excluded_mccs=frozenset(e.mcc for e in card.exclusions if e.mcc),
         excluded_categories=frozenset(
             category_codes[e.category_id] for e in card.exclusions if e.category_id
         ),
+        reward_type=card.reward_type or "cashback",
+        foreign_fee_percent=sum(
+            (fee.amount for fee in card.fees
+             if fee.fee_type == "foreign_transaction" and fee.unit == "percent"),
+            Decimal("0"),
+        ),
+        min_monthly_spend_sar=max(
+            (
+                limit.amount_sar
+                for limit in card.spending_limits
+                if limit.limit_type == "min_monthly_spend"
+            ),
+            default=None,
+        ),
+    )
+
+
+def annual_fee_sar(card: Card) -> Decimal:
+    """The card's annual fee in SAR, 0 when none is on file."""
+    return sum(
+        (fee.amount for fee in card.fees if fee.fee_type == "annual" and fee.unit == "SAR"),
+        Decimal("0"),
     )
 
 
@@ -290,6 +359,7 @@ def card_details(card_id: int, session: Session = Depends(get_session)):
         name_ar=card.name_ar,
         name_en=card.name_en,
         card_type=card.card_type,
+        reward_type=card.reward_type,
         bank_name_ar=card.bank.name_ar,
         total_monthly_cap_sar=card.total_monthly_cap_sar,
         source_url=card.source_url,
@@ -300,6 +370,11 @@ def card_details(card_id: int, session: Session = Depends(get_session)):
                 category_name_ar=rule.category.name_ar if rule.category else None,
                 rate_percent=rule.rate_percent,
                 monthly_cap_sar=rule.monthly_cap_sar,
+                per_transaction_cap_sar=rule.per_transaction_cap_sar,
+                min_transaction_sar=rule.min_transaction_sar,
+                cap_group=rule.cap_group,
+                tiers=[[Decimal(a), Decimal(b)] for a, b in json.loads(rule.tiers_json or "[]")],
+                merchants=json.loads(rule.merchants_json or "[]"),
                 source_url=rule.source_url,
                 verified_at=rule.verified_at,
             )
@@ -389,7 +464,7 @@ def create_recommendation(
 
     # --- the engine ---
     results = recommend(
-        merchant=to_merchant_info(merchant) if merchant else None,
+        merchant=engine_merchant(merchant, body.is_international),
         amount_sar=body.amount_sar,
         cards=[to_card_info(card, category_codes) for card in cards],
         offers=[to_offer_info(offer) for offer in offers],
@@ -403,7 +478,10 @@ def create_recommendation(
         merchant=to_merchant_out(merchant) if merchant else None,
         amount_sar=body.amount_sar,
         saving_vs_other_cards_sar=purchase_saving(results),
-        is_estimated=merchant is None or merchant.classification_source == "estimated",
+        # Abroad the category does not matter, so a guessed one is no risk.
+        is_estimated=not body.is_international
+        and (merchant is None or merchant.classification_source == "estimated"),
+        is_international=body.is_international,
         results=[
             RecommendationOut(
                 card_id=result.card_id,
@@ -419,6 +497,7 @@ def create_recommendation(
                 offer_title=offer_titles.get(result.applied_offer_id),
                 offer_end_date=result.offer_end_date,
                 promo_code=result.promo_code,
+                conditions=list(result.conditions),
             )
             for result in results
         ],
@@ -445,11 +524,10 @@ def create_correction(
 ):
     """One vote per device per merchant; a repeat vote replaces the earlier one.
 
-    When 3 devices agree and hold two thirds of the votes, the merchant becomes
-    confirmed.
+    Votes never change the merchant: a person reviews them with
+    python -m backend.review_corrections.
     """
-    client_ip = request.client.host if request.client else "unknown"
-    if not correction_limiter.allow(client_ip):
+    if not correction_limiter.allow(client_ip(request)):
         # 429 = Too Many Requests
         raise HTTPException(
             status_code=429,
@@ -465,15 +543,7 @@ def create_correction(
 
     result = record_correction(session, merchant, category.id, body.device_id)
 
-    if result.became_confirmed:
-        message = "شكراً لك. اكتمل عدد التصحيحات المتطابقة وأصبح تصنيف التاجر مؤكداً."
-    elif result.votes_needed == 0:
-        message = "شكراً لك. تصنيف هذا التاجر مؤكد ويطابق تصحيحك."
-    else:
-        message = (
-            f"شكراً لك. سجّلنا تصحيحك، ونحتاج {result.votes_needed} "
-            "تصحيحاً مطابقاً إضافياً لتأكيد التصنيف."
-        )
+    message = "شكراً لك. سجّلنا تصحيحك، وسنراجعه قبل تغيير تصنيف التاجر."
     return CorrectionResponse(
         merchant=to_merchant_out(result.merchant),
         message=message,
@@ -504,6 +574,7 @@ def calculate_savings(body: SavingsRequest, session: Session = Depends(get_sessi
 
     cards = load_cards_or_404(session, body.card_ids)
     card_names = {card.id: card.name_ar for card in cards}
+    annual_fees = {card.id: annual_fee_sar(card) for card in cards}
 
     result = monthly_saving(
         [to_card_info(card, category_codes) for card in cards], body.monthly_spending
@@ -526,7 +597,11 @@ def calculate_savings(body: SavingsRequest, session: Session = Depends(get_sessi
         ],
         single_card_totals=[
             SingleCardTotalOut(
-                card_id=card_id, card_name_ar=card_names[card_id], returned_sar=total
+                card_id=card_id,
+                card_name_ar=card_names[card_id],
+                returned_sar=total,
+                annual_fee_sar=annual_fees[card_id],
+                yearly_net_sar=total * 12 - annual_fees[card_id],
             )
             for card_id, total in result.single_card_totals.items()
         ],

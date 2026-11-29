@@ -142,13 +142,64 @@
     return box;
   }
 
-  function renderBest(result, saving) {
-    const nothing = Number(result.amount_returned_sar) === 0;
+  // A purchase abroad can cost more in fees than it returns.
+  function returnText(amount) {
+    const value = Number(amount);
+    if (value < 0) return "تخسر " + money(-value) + " (الرسوم أكثر من الكاش باك)";
+    return "تسترجع " + money(amount);
+  }
+
+  function renderConditions(result, container) {
+    (result.conditions || []).forEach(function (text) {
+      container.appendChild(el("p", "notice notice-warning", text));
+    });
+  }
+
+  // "I paid with this card": adds the purchase to this month's spending on the
+  // device, so the next recommendation sees how much of each cap is used.
+  function renderPaidButton(result, data) {
+    const button = el("button", "button button-quiet button-inline", "دفعت بهذه البطاقة");
+    button.type = "button";
+    button.addEventListener("click", function () {
+      // A foreign purchase counts toward the card's international rule.
+      const category = data.is_international ? "international"
+        : (data.merchant ? data.merchant.category_code : "other");
+      MonthlySpend.add(result.card_id, category, data.amount_sar);
+      button.disabled = true;
+      button.textContent = "سجّلناها. صرفك بهذه البطاقة هذا الشهر " +
+        money(MonthlySpend.cardTotal(result.card_id));
+      renderSpendSummary();
+    });
+    return button;
+  }
+
+  function renderSpendSummary() {
+    const box = document.getElementById("spend-summary");
+    if (!box) return;
+    const total = MonthlySpend.grandTotal(cardIds);
+    box.replaceChildren();
+    if (total <= 0) {
+      box.appendChild(el("p", "field-hint",
+        "بعد كل عملية اضغط «دفعت بهذه البطاقة» لنحسب المتبقي من السقف الشهري في كل بطاقة."));
+      return;
+    }
+    box.appendChild(el("p", "field-hint", "صرف مسجّل هذا الشهر على بطاقاتك: " + money(total)));
+    const reset = el("button", "button button-quiet button-inline", "تصفير صرف هذا الشهر");
+    reset.type = "button";
+    reset.addEventListener("click", function () {
+      MonthlySpend.reset();
+      renderSpendSummary();
+    });
+    box.appendChild(reset);
+  }
+
+  function renderBest(result, saving, data) {
+    const nothing = Number(result.amount_returned_sar) <= 0;
     const box = el("article", "best-card");
     box.appendChild(el("p", "best-label", nothing ? "لا استرداد من أي بطاقة هنا" : "أفضل بطاقة"));
     box.appendChild(el("h2", "best-name", result.card_name_ar));
     box.appendChild(el("p", "best-bank", result.bank_name_ar));
-    box.appendChild(el("p", "best-amount", "تسترجع " + money(result.amount_returned_sar)));
+    box.appendChild(el("p", "best-amount", returnText(result.amount_returned_sar)));
     box.appendChild(el("p", "best-reason", result.reason));
     const details = el("a", "best-details", "تفاصيل البطاقة ومصادرها");
     details.href = "/card.html?id=" + result.card_id;
@@ -156,6 +207,8 @@
     if (result.applied_offer_id !== null && result.offer_title) {
       box.appendChild(renderOffer(result));
     }
+    renderConditions(result, box);
+    box.appendChild(renderPaidButton(result, data));
     if (saving !== null && Number(saving) > 0) {
       box.appendChild(
         el("p", "best-saving", "أكثر بـ " + money(saving) + " من متوسط بطاقاتك الأخرى.")
@@ -164,7 +217,7 @@
     return box;
   }
 
-  function renderOthers(others) {
+  function renderOthers(others, data) {
     const section = el("section", "others");
     section.appendChild(el("h2", "section-title", "بطاقاتك الأخرى"));
     const list = el("ol", "other-list");
@@ -173,7 +226,8 @@
       const top = el("div", "other-top");
       top.append(
         el("span", "other-name", result.card_name_ar),
-        el("span", "other-amount", money(result.amount_returned_sar))
+        el("span", "other-amount", Number(result.amount_returned_sar) < 0
+          ? "−" + money(-Number(result.amount_returned_sar)) : money(result.amount_returned_sar))
       );
       item.append(top, el("p", "other-reason", result.reason));
       if (result.applied_offer_id !== null && result.offer_end_date) {
@@ -181,6 +235,8 @@
           el("p", "other-reason", "ينتهي العرض في " + formatDate(result.offer_end_date))
         );
       }
+      renderConditions(result, item);
+      item.appendChild(renderPaidButton(result, data));
       list.appendChild(item);
     });
     section.appendChild(list);
@@ -189,6 +245,12 @@
 
   function renderMerchantLine(data) {
     const box = el("div", "merchant-summary");
+    if (data.is_international) {
+      const name = data.merchant ? data.merchant.name_ar : "متجر خارج المملكة";
+      box.appendChild(el("p", "merchant-line", name + " · مشتريات دولية · " + money(data.amount_sar)));
+      box.appendChild(el("p", "notice", "حسبنا نسبة المشتريات الدولية في كل بطاقة. رسوم العمليات الدولية (غالباً 2%) تُضاف على المبلغ ولا تظهر هنا."));
+      return box;
+    }
     if (data.merchant === null) {
       box.appendChild(el("p", "merchant-line", "متجر غير موجود في قائمتنا · " + money(data.amount_sar)));
       box.appendChild(
@@ -225,9 +287,9 @@
     if (data.results.length === 0) {
       results.appendChild(el("p", "state-message", "لا توجد نتائج لهذه العملية."));
     } else {
-      results.appendChild(renderBest(data.results[0], data.saving_vs_other_cards_sar));
+      results.appendChild(renderBest(data.results[0], data.saving_vs_other_cards_sar, data));
       if (data.results.length > 1) {
-        results.appendChild(renderOthers(data.results.slice(1)));
+        results.appendChild(renderOthers(data.results.slice(1), data));
       }
     }
     results.hidden = false;
@@ -260,7 +322,10 @@
     submitButton.disabled = true;
     renderResultsLoading();
     try {
-      const data = await Api.recommend(merchant ? merchant.id : null, amount, cardIds);
+      const data = await Api.recommend(
+        merchant ? merchant.id : null, amount, cardIds, MonthlySpend.forCards(cardIds),
+        document.getElementById("international-input").checked
+      );
       renderResults(data);
     } catch (error) {
       renderResultsError(error.message, function () { fetchRecommendation(merchant, amount); });
@@ -308,12 +373,8 @@
       status.textContent = "جارٍ الإرسال…";
       try {
         const answer = await Api.sendCorrection(merchant.id, select.value, DeviceId.get());
+        // Votes are reviewed by a person before the category changes.
         panel.replaceChildren(el("p", "correction-status", answer.message));
-        // Enough people agreed: the category changed, so the ranking may too.
-        if (answer.became_confirmed) {
-          selectedMerchant = answer.merchant;
-          fetchRecommendation(answer.merchant, lastAmount);
-        }
       } catch (error) {
         status.textContent = error.message;
         send.disabled = false;
@@ -385,6 +446,7 @@
       return;
     }
     show(cardIds.length === 0 ? "no-cards" : "ready");
+    renderSpendSummary();
   }
 
   document.getElementById("retry-button").addEventListener("click", loadPage);

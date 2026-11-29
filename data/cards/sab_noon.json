@@ -1,0 +1,92 @@
+{
+  "bank": {
+    "code": "SAB",
+    "name_ar": "البنك السعودي الأول",
+    "name_en": "Saudi Awwal Bank",
+    "website_url": "https://www.sab.com"
+  },
+  "card": {
+    "name_ar": "بطاقة الأول - نون فيزا الائتمانية",
+    "name_en": "SAB noon Visa Platinum Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/sab-noon-visa-credit-card/",
+    "verified_at": "2026-11-29"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 10,
+      "monthly_cap_sar": 1000,
+      "merchants": [
+        "Noon",
+        "Namshi"
+      ],
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/noon-visa-cc/sab-credit-card-application-with-tc-noon.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "international",
+      "rate_percent": 2,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/noon-visa-cc/sab-credit-card-application-with-tc-noon.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": null,
+      "rate_percent": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/noon-visa-cc/sab-credit-card-application-with-tc-noon.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 228.85,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/content/dam/sabpws/quick-links/personal/schedule-of-bank-charges.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.sab.com/content/dam/sabpws/quick-links/personal/schedule-of-bank-charges.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": "4900",
+      "category": null,
+      "description_ar": "فواتير الخدمات / سداد",
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6011",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6010",
+      "category": null,
+      "description_ar": "السحب النقدي من الفروع",
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "pros": [
+    "10% على نون ونون فود ونمشي بسقف 1,000 ريال شهرياً",
+    "1% محلي و2% دولي"
+  ],
+  "cons": [
+    "الكاش باك يُضاف إلى محفظة نون لا إلى البطاقة",
+    "رسوم سنوية 199 ريال قبل ضريبة القيمة المضافة",
+    "لا كاش باك على المحافظ الرقمية ولا سداد ولا التقسيط"
+  ]
+}

@@ -1,10 +1,12 @@
 """User corrections of a merchant's category.
 
-A user tells us the category their bank statement showed for a merchant. One
-vote proves nothing; when enough independent devices agree, the merchant moves
-from "estimated" to "confirmed".
+A user tells us the category their bank statement showed for a merchant. Votes
+are stored, but they never change the merchant by themselves: the "device id"
+is made by the browser, so one person with curl can pose as any number of
+devices. When the votes agree (see confirmed_category), a human reviews them
+with python -m backend.review_corrections and approves or ignores them.
 
-The threshold, and why:
+The agreement threshold, and why:
     MIN_AGREEING_VOTES = 3
         1 vote is one person's typo or a prank. 2 votes can be one person with
         a phone and a laptop. 3 is the smallest number that needs some real
@@ -67,17 +69,21 @@ class CorrectionResult:
     merchant: Merchant
     is_new_vote: bool  # False when this device changed its earlier vote
     votes_for_category: int  # devices that agree with this vote, including it
-    votes_needed: int  # more agreeing votes needed to confirm; 0 if confirmed
-    became_confirmed: bool  # True only on the vote that confirmed it
+    votes_needed: int  # more agreeing votes before a reviewer is asked; 0 if enough
+    became_confirmed: bool  # always False: votes alone never confirm a merchant
 
 
 def record_correction(
     session: Session, merchant: Merchant, category_id: int, device_id: str
 ) -> CorrectionResult:
-    """Save one device's vote and promote the merchant if the votes now agree."""
+    """Save one device's vote. The merchant itself is never changed here.
+
+    The device id comes from the browser, so one person can invent as many
+    "devices" as they like. Votes are therefore only a signal for a human
+    reviewer (python -m backend.review_corrections), never a decision.
+    """
     device_hash = hash_device_id(device_id)
 
-    # One vote per device per merchant: a second vote replaces the first.
     vote = session.scalar(
         select(MerchantCorrection).where(
             MerchantCorrection.merchant_id == merchant.id,
@@ -89,41 +95,41 @@ def record_correction(
         vote = MerchantCorrection(merchant_id=merchant.id, device_hash=device_hash)
         session.add(vote)
     vote.reported_category_id = category_id
-    session.flush()
-
-    votes = Counter(
-        session.scalars(
-            select(MerchantCorrection.reported_category_id).where(
-                MerchantCorrection.merchant_id == merchant.id
-            )
-        )
-    )
-    winner = confirmed_category(votes)
-
-    was_confirmed = merchant.classification_source == "confirmed"
-    became_confirmed = False
-    if winner is not None:
-        if merchant.category_id != winner:
-            merchant.category_id = winner
-            # The estimated MCC pointed at the old category. Keeping it would
-            # leave the merchant contradicting itself, and we do not know the
-            # real code, so it is cleared unless it already fits.
-            if merchant.mcc is not None:
-                mcc = session.get(MccCode, merchant.mcc)
-                if mcc is None or mcc.category_id != winner:
-                    merchant.mcc = None
-        merchant.classification_source = "confirmed"
-        became_confirmed = not was_confirmed
     session.commit()
 
+    votes = vote_counts(session, merchant.id)
     agreeing = votes[category_id]
-    confirmed_now = merchant.classification_source == "confirmed" and (
-        merchant.category_id == category_id
-    )
     return CorrectionResult(
         merchant=merchant,
         is_new_vote=is_new_vote,
         votes_for_category=agreeing,
-        votes_needed=0 if confirmed_now else max(1, MIN_AGREEING_VOTES - agreeing),
-        became_confirmed=became_confirmed,
+        votes_needed=max(0, MIN_AGREEING_VOTES - agreeing),
+        became_confirmed=False,
     )
+
+
+def vote_counts(session: Session, merchant_id: int) -> Counter:
+    """category id -> number of devices that reported it for this merchant."""
+    return Counter(
+        session.scalars(
+            select(MerchantCorrection.reported_category_id).where(
+                MerchantCorrection.merchant_id == merchant_id
+            )
+        )
+    )
+
+
+def approve_category(session: Session, merchant: Merchant, category_id: int) -> None:
+    """A reviewer's decision: set the category and mark the merchant confirmed.
+
+    The merchant's MCC is dropped if it belongs to another category, so the
+    two never contradict each other.
+    """
+    if merchant.category_id != category_id:
+        merchant.category_id = category_id
+        if merchant.mcc is not None:
+            mcc = session.get(MccCode, merchant.mcc)
+            if mcc is None or mcc.category_id != category_id:
+                merchant.mcc = None
+    merchant.classification_source = "confirmed"
+    session.commit()

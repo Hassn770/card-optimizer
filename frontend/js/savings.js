@@ -116,9 +116,9 @@
     byCategory.appendChild(list);
     results.appendChild(byCategory);
 
-    if (data.single_card_totals.length > 1) {
+    if (data.single_card_totals.length > 0) {
       const single = el("section", "detail-section");
-      single.appendChild(el("h2", "section-title", "لو استخدمت بطاقة واحدة لكل شيء"));
+      single.appendChild(el("h2", "section-title", "كل بطاقة وحدها، وهل تغطي رسومها السنوية؟"));
       const totals = el("ul", "fact-list");
       data.single_card_totals.forEach(function (row) {
         const item = el("li", "fact");
@@ -128,6 +128,13 @@
           el("span", "fact-value", money(row.returned_sar))
         );
         item.appendChild(top);
+        const fee = Number(row.annual_fee_sar);
+        const net = Number(row.yearly_net_sar);
+        item.appendChild(el("p", "fact-note",
+          fee > 0
+            ? "في السنة: كاش باك " + money(Number(row.returned_sar) * 12) + " ناقص رسوم " +
+              money(fee) + " = " + (net >= 0 ? "ربح " + money(net) : "خسارة " + money(-net))
+            : "بلا رسوم سنوية مسجّلة"));
         totals.appendChild(item);
       });
       single.appendChild(totals);
@@ -136,7 +143,7 @@
 
     results.appendChild(
       el("p", "notice notice-warning",
-        "هذا تقدير: يحسب الكاش باك فقط بحدوده الشهرية، ولا يشمل العروض المؤقتة ولا الرسوم السنوية، ويفترض أن بنكك يصنّف مشترياتك كما صنّفتها هنا.")
+        "هذا تقدير: يحسب الكاش باك فقط بحدوده الشهرية، ولا يشمل العروض المؤقتة. الرسوم السنوية لا تغيّر التوفير لأنك تدفعها في كل الحالات، لكنها تظهر عند كل بطاقة. ويفترض أن بنكك يصنّف مشترياتك كما صنّفتها هنا.")
     );
     results.hidden = false;
   }

@@ -82,13 +82,19 @@ def _ordered(monthly_spending: Mapping[str, Decimal]) -> list[tuple[str, Decimal
     return sorted(items, key=lambda item: (-item[1], item[0]))
 
 
+def _total(spending: list[tuple[str, Decimal]]) -> Decimal:
+    return sum((amount for _, amount in spending), Decimal("0"))
+
+
 def _single_card_total(card: CardInfo, spending: list[tuple[str, Decimal]]) -> Decimal:
     """Cashback for the month if this one card pays for everything."""
     total = ZERO
     spent: dict[str, Decimal] = {}
     for category, amount in spending:
         result = recommend(
-            _category_merchant(category), amount, [card], [], {card.id: spent}, _NO_DATE
+            _category_merchant(category), amount, [card], [], {card.id: spent}, _NO_DATE,
+            # One card pays for everything, so the whole budget sets its tier.
+            tier_basis_sar=_total(spending),
         )[0]
         total += result.amount_returned_sar
         # Remember the spending, so later categories see the caps being used.
@@ -106,6 +112,8 @@ def monthly_saving(
     by_category = []
     optimized = ZERO
     for category, amount in spending:
+        # Tiered rates see only what was already put on that card: the split
+        # between cards is not known in advance, so this never overstates.
         ranked = recommend(
             _category_merchant(category), amount, cards, [], spent_by_card, _NO_DATE
         )

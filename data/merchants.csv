@@ -25,9 +25,9 @@ name_ar,name_en,business_type,estimated_mcc,category,classification_source
 دانكن,Dunkin,Coffee shop,5814,dining,estimated
 بارنز,Barn's,Coffee shop,5814,dining,estimated
 هاف مليون,Half Million,Coffee shop,5814,dining,estimated
-هنقرستيشن,HungerStation,Food delivery app,5814,dining,estimated
-جاهز,Jahez,Food delivery app,5814,dining,estimated
-مرسول,Mrsool,Delivery app,5814,dining,estimated
+هنقرستيشن,HungerStation,Food delivery app,5814,food_delivery,estimated
+جاهز,Jahez,Food delivery app,5814,food_delivery,estimated
+مرسول,Mrsool,Delivery app,5814,food_delivery,estimated
 مكتبة جرير,Jarir Bookstore,Electronics and books,5732,electronics,estimated
 اكسترا,eXtra,Electronics store,5732,electronics,estimated
 المنيع,Almanea,Electronics store,5732,electronics,estimated
@@ -43,9 +43,9 @@ name_ar,name_en,business_type,estimated_mcc,category,classification_source
 طيران ناس,flynas,Airline,4511,travel,estimated
 طيران أديل,flyadeal,Airline,4511,travel,estimated
 المسافر,Almosafer,Travel agency,4722,travel,estimated
-أوبر,Uber,Ride hailing,4121,travel,estimated
-كريم,Careem,Ride hailing,4121,travel,estimated
-صيدلية النهدي,Nahdi Pharmacy,Pharmacy,5912,other,estimated
-صيدلية الدواء,Al-Dawaa Pharmacy,Pharmacy,5912,other,estimated
+أوبر,Uber,Ride hailing,4121,ride_hailing,estimated
+كريم,Careem,Ride hailing,4121,ride_hailing,estimated
+صيدلية النهدي,Nahdi Pharmacy,Pharmacy,5912,pharmacy,estimated
+صيدلية الدواء,Al-Dawaa Pharmacy,Pharmacy,5912,pharmacy,estimated
 ايكيا,IKEA,Furniture store,5712,other,estimated
 ساكو,SACO,Hardware store,5251,other,estimated

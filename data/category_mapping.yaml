@@ -63,7 +63,8 @@ categories:
     name_ar: تسوق إلكتروني
     name_en: Online shopping
     mcc:
-      - "5815-5818"   # Digital goods
+      - "5815"        # Digital goods: media, books, movies, music
+      - "5817-5818"   # Digital goods: apps, large digital merchants
       - "5964-5969"   # Direct marketing (catalog and online merchants)
 
   - code: travel
@@ -71,15 +72,65 @@ categories:
     name_en: Travel
     mcc:
       - "3000-3999"   # Individual airlines, car rental companies and hotels
-      - "4111"        # Local commuter transport
-      - "4112"        # Passenger railways
-      - "4121"        # Taxis and limousines
-      - "4131"        # Bus lines
       - "4411"        # Cruise lines
       - "4511"        # Airlines
       - "4722"        # Travel agencies
       - "7011"        # Hotels and lodging
       - "7512"        # Car rental
+
+  # Delivery apps (HungerStation, Jahez). Banks see them as MCC 5814 like any
+  # fast food, so no MCC of their own: merchants are put here by name. Cards
+  # without a rule for it fall back to their dining rule (see recommend.py).
+  - code: food_delivery
+    name_ar: تطبيقات توصيل الطعام
+    name_en: Food delivery apps
+    mcc: []
+
+  - code: pharmacy
+    name_ar: صيدليات
+    name_en: Pharmacies
+    mcc:
+      - "5912"   # Drug stores and pharmacies
+
+  - code: gaming
+    name_ar: ألعاب إلكترونية
+    name_en: Gaming
+    mcc:
+      - "5816"   # Digital goods: games
+
+  # Uber, Careem and taxis. Cards without a rule for it use their travel rule.
+  - code: ride_hailing
+    name_ar: تطبيقات المواصلات
+    name_en: Ride hailing
+    mcc:
+      - "4121"   # Taxis and limousines
+
+  # Metro, trains and buses. Cards without a rule for it use their travel rule.
+  - code: public_transport
+    name_ar: النقل العام
+    name_en: Public transport
+    mcc:
+      - "4111"   # Local commuter transport
+      - "4112"   # Passenger railways
+      - "4131"   # Bus lines
+
+  - code: telecom
+    name_ar: الاتصالات
+    name_en: Telecom
+    mcc:
+      - "4814"   # Telecommunication services
+      - "4899"   # Cable and pay television
+
+  - code: education
+    name_ar: التعليم
+    name_en: Education
+    mcc:
+      - "8211"   # Schools
+      - "8220"   # Colleges and universities
+      - "8241"   # Correspondence schools
+      - "8244"   # Business and secretarial schools
+      - "8249"   # Vocational schools
+      - "8299"   # Other educational services
 
   # A property of the transaction (foreign currency), not of the merchant
   # type, so no MCC can identify it. Kept so cards can have a cashback rule

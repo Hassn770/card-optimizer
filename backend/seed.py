@@ -11,14 +11,18 @@ The database it fills is the one DATABASE_URL points at (see database.py).
 """
 
 import sys
+from datetime import date
 
-from backend import load_cards, load_mcc, load_merchants
-from backend.validate_cards import find_card_files
+from backend import load_cards, load_mcc, load_merchants, migrate
+from backend.validate_cards import expiry_warnings, find_card_files
 
 
 def main() -> int:
     # Categories, MCC codes and merchants are required: without them the app
     # cannot answer anything, so a failure here must stop the deployment.
+    print("--- Updating the database schema ---")
+    migrate.main()
+
     for name, loader in (("MCC codes", load_mcc), ("merchants", load_merchants)):
         print(f"--- Loading {name} ---")
         if loader.main() != 0:
@@ -29,6 +33,8 @@ def main() -> int:
     # is too old, and that must not take the whole site down: the cards
     # already in the database stay, and the message below says what to fix.
     print("--- Loading cards ---")
+    for message in expiry_warnings(find_card_files([]), date.today()):
+        print(f"WARNING: re-check this card on the bank's site: {message}")
     if not find_card_files([]):
         print("No card files in data/cards yet. The site will show no cards.")
     elif load_cards.main() != 0:

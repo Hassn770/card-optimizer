@@ -113,3 +113,97 @@ const DeviceId = (function () {
 
   return { get: get };
 })();
+
+/*
+  What the user paid with each card this month, so the monthly caps and the
+  minimum-spend conditions are counted. Recorded only when the user taps
+  "دفعت بهذه البطاقة" after a recommendation, and kept on this device only.
+
+  Shape: { month: "2026-11", byCard: { "3": { "dining": 120.5 } } }.
+  A new calendar month starts from zero. Some banks count from the statement
+  date instead of the 1st, so near the start of a month this is approximate.
+*/
+const MonthlySpend = (function () {
+  const KEY = "cardOptimizer.monthlySpend.v1";
+  let memory = null;
+
+  function currentMonth() {
+    const now = new Date();
+    return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+  }
+
+  function empty() {
+    return { month: currentMonth(), byCard: {} };
+  }
+
+  function read() {
+    let data = memory;
+    try {
+      const raw = window.localStorage.getItem(KEY);
+      if (raw !== null) data = JSON.parse(raw);
+    } catch (error) {
+      // unavailable or corrupted: fall back to the copy in memory
+    }
+    if (!data || typeof data !== "object" || data.month !== currentMonth() ||
+        typeof data.byCard !== "object" || data.byCard === null) {
+      return empty();
+    }
+    return data;
+  }
+
+  function write(data) {
+    memory = data;
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(data));
+    } catch (error) {
+      // the copy in memory is kept for this visit
+    }
+  }
+
+  function round2(value) {
+    return Math.round(value * 100) / 100;
+  }
+
+  // { cardId: { category: "amount" } } for the given cards, ready for the API.
+  function forCards(cardIds) {
+    const data = read();
+    const out = {};
+    cardIds.forEach(function (id) {
+      const byCategory = data.byCard[String(id)];
+      if (!byCategory) return;
+      const clean = {};
+      Object.keys(byCategory).forEach(function (code) {
+        const amount = Number(byCategory[code]);
+        if (Number.isFinite(amount) && amount > 0) clean[code] = round2(amount).toFixed(2);
+      });
+      if (Object.keys(clean).length > 0) out[String(id)] = clean;
+    });
+    return out;
+  }
+
+  function add(cardId, category, amount) {
+    const data = read();
+    const key = String(cardId);
+    const byCategory = data.byCard[key] || {};
+    byCategory[category] = round2((Number(byCategory[category]) || 0) + Number(amount));
+    data.byCard[key] = byCategory;
+    write(data);
+  }
+
+  function cardTotal(cardId) {
+    const byCategory = read().byCard[String(cardId)] || {};
+    return round2(Object.keys(byCategory).reduce(function (sum, code) {
+      return sum + (Number(byCategory[code]) || 0);
+    }, 0));
+  }
+
+  function grandTotal(cardIds) {
+    return round2(cardIds.reduce(function (sum, id) { return sum + cardTotal(id); }, 0));
+  }
+
+  function reset() {
+    write(empty());
+  }
+
+  return { forCards: forCards, add: add, cardTotal: cardTotal, grandTotal: grandTotal, reset: reset };
+})();

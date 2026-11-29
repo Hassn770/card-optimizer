@@ -24,6 +24,7 @@ class CardOut(BaseModel):
     name_ar: str
     name_en: str
     card_type: str = Field(examples=["credit"])
+    reward_type: Optional[str] = Field(default=None, description='"points" or null for cashback.')
     source_url: str
     verified_at: date
 
@@ -49,6 +50,15 @@ class CashbackRuleOut(BaseModel):
     category_name_ar: Optional[str]
     rate_percent: Decimal
     monthly_cap_sar: Optional[Decimal]
+    per_transaction_cap_sar: Optional[Decimal] = None
+    min_transaction_sar: Optional[Decimal] = None
+    cap_group: Optional[str] = None
+    tiers: list[list[Decimal]] = Field(
+        default_factory=list, description="[min monthly spend, rate] pairs; empty if flat."
+    )
+    merchants: list[str] = Field(
+        default_factory=list, description="Set when the rule is for named merchants only."
+    )
     source_url: str
     verified_at: date
 
@@ -85,6 +95,7 @@ class CardDetailOut(BaseModel):
     name_ar: str
     name_en: str
     card_type: str
+    reward_type: Optional[str] = None
     bank_name_ar: str
     total_monthly_cap_sar: Optional[Decimal]
     source_url: str
@@ -135,6 +146,13 @@ class RecommendationRequest(BaseModel):
         description="Ids of the cards the user owns.",
         examples=[[1]],
     )
+    is_international: bool = Field(
+        default=False,
+        description=(
+            "True for a purchase abroad or in a foreign currency. Cards then use "
+            "their international rate instead of the merchant's category."
+        ),
+    )
     spent_this_month: dict[int, dict[str, Decimal]] = Field(
         default_factory=dict,
         description=(
@@ -159,6 +177,10 @@ class RecommendationOut(BaseModel):
     offer_title: Optional[str]
     offer_end_date: Optional[date]
     promo_code: Optional[str]
+    conditions: list[str] = Field(
+        default_factory=list,
+        description="Conditions for the cashback to be paid, such as a minimum monthly spend.",
+    )
 
 
 class RecommendationResponse(BaseModel):
@@ -173,6 +195,7 @@ class RecommendationResponse(BaseModel):
     is_estimated: bool = Field(
         description="True when the merchant's category is a guess or the merchant is unknown."
     )
+    is_international: bool = False
     results: list[RecommendationOut] = Field(description="Best card first.")
 
 
@@ -196,8 +219,12 @@ class CorrectionResponse(BaseModel):
     merchant: MerchantOut
     message: str
     votes_for_category: int
-    votes_needed: int = Field(description="More agreeing votes needed. 0 if confirmed.")
-    became_confirmed: bool
+    votes_needed: int = Field(
+        description="More agreeing votes needed before a reviewer looks at it. 0 if enough."
+    )
+    became_confirmed: bool = Field(
+        description="Always false since votes no longer confirm a merchant on their own."
+    )
 
 
 class CategoryOut(BaseModel):
@@ -233,6 +260,10 @@ class SingleCardTotalOut(BaseModel):
     card_id: int
     card_name_ar: str
     returned_sar: Decimal
+    annual_fee_sar: Decimal = Field(description="0 when the card has no annual fee on file.")
+    yearly_net_sar: Decimal = Field(
+        description="12 x returned_sar minus the annual fee: is this card worth its fee?"
+    )
 
 
 class SavingsResponse(BaseModel):

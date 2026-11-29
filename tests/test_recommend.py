@@ -476,3 +476,125 @@ def test_every_result_has_a_reason(restaurant, dining_card, flat_card, make_offe
     results = run(restaurant, 400, [dining_card, flat_card], [make_offer()])
 
     assert all(result.reason.strip() for result in results)
+
+
+# --------------------------------------------------------------------------
+# Card terms seen in real Saudi bank T&Cs (data/cards, verified 2026-11-29)
+# --------------------------------------------------------------------------
+
+DELIVERY_APP = MerchantInfo(
+    id=7, category="food_delivery", mcc="5814", classification_source="estimated",
+    name="HungerStation",
+)
+FUEL_STATION = MerchantInfo(id=8, category="fuel", mcc="5541", classification_source="estimated")
+NOON = MerchantInfo(
+    id=9, category="online_shopping", mcc="5969", classification_source="estimated", name="Noon"
+)
+GAMES = MerchantInfo(id=10, category="gaming", mcc="5816", classification_source="estimated")
+
+
+def test_food_delivery_falls_back_to_the_dining_rule(dining_card):
+    # The dining card has no delivery rule: delivery apps are dining to it.
+    [result] = run(DELIVERY_APP, 100, [dining_card])
+    assert result.amount_returned_sar == D("5.00")
+
+
+def test_food_delivery_rule_beats_dining_when_the_card_has_one():
+    card = CardInfo(id=3, name="Delivery", rules=[
+        RuleInfo(category="dining", rate_percent=D("5")),
+        RuleInfo(category="food_delivery", rate_percent=D("10")),
+    ])
+    [result] = run(DELIVERY_APP, 100, [card])
+    assert result.amount_returned_sar == D("10.00")
+
+
+def test_cap_per_purchase():
+    # Al Rajhi: fuel 0.30%, at most 0.25 SAR per purchase.
+    card = CardInfo(id=3, name="Fuel", rules=[
+        RuleInfo(category="fuel", rate_percent=D("0.30"), per_transaction_cap_sar=D("0.25")),
+    ])
+    [result] = run(FUEL_STATION, 300, [card])
+    assert result.amount_returned_sar == D("0.25")
+    assert "0.25" in result.reason
+
+
+def test_purchase_below_the_rule_minimum_uses_the_base_rate():
+    # Al Rajhi Gamers: 10% on gaming for purchases of 50 SAR or more.
+    card = CardInfo(id=3, name="Gamers", rules=[
+        RuleInfo(category="gaming", rate_percent=D("10"), min_transaction_sar=D("50")),
+        RuleInfo(category=None, rate_percent=D("0.6")),
+    ])
+    assert run(GAMES, 49, [card])[0].amount_returned_sar == D("0.29")
+    assert run(GAMES, 50, [card])[0].amount_returned_sar == D("5.00")
+
+
+def test_tiered_rate_follows_the_month_total():
+    # SAB Cashback: dining 0% under 2,000 a month, 3% from 2,000, 10% from 15,000.
+    card = CardInfo(id=3, name="Tiered", rules=[
+        RuleInfo(category="dining", rate_percent=D("0"),
+                 tiers=((D("0"), D("0")), (D("2000"), D("3")), (D("15000"), D("10")))),
+    ])
+    restaurant = MerchantInfo(id=1, category="dining", mcc="5812", classification_source="confirmed")
+    assert run(restaurant, 100, [card])[0].amount_returned_sar == D("0.00")
+    low = run(restaurant, 100, [card], spent={3: {"other": D("1900")}})[0]
+    assert low.amount_returned_sar == D("3.00")
+    assert low.conditions  # the user is told the rate depends on the month
+    high = run(restaurant, 100, [card], spent={3: {"other": D("15000")}})[0]
+    assert high.amount_returned_sar == D("10.00")
+
+
+def test_rules_in_one_cap_group_share_the_cap():
+    # SNB Premium: restaurants and delivery apps share one 200 SAR cap.
+    card = CardInfo(id=3, name="Shared", rules=[
+        RuleInfo(category="dining", rate_percent=D("5"), monthly_cap_sar=D("200"), cap_group="d"),
+        RuleInfo(category="food_delivery", rate_percent=D("5"), monthly_cap_sar=D("200"), cap_group="d"),
+    ])
+    # 3,800 at restaurants earned 190; 10 SAR of the shared cap is left.
+    [result] = run(DELIVERY_APP, 300, [card], spent={3: {"dining": D("3800")}})
+    assert result.amount_returned_sar == D("10.00")
+
+
+def test_merchant_rule_applies_only_to_named_merchants():
+    # SAB noon: 10% on noon and Namshi, 1% elsewhere.
+    card = CardInfo(id=3, name="noon", rules=[
+        RuleInfo(category=None, rate_percent=D("10"), merchants=frozenset({"noon", "namshi"})),
+        RuleInfo(category=None, rate_percent=D("1")),
+    ])
+    assert run(NOON, 100, [card])[0].amount_returned_sar == D("10.00")
+    other_shop = MerchantInfo(id=11, category="online_shopping", mcc="5969",
+                              classification_source="estimated", name="Amazon")
+    assert run(other_shop, 100, [card])[0].amount_returned_sar == D("1.00")
+
+
+def test_ride_hailing_falls_back_to_the_travel_rule():
+    card = CardInfo(id=3, name="Travel", rules=[RuleInfo(category="travel", rate_percent=D("3"))])
+    uber = MerchantInfo(id=12, category="ride_hailing", mcc="4121", classification_source="estimated")
+    assert run(uber, 100, [card])[0].amount_returned_sar == D("3.00")
+
+
+def test_foreign_fee_is_subtracted_abroad_and_can_make_a_loss():
+    abroad = MerchantInfo(id=0, category="international", mcc=None, classification_source="official")
+    one_percent = CardInfo(id=3, name="1%", foreign_fee_percent=D("2"), rules=[
+        RuleInfo(category="international", rate_percent=D("1")),
+    ])
+    no_fee = CardInfo(id=4, name="No fee", rules=[RuleInfo(category=None, rate_percent=D("0.5"))])
+    results = run(abroad, 1000, [one_percent, no_fee])
+    assert [r.card_id for r in results] == [4, 3]
+    assert results[1].amount_returned_sar == D("-10.00")  # 10 cashback - 20 fee
+    assert results[1].foreign_fee_sar == D("20.00")
+
+
+def test_foreign_fee_is_not_charged_at_home(dining_card):
+    card = CardInfo(id=3, name="Fee", foreign_fee_percent=D("2"),
+                    rules=[RuleInfo(category=None, rate_percent=D("1"))])
+    restaurant = MerchantInfo(id=1, category="dining", mcc="5812", classification_source="confirmed")
+    assert run(restaurant, 100, [card])[0].amount_returned_sar == D("1.00")
+
+
+def test_points_card_says_points_not_cashback():
+    card = CardInfo(id=3, name="Points", reward_type="points",
+                    rules=[RuleInfo(category=None, rate_percent=D("1.02"))])
+    restaurant = MerchantInfo(id=1, category="dining", mcc="5812", classification_source="confirmed")
+    [result] = run(restaurant, 100, [card])
+    assert result.amount_returned_sar == D("1.02")
+    assert result.reason.startswith("نقاط تعادل نقداً")
