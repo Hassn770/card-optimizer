@@ -372,3 +372,32 @@ def test_every_card_file_in_data_cards_is_valid():
     for path in paths:
         _, errors = validate_file(path, date(2026, 11, 29), known_categories, known_mccs)
         assert errors == [], f"{path}: {errors}"
+
+
+def test_international_purchase_uses_the_international_rate_and_fee(client):
+    body = client.post(
+        "/api/recommendations",
+        # Merchant 2 is a fuel station: the dining card excludes its MCC.
+        json={"merchant_id": 2, "amount_sar": "100", "card_ids": [1, 2], "is_international": True},
+    ).json()
+
+    assert body["is_international"] is True
+    assert body["is_estimated"] is False
+    # No test card has an international rule or fee, so the flat card pays its
+    # 2% base; the dining card still excludes the station's MCC abroad.
+    returned = {r["card_id"]: r["amount_returned_sar"] for r in body["results"]}
+    assert returned == {1: "0.00", 2: "2.00"}
+
+
+def test_card_data_expiry_warning(tmp_path):
+    from datetime import date
+
+    from backend.validate_cards import expiry_warnings
+
+    card = tmp_path / "card.json"
+    card.write_text('{"card": {"verified_at": "2026-11-29"}}', encoding="utf-8")
+    assert expiry_warnings([card], date(2026, 12, 20)) == []
+    [message] = expiry_warnings([card], date(2027, 1, 20))
+    assert "expires in 8 days" in message
+    [message] = expiry_warnings([card], date(2027, 2, 1))
+    assert "EXPIRED" in message

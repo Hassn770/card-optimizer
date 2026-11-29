@@ -564,3 +564,28 @@ def test_merchant_rule_applies_only_to_named_merchants():
     other_shop = MerchantInfo(id=11, category="online_shopping", mcc="5969",
                               classification_source="estimated", name="Amazon")
     assert run(other_shop, 100, [card])[0].amount_returned_sar == D("1.00")
+
+
+def test_ride_hailing_falls_back_to_the_travel_rule():
+    card = CardInfo(id=3, name="Travel", rules=[RuleInfo(category="travel", rate_percent=D("3"))])
+    uber = MerchantInfo(id=12, category="ride_hailing", mcc="4121", classification_source="estimated")
+    assert run(uber, 100, [card])[0].amount_returned_sar == D("3.00")
+
+
+def test_foreign_fee_is_subtracted_abroad_and_can_make_a_loss():
+    abroad = MerchantInfo(id=0, category="international", mcc=None, classification_source="official")
+    one_percent = CardInfo(id=3, name="1%", foreign_fee_percent=D("2"), rules=[
+        RuleInfo(category="international", rate_percent=D("1")),
+    ])
+    no_fee = CardInfo(id=4, name="No fee", rules=[RuleInfo(category=None, rate_percent=D("0.5"))])
+    results = run(abroad, 1000, [one_percent, no_fee])
+    assert [r.card_id for r in results] == [4, 3]
+    assert results[1].amount_returned_sar == D("-10.00")  # 10 cashback - 20 fee
+    assert results[1].foreign_fee_sar == D("20.00")
+
+
+def test_foreign_fee_is_not_charged_at_home(dining_card):
+    card = CardInfo(id=3, name="Fee", foreign_fee_percent=D("2"),
+                    rules=[RuleInfo(category=None, rate_percent=D("1"))])
+    restaurant = MerchantInfo(id=1, category="dining", mcc="5812", classification_source="confirmed")
+    assert run(restaurant, 100, [card])[0].amount_returned_sar == D("1.00")

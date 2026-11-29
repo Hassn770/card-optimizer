@@ -72,10 +72,6 @@ categories:
     name_en: Travel
     mcc:
       - "3000-3999"   # Individual airlines, car rental companies and hotels
-      - "4111"        # Local commuter transport
-      - "4112"        # Passenger railways
-      - "4121"        # Taxis and limousines
-      - "4131"        # Bus lines
       - "4411"        # Cruise lines
       - "4511"        # Airlines
       - "4722"        # Travel agencies
@@ -101,6 +97,40 @@ categories:
     name_en: Gaming
     mcc:
       - "5816"   # Digital goods: games
+
+  # Uber, Careem and taxis. Cards without a rule for it use their travel rule.
+  - code: ride_hailing
+    name_ar: تطبيقات المواصلات
+    name_en: Ride hailing
+    mcc:
+      - "4121"   # Taxis and limousines
+
+  # Metro, trains and buses. Cards without a rule for it use their travel rule.
+  - code: public_transport
+    name_ar: النقل العام
+    name_en: Public transport
+    mcc:
+      - "4111"   # Local commuter transport
+      - "4112"   # Passenger railways
+      - "4131"   # Bus lines
+
+  - code: telecom
+    name_ar: الاتصالات
+    name_en: Telecom
+    mcc:
+      - "4814"   # Telecommunication services
+      - "4899"   # Cable and pay television
+
+  - code: education
+    name_ar: التعليم
+    name_en: Education
+    mcc:
+      - "8211"   # Schools
+      - "8220"   # Colleges and universities
+      - "8241"   # Correspondence schools
+      - "8244"   # Business and secretarial schools
+      - "8249"   # Vocational schools
+      - "8299"   # Other educational services
 
   # A property of the transaction (foreign currency), not of the merchant
   # type, so no MCC can identify it. Kept so cards can have a cashback rule

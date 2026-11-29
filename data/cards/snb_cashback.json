@@ -113,6 +113,31 @@
       ],
       "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/alahli-cashback-credit-card",
       "verified_at": "2026-11-29"
+    },
+    {
+      "category": "ride_hailing",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0.0
+        },
+        {
+          "min_monthly_spend_sar": 500,
+          "rate_percent": 0.6
+        },
+        {
+          "min_monthly_spend_sar": 5000,
+          "rate_percent": 1.2
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 2.4
+        }
+      ],
+      "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/alahli-cashback-credit-card",
+      "verified_at": "2026-11-29"
     }
   ],
   "fees": [
@@ -190,8 +215,8 @@
   "cons": [
     "لا كاش باك إطلاقاً إذا كان صرفك الشهري أقل من 500 ريال",
     "سقف الكاش باك 200 ريال شهرياً",
-    "الزيادة 20% على التوصيل والسوبرماركت والدولي مذكورة في صفحة البطاقة لا في ملف الشروط",
-    "زيادة 20% أيضاً على تطبيقات المواصلات ونقل الأغراض، ولا يمثّلها التطبيق",
+    "الزيادة 20% على التوصيل والسوبرماركت والدولي والمواصلات مذكورة في صفحة البطاقة لا في ملف الشروط",
+    "زيادة 20% أيضاً على تطبيقات نقل الأغراض، ولا يمثّلها التطبيق",
     "لا كاش باك على شحن المحافظ الإلكترونية ولا سداد"
   ]
 }

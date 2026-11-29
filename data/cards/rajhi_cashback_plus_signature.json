@@ -51,6 +51,30 @@
       "verified_at": "2026-11-29"
     },
     {
+      "category": "telecom",
+      "rate_percent": 0.3,
+      "monthly_cap_sar": null,
+      "per_transaction_cap_sar": 0.25,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "education",
+      "rate_percent": 0.3,
+      "monthly_cap_sar": null,
+      "per_transaction_cap_sar": 0.25,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0.3,
+      "monthly_cap_sar": null,
+      "per_transaction_cap_sar": 0.25,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
       "category": null,
       "rate_percent": 0.5,
       "monthly_cap_sar": 200,
@@ -148,7 +172,8 @@
     "رسوم الإصدار والسنوية 450 ريال قبل ضريبة القيمة المضافة",
     "مجموع الكاش باك لا يتجاوز 500 ريال شهرياً لكل العميل، وسقف 200 ريال لكل فئة",
     "محطات الوقود 0.30% فقط بحد أقصى 0.25 ريال للعملية",
-    "فئات أخرى بنسبة 0.30% وسقف لكل عملية لا يمثّلها التطبيق: السيارات وفواتير الاتصالات والتعليم والنقل العام ومكاتب العقار",
+    "الاتصالات والتعليم والنقل العام 0.30% بحد أقصى 0.25 ريال للعملية",
+    "السيارات ومكاتب العقار لها نسبة مخفضة أيضاً ولا يمثّلها التطبيق",
     "لا كاش باك على شحن المحافظ الإلكترونية ولا سداد ولا تساهيل",
     "الحد الأدنى لتحويل رصيد الكاش باك 50 ريال، وتنتهي صلاحيته بعد 24 شهراً"
   ]

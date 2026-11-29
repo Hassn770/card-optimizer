@@ -11,6 +11,7 @@ the first one, so a file can be fixed in one pass.
 """
 
 import json
+import re
 import sys
 from datetime import date
 from decimal import Decimal, InvalidOperation
@@ -334,6 +335,36 @@ def validate_file(
             f"file: not valid JSON (line {error.lineno}, column {error.colno}): {error.msg}"
         ]
     return data, validate_card(data, today, known_categories, known_mccs)
+
+
+WARN_DAYS_BEFORE_EXPIRY = 14
+
+
+def oldest_verified_dates(paths: list[Path]) -> list[tuple[Path, date]]:
+    """Each card file with the oldest "verified_at" found anywhere inside it."""
+    found = []
+    for path in paths:
+        text = path.read_text(encoding="utf-8")
+        dates = [to_date(d) for d in re.findall(r'"verified_at":\s*"([^"]+)"', text)]
+        dates = [d for d in dates if d is not None]
+        if dates:
+            found.append((path, min(dates)))
+    return found
+
+
+def expiry_warnings(paths: list[Path], today: date) -> list[str]:
+    """Files whose data will be too old to load within WARN_DAYS_BEFORE_EXPIRY days.
+
+    After MAX_AGE_DAYS a file is rejected at deploy time and its card stops
+    being updated, so this is the reminder to check the bank's site again.
+    """
+    messages = []
+    for path, oldest in oldest_verified_dates(paths):
+        days_left = MAX_AGE_DAYS - (today - oldest).days
+        if days_left <= WARN_DAYS_BEFORE_EXPIRY:
+            state = "EXPIRED" if days_left < 0 else f"expires in {days_left} days"
+            messages.append(f"{path.name}: verified {oldest}, {state}")
+    return messages
 
 
 def find_card_files(arguments: list[str]) -> list[Path]:

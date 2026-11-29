@@ -10,7 +10,7 @@ halala, so the app never promises more than the bank pays.
 
 from dataclasses import dataclass, field
 from datetime import date
-from decimal import ROUND_DOWN, Decimal
+from decimal import ROUND_DOWN, ROUND_UP, Decimal
 from typing import Mapping, Optional, Sequence
 
 HALALA = Decimal("0.01")
@@ -35,7 +35,11 @@ class MerchantInfo:
 # When a card has no rule for a category, try this wider one before the base
 # rate. Delivery apps are dining to most banks (MCC 5814); only some cards
 # give them a rate of their own.
-CATEGORY_FALLBACK = {"food_delivery": "dining"}
+CATEGORY_FALLBACK = {
+    "food_delivery": "dining",
+    "ride_hailing": "travel",
+    "public_transport": "travel",
+}
 
 
 @dataclass(frozen=True)
@@ -65,6 +69,10 @@ class CardInfo:
     # Cashback is paid only if the card's total spending this month reaches
     # this amount. None = no such condition.
     min_monthly_spend_sar: Optional[Decimal] = None
+    # Fee on purchases abroad, in percent. It is subtracted from what an
+    # international purchase returns, so a 1% cashback card with a 2% fee
+    # shows a loss instead of a gain.
+    foreign_fee_percent: Decimal = Decimal("0")
 
 
 @dataclass(frozen=True)
@@ -92,7 +100,7 @@ class OfferInfo:
 class Recommendation:
     card_id: int
     card_name: str
-    amount_returned_sar: Decimal  # cashback_sar + discount_sar
+    amount_returned_sar: Decimal  # cashback_sar + discount_sar - foreign_fee_sar
     cashback_sar: Decimal
     discount_sar: Decimal
     reason: str  # shown to the user, in Arabic
@@ -106,6 +114,7 @@ class Recommendation:
     # The engine cannot know the month's final spending, so it does not drop
     # the cashback; it states the condition instead.
     conditions: tuple = ()
+    foreign_fee_sar: Decimal = Decimal("0.00")
 
 
 # --------------------------------------------------------------------------
@@ -196,19 +205,29 @@ def _evaluate_card(
         if outcome.total > best.total:
             best = outcome
 
+    foreign_fee = ZERO
+    if merchant is not None and merchant.category == "international":
+        foreign_fee = (amount * card.foreign_fee_percent / HUNDRED).quantize(
+            HALALA, rounding=ROUND_UP  # a fee: never show less than the bank charges
+        )
+    reason = _build_reason(best, cashback_plan, amount)
+    if foreign_fee > ZERO:
+        reason += f"، ناقص رسوم العمليات الدولية {foreign_fee} ريال"
+
     return Recommendation(
         card_id=card.id,
         card_name=card.name,
-        amount_returned_sar=best.total,
+        amount_returned_sar=best.total - foreign_fee,
         cashback_sar=best.cashback,
         discount_sar=best.discount,
-        reason=_build_reason(best, cashback_plan, amount),
+        reason=reason,
         applied_rule=cashback_plan.rule_label if best.cashback > ZERO else None,
         applied_offer_id=best.offer.id if best.offer else None,
         offer_end_date=best.offer.end_date if best.offer else None,
         promo_code=best.offer.promo_code if best.offer else None,
         is_estimated=merchant is None or merchant.classification_source == "estimated",
         merchant_known=merchant is not None,
+        foreign_fee_sar=foreign_fee,
         conditions=(
             _conditions(card, spent, amount, cashback_plan)
             if best.cashback > ZERO or (cashback_plan.rule and cashback_plan.rule.tiers)

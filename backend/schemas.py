@@ -144,6 +144,13 @@ class RecommendationRequest(BaseModel):
         description="Ids of the cards the user owns.",
         examples=[[1]],
     )
+    is_international: bool = Field(
+        default=False,
+        description=(
+            "True for a purchase abroad or in a foreign currency. Cards then use "
+            "their international rate instead of the merchant's category."
+        ),
+    )
     spent_this_month: dict[int, dict[str, Decimal]] = Field(
         default_factory=dict,
         description=(
@@ -186,6 +193,7 @@ class RecommendationResponse(BaseModel):
     is_estimated: bool = Field(
         description="True when the merchant's category is a guess or the merchant is unknown."
     )
+    is_international: bool = False
     results: list[RecommendationOut] = Field(description="Best card first.")
 
 

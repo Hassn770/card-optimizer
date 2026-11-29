@@ -68,11 +68,12 @@ const Api = (function () {
 
     // merchantId is null when the merchant is not in our list.
     // spentThisMonth is { cardId: { categoryCode: "amount" } }.
-    recommend: function (merchantId, amount, cardIds, spentThisMonth) {
+    recommend: function (merchantId, amount, cardIds, spentThisMonth, isInternational) {
       return postJson("/api/recommendations", {
         merchant_id: merchantId,
         amount_sar: amount,
         card_ids: cardIds,
+        is_international: Boolean(isInternational),
         spent_this_month: spentThisMonth || {},
       });
     },

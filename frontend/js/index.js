@@ -142,6 +142,13 @@
     return box;
   }
 
+  // A purchase abroad can cost more in fees than it returns.
+  function returnText(amount) {
+    const value = Number(amount);
+    if (value < 0) return "تخسر " + money(-value) + " (الرسوم أكثر من الكاش باك)";
+    return "تسترجع " + money(amount);
+  }
+
   function renderConditions(result, container) {
     (result.conditions || []).forEach(function (text) {
       container.appendChild(el("p", "notice notice-warning", text));
@@ -154,7 +161,9 @@
     const button = el("button", "button button-quiet button-inline", "دفعت بهذه البطاقة");
     button.type = "button";
     button.addEventListener("click", function () {
-      const category = data.merchant ? data.merchant.category_code : "other";
+      // A foreign purchase counts toward the card's international rule.
+      const category = data.is_international ? "international"
+        : (data.merchant ? data.merchant.category_code : "other");
       MonthlySpend.add(result.card_id, category, data.amount_sar);
       button.disabled = true;
       button.textContent = "سجّلناها. صرفك بهذه البطاقة هذا الشهر " +
@@ -185,12 +194,12 @@
   }
 
   function renderBest(result, saving, data) {
-    const nothing = Number(result.amount_returned_sar) === 0;
+    const nothing = Number(result.amount_returned_sar) <= 0;
     const box = el("article", "best-card");
     box.appendChild(el("p", "best-label", nothing ? "لا استرداد من أي بطاقة هنا" : "أفضل بطاقة"));
     box.appendChild(el("h2", "best-name", result.card_name_ar));
     box.appendChild(el("p", "best-bank", result.bank_name_ar));
-    box.appendChild(el("p", "best-amount", "تسترجع " + money(result.amount_returned_sar)));
+    box.appendChild(el("p", "best-amount", returnText(result.amount_returned_sar)));
     box.appendChild(el("p", "best-reason", result.reason));
     const details = el("a", "best-details", "تفاصيل البطاقة ومصادرها");
     details.href = "/card.html?id=" + result.card_id;
@@ -217,7 +226,8 @@
       const top = el("div", "other-top");
       top.append(
         el("span", "other-name", result.card_name_ar),
-        el("span", "other-amount", money(result.amount_returned_sar))
+        el("span", "other-amount", Number(result.amount_returned_sar) < 0
+          ? "−" + money(-Number(result.amount_returned_sar)) : money(result.amount_returned_sar))
       );
       item.append(top, el("p", "other-reason", result.reason));
       if (result.applied_offer_id !== null && result.offer_end_date) {
@@ -235,6 +245,12 @@
 
   function renderMerchantLine(data) {
     const box = el("div", "merchant-summary");
+    if (data.is_international) {
+      const name = data.merchant ? data.merchant.name_ar : "متجر خارج المملكة";
+      box.appendChild(el("p", "merchant-line", name + " · مشتريات دولية · " + money(data.amount_sar)));
+      box.appendChild(el("p", "notice", "حسبنا نسبة المشتريات الدولية في كل بطاقة. رسوم العمليات الدولية (غالباً 2%) تُضاف على المبلغ ولا تظهر هنا."));
+      return box;
+    }
     if (data.merchant === null) {
       box.appendChild(el("p", "merchant-line", "متجر غير موجود في قائمتنا · " + money(data.amount_sar)));
       box.appendChild(
@@ -307,7 +323,8 @@
     renderResultsLoading();
     try {
       const data = await Api.recommend(
-        merchant ? merchant.id : null, amount, cardIds, MonthlySpend.forCards(cardIds)
+        merchant ? merchant.id : null, amount, cardIds, MonthlySpend.forCards(cardIds),
+        document.getElementById("international-input").checked
       );
       renderResults(data);
     } catch (error) {

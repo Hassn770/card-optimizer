@@ -11,9 +11,10 @@ The database it fills is the one DATABASE_URL points at (see database.py).
 """
 
 import sys
+from datetime import date
 
 from backend import load_cards, load_mcc, load_merchants, migrate
-from backend.validate_cards import find_card_files
+from backend.validate_cards import expiry_warnings, find_card_files
 
 
 def main() -> int:
@@ -32,6 +33,8 @@ def main() -> int:
     # is too old, and that must not take the whole site down: the cards
     # already in the database stay, and the message below says what to fix.
     print("--- Loading cards ---")
+    for message in expiry_warnings(find_card_files([]), date.today()):
+        print(f"WARNING: re-check this card on the bank's site: {message}")
     if not find_card_files([]):
         print("No card files in data/cards yet. The site will show no cards.")
     elif load_cards.main() != 0:

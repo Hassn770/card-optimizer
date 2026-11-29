@@ -211,6 +211,23 @@ def to_merchant_info(merchant: Merchant) -> MerchantInfo:
     )
 
 
+def engine_merchant(merchant: Optional[Merchant], is_international: bool):
+    """The merchant as the engine sees it for this purchase.
+
+    A foreign purchase earns each card's international rate whatever the
+    shop sells, so its category becomes "international". Its MCC is kept, so
+    an excluded MCC (cash, government) stays excluded abroad too.
+    """
+    if not is_international:
+        return to_merchant_info(merchant) if merchant else None
+    if merchant is None:
+        return MerchantInfo(id=0, category="international", mcc=None,
+                            classification_source="official")
+    info = to_merchant_info(merchant)
+    return MerchantInfo(id=info.id, category="international", mcc=info.mcc,
+                        classification_source="official", name=info.name)
+
+
 def to_rule_info(rule: CashbackRule, category_codes: dict[int, str]) -> RuleInfo:
     tiers = json.loads(rule.tiers_json) if rule.tiers_json else []
     merchants = json.loads(rule.merchants_json) if rule.merchants_json else []
@@ -235,6 +252,11 @@ def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
         excluded_mccs=frozenset(e.mcc for e in card.exclusions if e.mcc),
         excluded_categories=frozenset(
             category_codes[e.category_id] for e in card.exclusions if e.category_id
+        ),
+        foreign_fee_percent=sum(
+            (fee.amount for fee in card.fees
+             if fee.fee_type == "foreign_transaction" and fee.unit == "percent"),
+            Decimal("0"),
         ),
         min_monthly_spend_sar=max(
             (
@@ -440,7 +462,7 @@ def create_recommendation(
 
     # --- the engine ---
     results = recommend(
-        merchant=to_merchant_info(merchant) if merchant else None,
+        merchant=engine_merchant(merchant, body.is_international),
         amount_sar=body.amount_sar,
         cards=[to_card_info(card, category_codes) for card in cards],
         offers=[to_offer_info(offer) for offer in offers],
@@ -454,7 +476,10 @@ def create_recommendation(
         merchant=to_merchant_out(merchant) if merchant else None,
         amount_sar=body.amount_sar,
         saving_vs_other_cards_sar=purchase_saving(results),
-        is_estimated=merchant is None or merchant.classification_source == "estimated",
+        # Abroad the category does not matter, so a guessed one is no risk.
+        is_estimated=not body.is_international
+        and (merchant is None or merchant.classification_source == "estimated"),
+        is_international=body.is_international,
         results=[
             RecommendationOut(
                 card_id=result.card_id,
