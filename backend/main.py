@@ -10,6 +10,7 @@ the plain objects the engine expects, calls the Day 5 search and the Day 6
 recommendation function, and shapes the answer. No business rule lives here.
 """
 
+import json
 import os
 from datetime import date
 from decimal import Decimal
@@ -206,6 +207,22 @@ def to_merchant_info(merchant: Merchant) -> MerchantInfo:
         category=merchant.category.code,
         mcc=merchant.mcc,
         classification_source=merchant.classification_source,
+        name=merchant.name_en,
+    )
+
+
+def to_rule_info(rule: CashbackRule, category_codes: dict[int, str]) -> RuleInfo:
+    tiers = json.loads(rule.tiers_json) if rule.tiers_json else []
+    merchants = json.loads(rule.merchants_json) if rule.merchants_json else []
+    return RuleInfo(
+        category=category_codes[rule.category_id] if rule.category_id else None,
+        rate_percent=rule.rate_percent,
+        monthly_cap_sar=rule.monthly_cap_sar,
+        per_transaction_cap_sar=rule.per_transaction_cap_sar,
+        min_transaction_sar=rule.min_transaction_sar,
+        cap_group=rule.cap_group,
+        tiers=tuple((Decimal(minimum), Decimal(rate)) for minimum, rate in tiers),
+        merchants=frozenset(name.strip().lower() for name in merchants),
     )
 
 
@@ -213,14 +230,7 @@ def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
     return CardInfo(
         id=card.id,
         name=card.name_ar,
-        rules=[
-            RuleInfo(
-                category=category_codes[rule.category_id] if rule.category_id else None,
-                rate_percent=rule.rate_percent,
-                monthly_cap_sar=rule.monthly_cap_sar,
-            )
-            for rule in card.cashback_rules
-        ],
+        rules=[to_rule_info(rule, category_codes) for rule in card.cashback_rules],
         total_monthly_cap_sar=card.total_monthly_cap_sar,
         excluded_mccs=frozenset(e.mcc for e in card.exclusions if e.mcc),
         excluded_categories=frozenset(
@@ -336,6 +346,11 @@ def card_details(card_id: int, session: Session = Depends(get_session)):
                 category_name_ar=rule.category.name_ar if rule.category else None,
                 rate_percent=rule.rate_percent,
                 monthly_cap_sar=rule.monthly_cap_sar,
+                per_transaction_cap_sar=rule.per_transaction_cap_sar,
+                min_transaction_sar=rule.min_transaction_sar,
+                cap_group=rule.cap_group,
+                tiers=[[Decimal(a), Decimal(b)] for a, b in json.loads(rule.tiers_json or "[]")],
+                merchants=json.loads(rule.merchants_json or "[]"),
                 source_url=rule.source_url,
                 verified_at=rule.verified_at,
             )

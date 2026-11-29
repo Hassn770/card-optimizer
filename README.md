@@ -75,7 +75,7 @@ This project is being built in 21 daily steps.
 - [x] Day 1: repository and structure
 - [x] Day 2: database design
 - [x] Day 3: MCC codes and categories
-- [ ] Day 4: card data (tooling done, real data for 10 cards pending)
+- [x] Day 4: card data: 9 cashback cards (Al Rajhi 4, SNB 3, SAB 2) read from the banks' pages and T&C PDFs on 2026-11-29. Alinma and Bank Aljazira have no cashback card (points only)
 - [x] Day 5: merchants and search
 - [x] Day 6: recommendation engine
 - [x] Day 7: tests

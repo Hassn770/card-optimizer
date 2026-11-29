@@ -1,0 +1,116 @@
+{
+  "bank": {
+    "code": "RAJHI",
+    "name_ar": "مصرف الراجحي",
+    "name_en": "Al Rajhi Bank",
+    "website_url": "https://www.alrajhibank.com.sa"
+  },
+  "card": {
+    "name_ar": "البطاقة الرقمية كاش باك",
+    "name_en": "Digital Cashback Card",
+    "card_type": "prepaid",
+    "total_monthly_cap_sar": null,
+    "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Prepaid-Cards/Digital-Cashback-Card",
+    "verified_at": "2026-11-29"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0.6,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Prepaid-Cards/Digital-Cashback-Card",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "international",
+      "rate_percent": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Prepaid-Cards/Digital-Cashback-Card",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 0,
+      "unit": "SAR",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Digital-Cashback-Card-arbi.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Digital-Cashback-Card-arbi.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": "9311",
+      "category": null,
+      "description_ar": "الضرائب والمدفوعات الحكومية",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Digital-Cashback-Card-arbi.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "9399",
+      "category": null,
+      "description_ar": "المدفوعات للخدمات الحكومية",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Digital-Cashback-Card-arbi.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "9222",
+      "category": null,
+      "description_ar": "الغرامات",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Digital-Cashback-Card-arbi.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "9211",
+      "category": null,
+      "description_ar": "المدفوعات القانونية",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Digital-Cashback-Card-arbi.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "8398",
+      "category": null,
+      "description_ar": "التبرعات والمدفوعات للجهات الخيرية",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Digital-Cashback-Card-arbi.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6011",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Digital-Cashback-Card-arbi.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6010",
+      "category": null,
+      "description_ar": "السحب النقدي من الفروع",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Digital-Cashback-Card-arbi.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "محطات تعبئة الوقود والخدمات",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Digital-Cashback-Card-arbi.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "pros": [
+    "بلا رسوم إصدار ولا رسوم سنوية لأول بطاقة",
+    "كاش باك غير محدود بلا سقف شهري"
+  ],
+  "cons": [
+    "لا كاش باك على محطات الوقود",
+    "البطاقة الثانية وما بعدها برسوم 50 ريال قبل الضريبة",
+    "لا كاش باك على شحن المحافظ الإلكترونية ولا سداد"
+  ]
+}

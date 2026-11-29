@@ -1,0 +1,147 @@
+{
+  "bank": {
+    "code": "SNB",
+    "name_ar": "البنك الأهلي السعودي",
+    "name_en": "Saudi National Bank",
+    "website_url": "https://www.alahli.com"
+  },
+  "card": {
+    "name_ar": "بطاقة الأهلي الائتمانية للاسترداد النقدي الفئة المميزة",
+    "name_en": "SNB Cashback Premium Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/alahli-cashback-premium-credit-card",
+    "verified_at": "2026-11-29"
+  },
+  "cashback_rules": [
+    {
+      "category": "fuel",
+      "rate_percent": 11,
+      "monthly_cap_sar": 100,
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 5,
+      "monthly_cap_sar": 200,
+      "cap_group": "dining_delivery",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "food_delivery",
+      "rate_percent": 5,
+      "monthly_cap_sar": 200,
+      "cap_group": "dining_delivery",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 5,
+      "monthly_cap_sar": 200,
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "pharmacy",
+      "rate_percent": 5,
+      "monthly_cap_sar": 200,
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "international",
+      "rate_percent": 2,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": null,
+      "rate_percent": 0.7,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 230.0,
+      "unit": "SAR",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": "4900",
+      "category": null,
+      "description_ar": "فواتير الخدمات العامة",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "9311",
+      "category": null,
+      "description_ar": "الرسوم والمخالفات عبر سداد",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "9222",
+      "category": null,
+      "description_ar": "المخالفات عبر سداد",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6011",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6010",
+      "category": null,
+      "description_ar": "السحب النقدي من الفروع",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "pros": [
+    "11% على محطات الوقود",
+    "باقي المشتريات 0.7% والدولية 2% بلا سقف"
+  ],
+  "cons": [
+    "رسوم سنوية 200 ريال قبل ضريبة القيمة المضافة",
+    "المطاعم وتطبيقات التوصيل تتشارك سقفاً واحداً 200 ريال شهرياً",
+    "العمليات الدولية باليورو مستثناة من نسبة 2%",
+    "لا كاش باك على شحن المحافظ الإلكترونية ولا التحويل للبنوك الرقمية"
+  ]
+}

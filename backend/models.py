@@ -21,6 +21,7 @@ from sqlalchemy import (
     Integer,
     Numeric,
     String,
+    Text,
     UniqueConstraint,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
@@ -86,7 +87,9 @@ class MccCode(Base):
 class Card(SourcedMixin, Base):
     __tablename__ = "cards"
     __table_args__ = (
-        CheckConstraint("card_type IN ('credit', 'mada')", name="ck_cards_card_type"),
+        CheckConstraint(
+            "card_type IN ('credit', 'mada', 'prepaid')", name="ck_cards_card_type"
+        ),
         CheckConstraint(
             "total_monthly_cap_sar IS NULL OR total_monthly_cap_sar >= 0",
             name="ck_cards_total_cap_not_negative",
@@ -147,6 +150,17 @@ class CashbackRule(SourcedMixin, Base):
     rate_percent: Mapped[Decimal] = mapped_column(Percent)
     # Cap for this category alone. NULL = no cap on this rule.
     monthly_cap_sar: Mapped[Optional[Decimal]] = mapped_column(Money)
+    # Most cashback one purchase can earn (e.g. 0.25 SAR at fuel stations).
+    per_transaction_cap_sar: Mapped[Optional[Decimal]] = mapped_column(Money)
+    # Purchases below this amount do not get this rule's rate.
+    min_transaction_sar: Mapped[Optional[Decimal]] = mapped_column(Money)
+    # Rules with the same group name share one monthly cap.
+    cap_group: Mapped[Optional[str]] = mapped_column(String(40))
+    # JSON list of [min monthly spend, rate]: the rate depends on the card's
+    # total spending this month. NULL = rate_percent always.
+    tiers_json: Mapped[Optional[str]] = mapped_column(Text)
+    # JSON list of English merchant names. Set = the rule applies only to them.
+    merchants_json: Mapped[Optional[str]] = mapped_column(Text)
 
     card: Mapped["Card"] = relationship(back_populates="cashback_rules")
     category: Mapped[Optional["Category"]] = relationship()

@@ -1,0 +1,156 @@
+{
+  "bank": {
+    "code": "SAB",
+    "name_ar": "البنك السعودي الأول",
+    "name_en": "Saudi Awwal Bank",
+    "website_url": "https://www.sab.com"
+  },
+  "card": {
+    "name_ar": "بطاقة الأول الائتمانية للاسترداد النقدي",
+    "name_en": "SAB Cashback Platinum Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/cashback-visa-credit-card/",
+    "verified_at": "2026-11-29"
+  },
+  "cashback_rules": [
+    {
+      "category": "dining",
+      "rate_percent": 0,
+      "monthly_cap_sar": 200,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0
+        },
+        {
+          "min_monthly_spend_sar": 2000,
+          "rate_percent": 3
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 5
+        },
+        {
+          "min_monthly_spend_sar": 15000,
+          "rate_percent": 10
+        }
+      ],
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0,
+      "monthly_cap_sar": 100,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0
+        },
+        {
+          "min_monthly_spend_sar": 2000,
+          "rate_percent": 3
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 5
+        },
+        {
+          "min_monthly_spend_sar": 15000,
+          "rate_percent": 10
+        }
+      ],
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "fuel",
+      "rate_percent": 0,
+      "monthly_cap_sar": 100,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0
+        },
+        {
+          "min_monthly_spend_sar": 2000,
+          "rate_percent": 3
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 5
+        },
+        {
+          "min_monthly_spend_sar": 15000,
+          "rate_percent": 10
+        }
+      ],
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "international",
+      "rate_percent": 2,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": null,
+      "rate_percent": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 0,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/content/dam/sabpws/quick-links/personal/schedule-of-bank-charges.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.sab.com/content/dam/sabpws/quick-links/personal/schedule-of-bank-charges.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": "4900",
+      "category": null,
+      "description_ar": "فواتير الخدمات / سداد",
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6011",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6010",
+      "category": null,
+      "description_ar": "السحب النقدي من الفروع",
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "pros": [
+    "مجانية مدى الحياة",
+    "1% على المشتريات المحلية الأخرى و2% على الدولية بلا سقف"
+  ],
+  "cons": [
+    "المطاعم والسوبرماركت والوقود 0% إذا كان صرفك الشهري أقل من 2,000 ريال",
+    "سقف المطاعم 200 ريال والسوبرماركت 100 والوقود 100 شهرياً (البند 13 يذكر 400 لكل فئة ويخالف الجدول، فاعتمدنا الجدول)",
+    "لا كاش باك على المحافظ الرقمية (STC Pay وurpay) ولا خطط التقسيط"
+  ]
+}

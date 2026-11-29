@@ -12,13 +12,16 @@ The database it fills is the one DATABASE_URL points at (see database.py).
 
 import sys
 
-from backend import load_cards, load_mcc, load_merchants
+from backend import load_cards, load_mcc, load_merchants, migrate
 from backend.validate_cards import find_card_files
 
 
 def main() -> int:
     # Categories, MCC codes and merchants are required: without them the app
     # cannot answer anything, so a failure here must stop the deployment.
+    print("--- Updating the database schema ---")
+    migrate.main()
+
     for name, loader in (("MCC codes", load_mcc), ("merchants", load_merchants)):
         print(f"--- Loading {name} ---")
         if loader.main() != 0:

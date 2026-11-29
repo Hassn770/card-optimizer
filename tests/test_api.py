@@ -350,3 +350,25 @@ def test_client_ip_header_is_used_only_when_configured(monkeypatch):
     assert main.client_ip(Request(scope)) == "10.1.1.1"
     monkeypatch.setattr(main, "CLIENT_IP_HEADER", "true-client-ip")
     assert main.client_ip(Request(scope)) == "203.0.113.7"
+
+
+# ------------------------------------------------------------ real card files
+
+
+def test_every_card_file_in_data_cards_is_valid():
+    """The card files shipped with the app pass the validator.
+
+    The date check is pinned to the day they were verified, so this test
+    keeps passing after the 60-day freshness window closes; the deploy-time
+    validation (seed.py) is what enforces freshness.
+    """
+    from datetime import date
+
+    from backend.validate_cards import find_card_files, load_reference_data, validate_file
+
+    known_categories, known_mccs = load_reference_data()
+    paths = find_card_files([])
+    assert paths, "data/cards has no card files"
+    for path in paths:
+        _, errors = validate_file(path, date(2026, 11, 29), known_categories, known_mccs)
+        assert errors == [], f"{path}: {errors}"

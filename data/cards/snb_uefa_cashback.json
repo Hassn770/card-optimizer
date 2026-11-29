@@ -1,0 +1,197 @@
+{
+  "bank": {
+    "code": "SNB",
+    "name_ar": "البنك الأهلي السعودي",
+    "name_en": "Saudi National Bank",
+    "website_url": "https://www.alahli.com"
+  },
+  "card": {
+    "name_ar": "بطاقة UEFA Champions League الائتمانية للاسترداد النقدي",
+    "name_en": "UEFA Champions League Cashback Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": 200,
+    "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/uefa-champions-league-cashback-cc",
+    "verified_at": "2026-11-29"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0
+        },
+        {
+          "min_monthly_spend_sar": 500,
+          "rate_percent": 0.5
+        },
+        {
+          "min_monthly_spend_sar": 5000,
+          "rate_percent": 1
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 2
+        }
+      ],
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "food_delivery",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0.0
+        },
+        {
+          "min_monthly_spend_sar": 500,
+          "rate_percent": 0.6
+        },
+        {
+          "min_monthly_spend_sar": 5000,
+          "rate_percent": 1.2
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 2.4
+        }
+      ],
+      "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/uefa-champions-league-cashback-cc",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0.0
+        },
+        {
+          "min_monthly_spend_sar": 500,
+          "rate_percent": 0.6
+        },
+        {
+          "min_monthly_spend_sar": 5000,
+          "rate_percent": 1.2
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 2.4
+        }
+      ],
+      "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/uefa-champions-league-cashback-cc",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0.0
+        },
+        {
+          "min_monthly_spend_sar": 500,
+          "rate_percent": 0.6
+        },
+        {
+          "min_monthly_spend_sar": 5000,
+          "rate_percent": 1.2
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 2.4
+        }
+      ],
+      "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/uefa-champions-league-cashback-cc",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 0,
+      "unit": "SAR",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": "4900",
+      "category": null,
+      "description_ar": "فواتير الخدمات العامة",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "9311",
+      "category": null,
+      "description_ar": "الرسوم والمخالفات عبر سداد",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "9222",
+      "category": null,
+      "description_ar": "المخالفات عبر سداد",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6011",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6010",
+      "category": null,
+      "description_ar": "السحب النقدي من الفروع",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "pros": [
+    "بلا رسوم سنوية",
+    "النسبة ترتفع إلى 2% إذا تجاوز صرفك الشهري 10,000 ريال"
+  ],
+  "cons": [
+    "لا كاش باك إطلاقاً إذا كان صرفك الشهري أقل من 500 ريال",
+    "سقف الكاش باك 200 ريال شهرياً",
+    "الزيادة 20% على التوصيل والسوبرماركت والدولي مذكورة في صفحة البطاقة لا في ملف الشروط",
+    "زيادة 20% أيضاً على تطبيقات المواصلات ونقل الأغراض، ولا يمثّلها التطبيق",
+    "لا كاش باك على شحن المحافظ الإلكترونية ولا سداد"
+  ]
+}

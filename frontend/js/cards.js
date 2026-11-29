@@ -4,7 +4,7 @@
 */
 
 (function () {
-  const CARD_TYPE_LABELS = { credit: "ائتمانية", mada: "مدى" };
+  const CARD_TYPE_LABELS = { credit: "ائتمانية", mada: "مدى", prepaid: "مسبقة الدفع" };
 
   const states = {
     loading: document.getElementById("state-loading"),

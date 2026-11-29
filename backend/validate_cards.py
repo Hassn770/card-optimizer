@@ -23,7 +23,7 @@ from backend.load_mcc import MAPPING_PATH, MCC_CSV_PATH, load_mapping, read_mcc_
 CARDS_DIR = PROJECT_ROOT / "data" / "cards"
 
 MAX_AGE_DAYS = 60
-CARD_TYPES = {"credit", "mada"}
+CARD_TYPES = {"credit", "mada", "prepaid"}
 FEE_UNITS = {"SAR", "percent"}
 FEE_TYPES = {
     "annual",
@@ -42,6 +42,35 @@ LIMIT_TYPES = {
 }
 
 MISSING = object()  # marks "key not present", which is different from null
+
+
+def check_optional_rule_fields(check: "_Checker", rule: dict, where: str) -> None:
+    """Fields only some cards need. Each may be left out."""
+    for key in ("per_transaction_cap_sar", "min_transaction_sar"):
+        if key in rule:
+            check.amount(rule, key, where, nullable=True)
+    group = rule.get("cap_group")
+    if group is not None and (not isinstance(group, str) or not group.strip()):
+        check.error(where, '"cap_group" must be non-empty text or null')
+    tiers = rule.get("tiers")
+    if tiers is not None:
+        if not isinstance(tiers, list) or not tiers:
+            check.error(where, '"tiers" must be a non-empty list or null')
+        else:
+            for number, tier in enumerate(tiers, start=1):
+                tier_where = f"{where}.tiers[{number}]"
+                if not isinstance(tier, dict):
+                    check.error(tier_where, "must be an object { }")
+                    continue
+                check.amount(tier, "min_monthly_spend_sar", tier_where)
+                check.percent(tier, "rate_percent", tier_where)
+    merchants = rule.get("merchants")
+    if merchants is not None and (
+        not isinstance(merchants, list)
+        or not merchants
+        or not all(isinstance(m, str) and m.strip() for m in merchants)
+    ):
+        check.error(where, '"merchants" must be a non-empty list of names or null')
 
 
 def to_decimal(value: Any) -> Optional[Decimal]:
@@ -215,12 +244,15 @@ def validate_card(
                     f"or one of: {options}",
                 )
             else:
-                if category in seen_categories:
+                merchants = rule.get("merchants") or []
+                key = (category, tuple(sorted(str(m).lower() for m in merchants)) if isinstance(merchants, list) else ())
+                if key in seen_categories:
                     label = "the base rate (null)" if category is None else repr(category)
                     check.error(where, f"a second rule for {label}; one rule per category")
-                seen_categories.add(category)
+                seen_categories.add(key)
         check.percent(rule, "rate_percent", where)
         check.amount(rule, "monthly_cap_sar", where, nullable=True)
+        check_optional_rule_fields(check, rule, where)
         check.source(rule, where)
 
     # --- fees ---

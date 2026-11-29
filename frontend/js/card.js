@@ -8,7 +8,7 @@
   const el = Ui.el;
   const money = Ui.money;
 
-  const CARD_TYPE_LABELS = { credit: "ائتمانية", mada: "مدى" };
+  const CARD_TYPE_LABELS = { credit: "ائتمانية", mada: "مدى", prepaid: "مسبقة الدفع" };
   const FEE_LABELS = {
     annual: "الرسوم السنوية",
     foreign_transaction: "رسوم العمليات الدولية",
@@ -72,15 +72,39 @@
     );
     page.appendChild(header);
 
+    // Everything a rule says besides its rate, as one line of text.
+    function ruleDetails(rule) {
+      const parts = [];
+      if (rule.monthly_cap_sar !== null) {
+        parts.push("بحد أقصى " + money(rule.monthly_cap_sar) + " شهرياً" +
+          (rule.cap_group ? " (سقف مشترك مع فئات أخرى)" : ""));
+      } else {
+        parts.push("بلا حد شهري لهذه الفئة");
+      }
+      if (rule.per_transaction_cap_sar !== null) {
+        parts.push("وبحد أقصى " + money(rule.per_transaction_cap_sar) + " لكل عملية");
+      }
+      if (rule.min_transaction_sar !== null) {
+        parts.push("للعمليات من " + money(rule.min_transaction_sar) + " فأكثر");
+      }
+      if (rule.tiers.length > 0) {
+        parts.push("النسبة حسب مجموع صرفك الشهري: " + rule.tiers.map(function (tier) {
+          return "من " + money(tier[0]) + ": " + Ui.percent(tier[1]);
+        }).join("، "));
+      }
+      return parts.join("، ");
+    }
+
+    function ruleLabel(rule) {
+      if (rule.merchants.length > 0) return rule.merchants.join("، ");
+      return rule.category_name_ar || "كل المشتريات الأخرى (النسبة الأساسية)";
+    }
+
     const rules = card.cashback_rules.map(function (rule) {
-      return fact(
-        rule.category_name_ar || "كل المشتريات الأخرى (النسبة الأساسية)",
-        Ui.percent(rule.rate_percent),
-        rule.monthly_cap_sar !== null
-          ? "بحد أقصى " + money(rule.monthly_cap_sar) + " شهرياً"
-          : "بلا حد شهري لهذه الفئة",
-        rule
-      );
+      const rate = rule.tiers.length > 0
+        ? Ui.percent(rule.tiers[0][1]) + " إلى " + Ui.percent(rule.tiers[rule.tiers.length - 1][1])
+        : Ui.percent(rule.rate_percent);
+      return fact(ruleLabel(rule), rate, ruleDetails(rule), rule);
     });
     if (card.total_monthly_cap_sar !== null) {
       rules.push(fact("الحد الأقصى لمجموع الكاش باك شهرياً", money(card.total_monthly_cap_sar), null, card));
