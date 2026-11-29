@@ -84,7 +84,8 @@
 
         const type = document.createElement("span");
         type.className = "card-type";
-        type.textContent = CARD_TYPE_LABELS[card.card_type] || card.card_type;
+        type.textContent = (CARD_TYPE_LABELS[card.card_type] || card.card_type) +
+          (card.reward_type === "points" ? " · نقاط" : "");
 
         label.append(checkbox, cardName, type);
 

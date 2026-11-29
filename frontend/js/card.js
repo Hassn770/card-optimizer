@@ -67,7 +67,8 @@
     header.append(
       el("h2", "detail-name", card.name_ar),
       el("p", "detail-sub",
-        card.bank_name_ar + " · " + (CARD_TYPE_LABELS[card.card_type] || card.card_type)),
+        card.bank_name_ar + " · " + (CARD_TYPE_LABELS[card.card_type] || card.card_type) +
+        (card.reward_type === "points" ? " · مكافآت بالنقاط" : "")),
       Ui.sourceLine(card)
     );
     page.appendChild(header);
@@ -109,7 +110,11 @@
     if (card.total_monthly_cap_sar !== null) {
       rules.push(fact("الحد الأقصى لمجموع الكاش باك شهرياً", money(card.total_monthly_cap_sar), null, card));
     }
-    if (rules.length > 0) page.appendChild(section("الكاش باك", rules));
+    if (card.reward_type === "points") {
+      page.appendChild(el("p", "notice notice-warning",
+        "هذه البطاقة تعطي نقاطاً لا كاش باك. النسب هنا هي القيمة النقدية للنقاط حسب سعر الاستبدال النقدي الذي ينشره البنك، والاستبدال بقسائم أو أميال قد يعطي قيمة مختلفة."));
+    }
+    if (rules.length > 0) page.appendChild(section(card.reward_type === "points" ? "قيمة النقاط نقداً" : "الكاش باك", rules));
 
     if (card.fees.length > 0) {
       page.appendChild(section("الرسوم", card.fees.map(function (fee) {

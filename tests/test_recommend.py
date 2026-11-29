@@ -589,3 +589,12 @@ def test_foreign_fee_is_not_charged_at_home(dining_card):
                     rules=[RuleInfo(category=None, rate_percent=D("1"))])
     restaurant = MerchantInfo(id=1, category="dining", mcc="5812", classification_source="confirmed")
     assert run(restaurant, 100, [card])[0].amount_returned_sar == D("1.00")
+
+
+def test_points_card_says_points_not_cashback():
+    card = CardInfo(id=3, name="Points", reward_type="points",
+                    rules=[RuleInfo(category=None, rate_percent=D("1.02"))])
+    restaurant = MerchantInfo(id=1, category="dining", mcc="5812", classification_source="confirmed")
+    [result] = run(restaurant, 100, [card])
+    assert result.amount_returned_sar == D("1.02")
+    assert result.reason.startswith("نقاط تعادل نقداً")

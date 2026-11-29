@@ -31,20 +31,24 @@ NEW_RULE_COLUMNS = {
     "merchants_json": "TEXT",
 }
 
+NEW_CARD_COLUMNS = {"reward_type": "VARCHAR(10)"}
+
 CARD_TYPE_CHECK = "card_type IN ('credit', 'mada', 'prepaid')"
 
 
-def add_missing_rule_columns(engine: Engine) -> list[str]:
-    existing = {c["name"] for c in inspect(engine).get_columns("cashback_rules")}
+def add_missing_columns(engine: Engine, table: str, columns: dict) -> list[str]:
+    existing = {c["name"] for c in inspect(engine).get_columns(table)}
     added = []
     with engine.begin() as connection:
-        for name, sql_type in NEW_RULE_COLUMNS.items():
+        for name, sql_type in columns.items():
             if name not in existing:
-                connection.execute(
-                    text(f"ALTER TABLE cashback_rules ADD COLUMN {name} {sql_type}")
-                )
+                connection.execute(text(f"ALTER TABLE {table} ADD COLUMN {name} {sql_type}"))
                 added.append(name)
     return added
+
+
+def add_missing_rule_columns(engine: Engine) -> list[str]:
+    return add_missing_columns(engine, "cashback_rules", NEW_RULE_COLUMNS)
 
 
 def allow_prepaid_cards(engine: Engine) -> bool:
@@ -97,6 +101,9 @@ def main(engine: Engine = default_engine) -> int:
     added = add_missing_rule_columns(engine)
     print(f"cashback_rules: added columns {added}" if added else "cashback_rules: up to date")
     print("cards: now allows 'prepaid'" if allow_prepaid_cards(engine) else "cards: up to date")
+    added = add_missing_columns(engine, "cards", NEW_CARD_COLUMNS)
+    if added:
+        print(f"cards: added columns {added}")
     return 0
 
 

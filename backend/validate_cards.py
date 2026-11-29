@@ -224,6 +224,12 @@ def validate_card(
         check.text(card, "name_en", "card")
         check.choice(card, "card_type", CARD_TYPES, "card")
         check.amount(card, "total_monthly_cap_sar", "card", nullable=True)
+        if card.get("reward_type") not in (None, "cashback", "points"):
+            check.error("card", '"reward_type" must be "cashback" or "points"')
+        if card.get("reward_type") == "points":
+            # The rates of a points card are the points' cash value; the file
+            # must say what one point is worth and where that was read.
+            check.amount(card, "point_value_sar", "card")
         check.source(card, "card")
 
     # --- cashback rules ---

@@ -32,6 +32,7 @@ def test_migrate_adds_columns_and_allows_prepaid(tmp_path):
             text("SELECT sql FROM sqlite_master WHERE name = 'cards'")
         ).scalar()
     assert "prepaid" in sql
+    assert "reward_type" in {c["name"] for c in inspect(engine).get_columns("cards")}
 
 
 def test_migrate_twice_changes_nothing(tmp_path, capsys):

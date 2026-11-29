@@ -253,6 +253,7 @@ def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
         excluded_categories=frozenset(
             category_codes[e.category_id] for e in card.exclusions if e.category_id
         ),
+        reward_type=card.reward_type or "cashback",
         foreign_fee_percent=sum(
             (fee.amount for fee in card.fees
              if fee.fee_type == "foreign_transaction" and fee.unit == "percent"),
@@ -358,6 +359,7 @@ def card_details(card_id: int, session: Session = Depends(get_session)):
         name_ar=card.name_ar,
         name_en=card.name_en,
         card_type=card.card_type,
+        reward_type=card.reward_type,
         bank_name_ar=card.bank.name_ar,
         total_monthly_cap_sar=card.total_monthly_cap_sar,
         source_url=card.source_url,

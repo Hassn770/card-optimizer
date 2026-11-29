@@ -73,6 +73,8 @@ class CardInfo:
     # international purchase returns, so a 1% cashback card with a 2% fee
     # shows a loss instead of a gain.
     foreign_fee_percent: Decimal = Decimal("0")
+    # "points": the rates are the cash value of the points earned.
+    reward_type: str = "cashback"
 
 
 @dataclass(frozen=True)
@@ -211,6 +213,9 @@ def _evaluate_card(
             HALALA, rounding=ROUND_UP  # a fee: never show less than the bank charges
         )
     reason = _build_reason(best, cashback_plan, amount)
+    if card.reward_type == "points":
+        reason = reason.replace("الكاش باك", "النقاط")
+        reason = reason.replace("كاش باك", "نقاط تعادل نقداً")
     if foreign_fee > ZERO:
         reason += f"، ناقص رسوم العمليات الدولية {foreign_fee} ريال"
 

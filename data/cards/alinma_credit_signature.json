@@ -1,0 +1,129 @@
+{
+  "bank": {
+    "code": "ALINMA",
+    "name_ar": "مصرف الإنماء",
+    "name_en": "Alinma Bank",
+    "website_url": "https://www.alinma.com"
+  },
+  "card": {
+    "name_ar": "بطاقة الإنماء الائتمانية سيجنتشر",
+    "name_en": "Alinma Credit Card Signature",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": 0.00170068,
+    "point_value_source_url": "https://www.alinma.com/retail/akthr-merchants",
+    "source_url": "https://www.alinma.com/Retail/Cards/alinma-Credit-Card",
+    "verified_at": "2026-11-29"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0.85,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "international",
+      "rate_percent": 1.19,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "ride_hailing",
+      "rate_percent": 0.85,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0.85,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "fuel",
+      "rate_percent": 0.85,
+      "monthly_cap_sar": null,
+      "per_transaction_cap_sar": 0.17,
+      "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "category": "telecom",
+      "rate_percent": 0.85,
+      "monthly_cap_sar": null,
+      "per_transaction_cap_sar": 0.17,
+      "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 0,
+      "unit": "SAR",
+      "source_url": "https://www.alinma.com/Retail/Cards/alinma-Credit-Card",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-Travel-Credit-Card-Terms-and-Conditions-26July26.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": "9311",
+      "category": null,
+      "description_ar": "المدفوعات الحكومية",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "9399",
+      "category": null,
+      "description_ar": "المدفوعات الحكومية",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "8398",
+      "category": null,
+      "description_ar": "التبرعات",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6011",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6010",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "pros": [
+    "بلا رسوم إصدار ولا رسوم سنوية",
+    "5 نقاط لكل ريال محلياً و7 دولياً"
+  ],
+  "cons": [
+    "القيمة محسوبة على الاستبدال النقدي (الإنماء باي): كل 1,000 نقطة تقارب 1.70 ريال. القسائم ومتجر أكثر تعطي ضعف هذه القيمة تقريباً",
+    "الوقود والاتصالات بحد أقصى 100 نقطة للعملية",
+    "النقاط صالحة سنة واحدة من تاريخ كسبها",
+    "لا نقاط على شحن المحافظ الإلكترونية"
+  ]
+}

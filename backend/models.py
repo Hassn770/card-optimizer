@@ -103,6 +103,10 @@ class Card(SourcedMixin, Base):
     card_type: Mapped[str] = mapped_column(String(10))
     # Cap on the card's total cashback per month. NULL = no card-level cap.
     total_monthly_cap_sar: Mapped[Optional[Decimal]] = mapped_column(Money)
+    # "points" when the card earns points: its rates are then the points'
+    # cash value (points per SAR x the bank's published cash redemption
+    # value), so they compare with cashback cards. NULL = cashback.
+    reward_type: Mapped[Optional[str]] = mapped_column(String(10))
 
     bank: Mapped["Bank"] = relationship(back_populates="cards")
     cashback_rules: Mapped[list["CashbackRule"]] = relationship(

@@ -24,6 +24,7 @@ class CardOut(BaseModel):
     name_ar: str
     name_en: str
     card_type: str = Field(examples=["credit"])
+    reward_type: Optional[str] = Field(default=None, description='"points" or null for cashback.')
     source_url: str
     verified_at: date
 
@@ -94,6 +95,7 @@ class CardDetailOut(BaseModel):
     name_ar: str
     name_en: str
     card_type: str
+    reward_type: Optional[str] = None
     bank_name_ar: str
     total_monthly_cap_sar: Optional[Decimal]
     source_url: str
