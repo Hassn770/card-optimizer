@@ -332,7 +332,8 @@
     } finally {
       submitButton.disabled = false;
     }
-    results.scrollIntoView({ behavior: "smooth", block: "start" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    results.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
 
   // ------------------------------------------------------------ correction

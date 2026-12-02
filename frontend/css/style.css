@@ -320,7 +320,12 @@ p {
 .suggestion:hover,
 .suggestion:focus-visible {
   background: var(--color-primary-soft);
-  outline: none;
+}
+
+/* The soft background alone is too faint to show keyboard focus. */
+.suggestion:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
 }
 
 .suggestion-name {
@@ -384,8 +389,10 @@ p {
   margin-top: var(--space-2);
 }
 
+/* Its own line, so it never runs into the "I paid with this card" button. */
 .best-details {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   padding: var(--space-2) 0;
   color: inherit;
   font-size: 0.9375rem;
