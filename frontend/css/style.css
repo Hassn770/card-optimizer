@@ -1044,3 +1044,14 @@ a.button {
 .best-card {
   scroll-margin-top: calc(var(--tap) + var(--space-4));
 }
+
+/* On a wide screen the tabs line up with the 640px content column. */
+@media (min-width: 640px) {
+  .app-nav {
+    justify-content: center;
+  }
+
+  .nav-link {
+    flex: 0 1 160px;
+  }
+}
