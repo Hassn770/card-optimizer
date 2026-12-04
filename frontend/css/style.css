@@ -5,23 +5,31 @@
   RTL: the page is dir="rtl". Spacing uses "inline-start/end" instead of
   left/right, so the layout follows the text direction on its own.
 
-  No web fonts and no images: nothing to download on a weak connection.
+  One web font (IBM Plex Sans Arabic, display=swap: the system font shows
+  until it arrives) and no images.
 */
 
 :root {
-  --color-bg: #f4f6f5;
+  /* Design system (ui-ux-pro-max, banking/fintech): Swiss minimal, navy for
+     trust, gold for money. No violet. */
+  --color-bg: #f5f6f8;
   --color-surface: #ffffff;
-  --color-text: #17211e;
-  --color-text-muted: #56635f;
-  --color-border: #d9e0dd;
-  --color-primary: #0f5c4a;
+  --color-text: #0a1628;
+  --color-text-muted: #4a5568;
+  --color-border: #e2e6ec;
+  --color-primary: #0f2a4a;
   --color-primary-text: #ffffff;
-  --color-primary-soft: #e3f1ec;
+  --color-primary-soft: #e8eef6;
+  --color-gold: #f2c14e; /* on navy only: 9:1 contrast */
+  --color-gold-ink: #8a5a00; /* gold as text on white: 5.6:1 */
   --color-warning-bg: #fff4d6;
   --color-warning-text: #6b4a00;
   --color-danger: #a12a2a;
+  --shadow: 0 1px 2px rgba(10, 22, 40, 0.06), 0 1px 1px rgba(10, 22, 40, 0.04);
+  --shadow-lift: 0 6px 16px rgba(10, 22, 40, 0.1);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --radius: 12px;
+  --radius: 14px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -32,17 +40,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #101614;
-    --color-surface: #1a2320;
-    --color-text: #e8efec;
-    --color-text-muted: #a3b1ac;
-    --color-border: #2f3b37;
-    --color-primary: #3fbf9c;
-    --color-primary-text: #06231b;
-    --color-primary-soft: #183a31;
+    --color-bg: #0b1220;
+    --color-surface: #131c2e;
+    --color-text: #e8edf5;
+    --color-text-muted: #9aa7ba;
+    --color-border: #24304a;
+    --color-primary: #f2c14e;
+    --color-primary-text: #0b1220;
+    --color-primary-soft: #2a2410;
+    --color-gold: #f2c14e;
+    --color-gold-ink: #f2c14e;
     --color-warning-bg: #3d3210;
     --color-warning-text: #f5dc94;
     --color-danger: #ff9a9a;
+    --shadow: none;
+    --shadow-lift: 0 6px 16px rgba(0, 0, 0, 0.4);
   }
 }
 
@@ -56,7 +68,7 @@ body {
   margin: 0;
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", sans-serif;
   font-size: 16px;
   line-height: 1.7;
 }
@@ -786,4 +798,249 @@ a.button {
   width: 1.25rem;
   height: 1.25rem;
   accent-color: var(--color-primary, currentColor);
+}
+
+/* =================================================================
+   Visual layer: Swiss minimal banking look (navy and gold), real
+   hover and press feedback, one entrance on load. Everything rests
+   under reduced motion.
+   ================================================================= */
+
+.app-header {
+  position: relative;
+  background: #0f2a4a;
+  color: #ffffff;
+  padding: var(--space-5) var(--space-4) calc(var(--space-5) + 4px);
+}
+
+/* A thin gold rule under the header: the only decoration on the page. */
+.app-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--color-gold);
+}
+
+.app-title {
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  animation: enter 480ms var(--ease) both;
+}
+
+.app-subtitle {
+  color: rgba(255, 255, 255, 0.82);
+  opacity: 1;
+  animation: enter 480ms 80ms var(--ease) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.app-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: var(--shadow);
+}
+
+.nav-link {
+  font-weight: 500;
+  transition: color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.nav-link:hover {
+  color: var(--color-text);
+}
+
+.nav-link[aria-current="page"] {
+  font-weight: 700;
+}
+
+.card-list,
+.other-list,
+.fact-list,
+.state-message,
+.suggestions {
+  box-shadow: var(--shadow);
+}
+
+.card-option,
+.suggestion {
+  transition: background-color 150ms var(--ease);
+}
+
+.card-option:hover {
+  background: var(--color-primary-soft);
+}
+
+.card-type {
+  background: var(--color-bg);
+}
+
+.card-details-link {
+  text-decoration: none;
+  transition: background-color 150ms var(--ease);
+}
+
+.card-details-link:hover {
+  background: var(--color-primary-soft);
+}
+
+.field-label {
+  font-weight: 500;
+}
+
+.field-input {
+  transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+
+.field-input:hover {
+  border-color: var(--color-text-muted);
+}
+
+/* Money reads best with digits that line up. */
+.best-amount,
+.other-amount,
+.saving-amount,
+.fact-value,
+.save-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The winning card looks like a card: navy, gold amount, gold edge. */
+.best-card,
+.saving-total {
+  position: relative;
+  overflow: hidden;
+  background: #0f2a4a;
+  color: #ffffff;
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  box-shadow: var(--shadow-lift);
+  animation: enter 360ms var(--ease) both;
+}
+
+.best-card::before,
+.saving-total::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 4px;
+  background: var(--color-gold);
+}
+
+.best-label {
+  color: var(--color-gold);
+  opacity: 1;
+  letter-spacing: 0.02em;
+}
+
+.best-amount,
+.saving-amount {
+  color: var(--color-gold);
+  font-size: 2rem;
+}
+
+.best-bank,
+.best-reason {
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 1;
+}
+
+.best-card .notice-warning {
+  margin: var(--space-3) 0 0;
+}
+
+.best-card .button-quiet {
+  color: #ffffff;
+}
+
+.other-amount {
+  color: var(--color-gold-ink);
+}
+
+.other-item {
+  transition: background-color 150ms var(--ease);
+}
+
+.other-item:hover {
+  background: var(--color-bg);
+}
+
+/* Buttons: step on hover, press on click. */
+.button {
+  transition: transform 120ms var(--ease), background-color 150ms var(--ease),
+    box-shadow 150ms var(--ease);
+}
+
+.button:not(.button-quiet):not(:disabled):hover {
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-1px);
+}
+
+.button:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+.button-quiet:not(:disabled):hover {
+  background: var(--color-primary-soft);
+}
+
+.best-card .button-quiet:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.source-link,
+.prose a,
+.app-footer a,
+.back-link,
+.best-details {
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms var(--ease);
+}
+
+.save-bar {
+  box-shadow: 0 -4px 16px rgba(10, 22, 40, 0.08);
+}
+
+.notice {
+  border: 1px solid transparent;
+}
+
+.notice-privacy {
+  border-color: var(--color-border);
+}
+
+@media (min-width: 640px) {
+  .app-title {
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .button:not(:disabled):hover,
+  .button:not(:disabled):active {
+    transform: none;
+  }
+}
+
+/* The nav is sticky: leave room for it when the page scrolls to results. */
+.results,
+.best-card {
+  scroll-margin-top: calc(var(--tap) + var(--space-4));
 }
