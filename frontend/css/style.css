@@ -1266,3 +1266,93 @@ a.button {
     min-height: 40px;
   }
 }
+
+/* =================================================================
+   Recommendation and savings: the form sits in a panel; on a desktop
+   the form and the results stand side by side.
+   ================================================================= */
+
+.purchase-form,
+#savings-form {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.results-placeholder {
+  display: none;
+}
+
+.other-item {
+  border-inline-start: 4px solid var(--color-primary-soft);
+}
+
+@media (min-width: 960px) {
+  .split {
+    display: grid;
+    grid-template-columns: minmax(320px, 400px) 1fr;
+    column-gap: 32px;
+    align-items: start;
+  }
+
+  .split > * {
+    grid-column: 1;
+  }
+
+  /* The form column stays in view while the results scroll. */
+  .split > form {
+    position: sticky;
+    top: calc(var(--tap) + var(--space-4));
+  }
+
+  .split > .results,
+  .split > .results-placeholder {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    margin-top: 0;
+  }
+
+  .split > .results[hidden] ~ .results-placeholder {
+    display: grid;
+    place-items: center;
+    min-height: 320px;
+    padding: var(--space-5);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .best-amount,
+  .saving-amount {
+    font-size: 2.5rem;
+  }
+}
+
+/* About: a readable column with clear section heads. */
+.prose {
+  max-width: 720px;
+}
+
+.prose h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 32px;
+}
+
+.prose h2::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 1.2em;
+  border-radius: 2px;
+  background: var(--color-gold);
+}
+
+.prose p,
+.prose li {
+  color: var(--color-text);
+}

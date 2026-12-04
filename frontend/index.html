@@ -24,7 +24,7 @@
     <a class="nav-link" href="/about.html">عن التطبيق</a>
   </nav>
 
-  <main class="page">
+  <main class="page page-wide">
     <!-- Exactly one of these four blocks is visible at a time. -->
     <div id="state-loading" class="state" aria-live="polite">
       <div class="skeleton skeleton-row"></div>
@@ -45,7 +45,7 @@
       <a class="button" href="/cards.html">اختيار بطاقاتي</a>
     </div>
 
-    <div id="state-ready" hidden>
+    <div id="state-ready" class="split" hidden>
       <!-- novalidate: we show our own Arabic messages instead of the browser's. -->
       <form id="purchase-form" class="purchase-form" novalidate>
         <div class="field">
@@ -76,6 +76,7 @@
       <div id="spend-summary" class="spend-summary"></div>
 
       <section id="results" class="results" aria-live="polite" hidden></section>
+      <p class="results-placeholder" aria-hidden="true">اكتب المتجر والمبلغ، وتظهر هنا بطاقاتك مرتبة من الأفضل.</p>
     </div>
   </main>
 
