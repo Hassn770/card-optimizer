@@ -1,0 +1,205 @@
+{
+  "bank": {
+    "code": "STCBANK",
+    "name_ar": "بنك اس تي سي",
+    "name_en": "STC Bank",
+    "website_url": "https://stcbank.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة فيزا سيجنتشر",
+    "name_en": "Visa Signature Card",
+    "card_type": "mada",
+    "total_monthly_cap_sar": null,
+    "source_url": "https://stcbank.com.sa/cards",
+    "verified_at": "2026-12-04"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://stcbank.com.sa/cards",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0.1,
+      "monthly_cap_sar": null,
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 0.1,
+      "monthly_cap_sar": null,
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "fashion",
+      "rate_percent": 0.1,
+      "monthly_cap_sar": null,
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "ride_hailing",
+      "rate_percent": 0.1,
+      "monthly_cap_sar": null,
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 575.0,
+      "unit": "SAR",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "fee_type": "other",
+      "amount": 57.5,
+      "unit": "SAR",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": "9399",
+      "category": null,
+      "description_ar": "الجهات الحكومية",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "9311",
+      "category": null,
+      "description_ar": "المدفوعات الحكومية والضرائب",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "9222",
+      "category": null,
+      "description_ar": "المخالفات الحكومية",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "9211",
+      "category": null,
+      "description_ar": "رسوم المحاكم والكفالات",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "8398",
+      "category": null,
+      "description_ar": "الجهات الخيرية",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "4900",
+      "category": null,
+      "description_ar": "فواتير الخدمات العامة",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "5511",
+      "category": null,
+      "description_ar": "وكالات السيارات",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "6300",
+      "category": null,
+      "description_ar": "التأمين",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "5960",
+      "category": null,
+      "description_ar": "التسويق المباشر للتأمين",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "7523",
+      "category": null,
+      "description_ar": "المواقف",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "محطات الوقود",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": null,
+      "category": "public_transport",
+      "description_ar": "النقل العام والقطارات والحافلات",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": null,
+      "category": "telecom",
+      "description_ar": "الاتصالات",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": null,
+      "category": "education",
+      "description_ar": "التعليم",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-04"
+    }
+  ],
+  "pros": [
+    "كاش باك 1% بلا سقف معلن"
+  ],
+  "cons": [
+    "جدول الرسوم يذكر رسماً شهرياً 50 ريال ورسماً سنوياً 500 ريال (قبل الضريبة) دون توضيح هل هما خياران أم يجتمعان؛ الرسم الشهري مسجّل كـ other ولا يدخل في حساب التطبيق",
+    "بطاقة خصم مرتبطة بالحساب الجاري (فيزا، لا مدى)، سُجّلت هنا كبطاقة حساب",
+    "نسبة الكاش باك مذكورة في صفحة البطاقات فقط، وملف الشروط لا يذكر النسبة بل يقول إن البنك يحددها لكل برنامج ويحق له تغييرها",
+    "البقالة والمطاعم والوجبات السريعة والملابس ومحلات التجميل والتاكسي وتأجير السيارات والمتاجر المتنوعة: كاش باك مخفّض 0.1% فقط (البند 13)",
+    "تأجير السيارات والمتاجر المتنوعة (MCC 5331 و5399) مخفّضة أيضاً إلى 0.1% ولا يمثلها التطبيق، فالنسبة المعروضة لها أعلى من الحقيقية",
+    "قاعدة الأزياء مخفّضة لكل محلات الملابس احتياطاً، مع أن الشروط تذكر الملابس النسائية والعائلية والتجميل فقط",
+    "الشروط تستثني \"العملة الأجنبية\" من الكاش باك دون توضيح، فقد لا تحتسب المشتريات الدولية",
+    "لا كاش باك على الوقود ولا الاتصالات ولا التعليم ولا النقل العام ولا الجهات الحكومية",
+    "الرسوم المعلنة غير شاملة الضرائب، والأرقام هنا شاملة 15%"
+  ]
+}

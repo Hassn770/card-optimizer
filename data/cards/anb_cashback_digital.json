@@ -1,0 +1,44 @@
+{
+  "bank": {
+    "code": "ANB",
+    "name_ar": "البنك العربي الوطني",
+    "name_en": "Arab National Bank",
+    "website_url": "https://anb.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة كاش باك الرقمية",
+    "name_en": "Cashback Digital Card",
+    "card_type": "prepaid",
+    "total_monthly_cap_sar": null,
+    "source_url": "https://anb.com.sa/documents/55607/0/16-edited-booklet2.pdf/cfc51cf2-8a09-9fe3-675f-d56155d4a6e7?t=1771402381070",
+    "verified_at": "2026-12-04"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0.5,
+      "monthly_cap_sar": null,
+      "source_url": "https://anb.com.sa/web/anb/cashback-digital-card",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "international",
+      "rate_percent": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://anb.com.sa/web/anb/cashback-digital-card",
+      "verified_at": "2026-12-04"
+    }
+  ],
+  "fees": [],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "كاش باك فوري 0.5% على المشتريات المحلية و1% على المشتريات الدولية",
+    "تصدر فوراً من تطبيق البنك العربي وتعمل مع Apple Pay ومدى باي"
+  ],
+  "cons": [
+    "البنك لم ينشر سقفاً ولا قائمة استثناءات لهذه البطاقة في صفحتها ولا في كتيّب البطاقات، فلم نسجّل سقفاً ولا استثناءات، وقد يكون هناك سقف أو استثناءات غير معلنة",
+    "رسوم البطاقة ورسوم العمليات الدولية غير مذكورة في صفحة البطاقة ولا في جدول التعرفة (فبراير 2026)، فالـ 1% الدولية قد تأكلها رسوم تحويل عملة غير معلنة",
+    "صفحة البطاقة لا تذكر أنها مسبقة الدفع، والتصنيف مأخوذ من كتيّب البطاقات الصادر عن البنك"
+  ]
+}

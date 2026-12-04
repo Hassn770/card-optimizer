@@ -1,0 +1,132 @@
+{
+  "bank": {
+    "code": "ALINMA",
+    "name_ar": "مصرف الإنماء",
+    "name_en": "Alinma Bank",
+    "website_url": "https://www.alinma.com"
+  },
+  "card": {
+    "name_ar": "بطاقة الإنماء الائتمانية للحسم الشهري إنفينيت",
+    "name_en": "Alinma Charge Card Infinite",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": 0.00170068,
+    "point_value_source_url": "https://www.alinma.com/retail/akthr-merchants",
+    "source_url": "https://www.alinma.com/Retail/Cards/Charge-Card",
+    "verified_at": "2026-12-04"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0.51,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0.68,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "ride_hailing",
+      "rate_percent": 0.17,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0.17,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "fuel",
+      "rate_percent": 0.51,
+      "monthly_cap_sar": null,
+      "per_transaction_cap_sar": 0.17,
+      "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "telecom",
+      "rate_percent": 0.51,
+      "monthly_cap_sar": null,
+      "per_transaction_cap_sar": 0.17,
+      "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
+      "verified_at": "2026-12-04"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 287.5,
+      "unit": "SAR",
+      "source_url": "https://www.alinma.com/Prices-Finance-and-Products",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 1.15,
+      "unit": "percent",
+      "source_url": "https://www.alinma.com/Prices-Finance-and-Products",
+      "verified_at": "2026-12-04"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": "9311",
+      "category": null,
+      "description_ar": "المدفوعات الحكومية",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "9399",
+      "category": null,
+      "description_ar": "المدفوعات الحكومية",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "8398",
+      "category": null,
+      "description_ar": "التبرعات",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6011",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6010",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "pros": [
+    "3 نقاط لكل ريال محلياً و4 دولياً",
+    "رسوم العمليات الدولية 1.15% فقط، أقل من أغلب البطاقات (2%)"
+  ],
+  "cons": [
+    "رسوم سنوية 250 ريال قبل الضريبة حسب جدول الأسعار",
+    "بطاقة حسم شهري: يجب سداد كامل المستحق كل شهر، لا تقسيط",
+    "القيمة محسوبة على الاستبدال النقدي (الإنماء باي): كل 1,000 نقطة تقارب 1.70 ريال. القسائم ومتجر أكثر تعطي ضعف هذه القيمة تقريباً",
+    "الوقود والاتصالات بحد أقصى 100 نقطة للعملية",
+    "المواصلات نقطة واحدة فقط لكل ريال",
+    "لا نقاط على شحن المحافظ الإلكترونية",
+    "معدلات النقاط من حاسبة نقاط أكثر في موقع الإنماء، وصفحة البطاقة نفسها لا تذكرها"
+  ]
+}

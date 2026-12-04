@@ -1,0 +1,107 @@
+{
+  "bank": {
+    "code": "ALINMA",
+    "name_ar": "مصرف الإنماء",
+    "name_en": "Alinma Bank",
+    "website_url": "https://www.alinma.com"
+  },
+  "card": {
+    "name_ar": "بطاقة المسافر",
+    "name_en": "Alinma Traveler Card",
+    "card_type": "prepaid",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": 0.00170068,
+    "point_value_source_url": "https://www.alinma.com/retail/akthr-merchants",
+    "source_url": "https://www.alinma.com/Retail/Cards/Traveler-Card",
+    "verified_at": "2026-12-04"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0.17,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0.17,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
+      "verified_at": "2026-12-04"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 86.25,
+      "unit": "SAR",
+      "source_url": "https://www.alinma.com/Prices-Finance-and-Products",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.alinma.com/-/media/Project/Alinma/PDF-Files/Cards/Prapaid-TC-V7.pdf",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.alinma.com/Prices-Finance-and-Products",
+      "verified_at": "2026-12-04"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": "9311",
+      "category": null,
+      "description_ar": "المدفوعات الحكومية",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "9399",
+      "category": null,
+      "description_ar": "المدفوعات الحكومية",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "8398",
+      "category": null,
+      "description_ar": "التبرعات",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6011",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": "6010",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-loyalty-terms-19Aug26.pdf",
+      "verified_at": "2026-11-29"
+    }
+  ],
+  "pros": [
+    "بطاقة متعددة العملات مسبقة الدفع، لا رسوم تحويل عند الصرف من محفظة العملة نفسها إذا كان رصيدها كافياً",
+    "نقطة واحدة لكل ريال"
+  ],
+  "cons": [
+    "رسوم سنوية 75 ريال قبل الضريبة",
+    "رسوم 1% إذا كانت العملة من عملات البطاقة ولم يكفِ رصيد محفظتها، و2% (بحد أدنى 25 ريال) للعملات غير المدعومة. سجلنا 2% كأسوأ حالة",
+    "صفحة البطاقة تعلن حالياً إعفاءات من الرسوم لفترة محدودة (ديسمبر 2026)، ولم نعتمدها",
+    "القيمة محسوبة على الاستبدال النقدي (الإنماء باي): كل 1,000 نقطة تقارب 1.70 ريال. القسائم ومتجر أكثر تعطي ضعف هذه القيمة تقريباً",
+    "لا نقاط على شحن المحافظ الإلكترونية"
+  ]
+}
