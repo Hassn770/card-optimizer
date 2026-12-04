@@ -1055,3 +1055,214 @@ a.button {
     flex: 0 1 160px;
   }
 }
+
+/* =================================================================
+   "My cards": each card is a tile shaped like a bank card, in its
+   bank's tone. Tap the card to select it.
+   ================================================================= */
+
+.page-wide {
+  max-width: 1080px;
+}
+
+.bank {
+  margin-bottom: 32px;
+}
+
+.bank-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  margin-bottom: var(--space-3);
+}
+
+.bank-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--bank);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.bank-title {
+  font-size: 1.125rem;
+}
+
+.bank-count {
+  margin-inline-start: auto;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* The card itself: bank-card proportions, bank tone, white text. */
+.card-face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  aspect-ratio: 1.586; /* ISO bank card */
+  min-height: 150px;
+  padding: var(--space-4);
+  border-radius: 16px;
+  background: var(--bank);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition: transform 160ms var(--ease), box-shadow 160ms var(--ease),
+    outline-color 160ms var(--ease);
+}
+
+.card-face:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.card-face:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* The real checkbox stays in the page for keyboards and screen readers. */
+.card-check {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-face:has(.card-check:focus-visible) {
+  outline-color: var(--color-text);
+}
+
+.card-face:has(.card-check:checked) {
+  outline-color: var(--color-gold);
+  box-shadow: var(--shadow-lift);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.card-bank {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Empty circle, filled gold with a tick when the card is selected. */
+.card-tick {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+.card-face:has(.card-check:checked) .card-tick {
+  border-color: var(--color-gold);
+  background: var(--color-gold)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1220' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    center / 16px no-repeat;
+}
+
+.card-chip {
+  width: 34px;
+  height: 26px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f6d98b, #c99a2e);
+  opacity: 0.9;
+}
+
+.card-face .card-name {
+  flex: 1;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.card-tag {
+  font-size: 0.75rem;
+  padding: 1px var(--space-2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.card-tile .card-details-link {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  border: 0;
+  color: var(--color-gold-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.card-tile .card-details-link:hover {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* On a phone 27 full-size cards would be a very long scroll: the tiles
+   keep the card look but drop the card proportions and the chip. */
+@media (max-width: 599px) {
+  .card-face {
+    aspect-ratio: auto;
+    min-height: 124px;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .card-chip {
+    display: none;
+  }
+
+  .card-grid {
+    gap: var(--space-2);
+  }
+
+  .card-tile .card-details-link {
+    min-height: 40px;
+  }
+}

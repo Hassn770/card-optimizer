@@ -48,52 +48,79 @@
     updateSaveBar();
   }
 
-  // Build the list with createElement and textContent, never innerHTML:
+  // A tone per bank, so the tiles read as cards from different banks. These
+  // are plain colours chosen for contrast with white text, not the banks'
+  // logos or official brand colours.
+  const BANK_TONES = {
+    RAJHI: "#1d3a8a",
+    SNB: "#0b5e48",
+    SAB: "#7a1f3d",
+    ALINMA: "#6b4a1c",
+    ALJAZIRA: "#2f4858",
+  };
+
+  // "مصرف الراجحي" -> "ر", "البنك الأهلي السعودي" -> "أ".
+  function bankInitial(name) {
+    return name.replace(/^(مصرف|البنك|بنك)\s+/, "").replace(/^ال/, "").slice(0, 1);
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  // Build the tiles with createElement and textContent, never innerHTML:
   // names from the server are inserted as text, so they can never run as HTML.
   function renderBanks(banks) {
     bankList.replaceChildren();
     banks.forEach(function (bank) {
       if (bank.cards.length === 0) return;
 
-      const group = document.createElement("fieldset");
-      group.className = "bank";
+      const group = el("fieldset", "bank");
+      group.style.setProperty("--bank", BANK_TONES[bank.code] || "#0f2a4a");
 
-      const name = document.createElement("legend");
-      name.className = "bank-name";
-      name.textContent = bank.name_ar;
-      group.appendChild(name);
+      const legend = el("legend", "bank-name");
+      legend.append(
+        el("span", "bank-mark", bankInitial(bank.name_ar)),
+        el("span", "bank-title", bank.name_ar),
+        el("span", "bank-count", bank.cards.length + " بطاقات")
+      );
+      group.appendChild(legend);
 
-      const list = document.createElement("ul");
-      list.className = "card-list";
+      const list = el("ul", "card-grid");
 
       bank.cards.forEach(function (card) {
-        const item = document.createElement("li");
-        item.className = "card-item";
+        const item = el("li", "card-tile");
 
-        const label = document.createElement("label");
-        label.className = "card-option";
+        // The whole card is the checkbox's label: tap anywhere to select it.
+        const label = el("label", "card-face");
 
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
+        checkbox.className = "card-check";
         checkbox.value = String(card.id);
         checkbox.checked = selectedIds.has(card.id);
 
-        const cardName = document.createElement("span");
-        cardName.className = "card-name";
-        cardName.textContent = card.name_ar;
+        const top = el("span", "card-top");
+        top.append(el("span", "card-bank", bank.name_ar), el("span", "card-tick"));
 
-        const type = document.createElement("span");
-        type.className = "card-type";
-        type.textContent = (CARD_TYPE_LABELS[card.card_type] || card.card_type) +
-          (card.reward_type === "points" ? " · نقاط" : "");
+        const chip = el("span", "card-chip");
+        chip.setAttribute("aria-hidden", "true");
 
-        label.append(checkbox, cardName, type);
+        const cardName = el("span", "card-name", card.name_ar);
 
-        // Outside the label, so tapping it opens the page instead of ticking.
-        const details = document.createElement("a");
-        details.className = "card-details-link";
+        const tags = el("span", "card-tags");
+        tags.appendChild(el("span", "card-tag", CARD_TYPE_LABELS[card.card_type] || card.card_type));
+        tags.appendChild(el("span", "card-tag",
+          card.reward_type === "points" ? "نقاط" : "كاش باك"));
+
+        label.append(checkbox, top, chip, cardName, tags);
+
+        // Outside the label, so tapping it opens the page instead of selecting.
+        const details = el("a", "card-details-link", "التفاصيل والمصادر");
         details.href = "/card.html?id=" + card.id;
-        details.textContent = "التفاصيل";
         details.setAttribute("aria-label", "تفاصيل " + card.name_ar);
 
         item.append(label, details);
