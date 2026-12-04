@@ -370,7 +370,7 @@ def test_every_card_file_in_data_cards_is_valid():
     paths = find_card_files([])
     assert paths, "data/cards has no card files"
     for path in paths:
-        _, errors = validate_file(path, date(2026, 11, 29), known_categories, known_mccs)
+        _, errors = validate_file(path, date(2026, 12, 4), known_categories, known_mccs)
         assert errors == [], f"{path}: {errors}"
 
 

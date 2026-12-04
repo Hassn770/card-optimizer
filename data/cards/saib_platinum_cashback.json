@@ -1,0 +1,233 @@
+{
+  "bank": {
+    "code": "SAIB",
+    "name_ar": "البنك السعودي للاستثمار",
+    "name_en": "The Saudi Investment Bank",
+    "website_url": "https://www.saib.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة الاسترداد النقدي البلاتينية الائتمانية",
+    "name_en": "Platinum Cashback Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": 1000,
+    "source_url": "https://www.saib.com.sa/ar/platinum-cashback-credit-card",
+    "verified_at": "2026-12-04"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0
+        },
+        {
+          "min_monthly_spend_sar": 3000,
+          "rate_percent": 0.5
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 0.5
+        },
+        {
+          "min_monthly_spend_sar": 15000,
+          "rate_percent": 0.5
+        }
+      ],
+      "source_url": "https://www.saib.com.sa/en/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "education",
+      "rate_percent": 0,
+      "monthly_cap_sar": 200,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0
+        },
+        {
+          "min_monthly_spend_sar": 3000,
+          "rate_percent": 3
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 5
+        },
+        {
+          "min_monthly_spend_sar": 15000,
+          "rate_percent": 10
+        }
+      ],
+      "source_url": "https://www.saib.com.sa/en/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 0,
+      "monthly_cap_sar": 200,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0
+        },
+        {
+          "min_monthly_spend_sar": 3000,
+          "rate_percent": 3
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 5
+        },
+        {
+          "min_monthly_spend_sar": 15000,
+          "rate_percent": 10
+        }
+      ],
+      "source_url": "https://www.saib.com.sa/en/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "fuel",
+      "rate_percent": 0,
+      "monthly_cap_sar": 100,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0
+        },
+        {
+          "min_monthly_spend_sar": 3000,
+          "rate_percent": 3
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 5
+        },
+        {
+          "min_monthly_spend_sar": 15000,
+          "rate_percent": 10
+        }
+      ],
+      "source_url": "https://www.saib.com.sa/en/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0,
+      "monthly_cap_sar": 100,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0
+        },
+        {
+          "min_monthly_spend_sar": 3000,
+          "rate_percent": 3
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 5
+        },
+        {
+          "min_monthly_spend_sar": 15000,
+          "rate_percent": 10
+        }
+      ],
+      "source_url": "https://www.saib.com.sa/en/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "international",
+      "rate_percent": 1.5,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.saib.com.sa/en/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 458.85,
+      "unit": "SAR",
+      "source_url": "https://www.saib.com.sa/en/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.saib.com.sa/en/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.saib.com.sa/en/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.saib.com.sa/en/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": "6011",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.saib.com.sa/ar/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "6010",
+      "category": null,
+      "description_ar": "السحب النقدي من الفروع",
+      "source_url": "https://www.saib.com.sa/ar/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "4900",
+      "category": null,
+      "description_ar": "فواتير سداد (فواتير الخدمات العامة)",
+      "source_url": "https://www.saib.com.sa/ar/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "9311",
+      "category": null,
+      "description_ar": "فواتير سداد (المدفوعات الحكومية والضرائب)",
+      "source_url": "https://www.saib.com.sa/ar/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "9222",
+      "category": null,
+      "description_ar": "فواتير سداد (المخالفات)",
+      "source_url": "https://www.saib.com.sa/ar/platinum-cashback-credit-card",
+      "verified_at": "2026-12-04"
+    }
+  ],
+  "pros": [
+    "حتى 10% على التعليم والمطاعم والوقود والسوبرماركت إذا تجاوز صرفك الشهري 15,000 ريال",
+    "1.5% على المشتريات خارج الخليج وأوروبا وبريطانيا بلا حد أدنى للصرف وبلا سقف",
+    "سقف إجمالي مرتفع: 1,000 ريال شهرياً"
+  ],
+  "cons": [
+    "لا كاش باك محلياً إطلاقاً إذا كان مجموع صرفك الشهري أقل من 3,000 ريال",
+    "سقف شهري لكل فئة: التعليم 200 والمطاعم 200 والوقود 100 والسوبرماركت 100 ريال",
+    "الرسوم السنوية 399 ريال قبل الضريبة (458.85 مع الضريبة)، والصفحة تذكر أن الضريبة تُضاف على الرسوم السنوية في حساب النسبة السنوية",
+    "الإنفاق في دول الخليج والاتحاد الأوروبي وبريطانيا يأخذ نسب السعودية لا نسبة 1.5%، والتطبيق يعامل كل إنفاق دولي بنسبة 1.5% فقد يبالغ في تقدير الكاش باك في هذه الدول",
+    "الجدول يذكر شريحة 10,000 إلى 15,000 وشريحة 15,000 فأكثر، فالمبلغ 15,000 بالضبط غامض وسجلناه في الشريحة الأعلى",
+    "رسوم السحب النقدي 3% بحد أقصى 75 ريال، ورسوم التأخير 50 ريال، وإعادة الإصدار 15 ريال قبل الضريبة",
+    "لا كاش باك على تحويل الرصيد ورسوم البنك والعمليات المستردة، وفواتير سداد مستبعدة وقد لا تغطيها أكواد MCC المسجلة بالكامل",
+    "الصفحة لا تحدد هل الحد الأدنى 3,000 ريال على مجموع صرف البطاقة أو على الفئات المحددة، وعنوان الجدول يقول مجموع الصرف الشهري"
+  ]
+}

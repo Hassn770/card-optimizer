@@ -38,6 +38,48 @@
       "monthly_cap_sar": null,
       "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/noon-visa-cc/sab-credit-card-application-with-tc-noon.pdf",
       "verified_at": "2026-11-29"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0.25,
+      "monthly_cap_sar": null,
+      "source_url": "https://sab.com/en/personal/compare-credit-cards/sab-noon-visa-credit-card/",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 0.25,
+      "monthly_cap_sar": null,
+      "source_url": "https://sab.com/en/personal/compare-credit-cards/sab-noon-visa-credit-card/",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "fashion",
+      "rate_percent": 0.25,
+      "monthly_cap_sar": null,
+      "source_url": "https://sab.com/en/personal/compare-credit-cards/sab-noon-visa-credit-card/",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "ride_hailing",
+      "rate_percent": 0.25,
+      "monthly_cap_sar": null,
+      "source_url": "https://sab.com/en/personal/compare-credit-cards/sab-noon-visa-credit-card/",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0.25,
+      "monthly_cap_sar": null,
+      "source_url": "https://sab.com/en/personal/compare-credit-cards/sab-noon-visa-credit-card/",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "education",
+      "rate_percent": 0.25,
+      "monthly_cap_sar": null,
+      "source_url": "https://sab.com/en/personal/compare-credit-cards/sab-noon-visa-credit-card/",
+      "verified_at": "2026-12-04"
     }
   ],
   "fees": [
@@ -87,6 +129,7 @@
   "cons": [
     "الكاش باك يُضاف إلى محفظة نون لا إلى البطاقة",
     "رسوم سنوية 199 ريال قبل ضريبة القيمة المضافة",
-    "لا كاش باك على المحافظ الرقمية ولا سداد ولا التقسيط"
+    "لا كاش باك على المحافظ الرقمية ولا سداد ولا التقسيط",
+    "الصفحة الرسمية للبطاقة تنص على أن العمليات المحلية في فئات معينة تكسب كاش باك أقل بنسبة 75%، أي 0.25% بدل 1%: السوبرماركت والبقالة، المطاعم والوجبات السريعة، الملابس، سيارات الأجرة، النقل والمواقف، التعليم، إضافة إلى المرافق والرسوم الحكومية والتأمين والعقار والتبرعات وتأجير السيارات وغيرها"
   ]
 }

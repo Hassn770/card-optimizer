@@ -1,0 +1,220 @@
+{
+  "bank": {
+    "code": "STCBANK",
+    "name_ar": "بنك اس تي سي",
+    "name_en": "STC Bank",
+    "website_url": "https://stcbank.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة فيزا سيجنتشر الائتمانية",
+    "name_en": "Visa Signature Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "source_url": "https://stcbank.com.sa/en/web/guest/credit-cards",
+    "verified_at": "2026-12-04"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 1.25,
+      "monthly_cap_sar": null,
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "international",
+      "rate_percent": 1.5,
+      "monthly_cap_sar": null,
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0.25,
+      "monthly_cap_sar": null,
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 0.25,
+      "monthly_cap_sar": null,
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "fashion",
+      "rate_percent": 0.25,
+      "monthly_cap_sar": null,
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "category": "ride_hailing",
+      "rate_percent": 0.25,
+      "monthly_cap_sar": null,
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 862.5,
+      "unit": "SAR",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": "6011",
+      "category": null,
+      "description_ar": "السحب النقدي من الصراف",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "6010",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "9399",
+      "category": null,
+      "description_ar": "الرسوم الحكومية",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "9311",
+      "category": null,
+      "description_ar": "المدفوعات الحكومية والضرائب",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "9222",
+      "category": null,
+      "description_ar": "المخالفات الحكومية",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "9211",
+      "category": null,
+      "description_ar": "رسوم المحاكم والكفالات",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "8398",
+      "category": null,
+      "description_ar": "التبرعات والجهات الخيرية",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "4900",
+      "category": null,
+      "description_ar": "فواتير الخدمات العامة",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "5511",
+      "category": null,
+      "description_ar": "وكالات السيارات",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "6300",
+      "category": null,
+      "description_ar": "التأمين",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "5960",
+      "category": null,
+      "description_ar": "التسويق المباشر للتأمين",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": "7523",
+      "category": null,
+      "description_ar": "المواقف",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "محطات الوقود",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": null,
+      "category": "public_transport",
+      "description_ar": "النقل العام والقطارات والحافلات",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": null,
+      "category": "telecom",
+      "description_ar": "الاتصالات",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "mcc": null,
+      "category": "education",
+      "description_ar": "التعليم",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-04"
+    }
+  ],
+  "pros": [
+    "كاش باك 1.25% محلي و1.5% دولي",
+    "10% على الفنادق والطيران و5% على المطاعم و3% على السوق الحرة خارج المملكة، بسقف 200 ريال شهرياً لكل فئة"
+  ],
+  "cons": [
+    "الرسوم السنوية 750 ريال قبل الضريبة (862.5 شاملة الضريبة)",
+    "فئات الفنادق والطيران والمطاعم والسوق الحرة الدولية (10% و5% و3%) لا يمثلها التطبيق لأنها خارج المملكة فقط، فتظهر بنسبة الإنفاق الدولي",
+    "البقالة والسوبرماركت والمطاعم والوجبات السريعة والملابس ومحلات التجميل والتاكسي وتأجير السيارات والمتاجر المتنوعة: الكاش باك المحلي على 20% فقط من الإنفاق (البند 2-5)، فالنسبة الفعلية خُمس النسبة المحلية",
+    "قاعدة الـ20% تشمل أيضاً تأجير السيارات والمتاجر المتنوعة (MCC 5331 و5399) ولا يمثلها التطبيق، فالنسبة المعروضة لها أعلى من الحقيقية",
+    "قاعدة الأزياء مخفّضة لكل محلات الملابس احتياطاً، مع أن الشروط تذكر محلات الملابس النسائية والعائلية والتجميل فقط",
+    "البند 2-6 يستثني \"المعاملات بالعملة الأجنبية\" بينما البند 2-2 يعطي كاش باك على الإنفاق الدولي، تعارض في نص الشروط",
+    "لا كاش باك على شحن المحافظ الإلكترونية ولا سداد ولا التحويل للحساب ولا الوقود ولا الاتصالات ولا التعليم ولا النقل العام",
+    "الشروط لا تحمل تاريخ إصدار",
+    "الرسوم المعلنة غير شاملة ضريبة القيمة المضافة، والأرقام هنا شاملة 15%"
+  ]
+}
