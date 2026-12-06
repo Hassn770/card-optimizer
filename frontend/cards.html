@@ -3,22 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f5c4a">
+  <meta name="theme-color" content="#0b1f4b">
   <title>بطاقاتي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="has-save-bar">
-  <header class="app-header">
-    <h1 class="app-title">بطاقاتي</h1>
-    <p class="app-subtitle">اختر البطاقات التي تملكها لنرشّح لك الأفضل عند كل شراء.</p>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/" aria-label="BestCard، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Best<b>Card</b></span>
+      </a>
+      <nav class="site-nav" aria-label="صفحات الموقع">
+        <a class="nav-link" href="/">الرئيسية</a>
+        <a class="nav-link" href="/compare.html">قارن البطاقات</a>
+        <a class="nav-link" href="/recommend.html">أي بطاقة أستخدم؟</a>
+        <a class="nav-link" href="/savings.html">التوفير</a>
+        <a class="nav-link" href="/about.html">عن الموقع</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-outline button-small" href="/cards.html" aria-current="page">بطاقاتي</a>
+        <a class="button button-small" href="/compare.html">ابدأ المقارنة</a>
+      </div>
+    </div>
   </header>
 
-  <nav class="app-nav" aria-label="صفحات التطبيق">
-    <a class="nav-link" href="/">التوصية</a>
-    <a class="nav-link" href="/savings.html">التوفير</a>
-    <a class="nav-link" href="/cards.html" aria-current="page">بطاقاتي</a>
-    <a class="nav-link" href="/about.html">عن التطبيق</a>
-  </nav>
+  <section class="page-hero">
+    <h1 class="hero-title">بطاقاتي</h1>
+    <p class="hero-subtitle">اختر البطاقات التي تملكها لنرشّح لك الأفضل عند كل شراء.</p>
+  </section>
 
   <main class="page">
     <p class="notice notice-privacy">

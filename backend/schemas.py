@@ -27,6 +27,14 @@ class CardOut(BaseModel):
     reward_type: Optional[str] = Field(default=None, description='"points" or null for cashback.')
     source_url: str
     verified_at: date
+    annual_fee_sar: Decimal = Field(default=Decimal("0"), description="0 when the card is free.")
+    best_rate_percent: Decimal = Field(
+        default=Decimal("0"),
+        description="Highest cashback rate (or cash value of points) in any category or tier.",
+    )
+    best_rate_category_ar: Optional[str] = Field(
+        default=None, description="Where the best rate applies; null for the base rate."
+    )
 
 
 class BankOut(BaseModel):
@@ -37,6 +45,26 @@ class BankOut(BaseModel):
     name_ar: str
     name_en: str
     cards: list[CardOut]
+
+
+class CompareResult(BaseModel):
+    card_id: int
+    card_name_ar: str
+    bank_name_ar: str
+    card_type: str
+    reward_type: Optional[str]
+    monthly_return_sar: Decimal = Field(description="Cashback (or points value) on the monthly spend, after foreign fees.")
+    annual_fee_sar: Decimal
+    yearly_net_sar: Decimal = Field(description="12 x monthly return - annual fee.")
+    reason: str
+    conditions: list[str]
+
+
+class CompareResponse(BaseModel):
+    category_code: str
+    category_name_ar: str
+    monthly_spend_sar: Decimal
+    results: list[CompareResult]
 
 
 # --------------------------------------------------------------- card details

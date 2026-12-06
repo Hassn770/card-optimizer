@@ -57,6 +57,14 @@ const Api = (function () {
       });
     },
 
+    // Every card ranked for one category and a monthly spend.
+    compare: function (categoryCode, monthlySar) {
+      return request(
+        "/api/compare?category=" + encodeURIComponent(categoryCode) +
+        "&monthly_sar=" + encodeURIComponent(monthlySar)
+      );
+    },
+
     getCategories: function () {
       return request("/api/categories");
     },

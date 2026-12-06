@@ -32,6 +32,9 @@ from backend.savings import monthly_saving, purchase_saving
 from backend.schemas import (
     BankOut,
     CardDetailOut,
+    CardOut,
+    CompareResponse,
+    CompareResult,
     CardExclusionOut,
     CashbackRuleOut,
     CategoryOut,
@@ -309,13 +312,126 @@ def health(session: Session = Depends(get_session)):
 
 @app.get("/api/banks", response_model=list[BankOut], summary="Banks and their cards")
 def list_banks(session: Session = Depends(get_session)):
-    """Every bank with its cards, for the "My cards" page."""
+    """Every bank with its cards, for the home page carousel and "My cards"."""
     banks = session.scalars(
-        select(Bank).options(selectinload(Bank.cards)).order_by(Bank.name_en)
+        select(Bank)
+        .options(
+            selectinload(Bank.cards).selectinload(Card.cashback_rules),
+            selectinload(Bank.cards).selectinload(Card.fees),
+        )
+        .order_by(Bank.name_en)
     ).all()
+    category_names = {c.id: c.name_ar for c in session.scalars(select(Category)).all()}
+    result = []
     for bank in banks:
-        bank.cards.sort(key=lambda card: card.name_en)
-    return banks
+        cards = sorted(bank.cards, key=lambda card: card.name_en)
+        result.append(
+            BankOut(
+                id=bank.id,
+                code=bank.code,
+                name_ar=bank.name_ar,
+                name_en=bank.name_en,
+                cards=[to_card_out(card, category_names) for card in cards],
+            )
+        )
+    return result
+
+
+def to_card_out(card: Card, category_names: dict[int, str]) -> CardOut:
+    """A card for lists, with its headline numbers: annual fee and best rate."""
+    best_rate = Decimal("0")
+    best_category: Optional[str] = None
+    for rule in card.cashback_rules:
+        tiers = json.loads(rule.tiers_json) if rule.tiers_json else []
+        rates = [Decimal(rule.rate_percent)] + [Decimal(str(rate)) for _, rate in tiers]
+        rate = max(rates)
+        if rate > best_rate:
+            best_rate = rate
+            merchants = json.loads(rule.merchants_json) if rule.merchants_json else []
+            if merchants:  # a rule for named shops only, such as Noon
+                best_category = " و".join(merchants)
+            else:
+                best_category = category_names.get(rule.category_id) if rule.category_id else None
+    return CardOut(
+        id=card.id,
+        name_ar=card.name_ar,
+        name_en=card.name_en,
+        card_type=card.card_type,
+        reward_type=card.reward_type,
+        source_url=card.source_url,
+        verified_at=card.verified_at,
+        annual_fee_sar=annual_fee_sar(card),
+        # normalize() alone turns 10 into "1E+1"; format "f" keeps plain digits.
+        best_rate_percent=Decimal(format(best_rate.normalize(), "f")),
+        best_rate_category_ar=best_category,
+    )
+
+
+@app.get(
+    "/api/compare",
+    response_model=CompareResponse,
+    summary="Rank every card for a monthly spend in one category",
+    responses={404: {"model": ErrorOut}},
+)
+def compare_cards(
+    category: str = Query(min_length=1, max_length=40, description="Category code, e.g. travel."),
+    monthly_sar: Decimal = Query(default=Decimal("2000"), gt=0, le=1000000),
+    session: Session = Depends(get_session),
+    today: date = Depends(get_today),
+):
+    """Which card in the whole database pays back the most for this spending?
+
+    Ranked by the yearly net: what the card returns over twelve months of this
+    spending, minus its annual fee. Offers are left out on purpose: they belong
+    to one merchant and a few weeks, not to a monthly budget.
+    """
+    categories = session.scalars(select(Category)).all()
+    category_codes = {c.id: c.code for c in categories}
+    chosen = next((c for c in categories if c.code == category), None)
+    if chosen is None:
+        raise HTTPException(status_code=404, detail="الفئة غير موجودة")
+
+    all_ids = list(session.scalars(select(Card.id)).all())
+    cards = load_cards_or_404(session, all_ids) if all_ids else []
+    merchant = MerchantInfo(id=0, category=chosen.code, mcc=None,
+                            classification_source="official")
+    infos = [to_card_info(card, category_codes) for card in cards]
+    results = recommend(
+        merchant=merchant,
+        amount_sar=monthly_sar,
+        cards=infos,
+        offers=[],
+        spent_this_month={},
+        today=today,
+        tier_basis_sar=monthly_sar,
+    ) if infos else []
+
+    cards_by_id = {card.id: card for card in cards}
+    rows = []
+    for result in results:
+        card = cards_by_id[result.card_id]
+        fee = annual_fee_sar(card)
+        rows.append(
+            CompareResult(
+                card_id=card.id,
+                card_name_ar=card.name_ar,
+                bank_name_ar=card.bank.name_ar,
+                card_type=card.card_type,
+                reward_type=card.reward_type,
+                monthly_return_sar=result.amount_returned_sar,
+                annual_fee_sar=fee,
+                yearly_net_sar=result.amount_returned_sar * 12 - fee,
+                reason=result.reason,
+                conditions=list(result.conditions),
+            )
+        )
+    rows.sort(key=lambda row: (-row.yearly_net_sar, row.annual_fee_sar, row.card_id))
+    return CompareResponse(
+        category_code=chosen.code,
+        category_name_ar=chosen.name_ar,
+        monthly_spend_sar=monthly_sar,
+        results=rows,
+    )
 
 
 @app.get(
@@ -617,5 +733,5 @@ def calculate_savings(body: SavingsRequest, session: Session = Depends(get_sessi
 FRONTEND_DIR = PROJECT_ROOT / "frontend"
 
 
-# html=True makes "/" serve frontend/index.html, the recommendation page.
+# html=True makes "/" serve frontend/index.html, the home page with the card showcase.
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
