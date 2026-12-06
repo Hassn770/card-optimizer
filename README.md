@@ -89,6 +89,10 @@ This project is being built in 21 daily steps.
       takes about a minute to wake up). See [docs/deployment.md](docs/deployment.md)
 - [ ] Day 14: usability test. The guide is ready ([docs/usability_test.md](docs/usability_test.md));
       the five sessions are pending, and they need real cards on the site first
+- [x] Redesign: a home page with every card in a scrollable row (fee and best
+      rate on each tile), a "best card for your needs" grid, and a new compare
+      page (`/compare.html`) that ranks all cards for one category by yearly
+      net after the annual fee. The recommendation tool moved to `/recommend.html`
 - [ ] Phase 3 (Days 15-21): AI agent, polish
 
 ## Data sources
