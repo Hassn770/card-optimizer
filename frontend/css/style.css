@@ -19,7 +19,7 @@
   --color-primary-text: #ffffff;
   --color-primary-soft: #eef1f8;
   --color-link: #1f3fbf;
-  --color-accent: #0a8a5a;
+  --color-accent: #07794f; /* 4.8:1 on the soft tint, 5.4:1 on white */
   --color-lime: #c8f53c;
   --color-ink: #0a1230;
   --color-negative: #b42318;
@@ -283,7 +283,12 @@ p {
 .suggestion:hover,
 .suggestion:focus-visible {
   background: var(--color-primary-soft);
-  outline: none;
+}
+
+/* The soft background alone is too faint to show keyboard focus. */
+.suggestion:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
 }
 
 .suggestion-name {
@@ -347,8 +352,10 @@ p {
   margin-top: var(--space-2);
 }
 
+/* Its own line, so it never runs into the "I paid with this card" button. */
 .best-details {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   padding: var(--space-2) 0;
   color: inherit;
   font-size: 0.9375rem;
@@ -757,7 +764,8 @@ a.button {
   margin: 0 auto;
   padding: var(--space-2) var(--space-4);
   display: grid;
-  grid-template-columns: auto 1fr;
+  /* minmax(0, ...) lets the nav strip scroll instead of widening the page at 320px. */
+  grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
     "brand actions"
     "nav nav";
@@ -808,6 +816,7 @@ a.button {
 
 .site-nav {
   grid-area: nav;
+  min-width: 0;
   display: flex;
   gap: var(--space-1);
   overflow-x: auto;
@@ -1322,6 +1331,9 @@ a.button-outline,
 }
 
 .compare-categories {
+  /* A fieldset defaults to min-width: min-content, which let the chip strip
+     stretch the whole page on phones instead of scrolling. */
+  min-width: 0;
   border: 0;
   margin: 0 0 var(--space-4);
   padding: 0;
@@ -1385,7 +1397,7 @@ a.button-outline,
   padding: 0 var(--space-2);
   border-radius: 999px;
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-surface); /* dark text on the light accent in dark mode */
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -1838,7 +1850,8 @@ a.button-ghost,
   background: var(--color-primary-soft);
 }
 
-.best-label { font-size: 0.6875rem; color: var(--color-text-muted); }
+/* Scoped: an unscoped .best-label turned the result box label grey on navy. */
+.category-best .best-label { font-size: 0.75rem; font-weight: 400; opacity: 1; color: var(--color-text-muted); }
 .best-card-name { font-size: 0.8125rem; font-weight: 700; line-height: 1.4; }
 .best-card-net { font-size: 0.875rem; font-weight: 700; color: var(--color-accent); }
 
