@@ -31,7 +31,7 @@ NEW_RULE_COLUMNS = {
     "merchants_json": "TEXT",
 }
 
-NEW_CARD_COLUMNS = {"reward_type": "VARCHAR(10)"}
+NEW_CARD_COLUMNS = {"reward_type": "VARCHAR(10)", "total_cap_tiers_json": "TEXT"}
 
 CARD_TYPE_CHECK = "card_type IN ('credit', 'mada', 'prepaid')"
 

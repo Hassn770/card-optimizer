@@ -543,6 +543,43 @@ def test_tiered_rate_follows_the_month_total():
     assert high.amount_returned_sar == D("10.00")
 
 
+def _riyad_cashback_card():
+    # Riyad Bank Cashback Visa Signature: the cap rises with the tier.
+    # Per category 100 / 150 / 200, total 500 / 750 / 1,000.
+    tiers = ((D("0"), D("0")), (D("2500"), D("5"), D("100")),
+             (D("7500"), D("7"), D("150")), (D("15000"), D("10"), D("200")))
+    return CardInfo(
+        id=3, name="Riyad Cashback",
+        rules=[RuleInfo(category=c, rate_percent=D("0"), monthly_cap_sar=D("100"), tiers=tiers)
+               for c in ("dining", "groceries", "pharmacy", "fuel")],
+        total_monthly_cap_sar=D("500"),
+        total_cap_tiers=((D("7500"), D("750")), (D("15000"), D("1000"))),
+    )
+
+
+def test_tier_cap_rises_with_the_tier():
+    card = _riyad_cashback_card()
+    restaurant = MerchantInfo(id=1, category="dining", mcc="5812", classification_source="confirmed")
+    # 5% tier: 2,000 at restaurants earned the 100 cap, nothing is left.
+    low = run(restaurant, 1000, [card], spent={3: {"dining": D("2000"), "other": D("500")}})[0]
+    assert low.amount_returned_sar == D("0.00")
+    # 10% tier: 1,000 at restaurants earned 100 of the 200 cap; 2,000 more
+    # would earn 200, so only the 100 left is paid.
+    high = run(restaurant, 2000, [card], spent={3: {"dining": D("1000"), "other": D("14000")}})[0]
+    assert high.amount_returned_sar == D("100.00")
+
+
+def test_total_cap_rises_with_the_tier():
+    card = _riyad_cashback_card()
+    # 10% tier, so the total cap is 1,000, not 500: 600 earned on four
+    # categories (150 each, under their 200 caps) still leaves room.
+    spent = {3: {"dining": D("1500"), "groceries": D("1500"), "pharmacy": D("1500"),
+                 "fuel": D("1500"), "other": D("9000")}}
+    restaurant = MerchantInfo(id=1, category="dining", mcc="5812", classification_source="confirmed")
+    # Dining has 50 left of its 200 cap; the total cap (400 left) is not the limit.
+    assert run(restaurant, 1000, [card], spent=spent)[0].amount_returned_sar == D("50.00")
+
+
 def test_rules_in_one_cap_group_share_the_cap():
     # SNB Premium: restaurants and delivery apps share one 200 SAR cap.
     card = CardInfo(id=3, name="Shared", rules=[

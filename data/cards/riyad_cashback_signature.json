@@ -11,7 +11,17 @@
     "card_type": "credit",
     "total_monthly_cap_sar": 500,
     "source_url": "https://riyadbank.com/en/personal-banking/credit-cards/cashback-visa-signature",
-    "verified_at": "2026-12-04"
+    "verified_at": "2026-12-14",
+    "total_monthly_cap_tiers": [
+      {
+        "min_monthly_spend_sar": 7500,
+        "cap_sar": 750
+      },
+      {
+        "min_monthly_spend_sar": 15000,
+        "cap_sar": 1000
+      }
+    ]
   },
   "cashback_rules": [
     {
@@ -25,19 +35,22 @@
         },
         {
           "min_monthly_spend_sar": 2500,
-          "rate_percent": 5
+          "rate_percent": 5,
+          "monthly_cap_sar": 100
         },
         {
           "min_monthly_spend_sar": 7500,
-          "rate_percent": 7
+          "rate_percent": 7,
+          "monthly_cap_sar": 150
         },
         {
           "min_monthly_spend_sar": 15000,
-          "rate_percent": 10
+          "rate_percent": 10,
+          "monthly_cap_sar": 200
         }
       ],
-      "source_url": "https://www.Riyadbank.Com/documents/20121/1036885/cashback-tc-en_tcm8-25027.pdf",
-      "verified_at": "2026-12-04"
+      "source_url": "https://riyadbank.com/en/personal-banking/credit-cards/cashback-visa-signature",
+      "verified_at": "2026-12-14"
     },
     {
       "category": "dining",
@@ -50,19 +63,22 @@
         },
         {
           "min_monthly_spend_sar": 2500,
-          "rate_percent": 5
+          "rate_percent": 5,
+          "monthly_cap_sar": 100
         },
         {
           "min_monthly_spend_sar": 7500,
-          "rate_percent": 7
+          "rate_percent": 7,
+          "monthly_cap_sar": 150
         },
         {
           "min_monthly_spend_sar": 15000,
-          "rate_percent": 10
+          "rate_percent": 10,
+          "monthly_cap_sar": 200
         }
       ],
-      "source_url": "https://www.Riyadbank.Com/documents/20121/1036885/cashback-tc-en_tcm8-25027.pdf",
-      "verified_at": "2026-12-04"
+      "source_url": "https://riyadbank.com/en/personal-banking/credit-cards/cashback-visa-signature",
+      "verified_at": "2026-12-14"
     },
     {
       "category": "pharmacy",
@@ -75,19 +91,22 @@
         },
         {
           "min_monthly_spend_sar": 2500,
-          "rate_percent": 5
+          "rate_percent": 5,
+          "monthly_cap_sar": 100
         },
         {
           "min_monthly_spend_sar": 7500,
-          "rate_percent": 7
+          "rate_percent": 7,
+          "monthly_cap_sar": 150
         },
         {
           "min_monthly_spend_sar": 15000,
-          "rate_percent": 10
+          "rate_percent": 10,
+          "monthly_cap_sar": 200
         }
       ],
-      "source_url": "https://www.Riyadbank.Com/documents/20121/1036885/cashback-tc-en_tcm8-25027.pdf",
-      "verified_at": "2026-12-04"
+      "source_url": "https://riyadbank.com/en/personal-banking/credit-cards/cashback-visa-signature",
+      "verified_at": "2026-12-14"
     },
     {
       "category": "fuel",
@@ -100,19 +119,22 @@
         },
         {
           "min_monthly_spend_sar": 2500,
-          "rate_percent": 5
+          "rate_percent": 5,
+          "monthly_cap_sar": 100
         },
         {
           "min_monthly_spend_sar": 7500,
-          "rate_percent": 7
+          "rate_percent": 7,
+          "monthly_cap_sar": 150
         },
         {
           "min_monthly_spend_sar": 15000,
-          "rate_percent": 10
+          "rate_percent": 10,
+          "monthly_cap_sar": 200
         }
       ],
-      "source_url": "https://www.Riyadbank.Com/documents/20121/1036885/cashback-tc-en_tcm8-25027.pdf",
-      "verified_at": "2026-12-04",
+      "source_url": "https://riyadbank.com/en/personal-banking/credit-cards/cashback-visa-signature",
+      "verified_at": "2026-12-14",
       "cap_group": "fuel_taxi"
     },
     {
@@ -126,19 +148,22 @@
         },
         {
           "min_monthly_spend_sar": 2500,
-          "rate_percent": 5
+          "rate_percent": 5,
+          "monthly_cap_sar": 100
         },
         {
           "min_monthly_spend_sar": 7500,
-          "rate_percent": 7
+          "rate_percent": 7,
+          "monthly_cap_sar": 150
         },
         {
           "min_monthly_spend_sar": 15000,
-          "rate_percent": 10
+          "rate_percent": 10,
+          "monthly_cap_sar": 200
         }
       ],
-      "source_url": "https://www.Riyadbank.Com/documents/20121/1036885/cashback-tc-en_tcm8-25027.pdf",
-      "verified_at": "2026-12-04",
+      "source_url": "https://riyadbank.com/en/personal-banking/credit-cards/cashback-visa-signature",
+      "verified_at": "2026-12-14",
       "cap_group": "fuel_taxi"
     }
   ],
@@ -223,9 +248,9 @@
   ],
   "cons": [
     "لا استرداد إطلاقاً إذا كان مجموع صرف الشهر أقل من 2,500 ريال، ولا استرداد على أي فئة خارج الفئات الخمس",
-    "سقف كل فئة 100 ريال (5%) أو 150 ريال (7%) أو 200 ريال (10%)، والسقف الإجمالي 500 أو 750 أو 1,000 ريال. التطبيق لا يدعم سقفاً لكل شريحة، فسجلنا الأقل (100 ريال للفئة و500 ريال إجمالي)، فالتطبيق يقلل الاسترداد الحقيقي لمن يصرف 7,500 ريال فأكثر",
+    "سقف كل فئة 100 ريال في شريحة 5%، و150 في شريحة 7%، و200 في شريحة 10%. والسقف الإجمالي 500 ثم 750 ثم 1,000 ريال",
     "الوقود والتاكسي فئة واحدة عند البنك بسقف واحد، وسجلناهما بسقف مشترك",
-    "فئة الترفيه مؤهلة عند البنك لكن التطبيق لا يملك فئة تقابلها، فلم تُسجّل",
+    "فئة الترفيه مؤهلة عند البنك لكن التطبيق لا يملك فئة تقابلها، فالتطبيق لا يحسب استرداد الترفيه ويقلل ما ترجّعه البطاقة هناك",
     "الرسوم السنوية 500 ريال قبل الضريبة (575 ريال شاملة ضريبة القيمة المضافة 15%)، والصفحة لا تذكر إن كان المبلغ شاملاً للضريبة فافترضنا أنه قبلها. رسوم الاستبدال 15 ريال قبل الضريبة",
     "رسوم السحب النقدي 3% للعمليات أقل من 2,500 ريال وبحد أقصى 75 ريال لما فوقها",
     "لا استرداد على المشتريات بالعملات الأجنبية، ولا على مدفوعات سداد عبر الرياض أونلاين وقنوات البنك، ولا أقساط قسط والتحويل والسحب النقدي",

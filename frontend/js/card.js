@@ -76,7 +76,11 @@
     // Everything a rule says besides its rate, as one line of text.
     function ruleDetails(rule) {
       const parts = [];
-      if (rule.monthly_cap_sar !== null) {
+      // When each tier has its own cap, the tier list below states it.
+      const tierCaps = rule.tiers.some(function (tier) { return tier.length > 2; });
+      if (tierCaps) {
+        if (rule.cap_group) parts.push("سقف مشترك مع فئات أخرى");
+      } else if (rule.monthly_cap_sar !== null) {
         parts.push("بحد أقصى " + money(rule.monthly_cap_sar) + " شهرياً" +
           (rule.cap_group ? " (سقف مشترك مع فئات أخرى)" : ""));
       } else {
@@ -90,7 +94,8 @@
       }
       if (rule.tiers.length > 0) {
         parts.push("النسبة حسب مجموع صرفك الشهري: " + rule.tiers.map(function (tier) {
-          return "من " + money(tier[0]) + ": " + Ui.percent(tier[1]);
+          return "من " + money(tier[0]) + ": " + Ui.percent(tier[1]) +
+            (tier.length > 2 ? " بسقف " + money(tier[2]) : "");
         }).join("، "));
       }
       return parts.join("، ");
@@ -108,7 +113,12 @@
       return fact(ruleLabel(rule), rate, ruleDetails(rule), rule);
     });
     if (card.total_monthly_cap_sar !== null) {
-      rules.push(fact("الحد الأقصى لمجموع الكاش باك شهرياً", money(card.total_monthly_cap_sar), null, card));
+      // Some cards raise the total cap as the month's spending grows.
+      const capTiers = (card.total_cap_tiers || []).map(function (tier) {
+        return "من " + money(tier[0]) + " صرفاً شهرياً: " + money(tier[1]);
+      });
+      rules.push(fact("الحد الأقصى لمجموع الكاش باك شهرياً", money(card.total_monthly_cap_sar),
+        capTiers.length > 0 ? "ويرتفع مع صرفك: " + capTiers.join("، ") : null, card));
     }
     if (card.reward_type === "points") {
       page.appendChild(el("p", "notice notice-warning",

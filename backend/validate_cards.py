@@ -65,6 +65,8 @@ def check_optional_rule_fields(check: "_Checker", rule: dict, where: str) -> Non
                     continue
                 check.amount(tier, "min_monthly_spend_sar", tier_where)
                 check.percent(tier, "rate_percent", tier_where)
+                if "monthly_cap_sar" in tier:
+                    check.amount(tier, "monthly_cap_sar", tier_where, nullable=True)
     merchants = rule.get("merchants")
     if merchants is not None and (
         not isinstance(merchants, list)
@@ -224,6 +226,18 @@ def validate_card(
         check.text(card, "name_en", "card")
         check.choice(card, "card_type", CARD_TYPES, "card")
         check.amount(card, "total_monthly_cap_sar", "card", nullable=True)
+        cap_tiers = card.get("total_monthly_cap_tiers")
+        if cap_tiers is not None:
+            if not isinstance(cap_tiers, list) or not cap_tiers:
+                check.error("card", '"total_monthly_cap_tiers" must be a non-empty list or null')
+            else:
+                for number, tier in enumerate(cap_tiers, start=1):
+                    tier_where = f"card.total_monthly_cap_tiers[{number}]"
+                    if not isinstance(tier, dict):
+                        check.error(tier_where, "must be an object { }")
+                        continue
+                    check.amount(tier, "min_monthly_spend_sar", tier_where)
+                    check.amount(tier, "cap_sar", tier_where)
         if card.get("reward_type") not in (None, "cashback", "points"):
             check.error("card", '"reward_type" must be "cashback" or "points"')
         if card.get("reward_type") == "points":

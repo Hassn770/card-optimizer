@@ -36,6 +36,14 @@ from backend.models import (
 from backend.validate_cards import find_card_files, load_reference_data, validate_file
 
 
+def _tier_row(tier: dict) -> list[str]:
+    """[min spend, rate], plus the tier's own monthly cap when the file gives one."""
+    row = [str(tier["min_monthly_spend_sar"]), str(tier["rate_percent"])]
+    if tier.get("monthly_cap_sar") is not None:
+        row.append(str(tier["monthly_cap_sar"]))
+    return row
+
+
 def _money(value) -> Optional[Decimal]:
     """JSON number -> Decimal, going through str so 2.5 does not become 2.4999..."""
     return None if value is None else Decimal(str(value))
@@ -76,6 +84,12 @@ def save_card(session: Session, data: dict, category_ids: dict[str, int]) -> str
     card.name_ar = card_data["name_ar"]
     card.card_type = card_data["card_type"]
     card.total_monthly_cap_sar = _money(card_data["total_monthly_cap_sar"])
+    cap_tiers = card_data.get("total_monthly_cap_tiers")
+    card.total_cap_tiers_json = (
+        json.dumps([[str(t["min_monthly_spend_sar"]), str(t["cap_sar"])] for t in cap_tiers])
+        if cap_tiers
+        else None
+    )
     card.reward_type = card_data.get("reward_type") or None
     card.source_url = _source(card_data)["source_url"]
     card.verified_at = _source(card_data)["verified_at"]
@@ -106,7 +120,7 @@ def save_card(session: Session, data: dict, category_ids: dict[str, int]) -> str
             cap_group=(rule.get("cap_group") or None),
             tiers_json=(
                 json.dumps(
-                    [[str(t["min_monthly_spend_sar"]), str(t["rate_percent"])] for t in rule["tiers"]]
+                    [_tier_row(t) for t in rule["tiers"]]
                 )
                 if rule.get("tiers")
                 else None

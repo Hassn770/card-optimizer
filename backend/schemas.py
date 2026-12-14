@@ -54,7 +54,8 @@ class CashbackRuleOut(BaseModel):
     min_transaction_sar: Optional[Decimal] = None
     cap_group: Optional[str] = None
     tiers: list[list[Decimal]] = Field(
-        default_factory=list, description="[min monthly spend, rate] pairs; empty if flat."
+        default_factory=list,
+        description="[min monthly spend, rate] or [min spend, rate, monthly cap]; empty if flat.",
     )
     merchants: list[str] = Field(
         default_factory=list, description="Set when the rule is for named merchants only."
@@ -98,6 +99,10 @@ class CardDetailOut(BaseModel):
     reward_type: Optional[str] = None
     bank_name_ar: str
     total_monthly_cap_sar: Optional[Decimal]
+    total_cap_tiers: list[list[Decimal]] = Field(
+        default_factory=list,
+        description="[min monthly spend, total cap] pairs when the total cap rises with spending.",
+    )
     source_url: str
     verified_at: date
     cashback_rules: list[CashbackRuleOut] = Field(description="Base rate first.")

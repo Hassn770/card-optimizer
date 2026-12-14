@@ -51,7 +51,9 @@ class RuleInfo:
     min_transaction_sar: Optional[Decimal] = None  # smaller purchases skip this rule
     cap_group: Optional[str] = None  # rules with the same group share one cap
     # ((min monthly spend, rate), ...): the rate depends on the card's total
-    # spending this month. Empty = rate_percent always.
+    # spending this month. Empty = rate_percent always. A tier may carry a
+    # third value, its own monthly cap: (min spend, rate, cap). That cap then
+    # replaces monthly_cap_sar while the month's total is in that tier.
     tiers: tuple = ()
     # Lower-case English merchant names. Non-empty = this rule applies only to
     # these merchants, before any category rule.
@@ -64,6 +66,10 @@ class CardInfo:
     name: str
     rules: Sequence[RuleInfo] = ()
     total_monthly_cap_sar: Optional[Decimal] = None  # None = no card-level cap
+    # ((min monthly spend, cap), ...): a card-level cap that rises with the
+    # month's total spending. It replaces total_monthly_cap_sar from each
+    # threshold up. Empty = total_monthly_cap_sar always.
+    total_cap_tiers: tuple = ()
     excluded_mccs: frozenset = frozenset()
     excluded_categories: frozenset = frozenset()
     # Cashback is paid only if the card's total spending this month reaches
@@ -325,18 +331,20 @@ class _CashbackPlan:
         # How much cashback each rule (or shared-cap group) already paid.
         earned_by_group = _earned_this_month(card, spent, self.month_total)
         earned_total = sum(earned_by_group.values(), ZERO)
-        if card.total_monthly_cap_sar is not None:
-            earned_total = min(earned_total, card.total_monthly_cap_sar)
+        card_cap = _card_cap_of(card, self.month_total)
+        if card_cap is not None:
+            earned_total = min(earned_total, card_cap)
 
         # None means "no limit".
         self.rule_cap_left: Optional[Decimal] = None
-        if self.rule is not None and self.rule.monthly_cap_sar is not None:
+        rule_cap = _cap_of(self.rule, self.month_total) if self.rule is not None else None
+        if rule_cap is not None:
             earned = earned_by_group.get(_cap_key(self.rule), ZERO)
-            self.rule_cap_left = max(ZERO, self.rule.monthly_cap_sar - earned)
+            self.rule_cap_left = max(ZERO, rule_cap - earned)
 
         self.card_cap_left: Optional[Decimal] = None
-        if card.total_monthly_cap_sar is not None:
-            self.card_cap_left = max(ZERO, card.total_monthly_cap_sar - earned_total)
+        if card_cap is not None:
+            self.card_cap_left = max(ZERO, card_cap - earned_total)
 
     @property
     def rule_label(self) -> Optional[str]:
@@ -405,10 +413,28 @@ def _rate_of(rule: RuleInfo, month_total: Decimal) -> Decimal:
     if not rule.tiers:
         return rule.rate_percent
     rate = ZERO
-    for minimum, tier_rate in sorted(rule.tiers):
-        if month_total >= minimum:
-            rate = tier_rate
+    for tier in sorted(rule.tiers, key=lambda t: t[0]):
+        if month_total >= tier[0]:
+            rate = tier[1]
     return rate
+
+
+def _cap_of(rule: RuleInfo, month_total: Decimal) -> Optional[Decimal]:
+    """The rule's monthly cap, or the cap of the tier this month's total reaches."""
+    cap = rule.monthly_cap_sar
+    for tier in sorted(rule.tiers, key=lambda t: t[0]):
+        if month_total >= tier[0] and len(tier) > 2 and tier[2] is not None:
+            cap = tier[2]
+    return cap
+
+
+def _card_cap_of(card: CardInfo, month_total: Decimal) -> Optional[Decimal]:
+    """The card-level cap, raised by the tier this month's total reaches."""
+    cap = card.total_monthly_cap_sar
+    for minimum, tier_cap in sorted(card.total_cap_tiers, key=lambda t: t[0]):
+        if month_total >= minimum:
+            cap = tier_cap
+    return cap
 
 
 def _cap_key(rule: RuleInfo):
@@ -445,8 +471,9 @@ def _earned_this_month(
 
     for rule in card.rules:
         key = _cap_key(rule)
-        if key in earned and rule.monthly_cap_sar is not None:
-            earned[key] = min(earned[key], rule.monthly_cap_sar)
+        cap = _cap_of(rule, month_total)
+        if key in earned and cap is not None:
+            earned[key] = min(earned[key], cap)
     return earned
 
 

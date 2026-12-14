@@ -238,7 +238,7 @@ def to_rule_info(rule: CashbackRule, category_codes: dict[int, str]) -> RuleInfo
         per_transaction_cap_sar=rule.per_transaction_cap_sar,
         min_transaction_sar=rule.min_transaction_sar,
         cap_group=rule.cap_group,
-        tiers=tuple((Decimal(minimum), Decimal(rate)) for minimum, rate in tiers),
+        tiers=tuple(tuple(Decimal(value) for value in tier) for tier in tiers),
         merchants=frozenset(name.strip().lower() for name in merchants),
     )
 
@@ -249,6 +249,10 @@ def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
         name=card.name_ar,
         rules=[to_rule_info(rule, category_codes) for rule in card.cashback_rules],
         total_monthly_cap_sar=card.total_monthly_cap_sar,
+        total_cap_tiers=tuple(
+            (Decimal(minimum), Decimal(cap))
+            for minimum, cap in json.loads(card.total_cap_tiers_json or "[]")
+        ),
         excluded_mccs=frozenset(e.mcc for e in card.exclusions if e.mcc),
         excluded_categories=frozenset(
             category_codes[e.category_id] for e in card.exclusions if e.category_id
@@ -362,6 +366,7 @@ def card_details(card_id: int, session: Session = Depends(get_session)):
         reward_type=card.reward_type,
         bank_name_ar=card.bank.name_ar,
         total_monthly_cap_sar=card.total_monthly_cap_sar,
+        total_cap_tiers=[[Decimal(v) for v in t] for t in json.loads(card.total_cap_tiers_json or "[]")],
         source_url=card.source_url,
         verified_at=card.verified_at,
         cashback_rules=[
@@ -373,7 +378,7 @@ def card_details(card_id: int, session: Session = Depends(get_session)):
                 per_transaction_cap_sar=rule.per_transaction_cap_sar,
                 min_transaction_sar=rule.min_transaction_sar,
                 cap_group=rule.cap_group,
-                tiers=[[Decimal(a), Decimal(b)] for a, b in json.loads(rule.tiers_json or "[]")],
+                tiers=[[Decimal(v) for v in tier] for tier in json.loads(rule.tiers_json or "[]")],
                 merchants=json.loads(rule.merchants_json or "[]"),
                 source_url=rule.source_url,
                 verified_at=rule.verified_at,
