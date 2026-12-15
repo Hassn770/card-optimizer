@@ -10,7 +10,7 @@ precision is lost on the way to the browser.
 
 from datetime import date
 from decimal import Decimal
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -329,3 +329,48 @@ class SavingsResponse(BaseModel):
 
 class ErrorOut(BaseModel):
     detail: str = Field(description="What went wrong, in Arabic.")
+
+
+# ---------------------------------------------------------------- offers
+
+
+class OfferOut(BaseModel):
+    id: int
+    title_ar: str
+    bank_name_ar: str
+    merchant_id: int
+    merchant_name_ar: str
+    discount_percent: Decimal
+    max_discount_sar: Optional[Decimal]
+    min_spend_sar: Optional[Decimal]
+    start_date: date
+    end_date: date
+    promo_code: Optional[str]
+    stacks_with_cashback: bool
+    status: str
+    card_ids: list[int]
+    source_url: str
+    verified_at: date
+
+
+class OfferIn(BaseModel):
+    bank_id: int
+    merchant_id: int
+    card_ids: list[int] = Field(min_length=1, max_length=50)
+    title_ar: str = Field(min_length=3, max_length=200)
+    discount_percent: Decimal = Field(gt=0, le=100)
+    max_discount_sar: Optional[Decimal] = Field(default=None, ge=0)
+    min_spend_sar: Optional[Decimal] = Field(default=None, ge=0)
+    start_date: date
+    end_date: date
+    promo_code: Optional[str] = Field(default=None, max_length=50)
+    stacks_with_cashback: bool = False
+    source_url: str = Field(
+        min_length=10, max_length=500, pattern=r"^https://",
+        description="The bank's official page for this offer.",
+    )
+
+
+class OfferStatusIn(BaseModel):
+    status: Literal["approved", "rejected", "pending_review"]
+

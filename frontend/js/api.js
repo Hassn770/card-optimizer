@@ -45,6 +45,21 @@ const Api = (function () {
       return request("/api/banks");
     },
 
+    getOffers: function (cardIds) {
+      return request("/api/offers?card_ids=" + encodeURIComponent((cardIds || []).join(",")));
+    },
+
+    // Admin calls send the password in a header, never in the address.
+    admin: function (path, password, data) {
+      const options = { headers: { "X-Admin-Password": password } };
+      if (data !== undefined) {
+        options.method = "POST";
+        options.headers["Content-Type"] = "application/json";
+        options.body = JSON.stringify(data);
+      }
+      return request("/api/admin/" + path, options);
+    },
+
     getCard: function (cardId) {
       return request("/api/cards/" + encodeURIComponent(cardId));
     },

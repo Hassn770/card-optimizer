@@ -10,6 +10,7 @@ the plain objects the engine expects, calls the Day 5 search and the Day 6
 recommendation function, and shapes the answer. No business rule lives here.
 """
 
+import hmac
 import json
 import os
 from datetime import date
@@ -30,6 +31,9 @@ from backend.recommend import CardInfo, MerchantInfo, OfferInfo, RuleInfo, recom
 from backend.rate_limit import RateLimiter
 from backend.savings import monthly_saving, purchase_saving
 from backend.schemas import (
+    OfferIn,
+    OfferOut,
+    OfferStatusIn,
     BankOut,
     CardDetailOut,
     CardOut,
@@ -755,4 +759,134 @@ FRONTEND_DIR = PROJECT_ROOT / "frontend"
 
 
 # html=True makes "/" serve frontend/index.html, the home page with the card showcase.
+# ---------------------------------------------------------------------------
+# Offers
+#
+# Offers reach the site only through the admin page: a person pastes the
+# bank's offer text, fills the form from it with the offer's official URL, and
+# approves it. Only approved offers are shown or used by the engine. The admin
+# password lives in the ADMIN_PASSWORD environment variable; without it the
+# admin endpoints are switched off.
+# ---------------------------------------------------------------------------
+
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
+admin_failure_limiter = RateLimiter(max_events=10, window_seconds=900)
+
+
+def offer_out(offer: Offer) -> OfferOut:
+    return OfferOut(
+        id=offer.id,
+        title_ar=offer.title_ar,
+        bank_name_ar=offer.bank.name_ar,
+        merchant_id=offer.merchant_id,
+        merchant_name_ar=offer.merchant.name_ar,
+        discount_percent=offer.discount_percent,
+        max_discount_sar=offer.max_discount_sar,
+        min_spend_sar=offer.min_spend_sar,
+        start_date=offer.start_date,
+        end_date=offer.end_date,
+        promo_code=offer.promo_code,
+        stacks_with_cashback=offer.stacks_with_cashback,
+        status=offer.status,
+        card_ids=sorted(card.id for card in offer.cards),
+        source_url=offer.source_url,
+        verified_at=offer.verified_at,
+    )
+
+
+def _offer_query():
+    return select(Offer).options(
+        selectinload(Offer.cards), selectinload(Offer.bank), selectinload(Offer.merchant)
+    )
+
+
+@app.get("/api/offers", response_model=list[OfferOut], summary="Approved offers running today")
+def list_offers(
+    card_ids: str = Query(default="", max_length=2000, description="Comma-separated card ids; empty = all."),
+    session: Session = Depends(get_session),
+    today: date = Depends(get_today),
+):
+    wanted = {int(part) for part in card_ids.split(",") if part.strip().isdigit()}
+    offers = session.scalars(
+        _offer_query().where(
+            Offer.status == "approved", Offer.end_date >= today, Offer.start_date <= today
+        ).order_by(Offer.end_date)
+    ).all()
+    if wanted:
+        offers = [o for o in offers if any(card.id in wanted for card in o.cards)]
+    return [offer_out(offer) for offer in offers]
+
+
+def require_admin(request: Request) -> None:
+    if not ADMIN_PASSWORD:
+        raise HTTPException(status_code=503, detail="صفحة الإدارة غير مفعّلة على هذا الخادم.")
+    ip = client_ip(request)
+    given = request.headers.get("x-admin-password", "")
+    if hmac.compare_digest(given.encode("utf-8"), ADMIN_PASSWORD.encode("utf-8")):
+        return
+    if not admin_failure_limiter.allow(ip):
+        raise HTTPException(status_code=429, detail="محاولات كثيرة. حاول بعد ربع ساعة.")
+    raise HTTPException(status_code=401, detail="كلمة المرور غير صحيحة.")
+
+
+@app.get("/api/admin/offers", response_model=list[OfferOut], summary="All offers, newest first")
+def admin_list_offers(request: Request, session: Session = Depends(get_session)):
+    require_admin(request)
+    offers = session.scalars(_offer_query().order_by(Offer.id.desc())).all()
+    return [offer_out(offer) for offer in offers]
+
+
+@app.post("/api/admin/offers", response_model=OfferOut, status_code=201, summary="Add an offer for review")
+def admin_create_offer(
+    body: OfferIn,
+    request: Request,
+    session: Session = Depends(get_session),
+    today: date = Depends(get_today),
+):
+    require_admin(request)
+    bank = session.get(Bank, body.bank_id)
+    merchant = session.get(Merchant, body.merchant_id)
+    if bank is None or merchant is None:
+        raise HTTPException(status_code=404, detail="البنك أو المتجر غير موجود.")
+    if body.end_date < body.start_date:
+        raise HTTPException(status_code=422, detail="تاريخ النهاية قبل تاريخ البداية.")
+    cards = session.scalars(select(Card).where(Card.id.in_(body.card_ids))).all()
+    if not cards or any(card.bank_id != bank.id for card in cards):
+        raise HTTPException(status_code=422, detail="اختر بطاقة واحدة على الأقل من نفس البنك.")
+    offer = Offer(
+        bank=bank,
+        merchant=merchant,
+        title_ar=body.title_ar.strip(),
+        discount_percent=body.discount_percent,
+        max_discount_sar=body.max_discount_sar,
+        min_spend_sar=body.min_spend_sar,
+        start_date=body.start_date,
+        end_date=body.end_date,
+        promo_code=(body.promo_code or "").strip() or None,
+        stacks_with_cashback=body.stacks_with_cashback,
+        status="pending_review",
+        source_url=body.source_url,
+        verified_at=today,
+        cards=list(cards),
+    )
+    session.add(offer)
+    session.commit()
+    session.refresh(offer)
+    return offer_out(offer)
+
+
+@app.post("/api/admin/offers/{offer_id}/status", response_model=OfferOut, summary="Approve or reject an offer")
+def admin_set_offer_status(
+    offer_id: int, body: OfferStatusIn, request: Request, session: Session = Depends(get_session)
+):
+    require_admin(request)
+    offer = session.get(Offer, offer_id)
+    if offer is None:
+        raise HTTPException(status_code=404, detail="العرض غير موجود.")
+    offer.status = body.status
+    session.commit()
+    session.refresh(offer)
+    return offer_out(offer)
+
+
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
