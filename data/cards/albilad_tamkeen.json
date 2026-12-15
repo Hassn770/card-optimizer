@@ -1,0 +1,69 @@
+{
+  "bank": {
+    "code": "ALBILAD",
+    "name_ar": "بنك البلاد",
+    "name_en": "Bank Albilad",
+    "website_url": "https://www.bankalbilad.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة تمكين الائتمانية",
+    "name_en": "Albilad Tamkeen Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "none",
+    "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/tamkeen.aspx",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 770.5,
+      "unit": "SAR",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/tamkeen.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "other",
+      "amount": 805,
+      "unit": "SAR",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/tamkeen.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 1.15,
+      "unit": "percent",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/tamkeen.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/tamkeen.aspx",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [
+    {
+      "limit_type": "max_credit_limit",
+      "amount_sar": 15000,
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/tamkeen.aspx",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "exclusions": [],
+  "pros": [
+    "تقسيط بدون هامش ربح (APR 0%)",
+    "الحد الأدنى للسداد 5% أو 200 ريال أيهما أعلى"
+  ],
+  "cons": [
+    "لا مكافآت (0 نقاط في جدول مكافآت البلاد)",
+    "رسوم إصدار أو تجديد 805 ريال (مخزنة كرسوم أخرى) ورسوم سنوية 770.5 ريال؛ الصفحة لا توضح شمول الضريبة",
+    "رسوم العمليات الدولية 1.15% + الضريبة",
+    "السحب النقدي 3% + الضريبة بحد أقصى 23 ريال",
+    "الحد الائتماني الأعلى 15,000 ريال",
+    "الصفحة قديمة (آخر مراجعة 05-10-2025) ولا يظهر زر اطلب الآن؛ قد لا تكون متاحة لطلبات جديدة"
+  ]
+}

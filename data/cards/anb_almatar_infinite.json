@@ -1,0 +1,112 @@
+{
+  "bank": {
+    "code": "ANB",
+    "name_ar": "البنك العربي الوطني",
+    "name_en": "Arab National Bank",
+    "website_url": "https://anb.com.sa"
+  },
+  "card": {
+    "name_ar": "المطار فيزا إنفينيت",
+    "name_en": "anb almatar Visa Infinite",
+    "card_type": "credit",
+    "source_url": "https://anb.com.sa/web/anb/almatar-infinite-card",
+    "reward_type": "points",
+    "point_value_sar": null,
+    "total_monthly_cap_sar": null,
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 2,
+      "source_url": "https://anb.com.sa/documents/55607/0/AlMatar+Credit+Card+T%26C+_EN_V4.pdf/f72fe46a-9c9f-4b8d-0351-264310cff533?t=1789055303484",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 4,
+      "source_url": "https://anb.com.sa/documents/55607/0/AlMatar+Credit+Card+T%26C+_EN_V4.pdf/f72fe46a-9c9f-4b8d-0351-264310cff533?t=1789055303484",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "travel",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 4,
+      "merchants": [
+        "almatar"
+      ],
+      "source_url": "https://anb.com.sa/web/anb/almatar-infinite-card",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 1150.0,
+      "unit": "SAR",
+      "source_url": "https://anb.com.sa/documents/55607/0/AlMatar+Credit+Card+T%26C+_EN_V4.pdf/f72fe46a-9c9f-4b8d-0351-264310cff533?t=1789055303484",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 0,
+      "unit": "percent",
+      "source_url": "https://anb.com.sa/web/anb/almatar-infinite-card",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://anb.com.sa/documents/55607/0/AlMatar+Credit+Card+T%26C+_EN_V4.pdf/f72fe46a-9c9f-4b8d-0351-264310cff533?t=1789055303484",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "late_payment",
+      "amount": 57.5,
+      "unit": "SAR",
+      "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [
+    {
+      "limit_type": "min_credit_limit",
+      "amount_sar": 30000,
+      "source_url": "https://anb.com.sa/web/anb/almatar-infinite-card",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "exclusions": [],
+  "pros": [
+    "بلا رسوم عمليات دولية",
+    "2 نقطة لكل ريال محلياً و4 دولياً وعبر تطبيق المطار",
+    "10 نقاط لكل ريال على المطاعم والنقل خارج المملكة بحد 100,000 نقطة",
+    "200,000 نقطة ترحيبية عند إنفاق 1,000 ريال في 30 يوماً، و20,000 كل ربع عند 30,000 ريال",
+    "صالات +1,300 مع ضيفين بشرط إنفاق دولي 100 دولار خلال 90 يوماً",
+    "عضوية سفير في جوّاك، 6 رحلات كريم سنوياً، نون وان بريميوم سنة، تأمين سفر، كونسيرج",
+    "تحويل الراتب غير مطلوب"
+  ],
+  "cons": [
+    "البنك لا ينشر قيمة نقطة المطار بالريال",
+    "رسوم سنوية 1,000 ريال قبل الضريبة",
+    "يشترط حداً ائتمانياً 30,000 ريال فأكثر",
+    "الوقود بحد 30 نقطة للعملية؛ الحكومية والفواتير 2 نقطة بحد 200؛ السيارات بحد 80,000 نقطة للعملية",
+    "تعارض: سقف 100,000 نقطة للمطاعم والنقل الدولية لكل دورة في الصفحة ولكل شهر في الشروط",
+    "تعارض: الشروط تستثني المدفوعات الحكومية في بند وتمنحها نقطتين في بند آخر",
+    "لا نقاط على سداد والسلف والسحب وشحن المحافظ والحوالات والضرائب والتقسيط",
+    "السحب النقدي 3% بحد أقصى 75 ريال قبل الضريبة"
+  ]
+}

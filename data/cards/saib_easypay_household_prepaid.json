@@ -1,0 +1,47 @@
+{
+  "bank": {
+    "code": "SAIB",
+    "name_ar": "البنك السعودي للاستثمار",
+    "name_en": "The Saudi Investment Bank",
+    "website_url": "https://www.sib.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة EasyPay للعمالة المنزلية",
+    "name_en": "SIB EasyPay Household Card",
+    "card_type": "prepaid",
+    "total_monthly_cap_sar": null,
+    "reward_type": "none",
+    "source_url": "https://www.sib.com.sa/en/personal/cards/prepaid-cards/easypay-household-card",
+    "verified_at": "2026-12-15"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 50,
+      "unit": "SAR",
+      "source_url": "https://www.sib.com.sa/en/personal/cards/prepaid-cards/easypay-household-card",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 50,
+      "unit": "SAR",
+      "source_url": "https://www.sib.com.sa/en/personal/cards/prepaid-cards/easypay-household-card",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "بطاقة مسبقة الدفع لصرف رواتب العمالة المنزلية",
+    "4 سحوبات مجانية شهرياً من صرافات البنوك الأخرى ثم 2 ريال"
+  ],
+  "cons": [
+    "لا مكافآت",
+    "تعمل داخل المملكة فقط",
+    "الرسوم السنوية 50 ريال لعملاء Silver و40 لـGold و30 لـPlatinum؛ خزنّا 50. ورسوم الإصدار والصيانة حتى 90 ريال سنوياً",
+    "رسوم البديل حتى 50 ريال؛ المخزن هو الحد الأعلى المنشور",
+    "المصدر لا يوضح هل الرسوم تشمل الضريبة فخُزنت كما وردت"
+  ]
+}

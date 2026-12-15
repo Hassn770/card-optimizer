@@ -1,0 +1,62 @@
+{
+  "bank": {
+    "code": "SAB",
+    "name_ar": "البنك السعودي الأول",
+    "name_en": "Saudi Awwal Bank",
+    "website_url": "https://www.sab.com"
+  },
+  "card": {
+    "name_ar": "بطاقة الأول فيزا ماي كارد",
+    "name_en": "SAB Visa My Card Credit Card",
+    "card_type": "credit",
+    "reward_type": "none",
+    "source_url": "https://www.sab.com/en/personal/compare-credit-cards/low-limit-credit-cards/sab-my-card-credit-card/",
+    "total_monthly_cap_sar": null,
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "other",
+      "amount": 57.5,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/content/dam/sabpws/quick-links/personal/schedule-of-bank-charges.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.sab.com/content/dam/sabpws/quick-links/personal/schedule-of-bank-charges.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 57.5,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/low-limit-credit-cards/sab-my-card-credit-card/",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [
+    {
+      "limit_type": "max_credit_limit",
+      "amount_sar": 50,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/low-limit-credit-cards/sab-my-card-credit-card/",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "exclusions": [],
+  "pros": [
+    "لا يشترط حداً أدنى للدخل ولا خطاب تعريف",
+    "رسوم معالجة لمرة واحدة 50 ريال قبل الضريبة بدل رسوم سنوية",
+    "البطاقات الإضافية مجانية لعمر 15 سنة فأكثر"
+  ],
+  "cons": [
+    "لا نقاط إكسب+ ولا أي مكافأة",
+    "حد ائتماني 50 ريال كحد أقصى وتُموَّل بالتحويل من الحساب",
+    "السحب النقدي غير متاح",
+    "بدل الفاقد 50 ريال حسب صفحة البطاقة",
+    "رسوم العمليات الدولية 2% تنطبق حتى على الدفع بالريال لتاجر أجنبي (الشروط العامة للبنك، البند 13)"
+  ]
+}

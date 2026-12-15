@@ -1,0 +1,61 @@
+{
+  "bank": {
+    "code": "BSF",
+    "name_ar": "البنك السعودي الفرنسي",
+    "name_en": "Banque Saudi Fransi",
+    "website_url": "https://www.bsf.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة عملاتي",
+    "name_en": "My Currencies Card",
+    "card_type": "prepaid",
+    "reward_type": "none",
+    "source_url": "https://bsf.sa/arabic/personal/cards/credit/low-limit-cards/my-currencies-card",
+    "total_monthly_cap_sar": null,
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 115.0,
+      "unit": "SAR",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/low-limit-cards/my-currencies-card",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "other",
+      "amount": 115.0,
+      "unit": "SAR",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/low-limit-cards/my-currencies-card",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/low-limit-cards/my-currencies-card",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/low-limit-cards/my-currencies-card",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "5 عملات أساسية و17 عملة اختيارية، والتحويل بين المحافظ مجاني",
+    "سعر ثابت 3.75 ريال للدولار"
+  ],
+  "cons": [
+    "لا مكافآت",
+    "رسوم إصدار 100 ريال وسنوية 100 ريال (الصفحة لا تذكر الضريبة؛ أضفنا 15% حسب منهج المشروع)",
+    "2% عند الشراء بعملة غير متوفرة في البطاقة، و1% عند الشراء بعملة موجودة دون رصيد كافٍ",
+    "إضافة عملة 25 ريال؛ السحب 5 ريال من صراف الفرنسي و25 محلياً و35 دولياً",
+    "تعارض: الموقع الإنجليزي يصنفها مسبقة الدفع والصفحة العربية تذكر حداً ائتمانياً"
+  ]
+}

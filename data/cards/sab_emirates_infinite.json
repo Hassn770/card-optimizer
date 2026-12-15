@@ -1,0 +1,158 @@
+{
+  "bank": {
+    "code": "SAB",
+    "name_ar": "البنك السعودي الأول",
+    "name_en": "Saudi Awwal Bank",
+    "website_url": "https://www.sab.com"
+  },
+  "card": {
+    "name_ar": "بطاقة الأول الإمارات إنفينيت فيزا",
+    "name_en": "SAB Emirates Infinite Credit Card",
+    "card_type": "credit",
+    "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+    "reward_type": "points",
+    "point_value_sar": null,
+    "total_monthly_cap_sar": null,
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.2667,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.4,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "travel",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5333,
+      "merchants": [
+        "Emirates"
+      ],
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "fashion",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "ride_hailing",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "education",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 862.5,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.sab.com/content/dam/sabpws/quick-links/personal/schedule-of-bank-charges.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.sab.com/content/dam/sabpws/quick-links/personal/schedule-of-bank-charges.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "late_payment",
+      "amount": 57.5,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/content/dam/sabpws/quick-links/personal/schedule-of-bank-charges.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/content/dam/sabpws/quick-links/personal/schedule-of-bank-charges.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "لا أميال على الوقود",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "pros": [
+    "2 ميل سكاي واردز لكل 3.75 ريال على الإمارات و1.5 على العملات الأجنبية",
+    "50,000 ميل عند إنفاق 50,000 ريال في 6 أشهر (للبطاقات المصدرة حتى 31/12/2026)",
+    "صالات Visa Airport Companion: 4 زيارات سنوياً مع ضيف بشرط إنفاق دولي 375 ريال خلال 90 يوماً",
+    "كاونتر درجة الأعمال، خصم 25% على شراء الأميال، تأمين سفر عند دفع التذكرة، حماية مشتريات وتغطية تأجير سيارات (حتى 31/12/2026)",
+    "البطاقات الإضافية مجانية"
+  ],
+  "cons": [
+    "البنك لا ينشر قيمة الميل بالريال",
+    "رسوم سنوية 750 ريال قبل الضريبة من السنة الأولى",
+    "الإنفاق بالريال يكسب ميلاً لكل 3.75 ريال حتى لو كان خارج المملكة",
+    "رسوم العمليات الدولية 2% تنطبق حتى على الدفع بالريال لتاجر أجنبي (الشروط العامة للبنك، البند 13)",
+    "السحب النقدي 3% للمبالغ أقل من 2,500 ريال وبحد أقصى 75 ريال (قبل الضريبة)",
+    "الفئات المخفضة: ميل لكل 12.5 ريال محلياً عبر نقاط البيع",
+    "لا أميال على تحويل الرصيد والأقساط والسحب وسداد والرسوم المالية والمحافظ"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "bank": {
+    "code": "ALJAZIRA",
+    "name_ar": "بنك الجزيرة",
+    "name_en": "Bank Aljazira",
+    "website_url": "https://www.aljazirabank.com.sa"
+  },
+  "card": {
+    "name_ar": "فيزا ذات الحد المنخفض (طموح)",
+    "name_en": "Visa Low Limit (Tomouh)",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "none",
+    "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-low-limit",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 115.0,
+      "unit": "SAR",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-low-limit",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-low-limit",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 28.75,
+      "unit": "SAR",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-low-limit",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-low-limit",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "بطاقة تُشحن وتُسدد بالكامل، بلا هامش ربح",
+    "التحويل من البطاقة إلى الحساب مجاني",
+    "حماية من السرقة والتلف العرضي وضمان ممتد"
+  ],
+  "cons": [
+    "لا مكافآت",
+    "رسوم سنوية 100 ريال قبل الضريبة، والبطاقة الإضافية 100 ريال",
+    "تعارض في رسوم العمليات الدولية: صفحة البطاقة 2% وصفحة أسعار المنتجات 2.75%؛ خزّنا 2%",
+    "السحب النقدي 25 ريال للعملية قبل الضريبة",
+    "تصنيفها (مسبقة الدفع أم ائتمانية بحد منخفض) غير موضح؛ البنك يضعها تحت البطاقات الائتمانية"
+  ]
+}

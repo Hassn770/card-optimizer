@@ -13,6 +13,16 @@ const CardFace = (function () {
     ALINMA: { label: "الإنماء", tone: "bank-alinma" },
     SAB: { label: "الأول", tone: "bank-sab" },
     SNB: { label: "الأهلي", tone: "bank-snb" },
+    RIYAD: { label: "الرياض", tone: "bank-other" },
+    ANB: { label: "العربي", tone: "bank-other" },
+    SAIB: { label: "الاستثمار", tone: "bank-other" },
+    STCBANK: { label: "stc bank", tone: "bank-other" },
+    ALBILAD: { label: "البلاد", tone: "bank-other" },
+    ALJAZIRA: { label: "الجزيرة", tone: "bank-other" },
+    BSF: { label: "الفرنسي", tone: "bank-other" },
+    GIB: { label: "ميم", tone: "bank-other" },
+    D360: { label: "D360", tone: "bank-other" },
+    VISION: { label: "فيجن", tone: "bank-other" },
   };
 
   // The first match wins, so the more specific words come first.
@@ -63,10 +73,17 @@ const CardFace = (function () {
   }
 
   function typeLabel(card) {
-    return card.card_type === "prepaid" ? "مسبقة الدفع" : "ائتمانية";
+    if (card.card_type === "prepaid") return "مسبقة الدفع";
+    if (card.card_type === "mada") return "خصم مباشر";
+    return "ائتمانية";
   }
 
   function rewardLine(card) {
+    if (card.reward_type === "none") return "بدون كاش باك أو نقاط";
+    if (card.best_points_per_sar != null && !Number(card.best_rate_percent)) {
+      const where = card.best_rate_category_ar ? " على " + card.best_rate_category_ar : "";
+      return "حتى " + pointsRate(card, card.best_points_per_sar) + where;
+    }
     const rate = Number(card.best_rate_percent);
     if (!rate) return "لا توجد مكافأة مسجّلة";
     const where = card.best_rate_category_ar ? "على " + card.best_rate_category_ar : "على كل المشتريات";
@@ -74,6 +91,24 @@ const CardFace = (function () {
       return "نقاط تعادل حتى " + rate + "% " + where;
     }
     return "كاش باك حتى " + rate + "% " + where;
+  }
+
+  // Airline cards earn miles; everything else earns points.
+  function unitOf(card) {
+    return /فرسان|fursan|ناس|flynas|القطرية|qatar|الإماراتية|emirates|طيران/i.test(card.name_ar + " " + card.name_en)
+      ? "ميل" : "نقطة";
+  }
+
+  // 2 -> "2 نقطة لكل ريال"; 0.2857 -> "1 ميل لكل 3.5 ريال", as banks word it.
+  function pointsRate(card, perSar) {
+    const value = Number(perSar);
+    const unit = unitOf(card);
+    if (value >= 1) return Math.round(value * 100) / 100 + " " + unit + " لكل ريال";
+    if (value <= 0) return "0 " + unit;
+    // Rates are stored to 4 decimals (1/15 = 0.0667), so snap near-whole riyals.
+    let riyals = Math.round(100 / value) / 100;
+    if (Math.abs(riyals - Math.round(riyals)) < 0.03) riyals = Math.round(riyals);
+    return "1 " + unit + " لكل " + riyals + " ريال";
   }
 
   function feeText(amount) {
@@ -92,6 +127,8 @@ const CardFace = (function () {
     typeLabel: typeLabel,
     rewardLine: rewardLine,
     feeText: feeText,
+    pointsRate: pointsRate,
+    unitOf: unitOf,
     formatSar: formatSar,
   };
 })();

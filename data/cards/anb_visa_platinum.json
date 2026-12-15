@@ -1,0 +1,135 @@
+{
+  "bank": {
+    "code": "ANB",
+    "name_ar": "البنك العربي الوطني",
+    "name_en": "Arab National Bank",
+    "website_url": "https://anb.com.sa"
+  },
+  "card": {
+    "name_ar": "فيزا بلاتينيوم",
+    "name_en": "anb Visa Platinum",
+    "card_type": "credit",
+    "reward_type": "points",
+    "point_value_sar": 0.007,
+    "point_value_source_url": "https://anb.com.sa/web/anb/anb-rewards-calculator",
+    "source_url": "https://anb.com.sa/web/anb/visa-platinum",
+    "total_monthly_cap_sar": null,
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0.56,
+      "monthly_cap_sar": null,
+      "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 1.05,
+      "monthly_cap_sar": null,
+      "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 0.35,
+      "monthly_cap_sar": null,
+      "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0.35,
+      "monthly_cap_sar": null,
+      "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "fashion",
+      "rate_percent": 0.35,
+      "monthly_cap_sar": null,
+      "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "ride_hailing",
+      "rate_percent": 0.35,
+      "monthly_cap_sar": null,
+      "per_transaction_cap_sar": 0.07,
+      "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "fuel",
+      "rate_percent": 0.35,
+      "monthly_cap_sar": null,
+      "per_transaction_cap_sar": 0.13,
+      "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 345.0,
+      "unit": "SAR",
+      "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "late_payment",
+      "amount": 57.5,
+      "unit": "SAR",
+      "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "public_transport",
+      "description_ar": "لا نقاط على النقل العام",
+      "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "pros": [
+    "0.8 نقطة لكل ريال محلياً و1.5 دولياً",
+    "6 زيارات صالات سنوياً بشرط إنفاق دولي 100 دولار خلال 90 يوماً",
+    "حماية مشتريات وضمان ممتد",
+    "البطاقات الإضافية مجانية حتى 5 بطاقات",
+    "الرسوم السنوية تُعفى عند إنفاق 1,000 ريال خلال أول 3 أشهر، ومجانية لعملاء برنامج بلاتينيوم"
+  ],
+  "cons": [
+    "القيمة محسوبة على الاستبدال النقدي: 25,000 نقطة = 175 ريال؛ القسائم والدفع بالنقاط 100 نقطة = 1 ريال (أعلى)",
+    "0.5 نقطة لكل ريال فقط على المطاعم والبقالة والملابس والتاكسي (حد 10 نقاط للعملية) والوقود (حد 18 نقطة للعملية) والوجبات السريعة وتأجير السيارات",
+    "لا نقاط على المحافظ الإلكترونية والتبرعات والرسوم وتحويل الرصيد والعمليات النقدية والنقل العام والسيارات",
+    "رسوم العمليات الدولية 2% + ضريبة على الرسم، وتنطبق على الدفع بالريال لتاجر مسجل خارج المملكة",
+    "تعارض: صفحات البطاقات تعرض 2.75% للعمليات الدولية (قيمة ما قبل 19 يوليو 2025)، وجدول التعرفة والشروط 2%؛ خزنّا 2%",
+    "السحب النقدي 3% بحد أقصى 75 ريال قبل الضريبة",
+    "تعارض: إعفاء الرسوم في الكتيب يشترط 1,000 ريال خلال 3 أشهر، وأسئلة الصفحات تذكر أمثلة بشهر واحد، والشروط العامة لا تذكره"
+  ]
+}

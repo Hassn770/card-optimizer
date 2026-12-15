@@ -1,0 +1,55 @@
+{
+  "bank": {
+    "code": "VISION",
+    "name_ar": "بنك فيجن",
+    "name_en": "Vision Bank",
+    "website_url": "https://www.visionbank.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة مدى",
+    "name_en": "Vision Bank mada Card",
+    "card_type": "mada",
+    "total_monthly_cap_sar": null,
+    "reward_type": "none",
+    "source_url": "https://www.visionbank.com.sa/current-account",
+    "verified_at": "2026-12-15"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://assets.visionbank.com.sa/web/uploads/Fees_and_Charges_Dec_2025_002_43cf7ba39b.pdf",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://assets.visionbank.com.sa/web/uploads/Fees_and_Charges_Dec_2025_002_43cf7ba39b.pdf",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 11.5,
+      "unit": "SAR",
+      "source_url": "https://assets.visionbank.com.sa/web/uploads/Fees_and_Charges_Dec_2025_002_43cf7ba39b.pdf",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "إصدار وتجديد مجاني",
+    "الشراء والسحب داخل المملكة والشراء عبر الشبكة الخليجية مجاناً",
+    "تضاف إلى Apple Pay ومدى Pay فوراً"
+  ],
+  "cons": [
+    "لا مكافآت دائمة؛ حملة الكاش باك حتى 1.25% انتهت في 16 مايو 2026",
+    "السحب الدولي 3% بحد أقصى 25 ريال، والخليجي 10 ريال، قبل الضريبة",
+    "البطاقة الإضافية 10 ريال قبل الضريبة",
+    "الرسوم السنوية غير مذكورة صراحة؛ الجدول يذكر أن الإصدار والتجديد مجانيان فقط",
+    "المصدر لا يوضح هل رسوم 2% تطبق على الدفع بالريال خارج المملكة"
+  ]
+}

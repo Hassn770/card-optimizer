@@ -1,0 +1,126 @@
+{
+  "bank": {
+    "code": "BSF",
+    "name_ar": "البنك السعودي الفرنسي",
+    "name_en": "Banque Saudi Fransi",
+    "website_url": "https://www.bsf.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة لايف ستايل الائتمانية",
+    "name_en": "Lifestyle Credit Card",
+    "card_type": "credit",
+    "reward_type": "cashback",
+    "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
+    "total_monthly_cap_sar": null,
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0.5,
+      "monthly_cap_sar": null,
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0.5,
+      "monthly_cap_sar": null,
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 2.0,
+      "monthly_cap_sar": 250,
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 2.0,
+      "monthly_cap_sar": 250,
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "travel",
+      "rate_percent": 2.0,
+      "monthly_cap_sar": 250,
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "pharmacy",
+      "rate_percent": 2.0,
+      "monthly_cap_sar": 250,
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "education",
+      "rate_percent": 2.0,
+      "monthly_cap_sar": 250,
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 287.5,
+      "unit": "SAR",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "late_payment",
+      "amount": 57.5,
+      "unit": "SAR",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "تختار كل شهر: فئة بـ10% وفئتين بـ3% وفئتين بـ2% من المطاعم والتموينات والسفر والرعاية الطبية والتعليم",
+    "0.5% على باقي المشتريات محلياً ودولياً بلا حد",
+    "الكاش باك يُقيد فوراً عند تسجيل العملية",
+    "الرسوم السنوية تُعفى عند صرف 20,000 ريال سنوياً",
+    "رسوم إصدار 0 ريال",
+    "البطاقتان الإضافيتان الأولى والثانية مجاناً",
+    "صالات Visa Airport Companion: 12 دخولاً سنوياً لحامل البطاقة بشرط إنفاق دولي 100 دولار خلال 90 يوماً"
+  ],
+  "cons": [
+    "خزنّا 2% لكل فئة من الخمس لأنه الحد الأدنى المضمون؛ الفئة التي تختارها لـ10% أو 3% تكسب أكثر",
+    "الرعاية الطبية خزنّاها كفئة الصيدليات تقريباً",
+    "تعارض: الصفحة تقول حد 250 ريال شهرياً، والأسئلة الشائعة والاتفاقية تقولان 250 ريال لكل فئة؛ خزنّا 250 لكل فئة",
+    "تعارض: عنوان الصفحة يقول بدون رسوم، وجدول الرسوم 287.5 ريال سنوياً",
+    "لا كاش باك على سداد والسحب والتحويل النقدي والمحافظ الإلكترونية وتحويل الرصيد والأقساط",
+    "رسوم العمليات الدولية تنطبق أيضاً على الدفع بالريال لتاجر خارج المملكة حسب اتفاقية البطاقات",
+    "السحب النقدي 3% للعمليات أقل من 2,500 ريال وبحد أقصى 75 ريال",
+    "تغيير الفئات مرة واحدة ويسري من الدورة التالية، والكاش باك ينتهي بعد 24 شهراً"
+  ]
+}

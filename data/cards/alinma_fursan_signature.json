@@ -1,0 +1,66 @@
+{
+  "bank": {
+    "code": "ALINMA",
+    "name_ar": "مصرف الإنماء",
+    "name_en": "Alinma Bank",
+    "website_url": "https://www.alinma.com"
+  },
+  "card": {
+    "name_ar": "بطاقة الفرسان الائتمانية سيغنتشر",
+    "name_en": "Alinma AlFursan Signature Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card",
+    "verified_at": "2026-12-15"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "points_per_sar": 0.25,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "points_per_sar": 0.5,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 575.0,
+      "unit": "SAR",
+      "source_url": "https://www.alinma.com/Prices-Finance-and-Products",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.alinma.com/Prices-Finance-and-Products",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "ميل الفرسان لكل 4 ريال محلياً ولكل 2 ريال دولياً",
+    "25,000 ميل ترحيبية"
+  ],
+  "cons": [
+    "المصرف لا ينشر قيمة الميل بالريال، فلا يمكن حساب نسبة استرداد فعلية",
+    "رسم إصدار 900 ريال إضافة إلى الرسم السنوي 500 ريال حسب قائمة الأسعار، والقائمة لا تذكر هل تشمل الضريبة؛ المخزن بعد إضافة 15%",
+    "الحد الأدنى للراتب وشروط الأهلية غير موضحة في المصدر الرسمي",
+    "رسوم السحب النقدي غير موضحة في المصدر الرسمي",
+    "لا يتضح من المصدر هل رسم العمليات الدولية يطبق على الدفع بالريال لتاجر خارج المملكة",
+    "الصالات والتأمين غير موضحة في التقرير"
+  ]
+}

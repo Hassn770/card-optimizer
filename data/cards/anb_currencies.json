@@ -1,0 +1,58 @@
+{
+  "bank": {
+    "code": "ANB",
+    "name_ar": "البنك العربي الوطني",
+    "name_en": "Arab National Bank",
+    "website_url": "https://anb.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة العملات",
+    "name_en": "anb Currencies Card",
+    "card_type": "prepaid",
+    "reward_type": "none",
+    "source_url": "https://anb.com.sa/web/anb/currencies-card",
+    "total_monthly_cap_sar": null,
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 86.25,
+      "unit": "SAR",
+      "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://anb.com.sa/documents/55607/0/ANB_Currencies+Card_T&C_EN+(1).pdf/5016a263-d5ef-1e94-ade2-83958e23f593?t=1756812243854",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://anb.com.sa/documents/55607/0/ANB_Currencies+Card_T&C_EN+(1).pdf/5016a263-d5ef-1e94-ade2-83958e23f593?t=1756812243854",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "15 عملة، والدولار بسعر 3.75 ريال",
+    "تحويل الرصيد للحساب الجاري مجاني",
+    "ضمان ممتد وحماية مشتريات",
+    "النسخة الرقمية رسومها 50 ريال قبل الضريبة (57.5 شاملة)"
+  ],
+  "cons": [
+    "لا مكافأة منشورة (بند الكاش باك في شروطها يبدو منسوخاً من البطاقة الرقمية)",
+    "تعارض: الصفحة والكتيب يقولان بدون رسوم تحويل عملات، والتعرفة والشروط 2% على العمليات بالعملات؛ خزنّا 2%",
+    "الرسوم السنوية المخزنة للبطاقة البلاستيكية 75 ريال قبل الضريبة",
+    "إضافة عملة 25 ريال",
+    "لا صالات",
+    "عقدها بطاقة ائتمانية متعددة العملات بحد 5 ريال، وتعمل بالشحن",
+    "السحب النقدي 3% بحد أقصى 75 ريال قبل الضريبة"
+  ]
+}

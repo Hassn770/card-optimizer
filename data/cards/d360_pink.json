@@ -1,0 +1,38 @@
+{
+  "bank": {
+    "code": "D360",
+    "name_ar": "بنك دال ثلاثمائة وستون",
+    "name_en": "D360 Bank",
+    "website_url": "https://d360.com"
+  },
+  "card": {
+    "name_ar": "البطاقة الوردية",
+    "name_en": "D360 Pink Debit Card",
+    "card_type": "mada",
+    "total_monthly_cap_sar": null,
+    "reward_type": "none",
+    "source_url": "https://d360.com/en/personal/cards/pink-card",
+    "verified_at": "2026-12-15"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 0,
+      "unit": "percent",
+      "source_url": "https://d360.com/en/personal/cards/pink-card",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "الصفحة تقول: الدفع محلياً ودولياً بدون رسوم",
+    "خصومات لدى شركاء منهم Shein وMumzworld وصالونات ومراكز تجميل"
+  ],
+  "cons": [
+    "لا كاش باك؛ نسب خصومات الشركاء غير منشورة",
+    "رسوم البطاقة والسحب غير منشورة في المصادر التي قُرئت",
+    "رسوم العمليات الدولية مخزنة 0% بناءً على عبارة الدفع بدون رسوم، والنسبة الصريحة غير منشورة"
+  ]
+}

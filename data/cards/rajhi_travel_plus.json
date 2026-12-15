@@ -1,0 +1,70 @@
+{
+  "bank": {
+    "code": "RAJHI",
+    "name_ar": "مصرف الراجحي",
+    "name_en": "Al Rajhi Bank",
+    "website_url": "https://www.alrajhibank.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة سفر بلس",
+    "name_en": "Travel Plus Card",
+    "card_type": "prepaid",
+    "total_monthly_cap_sar": null,
+    "reward_type": "none",
+    "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Prepaid-Cards/Travel-Plus-Card",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 172.5,
+      "unit": "SAR",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Travel-Plus-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Travel-Plus-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Travel-Plus-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Travel-Plus-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "other",
+      "amount": 28.75,
+      "unit": "SAR",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Travel-Plus-arb.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "متعددة العملات حتى 45 عملة",
+    "سعر شراء ثابت للدولار 3.75",
+    "حد ائتماني اختياري بلا رسوم إصدار أو سنوية (ربح 2.5% شهرياً)"
+  ],
+  "cons": [
+    "لا مكافآت مذكورة في المصدر الرسمي",
+    "رسوم المشتريات 1% إذا كانت بعملة موجودة في البطاقة دون رصيد كافٍ منها، و2% إذا كانت بعملة غير موجودة؛ المخزن 2% وهو الأسوأ",
+    "الرسم السنوي 150 ريال قبل الضريبة. الصفحة تقول البطاقة الأولى مجانية، والملف لا يذكر ذلك؛ المخزن هنا الرسم",
+    "إضافة عملة 25 ريال قبل الضريبة (مخزن كرسم آخر)",
+    "السحب النقدي 3% بحد أقصى 75 ريال",
+    "الصالات والتأمين غير موضحة في المصدر الرسمي"
+  ]
+}

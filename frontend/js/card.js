@@ -8,7 +8,7 @@
   const el = Ui.el;
   const money = Ui.money;
 
-  const CARD_TYPE_LABELS = { credit: "ائتمانية", mada: "مدى", prepaid: "مسبقة الدفع" };
+  const CARD_TYPE_LABELS = { credit: "ائتمانية", mada: "خصم مباشر", prepaid: "مسبقة الدفع" };
   const FEE_LABELS = {
     annual: "الرسوم السنوية",
     foreign_transaction: "رسوم العمليات الدولية",
@@ -106,7 +106,11 @@
       return rule.category_name_ar || "كل المشتريات الأخرى (النسبة الأساسية)";
     }
 
+    const unvalued = card.cashback_rules.some(function (rule) { return rule.points_per_sar != null; });
     const rules = card.cashback_rules.map(function (rule) {
+      if (rule.points_per_sar != null) {
+        return fact(ruleLabel(rule), CardFace.pointsRate(card, rule.points_per_sar), null, rule);
+      }
       const rate = rule.tiers.length > 0
         ? Ui.percent(rule.tiers[0][1]) + " إلى " + Ui.percent(rule.tiers[rule.tiers.length - 1][1])
         : Ui.percent(rule.rate_percent);
@@ -120,11 +124,19 @@
       rules.push(fact("الحد الأقصى لمجموع الكاش باك شهرياً", money(card.total_monthly_cap_sar),
         capTiers.length > 0 ? "ويرتفع مع صرفك: " + capTiers.join("، ") : null, card));
     }
-    if (card.reward_type === "points") {
+    if (card.reward_type === "none") {
+      page.appendChild(el("p", "notice", "هذه البطاقة لا تعطي كاش باك ولا نقاط."));
+    } else if (unvalued) {
+      page.appendChild(el("p", "notice notice-warning",
+        "هذه البطاقة تعطي نقاطاً، والبنك لا ينشر قيمة النقطة بالريال، فلا نقدر نحوّلها إلى مبلغ. نعرض عدد النقاط لكل ريال كما ينشره البنك."));
+    } else if (card.reward_type === "points") {
       page.appendChild(el("p", "notice notice-warning",
         "هذه البطاقة تعطي نقاطاً لا كاش باك. النسب هنا هي القيمة النقدية للنقاط حسب سعر الاستبدال النقدي الذي ينشره البنك، والاستبدال بقسائم أو أميال قد يعطي قيمة مختلفة."));
     }
-    if (rules.length > 0) page.appendChild(section(card.reward_type === "points" ? "قيمة النقاط نقداً" : "الكاش باك", rules));
+    if (rules.length > 0) {
+      const title = unvalued ? "النقاط" : card.reward_type === "points" ? "قيمة النقاط نقداً" : "الكاش باك";
+      page.appendChild(section(title, rules));
+    }
 
     if (card.fees.length > 0) {
       page.appendChild(section("الرسوم", card.fees.map(function (fee) {
@@ -140,7 +152,7 @@
     }
 
     if (card.exclusions.length > 0) {
-      page.appendChild(section("مشتريات بلا كاش باك", card.exclusions.map(function (exclusion) {
+      page.appendChild(section(card.reward_type === "points" ? "مشتريات بلا مكافآت" : "مشتريات بلا كاش باك", card.exclusions.map(function (exclusion) {
         return fact(exclusion.description_ar, null, null, exclusion);
       })));
     }

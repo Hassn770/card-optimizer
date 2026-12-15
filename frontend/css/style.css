@@ -1935,3 +1935,61 @@ a.button-ghost,
   .trap-inner { border: 1px solid var(--color-border); }
   .calc-row.is-best .calc-link { background: #0a1230; box-shadow: inset 0 0 0 1px var(--color-lime); }
 }
+
+/* ---------- the mall: bank storefronts and a bank's cards ---------- */
+
+.store-grid,
+.store-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.store-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.store-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin-top: var(--space-4); }
+
+.store,
+.store-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-tile);
+}
+
+.store-link,
+.store-card-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  padding: var(--space-4);
+  color: inherit;
+  text-decoration: none;
+  border-radius: 14px;
+}
+
+.store-link:hover,
+.store-card-link:hover { background: var(--color-bg); }
+
+.store-link:focus-visible,
+.store-card-link:focus-visible {
+  outline: 3px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.store-name { margin: 0; font-size: 1.25rem; }
+.store-name-en,
+.store-card-type { margin: 0; color: var(--color-text-muted); font-size: 0.875rem; }
+.store-counts { margin: var(--space-2) 0 0; }
+.store-owned { align-self: flex-start; font-weight: 700; color: var(--color-accent); }
+.store-enter { margin-top: auto; padding-top: var(--space-2); color: var(--color-link); font-weight: 500; }
+
+.store-card-name { margin: var(--space-3) 0 0; font-size: 1rem; }
+.store-card-reward { margin: var(--space-1) 0 var(--space-2); }
+.store-card .fee-pill { align-self: flex-start; }
+.own-button { margin: 0 var(--space-4) var(--space-4); }
+.hero-kicker a { color: inherit; }

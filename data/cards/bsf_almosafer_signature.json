@@ -1,0 +1,114 @@
+{
+  "bank": {
+    "code": "BSF",
+    "name_ar": "البنك السعودي الفرنسي",
+    "name_en": "Banque Saudi Fransi",
+    "website_url": "https://www.bsf.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة فيزا المسافر سيجنيتشر",
+    "name_en": "Almosafer Visa Signature",
+    "card_type": "credit",
+    "reward_type": "points",
+    "point_value_sar": 1,
+    "point_value_source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
+    "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
+    "total_monthly_cap_sar": null,
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 1.0,
+      "monthly_cap_sar": null,
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 1.5,
+      "monthly_cap_sar": null,
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 3.0,
+      "monthly_cap_sar": 200,
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "fashion",
+      "rate_percent": 3.0,
+      "monthly_cap_sar": 200,
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "travel",
+      "rate_percent": 7.0,
+      "monthly_cap_sar": null,
+      "merchants": [
+        "Almosafer"
+      ],
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 345,
+      "unit": "SAR",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 0,
+      "unit": "percent",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "late_payment",
+      "amount": 57.5,
+      "unit": "SAR",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "نقطة المسافر = 1 ريال",
+    "بلا رسوم عمليات دولية",
+    "3% على المطاعم والتسوق (حد 200 نقطة شهرياً لكل فئة)",
+    "عبر المسافر: 12% فنادق و7% طيران و20% أنشطة",
+    "تغطية حوادث تأجير السيارات حتى 50,000 دولار"
+  ],
+  "cons": [
+    "رسوم إصدار 345 ريال ورسوم سنوية 345 ريال",
+    "النقاط تنتهي بعد سنة",
+    "خزنّا 7% (طيران المسافر)؛ الفنادق 12% بحد 800 نقطة للحجز و3,000 سنوياً، والطيران بحد 500 للحجز و1,500 سنوياً",
+    "تعارض: الصفحة تقول صالات غير محدودة مع ضيف، وملف فيزا لفئة سيجنتشر 12 دخولاً سنوياً بلا ضيف بشرط إنفاق دولي 100 دولار",
+    "لا نقاط على تحويل الرصيد والسحب وسداد وشحن المحافظ والحوالات",
+    "تعارض: الصفحة تذكر 3% بحد 75 على شحن المحافظ، والاتفاقية تقول مجاناً",
+    "السحب النقدي 3% للعمليات أقل من 2,500 ريال وبحد أقصى 75 ريال"
+  ]
+}

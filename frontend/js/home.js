@@ -30,12 +30,17 @@
 
     // The headline number, set large: the one thing people compare first.
     const rate = Number(card.best_rate_percent);
+    const points = card.best_points_per_sar != null && !rate ? Number(card.best_points_per_sar) : null;
     const headline = el("div", "offer-rate");
-    headline.append(
-      el("span", "offer-rate-upto", "حتى"),
-      el("span", "offer-rate-num", rate ? rate + "%" : "0%"),
-      el("span", "offer-rate-label", rewardWhere(card))
-    );
+    if (card.reward_type === "none") {
+      headline.append(el("span", "offer-rate-label", "بدون كاش باك أو نقاط"));
+    } else {
+      headline.append(
+        el("span", "offer-rate-upto", "حتى"),
+        el("span", "offer-rate-num", points !== null ? String(Math.round(points * 100) / 100) : (rate ? rate + "%" : "0%")),
+        el("span", "offer-rate-label", points !== null ? CardFace.unitOf(card) + " لكل ريال" : rewardWhere(card))
+      );
+    }
     link.appendChild(headline);
 
     link.appendChild(el("h3", "offer-name", card.name_ar));
@@ -93,7 +98,11 @@
   async function load() {
     show("loading");
     try {
-      allCards = sortCards(await Api.getBanks());
+      const banks = await Api.getBanks();
+      allCards = sortCards(banks);
+      const bankCount = banks.filter(function (b) { return b.cards.length > 0; }).length;
+      document.getElementById("hero-count").textContent =
+        allCards.length + " بطاقة من " + bankCount + " بنكاً سعودياً، وكل رقم معه مصدره";
       render("all");
       show("ready");
     } catch (error) {

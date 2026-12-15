@@ -1,0 +1,70 @@
+{
+  "bank": {
+    "code": "ALJAZIRA",
+    "name_ar": "بنك الجزيرة",
+    "name_en": "Bank Aljazira",
+    "website_url": "https://www.aljazirabank.com.sa"
+  },
+  "card": {
+    "name_ar": "فيزا العملات المتعددة",
+    "name_en": "Visa Multi Currency",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "none",
+    "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-multi-currency",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 86.25,
+      "unit": "SAR",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-multi-currency",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "other",
+      "amount": 86.25,
+      "unit": "SAR",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-multi-currency",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-multi-currency",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 40.25,
+      "unit": "SAR",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-multi-currency",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-multi-currency",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "22 عملة، والشحن والتحويل بين العملات فوري وبدون رسوم",
+    "رسوم العملات تُطبق فقط على العملات غير المتاحة أو عند عدم كفاية الرصيد",
+    "حماية المشتريات وضمان ممتد سنة"
+  ],
+  "cons": [
+    "لا مكافآت",
+    "رسوم إصدار 75 ريال (مخزنة كرسوم أخرى) وسنوية 75 ريال قبل الضريبة؛ إضافة عملة 25 ريال",
+    "تعارض في رسوم العملات: الصفحة والإفصاح 2% وصفحة أسعار المنتجات 2.75%؛ خزّنا 2%",
+    "تعارض في السحب النقدي: صفحة البطاقة 35 ريال وصفحة أسعار المنتجات 25 ريال؛ خزّنا 35 (40.25 شاملة)",
+    "تعارض في البطاقة الإضافية: الإفصاح 75 ريال والصفحة تقول مجانية",
+    "تصنيفها (مسبقة الدفع أم ائتمانية بحد منخفض) غير موضح؛ البنك يضعها تحت البطاقات الائتمانية"
+  ]
+}

@@ -269,6 +269,7 @@ def validate_card(
 
     # --- cashback rules ---
     seen_categories: set = set()
+    plain_categories: set = set()
     for index, rule in enumerate(sections.get("cashback_rules", []), start=1):
         where = f"cashback_rules[{index}]"
         if not isinstance(rule, dict):
@@ -292,6 +293,16 @@ def validate_card(
                     label = "the base rate (null)" if category is None else repr(category)
                     check.error(where, f"a second rule for {label}; one rule per category")
                 seen_categories.add(key)
+                # The database keeps one rule per category, so a rule for named
+                # merchants must not reuse a category another rule has.
+                if category is not None:
+                    if category in plain_categories:
+                        check.error(
+                            where,
+                            f"category {category!r} is used by another rule; give the rule "
+                            'for named merchants "category": null',
+                        )
+                    plain_categories.add(category)
         check.percent(rule, "rate_percent", where)
         check.amount(rule, "monthly_cap_sar", where, nullable=True)
         check_optional_rule_fields(check, rule, where)

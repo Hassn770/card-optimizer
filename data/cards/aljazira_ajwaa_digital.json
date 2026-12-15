@@ -1,0 +1,183 @@
+{
+  "bank": {
+    "code": "ALJAZIRA",
+    "name_ar": "بنك الجزيرة",
+    "name_en": "Bank Aljazira",
+    "website_url": "https://www.aljazirabank.com.sa"
+  },
+  "card": {
+    "name_ar": "أجواء فيزا ديجيتال",
+    "name_en": "Ajwaa Visa Digital",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "points_per_sar": 0.5,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "points_per_sar": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 57.5,
+      "unit": "SAR",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "late_payment",
+      "amount": 0,
+      "unit": "SAR",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 0,
+      "unit": "SAR",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "محطات الوقود لا تكسب نقاط أجواء",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "mcc": null,
+      "category": "telecom",
+      "description_ar": "الاتصالات وفواتير الخدمات لا تكسب نقاط أجواء",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "mcc": null,
+      "category": "education",
+      "description_ar": "التعليم لا يكسب نقاط أجواء",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "mcc": "9311",
+      "category": null,
+      "description_ar": "مدفوعات الضرائب",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "mcc": "9399",
+      "category": null,
+      "description_ar": "الخدمات الحكومية",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "mcc": "9222",
+      "category": null,
+      "description_ar": "الغرامات",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "mcc": "8398",
+      "category": null,
+      "description_ar": "الجمعيات الخيرية",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "mcc": "6010",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "mcc": "6011",
+      "category": null,
+      "description_ar": "السحب النقدي",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "mcc": "5511",
+      "category": null,
+      "description_ar": "وكالات السيارات",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "mcc": "5521",
+      "category": null,
+      "description_ar": "معارض السيارات المستعملة",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "mcc": "4900",
+      "category": null,
+      "description_ar": "فواتير الخدمات (المرافق)",
+      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "pros": [
+    "0.5 نقطة أجواء لكل ريال محلياً و1 دولياً",
+    "البطاقات الإضافية مجانية",
+    "استبدال النقاط بالطيران والفنادق والقسائم والاسترجاع النقدي وتحويلها لبرامج أخرى",
+    "إصدار فوري ولا يتطلب التحقق من السجل الائتماني",
+    "إعادة الإصدار مجاناً"
+  ],
+  "cons": [
+    "رسوم سنوية 50 ريال قبل الضريبة (57.5 شاملة)",
+    "رسوم العمليات الدولية 2% + الضريبة، وتنطبق على الدفع بالريال لتاجر خارج المملكة",
+    "السحب النقدي 3% (+الضريبة) للعمليات أقل من 2,500 ريال وبحد أقصى 75 ريال لما فوقها، وحد السحب 30% من الحد",
+    "شحن المحافظ الإلكترونية يُحتسب ضمن حد السحب النقدي ولا يكسب نقاطاً",
+    "النقاط صالحة سنة واحدة وتُلغى عند إلغاء البطاقة",
+    "0.5 نقطة فقط لكل ريال على فئات تجار محلية مختارة لا تسميها الصفحة",
+    "التسجيل في موقع أجواء شرط لكسب النقاط، والنقاط تُلغى عند التأخر أكثر من 59 يوماً",
+    "البنك لا ينشر قيمة النقطة بالريال، فلا يمكن حساب نسبة الاسترداد الفعلية",
+    "يجب سداد كامل الرصيد شهرياً",
+    "لا صالات مطارات",
+    "السحب النقدي 15 ريال للعملية قبل الضريبة (17.25 شاملة)، بخلاف 3% في بقية البطاقات",
+    "طباعة بطاقة فعلية 50 ريال قبل الضريبة",
+    "تعارض في الكسب المحلي: أعلى الصفحة وصفحة المكافآت 0.5 نقطة، وقسم المكافآت في الصفحة 1.25؛ خزّنا 0.5",
+    "رسوم البطاقة الإضافية غير مؤكدة"
+  ]
+}

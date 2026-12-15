@@ -1,0 +1,53 @@
+{
+  "bank": {
+    "code": "SAB",
+    "name_ar": "البنك السعودي الأول",
+    "name_en": "Saudi Awwal Bank",
+    "website_url": "https://www.sab.com"
+  },
+  "card": {
+    "name_ar": "بطاقة راتب العمالة المنزلية",
+    "name_en": "SAB Household Salary Card",
+    "card_type": "prepaid",
+    "reward_type": "none",
+    "source_url": "https://www.sab.com/en/personal/compare-credit-cards/sab-household-salary-card/",
+    "total_monthly_cap_sar": null,
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 103.5,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/sab-household-salary-card/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "other",
+      "amount": 103.5,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/sab-household-salary-card/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 57.5,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/sab-household-salary-card/",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "لصرف رواتب العمالة المنزلية، يدفع الكفيل رسومها",
+    "4 سحوبات مجانية من صرافات البنوك الأخرى ثم 2.30 ريال"
+  ],
+  "cons": [
+    "تعمل على شبكة مدى داخل المملكة فقط",
+    "رسوم إصدار 103.5 ريال شاملة الضريبة",
+    "حوالة للخارج 17.25 ريال",
+    "تعارض: جدول إكسب+ يمنحها نقطة لكل 100 ريال على الإنفاق الدولي، وصفحتها تقول لا استخدام دولي؛ خزنّاها بلا مكافأة"
+  ]
+}

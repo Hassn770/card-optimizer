@@ -1,0 +1,79 @@
+{
+  "bank": {
+    "code": "RAJHI",
+    "name_ar": "مصرف الراجحي",
+    "name_en": "Al Rajhi Bank",
+    "website_url": "https://www.alrajhibank.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة تسوّق منخفضة الرصيد",
+    "name_en": "Tasawaq Card",
+    "card_type": "prepaid",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Prepaid-Cards/Tasawaq-Card",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "points_per_sar": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Prepaid-Cards/Tasawaq-Card",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "points_per_sar": 2,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Prepaid-Cards/Tasawaq-Card",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 132.25,
+      "unit": "SAR",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Tasawuq-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Tasawuq-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Tasawuq-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Tasawuq-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "نقطة لكل ريال محلياً ونقطتان دولياً حسب قسم المزايا في الصفحة",
+    "لا يشترط تحويل الراتب"
+  ],
+  "cons": [
+    "المصرف لا ينشر قيمة النقطة بالريال، فلا يمكن حساب نسبة استرداد فعلية",
+    "تعارض في النقاط: قسم المزايا يقول نقطة محلياً ونقطتان دولياً، والأسئلة الشائعة تقول نقطتان لكل ريال، والملف يذكر مثال نقطة محلياً؛ اعتمدنا قسم المزايا",
+    "الرسم السنوي 115 ريال قبل الضريبة. الصفحة تقول البطاقة الأولى مجانية، والملف لا يذكر ذلك؛ المخزن هنا الرسم",
+    "السحب النقدي 3% بحد أقصى 75 ريال",
+    "الاعتراض الخاطئ 25 ريال"
+  ]
+}

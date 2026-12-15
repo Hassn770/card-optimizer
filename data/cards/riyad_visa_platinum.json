@@ -1,0 +1,143 @@
+{
+  "bank": {
+    "code": "RIYAD",
+    "name_ar": "بنك الرياض",
+    "name_en": "Riyad Bank",
+    "website_url": "https://www.riyadbank.com"
+  },
+  "card": {
+    "name_ar": "بطاقة فيزا البلاتينية الائتمانية الإسلامية",
+    "name_en": "Visa Platinum Islamic Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/visa-platinum-credit-card",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 1,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 1.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "fuel",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "telecom",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "education",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "fashion",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 448.5,
+      "unit": "SAR",
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/visa-platinum-credit-card",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/visa-platinum-credit-card",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/visa-platinum-credit-card",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/visa-platinum-credit-card",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "نقطة حصاد لكل ريال محلياً و1.5 نقطة دولياً",
+    "حماية المشتريات وتمديد الضمان",
+    "بطاقات إضافية مجانية",
+    "متاحة من عمر 18 سنة"
+  ],
+  "cons": [
+    "البنك لا ينشر قيمة نقطة حصاد بالريال، فالتطبيق لا يحسب لها قيمة نقدية",
+    "حسب شروط حصاد، فئات المتاجر المخفضة تكسب نقطة لكل 2 ريال: السيارات وصيانتها، المدفوعات الحكومية، الوقود، الاتصالات، التعليم، النقل العام، العقار، الوجبات السريعة، الحلويات، الملابس، الهدايا، تأجير السيارات، البقالة والسوبرماركت، المطاعم والمقاهي، التجميل، فواتير الخدمات (سجلنا منها ما له فئة في التطبيق)",
+    "صلاحية نقاط حصاد 12 شهراً، ولا نقاط على سداد والمحافظ الرقمية والتحويلات والسحب النقدي",
+    "رسوم السحب النقدي 3% بحد أقصى 75 ريال",
+    "رسوم العمليات الدولية تنطبق على الدفع بالريال لتاجر خارج المملكة حسب مثال الإفصاح المبدئي للبنك",
+    "صفحة البطاقة لا تذكر هل الرسوم شاملة الضريبة؛ افترضنا أنها قبل الضريبة وأضفنا 15%",
+    "الإفصاح المبدئي (6 نوفمبر 2026) يعلن جدول رسوم جديداً للعقود الجديدة أرقامه غير مقروءة، فقد تختلف الرسوم لمن يتعاقد بعده",
+    "الصفحة لا تذكر معدلات الكسب؛ أخذناها من شروط حصاد (فيزا/ماستركارد بلاتينيوم)",
+    "تعارض في نقاط التفعيل: الصفحة 50 نقطة + 800 نقطة عند إنفاق 8,000 ريال خلال 3 أشهر، وشروط حصاد 200 نقطة",
+    "تعارض في الصالات داخل الصفحة: \"أكثر من 25 صالة\" و\"دخول غير محدود لأكثر من 1300 صالة\"؛ جدول الرسوم يقول غير محدود لأكثر من 25 صالة و32 دولار للضيف",
+    "الرسوم السنوية 390 ريال (448.5 مع الضريبة)، ورسوم إعادة تنشيط 100 ريال"
+  ]
+}

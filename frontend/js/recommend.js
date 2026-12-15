@@ -193,13 +193,27 @@
     box.appendChild(reset);
   }
 
+  // A points card whose bank does not publish a point's value: the engine
+  // returns points, not riyals.
+  function pointsOnly(result) {
+    return result.points_earned != null && Number(result.amount_returned_sar) === 0;
+  }
+
+  function amountText(result) {
+    if (pointsOnly(result)) return Number(result.points_earned) + " نقطة";
+    const amount = Number(result.amount_returned_sar);
+    return amount < 0 ? "−" + money(-amount) : money(result.amount_returned_sar);
+  }
+
   function renderBest(result, saving, data) {
     const nothing = Number(result.amount_returned_sar) <= 0;
     const box = el("article", "best-card");
     box.appendChild(el("p", "best-label", nothing ? "لا استرداد من أي بطاقة هنا" : "أفضل بطاقة"));
     box.appendChild(el("h2", "best-name", result.card_name_ar));
     box.appendChild(el("p", "best-bank", result.bank_name_ar));
-    box.appendChild(el("p", "best-amount", returnText(result.amount_returned_sar)));
+    box.appendChild(el("p", "best-amount", pointsOnly(result)
+      ? Number(result.points_earned) + " نقطة"
+      : returnText(result.amount_returned_sar)));
     box.appendChild(el("p", "best-reason", result.reason));
     const details = el("a", "best-details", "تفاصيل البطاقة ومصادرها");
     details.href = "/card.html?id=" + result.card_id;
@@ -226,8 +240,7 @@
       const top = el("div", "other-top");
       top.append(
         el("span", "other-name", result.card_name_ar),
-        el("span", "other-amount", Number(result.amount_returned_sar) < 0
-          ? "−" + money(-Number(result.amount_returned_sar)) : money(result.amount_returned_sar))
+        el("span", "other-amount", amountText(result))
       );
       item.append(top, el("p", "other-reason", result.reason));
       if (result.applied_offer_id !== null && result.offer_end_date) {

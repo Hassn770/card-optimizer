@@ -1,0 +1,125 @@
+{
+  "bank": {
+    "code": "SAB",
+    "name_ar": "البنك السعودي الأول",
+    "name_en": "Saudi Awwal Bank",
+    "website_url": "https://www.sab.com"
+  },
+  "card": {
+    "name_ar": "بطاقة الأول ميوز وورلد الائتمانية",
+    "name_en": "SAB MUSE World Credit Card",
+    "card_type": "credit",
+    "reward_type": "points",
+    "point_value_sar": 0.01,
+    "point_value_source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/",
+    "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/",
+    "total_monthly_cap_sar": null,
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 1.0,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/terms-and-conditions-of-sab-muse-world-credit-card.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 2.0,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/terms-and-conditions-of-sab-muse-world-credit-card.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": null,
+      "rate_percent": 6.0,
+      "monthly_cap_sar": null,
+      "merchants": [
+        "MUSE (Chalhoub Group)"
+      ],
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/terms-and-conditions-of-sab-muse-world-credit-card.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 0.08,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/terms-and-conditions-of-sab-muse-world-credit-card.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0.08,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/terms-and-conditions-of-sab-muse-world-credit-card.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "fashion",
+      "rate_percent": 0.08,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/terms-and-conditions-of-sab-muse-world-credit-card.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "ride_hailing",
+      "rate_percent": 0.08,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/terms-and-conditions-of-sab-muse-world-credit-card.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0.08,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/terms-and-conditions-of-sab-muse-world-credit-card.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "education",
+      "rate_percent": 0.08,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/terms-and-conditions-of-sab-muse-world-credit-card.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 862.5,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "لا نقاط على الوقود ومحطات الخدمة",
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/terms-and-conditions-of-sab-muse-world-credit-card.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "pros": [
+    "100 نقطة ميوز = 1 ريال حسب الأسئلة الشائعة",
+    "9 نقاط لكل ريال لدى علامات ميوز في أول 24 شهراً ثم 6",
+    "2 نقطة لكل ريال دولياً ونقطة لكل ريال محلياً",
+    "مكافأة ترحيبية 120,000 نقطة (1,200 ريال) على 4 دفعات ربعية، وصندوق هدايا 600 ريال، وترقية MUSE Gold 12 شهراً",
+    "صالات Mastercard Travel Pass (+1,200 صالة) للحامل الأساسي مع ضيف",
+    "حماية مشتريات 365 يوماً وتأمين التسوق الإلكتروني",
+    "البطاقات الإضافية مجانية"
+  ],
+  "cons": [
+    "رسوم سنوية 750 ريال قبل الضريبة من السنة الأولى",
+    "خزّنا معدل علامات ميوز 6% (المعدل الدائم)؛ في أول 24 شهراً يصل إلى 9%",
+    "البقالة والمطاعم والملابس والتاكسي والنقل والتعليم: نقطة لكل 12.5 ريال فقط (0.08%)",
+    "البطاقة غير مذكورة بالاسم في جدول الرسوم، فرسوم العمليات الدولية والسحب النقدي ومعدل الربح غير موضحة",
+    "لا نقاط على تحويل الرصيد والأقساط والسحب النقدي وسداد والمحافظ (STC Pay وURPAY)",
+    "عدد زيارات الصالات غير موضح في المصدر الرسمي",
+    "تعارض: الأسئلة الشائعة تشترط أول عملية خلال 90 يوماً للمكافأة الترحيبية، والشروط تشترط عملية لدى علامة ميوز في كل ربع",
+    "صلاحية النقاط 24 شهراً"
+  ]
+}

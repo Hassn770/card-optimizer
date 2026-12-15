@@ -1,0 +1,65 @@
+{
+  "bank": {
+    "code": "ALBILAD",
+    "name_ar": "بنك البلاد",
+    "name_en": "Bank Albilad",
+    "website_url": "https://www.bankalbilad.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة البلاد مداد الرقمية مسبقة الدفع",
+    "name_en": "Albilad Medad Digital Prepaid Card",
+    "card_type": "prepaid",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/prepaid/Pages/virtual-card.aspx",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "points_per_sar": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/mukafaat-albilad.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "points_per_sar": 2,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/mukafaat-albilad.aspx",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 0,
+      "unit": "SAR",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/prepaid/Pages/virtual-card.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2.75,
+      "unit": "percent",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/prepaid/Pages/virtual-card.aspx",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "إصدار مجاني ورسوم سنوية مجانية حالياً",
+    "نقطة لكل ريال محلياً ونقطتان دولياً",
+    "حتى 4 بطاقات رقمية لكل عميل"
+  ],
+  "cons": [
+    "الرسوم السنوية الأصلية 50 ريال قبل الضريبة ومعفاة حالياً؛ خزّنا 0",
+    "للإنترنت فقط: لا تعمل في نقاط البيع ولا الصرافات",
+    "رسوم العمليات الدولية 2.75% قبل الضريبة",
+    "البنك لا ينشر قيمة النقطة بالريال (الشروط: قيمة النقاط تختلف حسب خيار الاسترداد)، فلا يمكن حساب نسبة الاسترداد الفعلية"
+  ]
+}

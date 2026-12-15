@@ -1,0 +1,80 @@
+{
+  "bank": {
+    "code": "SNB",
+    "name_ar": "البنك الأهلي السعودي",
+    "name_en": "Saudi National Bank",
+    "website_url": "https://www.alahli.com"
+  },
+  "card": {
+    "name_ar": "بطاقة الفرسان الائتمانية - بلاتينيوم",
+    "name_en": "Alfursan Platinum Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/alfursan-credit-card-platinum",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.3333,
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/TC/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.3333,
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/TC/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 402.5,
+      "unit": "SAR",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/TC/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/TC/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/TC/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/TC/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "تكسب ميل الفرسان لكل 3 ريال محلياً ودولياً",
+    "أول 3 بطاقات إضافية بلا رسوم سنوية"
+  ],
+  "cons": [
+    "البنك لا ينشر قيمة ميل الفرسان بالريال، فالتطبيق لا يحسب لها قيمة نقدية",
+    "الرسوم السنوية 350 ريال قبل الضريبة (402.5 ريال مع ضريبة 15%)",
+    "رسوم السحب النقدي 3% بحد أقصى 75 ريال",
+    "رسوم العمليات الدولية 2% تنطبق حتى لو دفعت بالريال لتاجر خارج المملكة",
+    "لا أميال على سداد والفواتير وشحن المحافظ الإلكترونية والسحب والتحويل النقدي، ولا عند خطأ رقم عضوية الفرسان، ولا على المبالغ فوق الحد الائتماني",
+    "صالات المطارات والتأمين والمكافأة الترحيبية والأهلية غير موضحة في المصدر الرسمي"
+  ]
+}

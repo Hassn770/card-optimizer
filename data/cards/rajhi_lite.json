@@ -1,0 +1,81 @@
+{
+  "bank": {
+    "code": "RAJHI",
+    "name_ar": "مصرف الراجحي",
+    "name_en": "Al Rajhi Bank",
+    "website_url": "https://www.alrajhibank.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة لايت",
+    "name_en": "Lite Card",
+    "card_type": "prepaid",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Prepaid-Cards/Lite-Card",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "points_per_sar": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Prepaid-Cards/Lite-Card",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "points_per_sar": 0,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Lite-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 0,
+      "unit": "SAR",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Lite-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 0,
+      "unit": "percent",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Lite-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 0,
+      "unit": "percent",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Lite-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Lite-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "نقطة لكل ريال على الشراء المحلي",
+    "بدون رسوم إصدار أو سنوية أو عمليات دولية أو سحب من الصراف محلياً ودولياً",
+    "سعر الصرف هو سعر شبكة الدفع",
+    "حد السحب اليومي 5,000 ريال",
+    "لا يشترط تحويل الراتب"
+  ],
+  "cons": [
+    "المصرف لا ينشر قيمة النقطة بالريال، فلا يمكن حساب نسبة استرداد فعلية",
+    "لا نقاط على العمليات الدولية ولا نقاط ترحيبية",
+    "ملف الشروط يحتفظ بحق المصرف في تفعيل رسوم عمليات دولية 2% بإشعار قبل 30 يوماً",
+    "ملف الشروط يسميها بطاقة ائتمانية منخفضة الرصيد"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "bank": {
+    "code": "ALBILAD",
+    "name_ar": "بنك البلاد",
+    "name_en": "Bank Albilad",
+    "website_url": "https://www.bankalbilad.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة فيزا البلاتينية الائتمانية",
+    "name_en": "Albilad Visa Platinum Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/credit/Pages/platinum.aspx",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "points_per_sar": 1.5,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/mukafaat-albilad.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "points_per_sar": 1.5,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/mukafaat-albilad.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "fuel",
+      "rate_percent": 0,
+      "points_per_sar": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/mukafaat-albilad.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "telecom",
+      "rate_percent": 0,
+      "points_per_sar": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/mukafaat-albilad.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0,
+      "points_per_sar": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/mukafaat-albilad.aspx",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 425.5,
+      "unit": "SAR",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/credit/Pages/platinum.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "other",
+      "amount": 460,
+      "unit": "SAR",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/credit/Pages/platinum.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 1.15,
+      "unit": "percent",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/credit/Pages/platinum.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/credit/Pages/platinum.aspx",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "هامش ربح 0% (سداد كامل شهرياً)",
+    "رسوم العمليات الدولية 1.15% أقل من أغلب البطاقات",
+    "التحويل النقدي من البطاقة للحساب الجاري مجاناً",
+    "1.5 نقطة لكل ريال محلياً ودولياً",
+    "دخول لبعض صالات المطارات عبر Visa Airport Companion (عدد الزيارات غير منشور)",
+    "حماية المشتريات وضمان ممدد سنة"
+  ],
+  "cons": [
+    "رسوم إصدار 460 ريال (مخزنة كرسوم أخرى) ثم رسوم سنوية 425.5 ريال، شاملة الضريبة",
+    "بطاقة حسم شهري: يجب سداد كامل المستحق (100%)",
+    "رسوم العمليات الدولية 1.15% حسب الصفحة (شاملة الضريبة)؛ انطباقها على الدفع بالريال لتاجر أجنبي غير موضح",
+    "السحب النقدي 3% + الضريبة بحد أقصى 23 ريال",
+    "البطاقة الإضافية 115 ريال سنوياً",
+    "لا نقاط على شحن المحافظ الرقمية والسحب النقدي",
+    "البنك لا ينشر قيمة النقطة بالريال (الشروط: قيمة النقاط تختلف حسب خيار الاسترداد)، فلا يمكن حساب نسبة الاسترداد الفعلية"
+  ]
+}

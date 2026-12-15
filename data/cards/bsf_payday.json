@@ -1,0 +1,40 @@
+{
+  "bank": {
+    "code": "BSF",
+    "name_ar": "البنك السعودي الفرنسي",
+    "name_en": "Banque Saudi Fransi",
+    "website_url": "https://www.bsf.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة رواتب العمالة المنزلية - أجرك",
+    "name_en": "Payday Household Prepaid Card",
+    "card_type": "prepaid",
+    "reward_type": "none",
+    "source_url": "https://bsf.sa/arabic/personal/cards/credit/household-prepaid-card-payday/payday",
+    "total_monthly_cap_sar": null,
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "other",
+      "amount": 103.5,
+      "unit": "SAR",
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/household-prepaid-card-payday/payday",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "لصرف رواتب العمالة المنزلية",
+    "النقد عند الشراء من 1 إلى 400 ريال يومياً مجاناً"
+  ],
+  "cons": [
+    "تعمل محلياً عبر شبكة مدى فقط",
+    "رسوم إصدار 90 ريال قبل الضريبة",
+    "تعارض: الصفحة تقول ضريبة 5%؛ خزنّا الرسم مع ضريبة 15% حسب منهج المشروع",
+    "الرسوم السنوية ورسوم السحب غير موضحة",
+    "حد السحب النقدي 5,000 ريال"
+  ]
+}

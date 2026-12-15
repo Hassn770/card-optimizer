@@ -1,0 +1,75 @@
+{
+  "bank": {
+    "code": "ALBILAD",
+    "name_ar": "بنك البلاد",
+    "name_en": "Bank Albilad",
+    "website_url": "https://www.bankalbilad.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة مداد متعددة العملات",
+    "name_en": "Albilad Medad Multi-Currency Card",
+    "card_type": "prepaid",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/multi-currency.aspx",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "points_per_sar": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/mukafaat-albilad.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "points_per_sar": 2,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/mukafaat-albilad.aspx",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 115.0,
+      "unit": "SAR",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/multi-currency.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 57.5,
+      "unit": "SAR",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/multi-currency.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/multi-currency.aspx",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "تحويل بدون هامش لليورو والجنيه الإسترليني والدرهم والريال القطري، وسعر ثابت للدولار 3.75",
+    "4 عملات مجانية عند الإصدار و27 عملة متاحة",
+    "الشحن من وإلى الحساب الجاري مجاناً",
+    "نقطة لكل ريال محلياً ونقطتان دولياً",
+    "خدمة Smart Delay عند تأخر الرحلة"
+  ],
+  "cons": [
+    "رسوم 2% (قبل الضريبة) على العمليات بعملة غير متوفرة في البطاقة، و1% للتحويل الذاتي عند عدم كفاية رصيد العملة",
+    "رسوم سنوية 100 ريال قبل الضريبة (115 شاملة)",
+    "السحب النقدي ما يعادل 25 ريال (قبل الضريبة) بأي عملة أجنبية؛ إضافة عملة 25 ريال",
+    "انطباق رسوم العملات على الدفع بالريال لتاجر أجنبي غير موضح",
+    "البنك لا ينشر قيمة النقطة بالريال (الشروط: قيمة النقاط تختلف حسب خيار الاسترداد)، فلا يمكن حساب نسبة الاسترداد الفعلية"
+  ]
+}

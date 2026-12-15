@@ -37,6 +37,10 @@ class CardOut(BaseModel):
     best_rate_category_ar: Optional[str] = Field(
         default=None, description="Where the best rate applies; null for the base rate."
     )
+    best_points_per_sar: Optional[Decimal] = Field(
+        default=None,
+        description="Most points per riyal, for points cards whose point value is not published.",
+    )
 
 
 class BankOut(BaseModel):

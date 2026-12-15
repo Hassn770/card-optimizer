@@ -1,0 +1,93 @@
+{
+  "bank": {
+    "code": "GIB",
+    "name_ar": "بنك الخليج الدولي - السعودية (ميم)",
+    "name_en": "Gulf International Bank - Saudi Arabia (meem)",
+    "website_url": "https://meem.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة ميم سيغنتشر الائتمانية",
+    "name_en": "meem Signature Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://meem.com.sa/signature-credit-card",
+    "verified_at": "2026-12-15"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "points_per_sar": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://meem.com.sa/signature-credit-card",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "points_per_sar": 1.75,
+      "monthly_cap_sar": null,
+      "source_url": "https://meem.com.sa/signature-credit-card",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 575.0,
+      "unit": "SAR",
+      "source_url": "https://meem.com.sa/fees-and-charges/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://meem.com.sa/fees-and-charges/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://meem.com.sa/fees-and-charges/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "late_payment",
+      "amount": 57.5,
+      "unit": "SAR",
+      "source_url": "https://meem.com.sa/fees-and-charges/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://meem.com.sa/fees-and-charges/",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "نقاط عجيب: 1 نقطة لكل ريال محلياً و1.75 دولياً حسب صفحة البطاقة",
+    "أكثر من 1,200 صالة مطار، 12 زيارة مجانية سنوياً بشرط إنفاق دولي 100 دولار خلال 90 يوماً",
+    "الصفحة تقول إنها بلا رسوم سنوية حتى 31 ديسمبر 2026",
+    "تقسيط أسهل حتى 24 شهراً",
+    "لا يشترط تاريخ ائتماني"
+  ],
+  "cons": [
+    "البنك لا ينشر قيمة نقطة عجيب بالريال، والشروط تنص على أن النقاط بلا قيمة نقدية والاستبدال من الكتالوج",
+    "تعارض: صفحة البطاقة تذكر 1 محلياً و1.75 دولياً، وشروط عجيب (نسخة فبراير 2024) تذكر 1.5 و2؛ خزنّا أرقام الصفحة لأنها الأحدث",
+    "رسوم سنوية 500 ريال قبل الضريبة والإضافية 100 ريال. الإعفاء: الصفحة حتى 31 ديسمبر 2026، والشروط للبطاقات المصدرة من 1 يناير إلى 30 سبتمبر 2026",
+    "رسوم العمليات الدولية 2% تطبق أيضاً على التاجر المسجل خارج المملكة حتى لو بالريال",
+    "السحب النقدي 3% بحد أقصى 75 ريال قبل الضريبة",
+    "هامش ربح 2.90% شهرياً (APR 42.31%)",
+    "تتطلب حساب OnePack، والحد الأدنى للراتب غير منشور",
+    "صلاحية النقاط 3 سنوات",
+    "لا نقاط على سداد والفواتير والسحب النقدي والتحويلات، وشحن المحافظ الرقمية قد لا يكسب نقاطاً"
+  ]
+}

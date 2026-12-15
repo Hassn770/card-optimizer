@@ -346,9 +346,19 @@ def to_card_out(card: Card, category_names: dict[int, str]) -> CardOut:
     """A card for lists, with its headline numbers: annual fee and best rate."""
     best_rate = Decimal("0")
     best_category: Optional[str] = None
+    best_points: Optional[Decimal] = None
     for rule in card.cashback_rules:
+        if rule.points_per_sar is not None:
+            points = Decimal(rule.points_per_sar)
+            if best_points is None or points > best_points:
+                best_points = points
+                if best_rate == 0:
+                    best_category = (
+                        category_names.get(rule.category_id) if rule.category_id else None
+                    )
         tiers = json.loads(rule.tiers_json) if rule.tiers_json else []
-        rates = [Decimal(rule.rate_percent)] + [Decimal(str(rate)) for _, rate in tiers]
+        # A tier is [min spend, rate] or [min spend, rate, cap].
+        rates = [Decimal(rule.rate_percent)] + [Decimal(str(tier[1])) for tier in tiers]
         rate = max(rates)
         if rate > best_rate:
             best_rate = rate
@@ -369,6 +379,9 @@ def to_card_out(card: Card, category_names: dict[int, str]) -> CardOut:
         # normalize() alone turns 10 into "1E+1"; format "f" keeps plain digits.
         best_rate_percent=Decimal(format(best_rate.normalize(), "f")),
         best_rate_category_ar=best_category,
+        best_points_per_sar=(
+            Decimal(format(best_points.normalize(), "f")) if best_points is not None else None
+        ),
     )
 
 

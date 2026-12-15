@@ -1,0 +1,143 @@
+{
+  "bank": {
+    "code": "RIYAD",
+    "name_ar": "بنك الرياض",
+    "name_en": "Riyad Bank",
+    "website_url": "https://www.riyadbank.com"
+  },
+  "card": {
+    "name_ar": "بطاقة وورلد ماستركارد الائتمانية الإسلامية",
+    "name_en": "World Mastercard Islamic Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/world-mastercard",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 2,
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/world-mastercard",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 2.5,
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/world-mastercard",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "fuel",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "telecom",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "education",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "fashion",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 862.5,
+      "unit": "SAR",
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/world-mastercard",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/world-mastercard",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/world-mastercard",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/world-mastercard",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "نقطتا حصاد لكل ريال محلياً و2.5 دولياً، و500 نقطة عند التسجيل",
+    "بدون رسوم سنوية لعملاء المصرفية الماسية",
+    "20 زيارة لأكثر من 1300 صالة",
+    "تأمين سفر وطبي حتى 500,000 دولار وحماية مشتريات 180 يوماً",
+    "6 أشهر Amazon Prime، ورحلتان سنوياً مع كريم إلى المطار، وخصم Trip.com حتى 20%"
+  ],
+  "cons": [
+    "البنك لا ينشر قيمة نقطة حصاد بالريال، فالتطبيق لا يحسب لها قيمة نقدية",
+    "حسب شروط حصاد، فئات المتاجر المخفضة تكسب نقطة لكل 2 ريال: السيارات وصيانتها، المدفوعات الحكومية، الوقود، الاتصالات، التعليم، النقل العام، العقار، الوجبات السريعة، الحلويات، الملابس، الهدايا، تأجير السيارات، البقالة والسوبرماركت، المطاعم والمقاهي، التجميل، فواتير الخدمات (سجلنا منها ما له فئة في التطبيق)",
+    "صلاحية نقاط حصاد 12 شهراً، ولا نقاط على سداد والمحافظ الرقمية والتحويلات والسحب النقدي",
+    "رسوم السحب النقدي 3% بحد أقصى 75 ريال",
+    "رسوم العمليات الدولية تنطبق على الدفع بالريال لتاجر خارج المملكة حسب مثال الإفصاح المبدئي للبنك",
+    "صفحة البطاقة لا تذكر هل الرسوم شاملة الضريبة؛ افترضنا أنها قبل الضريبة وأضفنا 15%",
+    "الإفصاح المبدئي (6 نوفمبر 2026) يعلن جدول رسوم جديداً للعقود الجديدة أرقامه غير مقروءة، فقد تختلف الرسوم لمن يتعاقد بعده",
+    "متاحة لعملاء المصرفية الماسية فقط",
+    "تعارض في الصالات: المزايا تقول 20 زيارة وجدول الرسوم يقول دخول مجاني لأكثر من 1000 صالة بدون عدد",
+    "الرسوم السنوية 750 ريال (862.5 مع الضريبة) لمن لا يستحق الإعفاء"
+  ]
+}

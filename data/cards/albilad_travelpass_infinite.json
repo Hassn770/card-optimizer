@@ -1,0 +1,114 @@
+{
+  "bank": {
+    "code": "ALBILAD",
+    "name_ar": "بنك البلاد",
+    "name_en": "Bank Albilad",
+    "website_url": "https://www.bankalbilad.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة ترافل باس انفينيت الائتمانية (فيزا)",
+    "name_en": "Albilad Travel Pass Infinite Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/TravelPass/Pages/TravelPassinfinite.aspx",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "points_per_sar": 7,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/TravelPass/Pages/TravelPassinfinite.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "points_per_sar": 9,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/TravelPass/Pages/TravelPassinfinite.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "fuel",
+      "rate_percent": 0,
+      "points_per_sar": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.bankalbilad.com.sa/downloads/personal/202607%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A8%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "telecom",
+      "rate_percent": 0,
+      "points_per_sar": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.bankalbilad.com.sa/downloads/personal/202607%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A8%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0,
+      "points_per_sar": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.bankalbilad.com.sa/downloads/personal/202607%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A8%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 1150,
+      "unit": "SAR",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/TravelPass/Pages/TravelPassinfinite.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/TravelPass/Pages/TravelPassinfinite.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/TravelPass/Pages/TravelPassinfinite.aspx",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.bankalbilad.com.sa/downloads/personal/202607%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A8%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "7 نقاط لكل ريال محلياً و9 دولياً، وقيمة استرداد تصل إلى 2.97% عبر منصة الحجوزات",
+    "تحويل النقاط لبرامج الطيران (مثلاً كل 10,000 نقطة = 380 ميل الفرسان)",
+    "دخول غير محدود لصالات المطارات لك ولضيف بشرط إنفاق دولي يعادل 100 دولار خلال 90 يوماً",
+    "300,000 نقطة ترحيبية على أول عملية شراء",
+    "عرض للطلبات حتى 31-12-2026: استرداد رسوم السنة الأولى عند إنفاق 10,000 ريال خلال 90 يوماً",
+    "النقاط صالحة 24 شهراً",
+    "كونسيرج فيزا انفينيت وخصومات فنادق"
+  ],
+  "cons": [
+    "رسوم سنوية 1150 ريال شاملة الضريبة",
+    "رسوم العمليات الدولية 2% وتنطبق على الدفع بالريال لتاجر أجنبي. تعارض: الصفحة تكتب 2% ضمن جدول شامل الضريبة، والشروط 2% + الضريبة؛ خزّنا 2%",
+    "السحب النقدي 3% + الضريبة بحد أقصى 86.25 ريال",
+    "هامش الربح 2.99% شهرياً",
+    "النقاط في نقاط البيع بدول الاتحاد الأوروبي 6 لكل ريال",
+    "فئة النقطة الواحدة تشمل أيضاً التأمين والسيارات والجمعيات الخيرية والخدمات الحكومية والمرافق",
+    "لا نقاط على شحن المحافظ الرقمية والسحب النقدي والمدفوعات الحكومية عبر سداد",
+    "البنك لا ينشر قيمة النقطة الواحدة بالريال؛ ينشر فقط نسبة استرداد قصوى عبر منصة الحجوزات",
+    "التسجيل في برنامج ترافل باس إلزامي",
+    "البطاقة الإضافية 690 ريال",
+    "تأمين السفر غير مذكور صراحة في صفحة البطاقة"
+  ]
+}

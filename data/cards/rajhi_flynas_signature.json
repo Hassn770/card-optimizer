@@ -1,0 +1,151 @@
+{
+  "bank": {
+    "code": "RAJHI",
+    "name_ar": "مصرف الراجحي",
+    "name_en": "Al Rajhi Bank",
+    "website_url": "https://www.alrajhibank.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة طيران ناس سيجنتشر الائتمانية",
+    "name_en": "flynas Signature Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Miles-Card/Flynas-signature-credit-card",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "points_per_sar": 0.3333,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Miles-Card/Flynas-signature-credit-card",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "points_per_sar": 0.5,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Miles-Card/Flynas-signature-credit-card",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "telecom",
+      "rate_percent": 0,
+      "points_per_sar": 0.0667,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Flynas-Card-Arb---May-26.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "education",
+      "rate_percent": 0,
+      "points_per_sar": 0.0667,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Flynas-Card-Arb---May-26.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0,
+      "points_per_sar": 0.0667,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Flynas-Card-Arb---May-26.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0,
+      "points_per_sar": 0.1667,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Flynas-Card-Arb---May-26.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 0,
+      "points_per_sar": 0.1667,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Flynas-Card-Arb---May-26.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "fashion",
+      "rate_percent": 0,
+      "points_per_sar": 0.1667,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Flynas-Card-Arb---May-26.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 575.0,
+      "unit": "SAR",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Flynas-Card-Arb---May-26.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Flynas-Card-Arb---May-26.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Flynas-Card-Arb---May-26.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Flynas-Card-Arb---May-26.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "محطات الوقود مستثناة من المكافآت (البند 14-15)",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Flynas-Card-Arb---May-26.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "mcc": null,
+      "category": "ride_hailing",
+      "description_ar": "الأجرة والليموزين مستثناة من المكافآت",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Flynas-Card-Arb---May-26.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "pros": [
+    "ميل لكل 3 ريال محلياً، ولكل 2 ريال دولياً، ولكل 1.25 ريال على طيران ناس (غير ممثلة كفئة هنا)",
+    "15,000 ميل عند إنفاق 5,000 خلال 90 يوماً، و15,000 عند إنفاق 50,000 خلال 180 يوماً، و15,000 عند التجديد",
+    "عضوية ناسمايلز برايم عند إنفاق 120,000 ريال خلال 12 شهراً",
+    "لا حد أقصى للأميال ولا حد أدنى للإنفاق",
+    "دخول أكثر من 1,200 صالة مطار",
+    "تأمين سفر مثل سيجنتشر",
+    "بطاقتان إضافيتان مجاناً، وما بعدهما 75 ريال"
+  ],
+  "cons": [
+    "رسم إصدار 500 ريال إضافة إلى الرسم السنوي 500 ريال (قبل الضريبة)",
+    "الوقود مستثنى في البند 14-15 ومذكور في جدول 14-16؛ اعتمدنا الاستثناء",
+    "يتطلب رقم عضوية ناسمايلز",
+    "المصرف لا ينشر قيمة الميل بالريال، فلا يمكن حساب نسبة استرداد فعلية",
+    "رسوم العمليات الدولية 2% تنطبق أيضاً على الدفع بالريال لتاجر خارج المملكة (مثل Apple وAmazon الخارجية)",
+    "السحب النقدي 3% للعمليات الأقل من 2,500 ريال وبحد أقصى 75 ريال لما فوقها، ومجاني أول 100 يوم من الإصدار، وبحد 30% من الحد الائتماني",
+    "لا مكافآت على شحن المحافظ الإلكترونية وسداد والتحويل والسحب والعمليات التجارية",
+    "الحد الأدنى للراتب غير موضح في المصدر الرسمي",
+    "فئات مخفّضة غير ممثلة هنا: السيارات (حد 10,000 للعملية)، المدفوعات الحكومية والخدمات العامة (حد 30 للعملية)، ومكاتب العقار، بمعدل 1 لكل 15 ريال"
+  ]
+}

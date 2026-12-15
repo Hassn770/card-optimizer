@@ -1,0 +1,153 @@
+{
+  "bank": {
+    "code": "RAJHI",
+    "name_ar": "مصرف الراجحي",
+    "name_en": "Al Rajhi Bank",
+    "website_url": "https://www.alrajhibank.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة ماريوت بونفوي إنفنيت الائتمانية",
+    "name_en": "Marriott Bonvoy Infinite Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Credit-Cards/Marriott-Bonvoy",
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "points_per_sar": 0.4,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Credit-Cards/Marriott-Bonvoy",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "points_per_sar": 0.9333,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Credit-Cards/Marriott-Bonvoy",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "telecom",
+      "rate_percent": 0,
+      "points_per_sar": 0.0667,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "education",
+      "rate_percent": 0,
+      "points_per_sar": 0.0667,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0,
+      "points_per_sar": 0.0667,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0,
+      "points_per_sar": 0.2667,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 0,
+      "points_per_sar": 0.2667,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "fashion",
+      "rate_percent": 0,
+      "points_per_sar": 0.2667,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 1380.0,
+      "unit": "SAR",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "محطات الوقود مستثناة من المكافآت (البند 14-15)",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "mcc": null,
+      "category": "ride_hailing",
+      "description_ar": "الأجرة والليموزين مستثناة من المكافآت",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "pros": [
+    "1.5 نقطة ماريوت لكل دولار محلياً، و3.5 دولياً، و6 نقاط لكل دولار في فنادق ماريوت (غير ممثلة كفئة هنا)",
+    "عضوية النخبة الذهبية تلقائياً، والبلاتينية عند إنفاق 200,000 ريال سنوياً",
+    "ليلة مجانية سنوية (حتى 50,000 نقطة) بشرط إنفاق 90,000 ريال وتجديد البطاقة",
+    "دخول أكثر من 1,200 صالة مطار لحامل البطاقة وضيف واحد",
+    "تأمين سفر إنفنيت (طبي طارئ حتى 2,500,000 دولار)",
+    "النقل من وإلى المطار وركن السيارات وملاعب بادل وكونسيرج",
+    "النقاط لا تنتهي ما دامت العضوية نشطة",
+    "بطاقتان إضافيتان مجاناً، وما بعدهما 75 ريال"
+  ],
+  "cons": [
+    "تعارض في النقاط الترحيبية: الصفحة تقول حتى 200,000 نقطة عند إنفاق 60,000 ريال خلال 270 يوماً، والملف يقول 50,000 نقطة بعد إنفاق 15,000 خلال 90 يوماً",
+    "الوقود مستثنى في البند 14-15 ومذكور في جدول 14-16 بحد 10 نقاط؛ اعتمدنا الاستثناء",
+    "مزايا ماريوت للبطاقة الأساسية فقط",
+    "الرسم السنوي 1,200 ريال قبل الضريبة",
+    "المصرف لا ينشر قيمة النقطة بالريال، فلا يمكن حساب نسبة استرداد فعلية",
+    "رسوم العمليات الدولية 2% تنطبق أيضاً على الدفع بالريال لتاجر خارج المملكة (مثل Apple وAmazon الخارجية)",
+    "السحب النقدي 3% للعمليات الأقل من 2,500 ريال وبحد أقصى 75 ريال لما فوقها، ومجاني أول 100 يوم من الإصدار، وبحد 30% من الحد الائتماني",
+    "لا مكافآت على شحن المحافظ الإلكترونية وسداد والتحويل والسحب والعمليات التجارية",
+    "الحد الأدنى للراتب غير موضح في المصدر الرسمي",
+    "فئات مخفّضة غير ممثلة هنا: السيارات (حد 10,000 للعملية)، المدفوعات الحكومية والخدمات العامة (حد 30 للعملية)، ومكاتب العقار، بمعدل 1 لكل 15 ريال"
+  ]
+}

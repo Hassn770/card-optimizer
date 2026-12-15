@@ -1,0 +1,45 @@
+{
+  "bank": {
+    "code": "ANB",
+    "name_ar": "البنك العربي الوطني",
+    "name_en": "Arab National Bank",
+    "website_url": "https://anb.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة العربي منخفضة الحد",
+    "name_en": "anb Visa Low-Limit",
+    "card_type": "credit",
+    "reward_type": "none",
+    "source_url": "https://anb.com.sa/web/anb/visa-low-limit",
+    "total_monthly_cap_sar": null,
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 115.0,
+      "unit": "SAR",
+      "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "الرسوم السنوية تُعفى عند مشتريات بـ1,000 ريال خلال أول 3 أشهر"
+  ],
+  "cons": [
+    "المكافأة غير موضحة في المصدر الرسمي",
+    "بطاقة ائتمانية بحد منخفض تُستخدم بالشحن",
+    "تعارض: الصفحة 3.10% للعمليات الدولية، وجدول التعرفة 2%؛ خزنّا 2%",
+    "البطاقة الإضافية 100 ريال قبل الضريبة"
+  ]
+}

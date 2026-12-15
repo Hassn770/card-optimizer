@@ -1,0 +1,132 @@
+{
+  "bank": {
+    "code": "SAB",
+    "name_ar": "البنك السعودي الأول",
+    "name_en": "Saudi Awwal Bank",
+    "website_url": "https://www.sab.com"
+  },
+  "card": {
+    "name_ar": "بطاقة الأول نادي الامتياز للخطوط الجوية القطرية",
+    "name_en": "SAB Qatar Airways Privilege Club Credit Card",
+    "card_type": "credit",
+    "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+    "reward_type": "points",
+    "point_value_sar": null,
+    "total_monthly_cap_sar": null,
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.2,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.3333,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "travel",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 2,
+      "merchants": [
+        "Qatar Airways"
+      ],
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "fashion",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "ride_hailing",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "education",
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 1092.5,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "لا أفيوس على الوقود",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "pros": [
+    "2 أفيوس لكل ريال على رحلات القطرية من موقعها أو تطبيقها",
+    "10,000 أفيوس بعد أول عملية و40,000 عند إنفاق 40,000 ريال في 6 أشهر و10,000 عند التجديد",
+    "10,000 أفيوس كل ربع عند إنفاق دولي 10,000 ريال (حد 40,000 سنوياً)",
+    "عضوية Silver بعد أول عملية وGold بعد 80,000 أفيوس من البطاقة في السنة الأولى",
+    "صالات Visa Airport Companion (+1,000 صالة) 4 استخدامات سنوياً للحامل مع ضيف",
+    "تأمين سفر عند دفع التذكرة، حماية مشتريات 360 يوماً، ضمان ممتد 12 شهراً",
+    "البطاقات الإضافية مجانية"
+  ],
+  "cons": [
+    "البنك لا ينشر قيمة الأفيوس بالريال",
+    "رسوم سنوية 950 ريال قبل الضريبة تُطبق فوراً ولا تُعفى",
+    "محلياً أفيوس لكل 5 ريال فقط، والفئات المخفضة أفيوس لكل 12.5 ريال",
+    "الدولي المخزن (أفيوس لكل 3 ريال) خارج الخليج؛ في دول الخليج عدا السعودية 2 لكل 3 ريال، وفي أوروبا EEA أفيوس لكل 5 ريال",
+    "قائمة الفئات المخفضة مأخوذة من قائمة البنك العامة للفئات المخفضة",
+    "البطاقة غير مذكورة بالاسم في جدول الرسوم، فرسوم العمليات الدولية والسحب ومعدل الربح غير موضحة",
+    "لا أفيوس على تحويل الرصيد والأقساط والسحب وسداد والمحافظ"
+  ]
+}

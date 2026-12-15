@@ -1,0 +1,91 @@
+{
+  "bank": {
+    "code": "SAIB",
+    "name_ar": "البنك السعودي للاستثمار",
+    "name_en": "The Saudi Investment Bank",
+    "website_url": "https://www.sib.com.sa"
+  },
+  "card": {
+    "name_ar": "فيزا سيغنتشر",
+    "name_en": "SIB Visa Signature Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.sib.com.sa/en/personal/cards/credit-cards/visa-signature",
+    "verified_at": "2026-12-15"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "points_per_sar": 0.5,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sib.com.sa/en/personal/cards/credit-cards/visa-signature",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "points_per_sar": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sib.com.sa/en/personal/cards/credit-cards/visa-signature",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 575.0,
+      "unit": "SAR",
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "late_payment",
+      "amount": 57.5,
+      "unit": "SAR",
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "0.5 نقطة لكل ريال محلياً وخليجياً، 1 في أوروبا وبريطانيا، 1.5 في باقي الدول، بلا سقف",
+    "أكثر من 1,000 صالة مطار حتى 12 زيارة سنوياً بشرط إنفاق دولي 100 دولار خلال 90 يوماً، بلا ضيوف",
+    "تأمين سفر: حوادث شخصية 2,000,000 دولار وطبي طارئ 2,500,000 دولار",
+    "كونسيرج 24/7"
+  ],
+  "cons": [
+    "رسوم سنوية 500 ريال قبل الضريبة حسب ملف الشروط (المخزنة)، والصفحة تذكرها 250 لشريحة Gold ومجاناً لشريحة Platinum",
+    "البنك لا ينشر قيمة النقطة بالريال، وشروط برنامج WooW تنص على أن النقاط بلا قيمة نقدية، بينما صفحة برنامج SIB Rewards تذكر الاستبدال نقداً دون نسبة",
+    "المعدل الدولي المخزن 1 نقطة لكل ريال (الاتحاد الأوروبي وبريطانيا)، وباقي الدول خارج الخليج 1.5 نقطة لكل ريال؛ اخترنا الأقل لأن التطبيق يقبل معدلاً دولياً واحداً",
+    "رسوم العمليات الدولية 2% تطبق أيضاً على العمليات خارج المملكة حتى لو كانت بالريال",
+    "السحب النقدي 3% بحد أقصى 75 ريال قبل الضريبة، وحد السحب 30% من الحد الائتماني و5,000 ريال للعملية",
+    "لا نقاط على سداد والفواتير وشحن المحافظ الرقمية",
+    "الحد الأدنى للراتب غير منشور",
+    "نسب الكسب مأخوذة من ملخص صفحة البطاقة لا من ملف الشروط"
+  ]
+}

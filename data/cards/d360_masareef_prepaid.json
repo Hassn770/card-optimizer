@@ -1,0 +1,69 @@
+{
+  "bank": {
+    "code": "D360",
+    "name_ar": "بنك دال ثلاثمائة وستون",
+    "name_en": "D360 Bank",
+    "website_url": "https://d360.com"
+  },
+  "card": {
+    "name_ar": "بطاقة مصاريف",
+    "name_en": "D360 Masareef Card",
+    "card_type": "prepaid",
+    "total_monthly_cap_sar": null,
+    "reward_type": "none",
+    "source_url": "https://d360.com/en/cards/masareef-card",
+    "verified_at": "2026-12-15"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 0,
+      "unit": "SAR",
+      "source_url": "https://d360.com/en/personal/cards/masareef-card/terms-and-conditions",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "other",
+      "amount": 34.5,
+      "unit": "SAR",
+      "source_url": "https://d360.com/en/personal/cards/masareef-card/terms-and-conditions",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 34.5,
+      "unit": "SAR",
+      "source_url": "https://d360.com/en/personal/cards/masareef-card/terms-and-conditions",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2.75,
+      "unit": "percent",
+      "source_url": "https://d360.com/en/personal/cards/masareef-card/terms-and-conditions",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 86.25,
+      "unit": "SAR",
+      "source_url": "https://d360.com/en/personal/cards/masareef-card/terms-and-conditions",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "بلا رسوم سنوية والبطاقة الافتراضية مجانية",
+    "حتى 5 بطاقات لمصاريف الأسرة والعمالة",
+    "حد شراء 20,000 ريال يومياً قابل للرفع إلى 200,000"
+  ],
+  "cons": [
+    "لا مكافآت",
+    "البطاقة البلاستيكية 30 ريال قبل الضريبة (مخزنة كرسوم أخرى)",
+    "السحب المحلي والدولي 75 ريال قبل الضريبة حسب جدول الشروط، والدولي تضاف له رسوم خدمة غير محددة؛ الرقم يبدو مرتفعاً مقارنة ببطاقة إحسان (25 ريال) ويحتاج تحققاً",
+    "رسوم العمليات الدولية 2.75%، والمصدر لا يوضح تطبيقها على الدفع بالريال خارج المملكة",
+    "الشبكة: الجدول يذكر VISA Classic والنص يذكر Visa أو MasterCard"
+  ]
+}

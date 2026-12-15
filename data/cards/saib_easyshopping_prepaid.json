@@ -1,0 +1,88 @@
+{
+  "bank": {
+    "code": "SAIB",
+    "name_ar": "البنك السعودي للاستثمار",
+    "name_en": "The Saudi Investment Bank",
+    "website_url": "https://www.sib.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة التسوق EasyShopping مسبقة الدفع",
+    "name_en": "SIB EasyShopping Prepaid Card",
+    "card_type": "prepaid",
+    "total_monthly_cap_sar": null,
+    "reward_type": "points",
+    "point_value_sar": null,
+    "source_url": "https://www.sib.com.sa/en/personal/cards/prepaid-cards/easyshopping-card",
+    "verified_at": "2026-12-15"
+  },
+  "cashback_rules": [
+    {
+      "category": null,
+      "rate_percent": 0,
+      "points_per_sar": 0.5,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sib.com.sa/en/personal/cards/prepaid-cards/easyshopping-card",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "category": "international",
+      "rate_percent": 0,
+      "points_per_sar": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sib.com.sa/en/personal/cards/prepaid-cards/easyshopping-card",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 75,
+      "unit": "SAR",
+      "source_url": "https://www.sib.com.sa/en/personal/cards/prepaid-cards/easyshopping-card",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "other",
+      "amount": 100,
+      "unit": "SAR",
+      "source_url": "https://www.sib.com.sa/en/personal/cards/prepaid-cards/easyshopping-card",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.sib.com.sa/en/personal/cards/prepaid-cards/easyshopping-card",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.sib.com.sa/en/personal/cards/prepaid-cards/easyshopping-card",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 15,
+      "unit": "SAR",
+      "source_url": "https://www.sib.com.sa/en/personal/cards/prepaid-cards/easyshopping-card",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "نقاط SIB Rewards على المشتريات: 0.5 محلياً، 1 في أوروبا وبريطانيا، 1.5 في باقي الدول",
+    "حد شحن حتى 90,000 ريال"
+  ],
+  "cons": [
+    "البنك لا ينشر قيمة النقطة بالريال، وشروط برنامج WooW تنص على أن النقاط بلا قيمة نقدية، بينما صفحة برنامج SIB Rewards تذكر الاستبدال نقداً دون نسبة",
+    "رسوم إصدار 100 ريال (مخزنة كرسوم أخرى) ورسوم سنوية 75 ريال وإضافة عملة 25 ريال؛ المصدر لا يوضح هل تشمل الضريبة فخُزنت كما وردت",
+    "المعدل الدولي المخزن 1 نقطة لكل ريال (أوروبا وبريطانيا)، وباقي الدول 1.5",
+    "السحب النقدي حتى 3% بحد أقصى 75 ريال، وحد يومي 5,000 ريال",
+    "لا نقاط على سداد والفواتير وشحن المحافظ الرقمية",
+    "صفحة البطاقة تعرض نص أهلية يبدو منسوخاً من بطاقة العمالة المنزلية",
+    "الشبكة غير مذكورة في المصدر"
+  ]
+}

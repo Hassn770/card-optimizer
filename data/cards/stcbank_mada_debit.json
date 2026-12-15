@@ -1,0 +1,60 @@
+{
+  "bank": {
+    "code": "STCBANK",
+    "name_ar": "بنك اس تي سي",
+    "name_en": "STC Bank",
+    "website_url": "https://stcbank.com.sa"
+  },
+  "card": {
+    "name_ar": "بطاقة مدى",
+    "name_en": "STC Bank mada Card",
+    "card_type": "mada",
+    "total_monthly_cap_sar": null,
+    "reward_type": "none",
+    "source_url": "https://stcbank.com.sa/en/web/guest/cards",
+    "verified_at": "2026-12-15"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 0,
+      "unit": "SAR",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 11.5,
+      "unit": "SAR",
+      "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "مجانية بلا رسوم سنوية",
+    "سحب محلي مجاني"
+  ],
+  "cons": [
+    "لا مكافآت",
+    "السحب الدولي 3% بحد أقصى 25 ريال، والسحب الخليجي 10 ريال، قبل الضريبة",
+    "البطاقة الإضافية 10 ريال",
+    "المصدر لا يوضح هل رسوم 2% تطبق على الدفع بالريال خارج المملكة"
+  ]
+}

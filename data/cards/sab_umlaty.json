@@ -1,0 +1,71 @@
+{
+  "bank": {
+    "code": "SAB",
+    "name_ar": "البنك السعودي الأول",
+    "name_en": "Saudi Awwal Bank",
+    "website_url": "https://www.sab.com"
+  },
+  "card": {
+    "name_ar": "بطاقة عملاتي",
+    "name_en": "SAB Umlaty Multi Currency Card",
+    "card_type": "prepaid",
+    "reward_type": "none",
+    "source_url": "https://www.sab.com/en/personal/compare-credit-cards/low-limit-credit-cards/sab-umlaty-card/",
+    "total_monthly_cap_sar": null,
+    "verified_at": "2026-12-14"
+  },
+  "cashback_rules": [],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 86.25,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/low-limit-credit-cards/sab-umlaty-card/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "other",
+      "amount": 115,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/low-limit-credit-cards/sab-umlaty-card/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/low-limit-credit-cards/sab-umlaty-card/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/low-limit-credit-cards/sab-umlaty-card/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/low-limit-credit-cards/sab-umlaty-card/",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "spending_limits": [],
+  "exclusions": [],
+  "pros": [
+    "بلا رسوم تحويل على العملات المحمّلة في البطاقة (18 عملة حسب الصفحة)",
+    "الرسوم السنوية تُعفى لعملاء بريميير والخاصة",
+    "صالة مجانية عند تأخر الرحلة أكثر من 60 دقيقة (Visa Smart Delay)",
+    "ضمان ممتد سنة وحماية مشتريات"
+  ],
+  "cons": [
+    "لا مكافآت",
+    "رسوم إصدار 115 ريال شاملة الضريبة",
+    "رسوم 2% (2.3% شاملة) على العملات غير المتوفرة في البطاقة فقط",
+    "السحب النقدي 3.45% شاملة الضريبة بحد أقصى 86.25 ريال",
+    "تعارض: جدول الرسوم يصنفها بطاقة ائتمانية منخفضة الحد والصفحة بطاقة سفر تُشحن من الحساب؛ الصفحة تذكر 18 عملة والأسئلة الشائعة 9",
+    "تتطلب حساباً جارياً أو ادخارياً لدى الأول"
+  ]
+}
