@@ -363,6 +363,32 @@ def validate_card(
             if not isinstance(note, str) or not note.strip():
                 check.error(f"{key}[{index}]", "must be non-empty text")
 
+    # --- text lengths: the database columns are this long, and PostgreSQL
+    # (unlike SQLite) refuses longer text ---
+    def too_long(value, limit, where):
+        if isinstance(value, str) and len(value) > limit:
+            check.error(where, f"text is {len(value)} characters; the limit is {limit}")
+
+    if bank is not None:
+        for key in ("name_ar", "name_en"):
+            too_long(bank.get(key), 100, f"bank.{key}")
+        too_long(bank.get("code"), 20, "bank.code")
+    if card is not None:
+        for key in ("name_ar", "name_en"):
+            too_long(card.get(key), 150, f"card.{key}")
+    for key in ("pros", "cons"):
+        for index, note in enumerate(sections.get(key, []), start=1):
+            too_long(note, 300, f"{key}[{index}]")
+    for index, exclusion in enumerate(sections.get("exclusions", []), start=1):
+        if isinstance(exclusion, dict):
+            too_long(exclusion.get("description_ar"), 300, f"exclusions[{index}]")
+    for name in ("card", "cashback_rules", "fees", "spending_limits", "exclusions"):
+        items = [sections.get(name)] if name == "card" else sections.get(name, [])
+        for index, item in enumerate(items or [], start=1):
+            if isinstance(item, dict):
+                too_long(item.get("source_url"), 500, f"{name}[{index}].source_url")
+                too_long(item.get("cap_group"), 40, f"{name}[{index}].cap_group")
+
     return check.errors
 
 
