@@ -50,9 +50,12 @@
     <div id="admin-ready" hidden>
       <form class="admin-form" id="offer-form">
         <h2 class="section-title">عرض جديد</h2>
-        <label>نص العرض كما نشره البنك (للمرجع، لا يُحفظ)
-          <textarea id="offer-text" rows="4"></textarea></label>
         <label>البنك <select id="offer-bank" required></select></label>
+        <label>نص العرض كما نشره البنك (لا يُحفظ)
+          <textarea id="offer-text" rows="5"></textarea></label>
+        <button type="button" class="button button-outline" id="extract-button">اقرأ النص آلياً واملأ النموذج</button>
+        <p class="section-subtitle">القراءة الآلية تقترح فقط. راجع كل خانة مع صفحة البنك قبل الإضافة.</p>
+        <div id="extract-results"></div>
         <fieldset><legend>البطاقات المشمولة</legend><div id="offer-cards"></div></fieldset>
         <label>المتجر <input id="offer-merchant-search" autocomplete="off" placeholder="اكتب اسم المتجر"></label>
         <select id="offer-merchant" required></select>
@@ -68,6 +71,14 @@
         <button type="submit" class="button">أضف للمراجعة</button>
         <p class="form-error" id="form-error" role="alert" hidden></p>
       </form>
+
+      <h2 class="section-title">الاستخدام</h2>
+      <p class="section-subtitle">عدادات يومية فقط، بدون أي بيانات شخصية. الزيارات تشمل أي متصفح أو روبوت يفتح الصفحة.</p>
+      <div class="table-wrap"><table class="pay-map" id="usage-table"></table></div>
+
+      <h2 class="section-title">بطاقات تحتاج تحقق</h2>
+      <p class="section-subtitle">بطاقات آخر تحقق من أقدم معلومة فيها قبل أكثر من 60 يوماً. حدّث ملفها في data/cards من صفحة البنك.</p>
+      <ul class="offer-list" id="stale-cards"></ul>
 
       <h2 class="section-title">كل العروض</h2>
       <ul class="offer-list" id="admin-offers"></ul>

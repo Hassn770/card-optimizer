@@ -26,7 +26,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from backend.corrections import record_correction
 from backend.database import PROJECT_ROOT, SessionLocal
-from backend.models import Bank, Card, CashbackRule, Category, Merchant, Offer
+from backend.models import Bank, Card, CashbackRule, Category, Merchant, Offer, UsageCount
 from backend.recommend import CardInfo, MerchantInfo, OfferInfo, RuleInfo, recommend
 from backend.rate_limit import RateLimiter
 from backend.savings import monthly_saving, purchase_saving
@@ -34,6 +34,11 @@ from backend.schemas import (
     OfferIn,
     OfferOut,
     OfferStatusIn,
+    StaleCardOut,
+    ExtractedOfferOut,
+    ExtractRequest,
+    UsageIn,
+    UsageOut,
     BankOut,
     CardDetailOut,
     CardOut,
@@ -55,7 +60,9 @@ from backend.schemas import (
     SavingsResponse,
     SingleCardTotalOut,
 )
+from backend.offer_agent import AgentUnavailable, extract_offers
 from backend.search import search_merchants
+from rapidfuzz import fuzz
 
 app = FastAPI(
     title="Card Optimizer API",
@@ -346,6 +353,45 @@ def list_banks(session: Session = Depends(get_session)):
     return result
 
 
+# Events counted by /api/usage and by the endpoints themselves.
+PAGE_EVENTS = {
+    "home", "banks", "bank", "card", "cards", "wallet", "offers",
+    "compare", "recommend", "savings", "about",
+}
+
+
+def count_usage(session: Session, event: str, today: date) -> None:
+    """Add one to today's counter for this event. Never fails the request."""
+    try:
+        row = session.scalar(
+            select(UsageCount).where(UsageCount.day == today, UsageCount.event == event)
+        )
+        if row is None:
+            session.add(UsageCount(day=today, event=event, count=1))
+        else:
+            row.count += 1
+        session.commit()
+    except Exception:  # a counter must never break the page
+        session.rollback()
+
+
+STALE_AFTER_DAYS = 60  # same window as the card validator
+
+
+def oldest_verified(card: Card) -> date:
+    """The oldest "last verified" date among the card and all its facts."""
+    dates = [card.verified_at] + [
+        item.verified_at
+        for items in (card.cashback_rules, card.fees, card.spending_limits, card.exclusions)
+        for item in items
+    ]
+    return min(dates)
+
+
+def is_stale(card: Card, today: date) -> bool:
+    return (today - oldest_verified(card)).days > STALE_AFTER_DAYS
+
+
 def to_card_out(card: Card, category_names: dict[int, str]) -> CardOut:
     """A card for lists, with its headline numbers: annual fee and best rate."""
     best_rate = Decimal("0")
@@ -462,7 +508,9 @@ def compare_cards(
     summary="Everything we know about one card, with sources",
     responses={404: {"model": ErrorOut, "description": "No such card."}},
 )
-def card_details(card_id: int, session: Session = Depends(get_session)):
+def card_details(
+    card_id: int, session: Session = Depends(get_session), today: date = Depends(get_today)
+):
     """Rates, caps, fees, limits and exclusions of one card.
 
     Each fact comes with its own source link and the date we last checked it.
@@ -494,6 +542,8 @@ def card_details(card_id: int, session: Session = Depends(get_session)):
 
     return CardDetailOut(
         id=card.id,
+        oldest_verified_at=oldest_verified(card),
+        needs_verification=is_stale(card, today),
         name_ar=card.name_ar,
         name_en=card.name_en,
         card_type=card.card_type,
@@ -570,6 +620,7 @@ def create_recommendation(
 ):
     """POST, not GET: the request carries a body (the user's cards and
     spending), and that does not belong in a URL."""
+    count_usage(session, "recommendation", today)
     categories = session.scalars(select(Category)).all()
     category_codes = {category.id: category.code for category in categories}
 
@@ -662,6 +713,7 @@ def create_correction(
     body: CorrectionRequest,
     request: Request,
     session: Session = Depends(get_session),
+    today: date = Depends(get_today),
 ):
     """One vote per device per merchant; a repeat vote replaces the earlier one.
 
@@ -683,6 +735,7 @@ def create_correction(
         raise HTTPException(status_code=422, detail=f"فئة غير معروفة: {body.category_code}")
 
     result = record_correction(session, merchant, category.id, body.device_id)
+    count_usage(session, "correction", today)
 
     message = "شكراً لك. سجّلنا تصحيحك، وسنراجعه قبل تغيير تصنيف التاجر."
     return CorrectionResponse(
@@ -834,6 +887,87 @@ def admin_list_offers(request: Request, session: Session = Depends(get_session))
     require_admin(request)
     offers = session.scalars(_offer_query().order_by(Offer.id.desc())).all()
     return [offer_out(offer) for offer in offers]
+
+
+@app.post("/api/usage", status_code=204, summary="Count one page view (no personal data)")
+def record_page_view(
+    body: UsageIn, session: Session = Depends(get_session), today: date = Depends(get_today)
+):
+    if body.page in PAGE_EVENTS:
+        count_usage(session, "view:" + body.page, today)
+
+
+@app.get("/api/admin/usage", response_model=list[UsageOut], summary="Daily counters")
+def admin_usage(request: Request, session: Session = Depends(get_session)):
+    require_admin(request)
+    rows = session.scalars(select(UsageCount).order_by(UsageCount.day.desc(), UsageCount.event)).all()
+    return [UsageOut(day=row.day, event=row.event, count=row.count) for row in rows]
+
+
+@app.get("/api/admin/stale-cards", response_model=list[StaleCardOut], summary="Cards to re-check")
+def admin_stale_cards(
+    request: Request, session: Session = Depends(get_session), today: date = Depends(get_today)
+):
+    """Cards whose oldest fact was verified more than 60 days ago, oldest first."""
+    require_admin(request)
+    cards = session.scalars(
+        select(Card).options(
+            selectinload(Card.bank),
+            selectinload(Card.cashback_rules),
+            selectinload(Card.fees),
+            selectinload(Card.spending_limits),
+            selectinload(Card.exclusions),
+        )
+    ).all()
+    stale = [card for card in cards if is_stale(card, today)]
+    stale.sort(key=oldest_verified)
+    return [
+        StaleCardOut(
+            id=card.id, name_ar=card.name_ar, bank_name_ar=card.bank.name_ar,
+            oldest_verified_at=oldest_verified(card), source_url=card.source_url,
+        )
+        for card in stale
+    ]
+
+
+@app.post(
+    "/api/admin/offers/extract",
+    response_model=list[ExtractedOfferOut],
+    summary="Read pasted offer text with the agent; saves nothing",
+)
+def admin_extract_offers(
+    body: ExtractRequest,
+    request: Request,
+    session: Session = Depends(get_session),
+    today: date = Depends(get_today),
+):
+    require_admin(request)
+    bank = session.scalar(select(Bank).where(Bank.id == body.bank_id).options(selectinload(Bank.cards)))
+    if bank is None:
+        raise HTTPException(status_code=404, detail="البنك غير موجود.")
+    try:
+        extraction = extract_offers(body.text, bank.name_en, today)
+    except AgentUnavailable as error:
+        raise HTTPException(status_code=503, detail=str(error))
+
+    merchants = session.scalars(select(Merchant).options(selectinload(Merchant.category))).all()
+    results = []
+    for offer in extraction.offers:
+        # Suggestions only: the admin picks the merchant and cards in the form.
+        merchant_id = None
+        if offer.merchant_name:
+            found = search_merchants(offer.merchant_name, merchants, limit=1)
+            merchant_id = found[0].merchant.id if found else None
+        card_ids = sorted({
+            card.id
+            for name in offer.card_names
+            for card in bank.cards
+            if fuzz.token_set_ratio(name.lower(), (card.name_en + " " + card.name_ar).lower()) >= 80
+        })
+        results.append(ExtractedOfferOut(
+            **offer.model_dump(), suggested_merchant_id=merchant_id, suggested_card_ids=card_ids
+        ))
+    return results
 
 
 @app.post("/api/admin/offers", response_model=OfferOut, status_code=201, summary="Add an offer for review")

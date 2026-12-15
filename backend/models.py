@@ -338,3 +338,20 @@ class OfferCard(Base):
 
     offer_id: Mapped[int] = mapped_column(ForeignKey("offers.id"), primary_key=True)
     card_id: Mapped[int] = mapped_column(ForeignKey("cards.id"), primary_key=True)
+
+
+class UsageCount(Base):
+    """How many times something happened on one day. Nothing else.
+
+    No IP address, no device id, no cookie, no page a person followed: one
+    row per (day, event) with a number. Enough to report real totals
+    ("how many recommendations were made") without tracking anyone.
+    """
+
+    __tablename__ = "usage_counts"
+    __table_args__ = (UniqueConstraint("day", "event", name="uq_usage_day_event"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    day: Mapped[date] = mapped_column(Date)
+    event: Mapped[str] = mapped_column(String(40))
+    count: Mapped[int] = mapped_column(Integer, default=0)

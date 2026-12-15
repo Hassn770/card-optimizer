@@ -131,6 +131,8 @@ class CardExclusionOut(BaseModel):
 
 class CardDetailOut(BaseModel):
     id: int
+    oldest_verified_at: date = Field(description="Oldest verified date among all its facts.")
+    needs_verification: bool = Field(description="True when that date is over 60 days old.")
     name_ar: str
     name_en: str
     card_type: str
@@ -374,3 +376,48 @@ class OfferIn(BaseModel):
 class OfferStatusIn(BaseModel):
     status: Literal["approved", "rejected", "pending_review"]
 
+
+class StaleCardOut(BaseModel):
+    id: int
+    name_ar: str
+    bank_name_ar: str
+    oldest_verified_at: date
+    source_url: str
+
+
+class UsageIn(BaseModel):
+    page: str = Field(max_length=20, description="A page name such as \"banks\". Nothing else is sent.")
+
+
+class UsageOut(BaseModel):
+    day: date
+    event: str
+    count: int
+
+
+class ExtractRequest(BaseModel):
+    bank_id: int
+    text: str = Field(min_length=10, max_length=20000, description="The offer text, pasted.")
+
+
+class UnclearFieldOut(BaseModel):
+    field: str
+    reason: str
+
+
+class ExtractedOfferOut(BaseModel):
+    """What the agent read. Not saved: the admin checks it, then submits the form."""
+
+    title_ar: Optional[str]
+    merchant_name: Optional[str]
+    card_names: list[str]
+    discount_percent: Optional[Decimal]
+    max_discount_sar: Optional[Decimal]
+    min_spend_sar: Optional[Decimal]
+    start_date: Optional[date]
+    end_date: Optional[date]
+    promo_code: Optional[str]
+    stacks_with_cashback: Optional[bool]
+    unclear: list[UnclearFieldOut]
+    suggested_merchant_id: Optional[int]
+    suggested_card_ids: list[int]

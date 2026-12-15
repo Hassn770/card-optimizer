@@ -10,7 +10,7 @@ name_ar,name_en,business_type,estimated_mcc,category,classification_source
 الدريس,Aldrees,Fuel station,5541,fuel,estimated
 ساسكو,SASCO,Fuel station,5541,fuel,estimated
 نفط,Naft,Fuel station,5541,fuel,estimated
-بترومين,Petromin,Car service,7538,other,estimated
+بترومين,Petromin,Car service,7538,cars,estimated
 البيك,AlBaik,Fast food,5814,dining,estimated
 هرفي,Herfy,Fast food,5814,dining,estimated
 كودو,Kudu,Fast food,5814,dining,estimated
@@ -49,3 +49,6 @@ name_ar,name_en,business_type,estimated_mcc,category,classification_source
 صيدلية الدواء,Al-Dawaa Pharmacy,Pharmacy,5912,pharmacy,estimated
 ايكيا,IKEA,Furniture store,5712,other,estimated
 ساكو,SACO,Hardware store,5251,other,estimated
+ڤوكس سينما,VOX Cinemas,Cinema,7832,entertainment,estimated
+موفي سينما,Muvi Cinemas,Cinema,7832,entertainment,estimated
+إيه إم سي سينما,AMC Cinemas,Cinema,7832,entertainment,estimated

@@ -104,3 +104,21 @@ const Ui = (function () {
     loadMyCardIds: loadMyCardIds,
   };
 })();
+
+/*
+  Usage counter: tells the server "a page was opened" and nothing else. No
+  cookie, no id, no address: the server adds one to today's count for that
+  page name. Used to report real numbers (visits, recommendations).
+*/
+(function () {
+  const name = location.pathname.replace(/^\/|\.html$/g, "") || "home";
+  if (name === "admin" || name === "index") return;
+  const body = new Blob([JSON.stringify({ page: name })], { type: "application/json" });
+  try {
+    if (!navigator.sendBeacon || !navigator.sendBeacon("/api/usage", body)) {
+      fetch("/api/usage", { method: "POST", body: body, keepalive: true }).catch(function () {});
+    }
+  } catch (error) {
+    // counting must never break the page
+  }
+})();

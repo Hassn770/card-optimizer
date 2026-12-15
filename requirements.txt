@@ -10,3 +10,6 @@ pytest-cov==7.1.0      # test coverage report (Day 7)
 fastapi==0.163.1       # the web framework (Day 8)
 uvicorn==0.54.0        # the server that runs the FastAPI app (Day 8)
 httpx2==2.16.0         # needed by FastAPI's TestClient to test endpoints (Day 8)
+
+# Phase 3 (Days 15-21): offer agent
+anthropic==2.21.0      # Claude API for the offer-extraction agent (Day 16)

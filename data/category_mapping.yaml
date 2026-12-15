@@ -132,6 +132,35 @@ categories:
       - "8249"   # Vocational schools
       - "8299"   # Other educational services
 
+  # Riyad Bank's cashback cards name cinemas, bowling and theme parks.
+  - code: entertainment
+    name_ar: ترفيه
+    name_en: Entertainment
+    mcc:
+      - "7832"   # Motion picture theaters
+      - "7922"   # Theatrical producers, ticket agencies
+      - "7933"   # Bowling alleys
+      - "7941"   # Commercial sports, sport clubs
+      - "7991"   # Tourist attractions and exhibits
+      - "7996"   # Amusement parks
+
+  # Banks often give these a reduced rate (Al Rajhi: 0.30%, capped).
+  - code: cars
+    name_ar: السيارات وصيانتها
+    name_en: Cars
+    mcc:
+      - "5511"   # Car dealers, new and used
+      - "5521"   # Used car dealers
+      - "5571"   # Motorcycle dealers
+      - "7531"   # Auto body repair
+      - "7538"   # Automotive service shops
+
+  - code: real_estate
+    name_ar: العقار
+    name_en: Real estate
+    mcc:
+      - "6513"   # Real estate agents and managers, rentals
+
   # A property of the transaction (foreign currency), not of the merchant
   # type, so no MCC can identify it. Kept so cards can have a cashback rule
   # for it.

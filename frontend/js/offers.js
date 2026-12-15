@@ -28,7 +28,8 @@
     item.appendChild(el("p", "offer-item-facts", facts.join("، ")));
     item.appendChild(el("p", "offer-item-cards", "ينطبق على: " + cardNames.join("، ")));
     if (offer.promo_code) item.appendChild(el("p", "offer-item-code", "الكود: " + offer.promo_code));
-    item.appendChild(el("p", "offer-item-dates", "ينتهي في " + Ui.formatDate(offer.end_date)));
+    item.appendChild(el("p", "offer-item-dates", "ينتهي في " + Ui.formatDate(offer.end_date) +
+      " · آخر تحقق: " + Ui.formatDate(offer.verified_at)));
     const source = el("a", "offer-item-source", "صفحة العرض عند البنك");
     source.href = offer.source_url;
     source.rel = "noopener noreferrer";

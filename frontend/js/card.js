@@ -73,6 +73,12 @@
     );
     page.appendChild(header);
 
+    if (card.needs_verification) {
+      page.appendChild(el("p", "notice notice-warning",
+        "بعض بيانات هذه البطاقة تحققنا منها آخر مرة في " + Ui.formatDate(card.oldest_verified_at) +
+        "، أي قبل أكثر من 60 يوماً. تأكد من صفحة البنك قبل ما تعتمد عليها."));
+    }
+
     // Everything a rule says besides its rate, as one line of text.
     function ruleDetails(rule) {
       const parts = [];

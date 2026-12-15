@@ -176,6 +176,23 @@ def save_card(session: Session, data: dict, category_ids: dict[str, int]) -> str
     return action
 
 
+def remove_cards_without_files(session, files: list[dict]) -> list[str]:
+    """Delete cards that no file describes any more. Returns their names.
+
+    Cards are matched the way save_card finds them: bank code + English name.
+    Deleting a card also deletes its rules, fees, limits, exclusions and notes
+    (the delete-orphan cascade) and its rows in offer_cards.
+    """
+    wanted = {(d["bank"]["code"], d["card"]["name_en"]) for d in files}
+    removed = []
+    for card in session.scalars(select(Card)).all():
+        if (card.bank.code, card.name_en) not in wanted:
+            removed.append(f"{card.bank.code}: {card.name_en}")
+            session.delete(card)
+    session.flush()
+    return removed
+
+
 def main() -> int:
     paths = find_card_files(sys.argv[1:])
     if not paths:
@@ -210,6 +227,10 @@ def main() -> int:
         for path, data in valid_files:
             action = save_card(session, data, category_ids)
             print(f"{action:<9}{path}")
+        if not sys.argv[1:]:
+            # A full load: a card whose file was deleted must leave the site.
+            for card in remove_cards_without_files(session, [data for _, data in valid_files]):
+                print(f"removed  {card}")
         session.commit()
         total = len(session.scalars(select(Card)).all())
 
