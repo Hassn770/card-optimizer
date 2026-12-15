@@ -1,0 +1,193 @@
+{
+  "bank": {
+    "code": "SAIB",
+    "name_ar": "البنك السعودي للاستثمار",
+    "name_en": "The Saudi Investment Bank",
+    "website_url": "https://www.sib.com.sa"
+  },
+  "card": {
+    "name_ar": "فيزا بلاتينيوم الاسترداد النقدي",
+    "name_en": "Visa Platinum Cashback Credit Card",
+    "card_type": "credit",
+    "total_monthly_cap_sar": 1000,
+    "source_url": "https://www.sib.com.sa/ar/personal/cards/credit-cards/platinum-cashback",
+    "verified_at": "2026-12-15"
+  },
+  "cashback_rules": [
+    {
+      "category": "groceries",
+      "rate_percent": 0,
+      "monthly_cap_sar": 100,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0
+        },
+        {
+          "min_monthly_spend_sar": 3000,
+          "rate_percent": 3
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 5
+        },
+        {
+          "min_monthly_spend_sar": 15000,
+          "rate_percent": 10
+        }
+      ],
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "category": "education",
+      "rate_percent": 0,
+      "monthly_cap_sar": 200,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0
+        },
+        {
+          "min_monthly_spend_sar": 3000,
+          "rate_percent": 3
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 5
+        },
+        {
+          "min_monthly_spend_sar": 15000,
+          "rate_percent": 10
+        }
+      ],
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 0,
+      "monthly_cap_sar": 200,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0
+        },
+        {
+          "min_monthly_spend_sar": 3000,
+          "rate_percent": 3
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 5
+        },
+        {
+          "min_monthly_spend_sar": 15000,
+          "rate_percent": 10
+        }
+      ],
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "category": "fuel",
+      "rate_percent": 0,
+      "monthly_cap_sar": 100,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0
+        },
+        {
+          "min_monthly_spend_sar": 3000,
+          "rate_percent": 3
+        },
+        {
+          "min_monthly_spend_sar": 10000,
+          "rate_percent": 5
+        },
+        {
+          "min_monthly_spend_sar": 15000,
+          "rate_percent": 10
+        }
+      ],
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "category": "international",
+      "rate_percent": 1.5,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "category": null,
+      "rate_percent": 0,
+      "monthly_cap_sar": null,
+      "tiers": [
+        {
+          "min_monthly_spend_sar": 0,
+          "rate_percent": 0
+        },
+        {
+          "min_monthly_spend_sar": 3000,
+          "rate_percent": 0.5
+        }
+      ],
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 458.85,
+      "unit": "SAR",
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "spending_limits": [
+    {
+      "limit_type": "min_monthly_spend",
+      "amount_sar": 3000,
+      "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "exclusions": [],
+  "pros": [
+    "استرداد 3% ثم 5% ثم 10% على السوبرماركت والتعليم والمطاعم والوقود حسب مجموع صرفك الشهري",
+    "1.5% على المشتريات الدولية بدون حد أدنى للصرف"
+  ],
+  "cons": [
+    "لا استرداد محلي إذا كان صرف الشهر أقل من 3,000 ريال، والحاسبة في موقع البنك تعرض 0.5% لفئة أخرى في هذه الشريحة بخلاف الشروط",
+    "سقف شهري: السوبرماركت 100 والوقود 100 والتعليم 200 والمطاعم 200 ريال، وإجمالي 1,000 ريال",
+    "العمليات في البحرين والكويت وعُمان والاتحاد الأوروبي تُحسب ضمن فئة أخرى (0.5%) لا الدولية، والتطبيق يحسبها دولية",
+    "الرسوم السنوية 399 ريال قبل الضريبة (458.85 شاملة 15%)، ورسوم العمليات الدولية 2% تنطبق حتى على الدفع بالريال خارج المملكة",
+    "رسوم السحب النقدي 3% بحد أقصى 75 ريال",
+    "لا استرداد على الرسوم والسحب النقدي وسداد الفواتير وسداد ومبالغ التورق وتحويل الرصيد"
+  ]
+}

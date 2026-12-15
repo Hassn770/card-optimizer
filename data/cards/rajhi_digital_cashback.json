@@ -102,6 +102,20 @@
       "description_ar": "محطات تعبئة الوقود والخدمات",
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Digital-Cashback-Card-arbi.pdf",
       "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": null,
+      "category": "public_transport",
+      "description_ar": "مدفوعات خدمات النقل العام (غير مصنفة)",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Digital-Cashback-Card-arbi.pdf",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "mcc": null,
+      "category": "ride_hailing",
+      "description_ar": "عمليات خدمة سيارات الأجرة والليموزين",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Digital-Cashback-Card-arbi.pdf",
+      "verified_at": "2026-12-15"
     }
   ],
   "pros": [

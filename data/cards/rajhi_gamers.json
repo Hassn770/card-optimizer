@@ -103,6 +103,41 @@
       "description_ar": "السحب النقدي من الفروع",
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Prepaid-Cards/PPC/Gamers-Card-arabic.pdf",
       "verified_at": "2026-11-29"
+    },
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "محطات تعبئة الوقود والخدمات",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Prepaid-Cards/PPC/Gamers-Card-arabic.pdf",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "mcc": null,
+      "category": "public_transport",
+      "description_ar": "مدفوعات خدمات النقل العام",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Prepaid-Cards/PPC/Gamers-Card-arabic.pdf",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "mcc": null,
+      "category": "ride_hailing",
+      "description_ar": "عمليات خدمة سيارات الأجرة والليموزين",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Prepaid-Cards/PPC/Gamers-Card-arabic.pdf",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "mcc": null,
+      "category": "telecom",
+      "description_ar": "فواتير الاتصالات",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Prepaid-Cards/PPC/Gamers-Card-arabic.pdf",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "mcc": null,
+      "category": "education",
+      "description_ar": "مدفوعات المدارس والجامعات والجهات التعليمية",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Prepaid-Cards/PPC/Gamers-Card-arabic.pdf",
+      "verified_at": "2026-12-15"
     }
   ],
   "pros": [

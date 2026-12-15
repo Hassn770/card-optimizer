@@ -11,7 +11,7 @@
     "card_type": "prepaid",
     "total_monthly_cap_sar": null,
     "source_url": "https://anb.com.sa/documents/55607/0/16-edited-booklet2.pdf/cfc51cf2-8a09-9fe3-675f-d56155d4a6e7?t=1771402381070",
-    "verified_at": "2026-12-04"
+    "verified_at": "2026-12-15"
   },
   "cashback_rules": [
     {
@@ -29,16 +29,55 @@
       "verified_at": "2026-12-04"
     }
   ],
-  "fees": [],
+  "fees": [
+    {
+      "fee_type": "annual",
+      "amount": 115,
+      "unit": "SAR",
+      "source_url": "https://anb.com.sa/documents/55607/0/Digital+Cashback_EN_V3.pdf/ed1e6aa3-dc59-2b49-53cd-a38d5cbd503e?t=1770200020066",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "foreign_transaction",
+      "amount": 2,
+      "unit": "percent",
+      "source_url": "https://anb.com.sa/documents/55607/0/Digital+Cashback_EN_V3.pdf/ed1e6aa3-dc59-2b49-53cd-a38d5cbd503e?t=1770200020066",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://anb.com.sa/documents/55607/0/Digital+Cashback_EN_V3.pdf/ed1e6aa3-dc59-2b49-53cd-a38d5cbd503e?t=1770200020066",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://anb.com.sa/documents/55607/0/Digital+Cashback_EN_V3.pdf/ed1e6aa3-dc59-2b49-53cd-a38d5cbd503e?t=1770200020066",
+      "verified_at": "2026-12-15"
+    }
+  ],
   "spending_limits": [],
-  "exclusions": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "education",
+      "description_ar": "مدفوعات الجهات التعليمية",
+      "source_url": "https://anb.com.sa/documents/55607/0/Digital+Cashback_EN_V3.pdf/ed1e6aa3-dc59-2b49-53cd-a38d5cbd503e?t=1770200020066",
+      "verified_at": "2026-12-15"
+    }
+  ],
   "pros": [
     "كاش باك فوري 0.5% على المشتريات المحلية و1% على المشتريات الدولية",
     "تصدر فوراً من تطبيق البنك العربي وتعمل مع Apple Pay ومدى باي"
   ],
   "cons": [
-    "البنك لم ينشر سقفاً ولا قائمة استثناءات لهذه البطاقة في صفحتها ولا في كتيّب البطاقات، فلم نسجّل سقفاً ولا استثناءات، وقد يكون هناك سقف أو استثناءات غير معلنة",
-    "رسوم البطاقة ورسوم العمليات الدولية غير مذكورة في صفحة البطاقة ولا في جدول التعرفة (فبراير 2026)، فالـ 1% الدولية قد تأكلها رسوم تحويل عملة غير معلنة",
-    "صفحة البطاقة لا تذكر أنها مسبقة الدفع، والتصنيف مأخوذ من كتيّب البطاقات الصادر عن البنك"
+    "رسوم سنوية 100 ريال قبل الضريبة (115 شاملة ضريبة القيمة المضافة 15%) حسب ملف شروط البطاقة، والصفحة وجدول التعرفة لا يذكرانها",
+    "رسوم العمليات الدولية 2% قبل الضريبة (2.3% معها)، أعلى من الكاش باك الدولي 1%، فالشراء من الخارج خسارة صافية. وتنطبق أيضاً على الدفع بالريال لتاجر مسجل خارج المملكة",
+    "رسوم السحب النقدي 3% بحد أقصى 75 ريال",
+    "لا كاش باك على الرسوم البنكية والتحويل والسحب النقدي والتبرعات والمدفوعات الحكومية وسداد والتعليم ومكاتب العقار وشحن المحافظ الإلكترونية، والتطبيق يمثّل منها التعليم فقط",
+    "البنك يسميها مسبقة الدفع، لكن عقدها عقد بطاقة ائتمانية بحد 5 ريال، لها كشف شهري وتُسجل في سمة"
   ]
 }
