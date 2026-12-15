@@ -58,6 +58,10 @@ class RuleInfo:
     # Lower-case English merchant names. Non-empty = this rule applies only to
     # these merchants, before any category rule.
     merchants: frozenset = frozenset()
+    # Points earned per riyal, for a points card whose bank does not publish
+    # what a point is worth. Its rate_percent is then 0: the app cannot turn
+    # the points into riyals, so it reports the points instead.
+    points_per_sar: Optional[Decimal] = None
 
 
 @dataclass(frozen=True)
@@ -123,6 +127,9 @@ class Recommendation:
     # the cashback; it states the condition instead.
     conditions: tuple = ()
     foreign_fee_sar: Decimal = Decimal("0.00")
+    # Points earned when the bank does not publish a point's value in riyals.
+    # None for cashback cards and for points cards with a known value.
+    points_earned: Optional[Decimal] = None
 
 
 # --------------------------------------------------------------------------
@@ -222,6 +229,15 @@ def _evaluate_card(
     if card.reward_type == "points":
         reason = reason.replace("الكاش باك", "النقاط")
         reason = reason.replace("كاش باك", "نقاط تعادل نقداً")
+    points_earned = _unvalued_points(cashback_plan, amount)
+    if points_earned is not None:
+        reason = (
+            f"تكسب {_format_money(points_earned)} نقطة، والبنك لا ينشر قيمة النقطة بالريال"
+            if points_earned > ZERO
+            else "لا تكسب نقاطاً على هذه العملية"
+        )
+    elif card.reward_type == "none":
+        reason = "هذه البطاقة لا تعطي كاش باك ولا نقاط"
     if foreign_fee > ZERO:
         reason += f"، ناقص رسوم العمليات الدولية {foreign_fee} ريال"
 
@@ -239,12 +255,26 @@ def _evaluate_card(
         is_estimated=merchant is None or merchant.classification_source == "estimated",
         merchant_known=merchant is not None,
         foreign_fee_sar=foreign_fee,
+        points_earned=points_earned,
         conditions=(
             _conditions(card, spent, amount, cashback_plan)
             if best.cashback > ZERO or (cashback_plan.rule and cashback_plan.rule.tiers)
             else ()
         ),
     )
+
+
+def _unvalued_points(plan: "_CashbackPlan", amount: Decimal) -> Optional[Decimal]:
+    """Points for this purchase when the card's points have no published value.
+
+    Caps on points are not applied: they are rare and stated in points, not riyals.
+    """
+    rule = plan.rule
+    if rule is None or rule.points_per_sar is None:
+        return None
+    if plan.excluded:
+        return ZERO
+    return (amount * rule.points_per_sar).quantize(HALALA, rounding=ROUND_DOWN)
 
 
 def _conditions(

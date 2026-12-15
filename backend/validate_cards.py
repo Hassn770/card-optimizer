@@ -47,7 +47,7 @@ MISSING = object()  # marks "key not present", which is different from null
 
 def check_optional_rule_fields(check: "_Checker", rule: dict, where: str) -> None:
     """Fields only some cards need. Each may be left out."""
-    for key in ("per_transaction_cap_sar", "min_transaction_sar"):
+    for key in ("per_transaction_cap_sar", "min_transaction_sar", "points_per_sar"):
         if key in rule:
             check.amount(rule, key, where, nullable=True)
     group = rule.get("cap_group")
@@ -238,12 +238,33 @@ def validate_card(
                         continue
                     check.amount(tier, "min_monthly_spend_sar", tier_where)
                     check.amount(tier, "cap_sar", tier_where)
-        if card.get("reward_type") not in (None, "cashback", "points"):
-            check.error("card", '"reward_type" must be "cashback" or "points"')
-        if card.get("reward_type") == "points":
+        reward_type = card.get("reward_type")
+        if reward_type not in (None, "cashback", "points", "none"):
+            check.error("card", '"reward_type" must be "cashback", "points" or "none"')
+        rules = data.get("cashback_rules") if isinstance(data.get("cashback_rules"), list) else []
+        if reward_type == "points":
             # The rates of a points card are the points' cash value; the file
-            # must say what one point is worth and where that was read.
-            check.amount(card, "point_value_sar", "card")
+            # must say what one point is worth and where that was read. When
+            # the bank does not publish it, point_value_sar is null and every
+            # rule gives points_per_sar instead, with rate_percent 0.
+            if card.get("point_value_sar") is None:
+                for number, rule in enumerate(rules, start=1):
+                    if not isinstance(rule, dict):
+                        continue
+                    if rule.get("points_per_sar") is None:
+                        check.error(
+                            f"cashback_rules[{number}]",
+                            'needs "points_per_sar": the card\'s point value is null',
+                        )
+                    if rule.get("rate_percent") not in (0, 0.0) or rule.get("tiers"):
+                        check.error(
+                            f"cashback_rules[{number}]",
+                            '"rate_percent" must be 0 with no tiers when the point value is unknown',
+                        )
+            else:
+                check.amount(card, "point_value_sar", "card")
+        if reward_type == "none" and rules:
+            check.error("card", 'a card with reward_type "none" must have no cashback_rules')
         check.source(card, "card")
 
     # --- cashback rules ---

@@ -114,6 +114,11 @@ def save_card(session: Session, data: dict, category_ids: dict[str, int]) -> str
         CashbackRule(
             category_id=category_ids[rule["category"]] if rule["category"] else None,
             rate_percent=_money(rule["rate_percent"]),
+            points_per_sar=(
+                Decimal(str(rule["points_per_sar"]))
+                if rule.get("points_per_sar") is not None
+                else None
+            ),
             monthly_cap_sar=_money(rule["monthly_cap_sar"]),
             per_transaction_cap_sar=_money(rule.get("per_transaction_cap_sar")),
             min_transaction_sar=_money(rule.get("min_transaction_sar")),

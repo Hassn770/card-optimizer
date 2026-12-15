@@ -24,7 +24,9 @@ class CardOut(BaseModel):
     name_ar: str
     name_en: str
     card_type: str = Field(examples=["credit"])
-    reward_type: Optional[str] = Field(default=None, description='"points" or null for cashback.')
+    reward_type: Optional[str] = Field(
+        default=None, description='"points", "none" (no rewards) or null for cashback.'
+    )
     source_url: str
     verified_at: date
     annual_fee_sar: Decimal = Field(default=Decimal("0"), description="0 when the card is free.")
@@ -87,6 +89,10 @@ class CashbackRuleOut(BaseModel):
     )
     merchants: list[str] = Field(
         default_factory=list, description="Set when the rule is for named merchants only."
+    )
+    points_per_sar: Optional[Decimal] = Field(
+        default=None,
+        description="Points per riyal when the bank does not publish a point's value.",
     )
     source_url: str
     verified_at: date
@@ -213,6 +219,10 @@ class RecommendationOut(BaseModel):
     conditions: list[str] = Field(
         default_factory=list,
         description="Conditions for the cashback to be paid, such as a minimum monthly spend.",
+    )
+    points_earned: Optional[Decimal] = Field(
+        default=None,
+        description="Points earned when the bank does not publish a point's value in riyals.",
     )
 
 

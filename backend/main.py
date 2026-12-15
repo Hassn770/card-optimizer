@@ -243,6 +243,7 @@ def to_rule_info(rule: CashbackRule, category_codes: dict[int, str]) -> RuleInfo
         cap_group=rule.cap_group,
         tiers=tuple(tuple(Decimal(value) for value in tier) for tier in tiers),
         merchants=frozenset(name.strip().lower() for name in merchants),
+        points_per_sar=rule.points_per_sar,
     )
 
 
@@ -496,6 +497,7 @@ def card_details(card_id: int, session: Session = Depends(get_session)):
                 cap_group=rule.cap_group,
                 tiers=[[Decimal(v) for v in tier] for tier in json.loads(rule.tiers_json or "[]")],
                 merchants=json.loads(rule.merchants_json or "[]"),
+                points_per_sar=rule.points_per_sar,
                 source_url=rule.source_url,
                 verified_at=rule.verified_at,
             )
@@ -619,6 +621,7 @@ def create_recommendation(
                 offer_end_date=result.offer_end_date,
                 promo_code=result.promo_code,
                 conditions=list(result.conditions),
+                points_earned=result.points_earned,
             )
             for result in results
         ],

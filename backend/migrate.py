@@ -29,6 +29,7 @@ NEW_RULE_COLUMNS = {
     "cap_group": "VARCHAR(40)",
     "tiers_json": "TEXT",
     "merchants_json": "TEXT",
+    "points_per_sar": "NUMERIC(10, 4)",
 }
 
 NEW_CARD_COLUMNS = {"reward_type": "VARCHAR(10)", "total_cap_tiers_json": "TEXT"}

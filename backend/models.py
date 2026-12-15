@@ -168,6 +168,8 @@ class CashbackRule(SourcedMixin, Base):
     tiers_json: Mapped[Optional[str]] = mapped_column(Text)
     # JSON list of English merchant names. Set = the rule applies only to them.
     merchants_json: Mapped[Optional[str]] = mapped_column(Text)
+    # Points per riyal, set only when the bank does not publish a point's value.
+    points_per_sar: Mapped[Optional[Decimal]] = mapped_column(Numeric(10, 4))
 
     card: Mapped["Card"] = relationship(back_populates="cashback_rules")
     category: Mapped[Optional["Category"]] = relationship()
