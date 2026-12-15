@@ -251,18 +251,56 @@ def test_card_details_of_an_unknown_card_is_404_in_arabic(client):
 # ------------------------------------------------------------------- frontend
 
 
-def test_home_is_the_recommendation_page_and_frontend_files_are_served(client):
+def test_home_is_the_card_showcase_and_frontend_files_are_served(client):
     home = client.get("/")
     assert home.status_code == 200
-    assert 'id="purchase-form"' in home.text
-    assert client.get("/js/index.js").status_code == 200
+    assert 'id="carousel"' in home.text
+    assert "/compare.html?category=" in home.text
+    assert client.get("/js/home.js").status_code == 200
+
+    recommend = client.get("/recommend.html")
+    assert recommend.status_code == 200
+    assert 'id="purchase-form"' in recommend.text
+    assert client.get("/js/recommend.js").status_code == 200
 
     page = client.get("/cards.html")
     assert page.status_code == 200
     assert 'dir="rtl"' in page.text
     assert client.get("/js/storage.js").status_code == 200
-    for name in ("savings.html", "card.html", "about.html", "js/common.js"):
+    for name in ("savings.html", "card.html", "about.html", "compare.html",
+                 "js/common.js", "js/cardface.js", "js/compare.js"):
         assert client.get("/" + name).status_code == 200, name
+
+
+# ------------------------------------------------------------ GET /api/compare
+
+
+def test_banks_list_carries_fee_and_best_rate(client):
+    cards = client.get("/api/banks").json()[0]["cards"]
+    for card in cards:
+        assert "annual_fee_sar" in card
+        assert "best_rate_percent" in card
+        assert "E" not in card["best_rate_percent"]  # never "1E+1"
+
+
+def test_compare_ranks_every_card_by_yearly_net(client):
+    response = client.get("/api/compare", params={"category": "dining", "monthly_sar": "1000"})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["category_code"] == "dining"
+    nets = [float(row["yearly_net_sar"]) for row in body["results"]]
+    assert nets == sorted(nets, reverse=True)
+    assert len(body["results"]) == len(client.get("/api/banks").json()[0]["cards"])
+    for row in body["results"]:
+        expected = float(row["monthly_return_sar"]) * 12 - float(row["annual_fee_sar"])
+        assert float(row["yearly_net_sar"]) == pytest.approx(expected)
+
+
+def test_compare_unknown_category_is_404_in_arabic(client):
+    response = client.get("/api/compare", params={"category": "nope"})
+    assert response.status_code == 404
+    assert response.json()["detail"] == "الفئة غير موجودة"
 
 
 # ---------------------------------------------------- conditions and fees
