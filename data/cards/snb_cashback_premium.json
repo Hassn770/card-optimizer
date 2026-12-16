@@ -11,7 +11,8 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/alahli-cashback-premium-credit-card",
-    "verified_at": "2026-11-29"
+    "verified_at": "2026-11-29",
+    "image": "snb_cashback_premium.webp"
   },
   "cashback_rules": [
     {

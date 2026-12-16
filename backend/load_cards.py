@@ -91,6 +91,7 @@ def save_card(session: Session, data: dict, category_ids: dict[str, int]) -> str
         else None
     )
     card.reward_type = card_data.get("reward_type") or None
+    card.image = card_data.get("image") or None
     card.source_url = _source(card_data)["source_url"]
     card.verified_at = _source(card_data)["verified_at"]
 

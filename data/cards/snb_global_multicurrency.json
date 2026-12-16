@@ -14,7 +14,8 @@
     "point_value_sar": 0.008,
     "point_value_source_url": "https://www.alahli.com/en/pages/personal-banking/credit-cards/lak-rewards",
     "source_url": "https://www.alahli.com/en/pages/personal-banking/credit-cards/global-multi-currency-credit-card",
-    "verified_at": "2026-12-04"
+    "verified_at": "2026-12-04",
+    "image": "snb_global_multicurrency.webp"
   },
   "cashback_rules": [
     {

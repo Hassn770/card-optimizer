@@ -13,7 +13,8 @@
     "reward_type": "points",
     "point_value_sar": null,
     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/mastercard-world-elite",
-    "verified_at": "2026-12-14"
+    "verified_at": "2026-12-14",
+    "image": "aljazira_mastercard_world_elite.svg"
   },
   "cashback_rules": [
     {

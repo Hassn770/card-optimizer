@@ -21,7 +21,8 @@
         "min_monthly_spend_sar": 15000,
         "cap_sar": 1000
       }
-    ]
+    ],
+    "image": "riyad_cashback_signature.webp"
   },
   "cashback_rules": [
     {

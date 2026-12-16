@@ -12,7 +12,8 @@
     "reward_type": "none",
     "source_url": "https://anb.com.sa/web/anb/currencies-card",
     "total_monthly_cap_sar": null,
-    "verified_at": "2026-12-14"
+    "verified_at": "2026-12-14",
+    "image": "anb_currencies.webp"
   },
   "cashback_rules": [],
   "fees": [

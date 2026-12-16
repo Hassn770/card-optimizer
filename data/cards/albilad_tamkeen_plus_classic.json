@@ -13,7 +13,8 @@
     "reward_type": "points",
     "point_value_sar": null,
     "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/tamkeenplus/Pages/Tamkeen-plus-classic-credit-card.aspx",
-    "verified_at": "2026-12-14"
+    "verified_at": "2026-12-14",
+    "image": "albilad_tamkeen_plus_classic.webp"
   },
   "cashback_rules": [
     {

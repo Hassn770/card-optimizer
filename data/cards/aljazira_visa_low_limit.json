@@ -12,7 +12,8 @@
     "total_monthly_cap_sar": null,
     "reward_type": "none",
     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-low-limit",
-    "verified_at": "2026-12-14"
+    "verified_at": "2026-12-14",
+    "image": "aljazira_visa_low_limit.svg"
   },
   "cashback_rules": [],
   "fees": [

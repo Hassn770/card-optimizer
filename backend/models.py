@@ -110,6 +110,9 @@ class Card(SourcedMixin, Base):
     # cash value (points per SAR x the bank's published cash redemption
     # value), so they compare with cashback cards. NULL = cashback.
     reward_type: Mapped[Optional[str]] = mapped_column(String(10))
+    # File name in frontend/img/cards, the bank's own picture of the card.
+    # NULL = no official picture; the page draws a plain card instead.
+    image: Mapped[Optional[str]] = mapped_column(String(80))
 
     bank: Mapped["Bank"] = relationship(back_populates="cards")
     cashback_rules: Mapped[list["CashbackRule"]] = relationship(

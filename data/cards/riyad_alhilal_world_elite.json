@@ -11,7 +11,8 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "source_url": "https://www.riyadbank.com/al-hilal-mastercard-world-elite-credit-card",
-    "verified_at": "2026-12-04"
+    "verified_at": "2026-12-04",
+    "image": "riyad_alhilal_world_elite.webp"
   },
   "cashback_rules": [
     {

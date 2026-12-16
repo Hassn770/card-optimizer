@@ -13,7 +13,8 @@
     "reward_type": "points",
     "point_value_sar": null,
     "total_monthly_cap_sar": null,
-    "verified_at": "2026-12-14"
+    "verified_at": "2026-12-14",
+    "image": "bsf_alfursan_infinite.webp"
   },
   "cashback_rules": [
     {

@@ -14,7 +14,8 @@
     "point_value_sar": 0.008,
     "point_value_source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/lak-rewards",
     "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/snbplay-prepaid-card",
-    "verified_at": "2026-11-29"
+    "verified_at": "2026-11-29",
+    "image": "snb_snbplay_prepaid.webp"
   },
   "cashback_rules": [
     {

@@ -12,7 +12,8 @@
     "total_monthly_cap_sar": null,
     "reward_type": "none",
     "source_url": "https://www.riyadbank.com/ar/currencies-prepaid-card",
-    "verified_at": "2026-12-14"
+    "verified_at": "2026-12-14",
+    "image": "riyad_currencies_prepaid.webp"
   },
   "cashback_rules": [],
   "fees": [

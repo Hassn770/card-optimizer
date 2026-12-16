@@ -11,7 +11,8 @@
     "card_type": "credit",
     "total_monthly_cap_sar": 1000,
     "source_url": "https://www.sib.com.sa/ar/personal/cards/credit-cards/platinum-cashback",
-    "verified_at": "2026-12-15"
+    "verified_at": "2026-12-15",
+    "image": "saib_platinum_cashback.webp"
   },
   "cashback_rules": [
     {

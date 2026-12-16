@@ -13,7 +13,8 @@
     "reward_type": "points",
     "point_value_sar": null,
     "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card",
-    "verified_at": "2026-12-15"
+    "verified_at": "2026-12-15",
+    "image": "alinma_fursan_signature.webp"
   },
   "cashback_rules": [
     {

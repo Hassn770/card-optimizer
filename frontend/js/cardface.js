@@ -1,8 +1,8 @@
 /*
-  Draws a card as a small plastic-card picture in CSS, plus the helpers that
-  describe a card in one line. We have no card images (and do not copy the
-  banks' artwork), so the face is built from the bank's colour, the card's
-  tier (taken from its name) and the payment network if the name says it.
+  Shows a card: the bank's own picture when we have one (/img/cards, sources
+  in docs/card_images.md), and otherwise a plain card drawn in CSS from the
+  bank's colour, the card's tier and the payment network. Plus the helpers
+  that describe a card in one line.
 */
 
 const CardFace = (function () {
@@ -55,6 +55,20 @@ const CardFace = (function () {
 
   // bankCode: "SNB", "RAJHI", ...
   function face(card, bankCode, bankName) {
+    if (!card.image) return drawnFace(card, bankCode, bankName);
+    const node = el("div", "card-photo");
+    node.setAttribute("aria-hidden", "true"); // the card's name is always next to it
+    const image = el("img");
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", function () { node.replaceWith(drawnFace(card, bankCode, bankName)); });
+    image.src = "/img/cards/" + card.image;
+    node.appendChild(image);
+    return node;
+  }
+
+  function drawnFace(card, bankCode, bankName) {
     const bank = bankInfo(bankCode);
     const tier = tierOf(card);
     const node = el("div", "card-face " + (tier ? tier.tone : bank.tone));

@@ -478,3 +478,12 @@ def test_card_without_rewards_must_have_no_rules():
     data["card"]["reward_type"] = "none"
     errors = validate_card(data, date(2026, 12, 15), categories, mccs)
     assert any("none" in e for e in errors)
+
+
+def test_card_image_reaches_the_api_and_the_file_exists(client):
+    """Every picture a card names is served, so no page shows a broken image."""
+    cards = [card for bank in client.get("/api/banks").json() for card in bank["cards"]]
+    assert cards and all("image" in card for card in cards)
+    for card in cards:
+        if card["image"]:
+            assert client.get("/img/cards/" + card["image"]).status_code == 200

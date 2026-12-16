@@ -11,7 +11,8 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/sab-noon-visa-credit-card/",
-    "verified_at": "2026-11-29"
+    "verified_at": "2026-11-29",
+    "image": "sab_noon.webp"
   },
   "cashback_rules": [
     {

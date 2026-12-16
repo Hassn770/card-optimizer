@@ -32,7 +32,11 @@ NEW_RULE_COLUMNS = {
     "points_per_sar": "NUMERIC(10, 4)",
 }
 
-NEW_CARD_COLUMNS = {"reward_type": "VARCHAR(10)", "total_cap_tiers_json": "TEXT"}
+NEW_CARD_COLUMNS = {
+    "reward_type": "VARCHAR(10)",
+    "total_cap_tiers_json": "TEXT",
+    "image": "VARCHAR(80)",
+}
 
 CARD_TYPE_CHECK = "card_type IN ('credit', 'mada', 'prepaid')"
 

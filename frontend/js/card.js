@@ -66,6 +66,11 @@
     const header = el("div", "detail-header");
     const logo = Ui.bankLogo(card.bank_code);
     if (logo) header.appendChild(logo);
+    if (card.image) {
+      const photo = CardFace.face(card, card.bank_code, card.bank_name_ar);
+      photo.classList.add("card-photo-detail");
+      header.appendChild(photo);
+    }
     header.append(
       el("h2", "detail-name", card.name_ar),
       el("p", "detail-sub",

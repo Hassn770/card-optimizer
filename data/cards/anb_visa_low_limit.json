@@ -12,7 +12,8 @@
     "reward_type": "none",
     "source_url": "https://anb.com.sa/web/anb/visa-low-limit",
     "total_monthly_cap_sar": null,
-    "verified_at": "2026-12-14"
+    "verified_at": "2026-12-14",
+    "image": "anb_visa_low_limit.webp"
   },
   "cashback_rules": [],
   "fees": [

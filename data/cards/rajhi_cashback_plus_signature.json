@@ -11,7 +11,8 @@
     "card_type": "credit",
     "total_monthly_cap_sar": 500,
     "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
-    "verified_at": "2026-11-29"
+    "verified_at": "2026-11-29",
+    "image": "rajhi_cashback_plus_signature.webp"
   },
   "cashback_rules": [
     {

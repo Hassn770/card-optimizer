@@ -13,7 +13,8 @@
     "reward_type": "points",
     "point_value_sar": null,
     "source_url": "https://www.sib.com.sa/en/personal/cards/credit-cards/visa-platinum",
-    "verified_at": "2026-12-15"
+    "verified_at": "2026-12-15",
+    "image": "saib_visa_platinum.webp"
   },
   "cashback_rules": [
     {

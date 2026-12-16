@@ -11,7 +11,8 @@
     "card_type": "prepaid",
     "total_monthly_cap_sar": null,
     "source_url": "https://anb.com.sa/documents/55607/0/16-edited-booklet2.pdf/cfc51cf2-8a09-9fe3-675f-d56155d4a6e7?t=1771402381070",
-    "verified_at": "2026-12-15"
+    "verified_at": "2026-12-15",
+    "image": "anb_cashback_digital.webp"
   },
   "cashback_rules": [
     {

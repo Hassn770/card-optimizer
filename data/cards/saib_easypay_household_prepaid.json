@@ -12,7 +12,8 @@
     "total_monthly_cap_sar": null,
     "reward_type": "none",
     "source_url": "https://www.sib.com.sa/en/personal/cards/prepaid-cards/easypay-household-card",
-    "verified_at": "2026-12-15"
+    "verified_at": "2026-12-15",
+    "image": "saib_easypay_household_prepaid.webp"
   },
   "cashback_rules": [],
   "fees": [

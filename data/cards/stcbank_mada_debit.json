@@ -12,7 +12,8 @@
     "total_monthly_cap_sar": null,
     "reward_type": "none",
     "source_url": "https://stcbank.com.sa/en/web/guest/cards",
-    "verified_at": "2026-12-15"
+    "verified_at": "2026-12-15",
+    "image": "stcbank_mada_debit.webp"
   },
   "cashback_rules": [],
   "fees": [

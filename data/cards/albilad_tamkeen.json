@@ -12,7 +12,8 @@
     "total_monthly_cap_sar": null,
     "reward_type": "none",
     "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/tamkeen.aspx",
-    "verified_at": "2026-12-14"
+    "verified_at": "2026-12-14",
+    "image": "albilad_tamkeen.webp"
   },
   "cashback_rules": [],
   "fees": [

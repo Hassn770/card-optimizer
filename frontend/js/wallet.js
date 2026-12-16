@@ -125,6 +125,7 @@
     const item = el("li", "wallet-card");
     const head = el("a", "wallet-card-head");
     head.href = "/card.html?id=" + encodeURIComponent(card.id);
+    if (card.image) head.appendChild(CardFace.face(card, card.bank_code, card.bank_name_ar));
     head.append(el("h3", "wallet-card-name", card.name_ar), Ui.withLogo("span", "wallet-card-bank", card.bank_code, card.bank_name_ar));
     const tips = el("ul", "tip-list");
     tipsFor(card).forEach(function (tip) { tips.appendChild(el("li", "tip tip-" + tip[0], tip[1])); });

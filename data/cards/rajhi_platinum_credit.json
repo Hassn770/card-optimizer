@@ -13,7 +13,8 @@
     "reward_type": "points",
     "point_value_sar": null,
     "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Credit-Cards/Platinum-Credit-Card",
-    "verified_at": "2026-12-14"
+    "verified_at": "2026-12-14",
+    "image": "rajhi_platinum_credit.webp"
   },
   "cashback_rules": [
     {

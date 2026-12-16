@@ -27,6 +27,7 @@ class CardOut(BaseModel):
     reward_type: Optional[str] = Field(
         default=None, description='"points", "none" (no rewards) or null for cashback.'
     )
+    image: Optional[str] = Field(default=None, description="File in /img/cards, or null.")
     source_url: str
     verified_at: date
     annual_fee_sar: Decimal = Field(default=Decimal("0"), description="0 when the card is free.")
@@ -137,6 +138,7 @@ class CardDetailOut(BaseModel):
     name_ar: str
     name_en: str
     card_type: str
+    image: Optional[str] = Field(default=None, description="File in /img/cards, or null.")
     reward_type: Optional[str] = None
     bank_name_ar: str
     bank_code: str
@@ -216,6 +218,7 @@ class RecommendationOut(BaseModel):
     card_name_en: str
     bank_name_ar: str
     bank_code: str
+    image: Optional[str] = Field(default=None, description="File in /img/cards, or null.")
     amount_returned_sar: Decimal
     cashback_sar: Decimal
     discount_sar: Decimal

@@ -11,7 +11,8 @@
     "card_type": "mada",
     "total_monthly_cap_sar": null,
     "source_url": "https://stcbank.com.sa/cards",
-    "verified_at": "2026-12-04"
+    "verified_at": "2026-12-04",
+    "image": "stcbank_visa_signature_debit.webp"
   },
   "cashback_rules": [
     {

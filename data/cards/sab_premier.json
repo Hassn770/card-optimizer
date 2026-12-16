@@ -14,7 +14,8 @@
     "point_value_sar": 0.07,
     "point_value_source_url": "https://www.sab.com/ar/personal/icsab-plus/",
     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/icsab-credit-cards/sab-premier-credit-card/",
-    "verified_at": "2026-11-29"
+    "verified_at": "2026-11-29",
+    "image": "sab_premier.webp"
   },
   "cashback_rules": [
     {

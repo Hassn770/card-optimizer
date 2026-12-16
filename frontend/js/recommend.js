@@ -209,6 +209,13 @@
     const nothing = Number(result.amount_returned_sar) <= 0;
     const box = el("article", "best-card");
     box.appendChild(el("p", "best-label", nothing ? "لا استرداد من أي بطاقة هنا" : "أفضل بطاقة"));
+    if (result.image) {
+      const photo = el("img", "best-photo");
+      photo.alt = "";
+      photo.src = "/img/cards/" + result.image;
+      photo.addEventListener("error", function () { photo.remove(); });
+      box.appendChild(photo);
+    }
     box.appendChild(el("h2", "best-name", result.card_name_ar));
     box.appendChild(Ui.withLogo("p", "best-bank", result.bank_code, result.bank_name_ar));
     box.appendChild(el("p", "best-amount", pointsOnly(result)

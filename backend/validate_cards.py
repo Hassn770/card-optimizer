@@ -42,6 +42,8 @@ LIMIT_TYPES = {
     "other",
 }
 
+CARD_IMAGES_DIR = Path(__file__).resolve().parent.parent / "frontend" / "img" / "cards"
+
 MISSING = object()  # marks "key not present", which is different from null
 
 
@@ -238,6 +240,13 @@ def validate_card(
                         continue
                     check.amount(tier, "min_monthly_spend_sar", tier_where)
                     check.amount(tier, "cap_sar", tier_where)
+        image = card.get("image")
+        if image is not None and (
+            not isinstance(image, str)
+            or not re.fullmatch(r"[a-z0-9_]{1,74}\.(webp|svg)", image)
+            or not (CARD_IMAGES_DIR / image).is_file()
+        ):
+            check.error("card", f'"image" must name a .webp or .svg file in frontend/img/cards: {image!r}')
         reward_type = card.get("reward_type")
         if reward_type not in (None, "cashback", "points", "none"):
             check.error("card", '"reward_type" must be "cashback", "points" or "none"')

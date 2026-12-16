@@ -12,7 +12,8 @@
     "total_monthly_cap_sar": null,
     "reward_type": "none",
     "source_url": "https://www.visionbank.com.sa/current-account",
-    "verified_at": "2026-12-15"
+    "verified_at": "2026-12-15",
+    "image": "vision_mada.webp"
   },
   "cashback_rules": [],
   "fees": [

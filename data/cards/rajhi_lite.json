@@ -13,7 +13,8 @@
     "reward_type": "points",
     "point_value_sar": null,
     "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Prepaid-Cards/Lite-Card",
-    "verified_at": "2026-12-14"
+    "verified_at": "2026-12-14",
+    "image": "rajhi_lite.webp"
   },
   "cashback_rules": [
     {

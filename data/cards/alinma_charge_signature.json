@@ -14,7 +14,8 @@
     "point_value_sar": 0.00170068,
     "point_value_source_url": "https://www.alinma.com/retail/akthr-merchants",
     "source_url": "https://www.alinma.com/Retail/Cards/Charge-Card",
-    "verified_at": "2026-12-04"
+    "verified_at": "2026-12-04",
+    "image": "alinma_charge_signature.webp"
   },
   "cashback_rules": [
     {
