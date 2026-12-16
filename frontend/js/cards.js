@@ -18,7 +18,18 @@
   const clearButton = document.getElementById("clear-button");
   const storageWarning = document.getElementById("storage-warning");
 
+  const search = document.getElementById("card-search");
+  const searchEmpty = document.getElementById("search-empty");
+
   let selectedIds = new Set();
+
+  // So "الفرسان", "الفُرسان" and "alfursan" typed loosely still match.
+  function plain(text) {
+    return text.toLowerCase()
+      .replace(/[\u064B-\u0652\u0640]/g, "")
+      .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+      .trim();
+  }
 
   // Show one state block and hide the other three.
   function show(name) {
@@ -40,6 +51,13 @@
   function updateSaveBar() {
     selectedCount.textContent = countText(selectedIds.size);
     clearButton.disabled = selectedIds.size === 0;
+    bankList.querySelectorAll(".bank").forEach(function (group) {
+      const picked = group.querySelectorAll("input:checked").length;
+      group.querySelector(".bank-picked").textContent = picked
+        ? "عندك " + picked
+        : String(group.querySelectorAll("input").length);
+      group.querySelector(".bank-picked").classList.toggle("is-picked", picked > 0);
+    });
   }
 
   function persist() {
@@ -55,12 +73,17 @@
     banks.forEach(function (bank) {
       if (bank.cards.length === 0) return;
 
-      const group = document.createElement("fieldset");
+      // Closed until tapped or searched, so 150 cards are not one long list.
+      const group = document.createElement("details");
       group.className = "bank";
+      group.open = bank.cards.some(function (card) { return selectedIds.has(card.id); });
 
-      const name = document.createElement("legend");
+      const name = document.createElement("summary");
       name.className = "bank-name";
-      name.appendChild(Ui.withLogo("span", "bank-name-row", bank.code, bank.name_ar));
+      name.append(
+        Ui.withLogo("span", "bank-name-row", bank.code, bank.name_ar),
+        Ui.el("span", "bank-picked")
+      );
       group.appendChild(name);
 
       const list = document.createElement("ul");
@@ -69,6 +92,7 @@
       bank.cards.forEach(function (card) {
         const item = document.createElement("li");
         item.className = "card-item";
+        item.dataset.search = plain([card.name_ar, card.name_en, bank.name_ar, bank.name_en].join(" "));
 
         const label = document.createElement("label");
         label.className = "card-option";
@@ -87,7 +111,9 @@
         type.textContent = (CARD_TYPE_LABELS[card.card_type] || card.card_type) +
           (card.reward_type === "points" ? " · نقاط" : "");
 
-        label.append(checkbox, cardName, type);
+        const text = Ui.el("span", "card-text");
+        text.append(cardName, type);
+        label.append(checkbox, CardFace.face(card, bank.code, bank.name_ar), text);
 
         // Outside the label, so tapping it opens the page instead of ticking.
         const details = document.createElement("a");
@@ -150,6 +176,27 @@
     }
     persist();
   });
+
+  // Every typed word must appear in the card's or the bank's name.
+  search.addEventListener("input", function () {
+    const words = plain(search.value).split(/\s+/).filter(Boolean);
+    let found = 0;
+    bankList.querySelectorAll(".bank").forEach(function (group) {
+      let inGroup = 0;
+      group.querySelectorAll(".card-item").forEach(function (item) {
+        const match = words.every(function (word) { return item.dataset.search.includes(word); });
+        item.hidden = !match;
+        if (match) inGroup += 1;
+      });
+      group.hidden = inGroup === 0;
+      group.open = words.length ? inGroup > 0 : group.querySelector("input:checked") !== null;
+      found += inGroup;
+    });
+    searchEmpty.hidden = found > 0;
+  });
+
+  // Enter in the search box must not submit and reload the page.
+  states.ready.addEventListener("submit", function (event) { event.preventDefault(); });
 
   clearButton.addEventListener("click", function () {
     selectedIds.clear();

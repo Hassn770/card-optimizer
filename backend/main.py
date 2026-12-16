@@ -1030,4 +1030,16 @@ def admin_set_offer_status(
     return offer_out(offer)
 
 
-app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+class FrontendFiles(StaticFiles):
+    """Pages, styles and scripts are checked with the server on every visit
+    (a short 304 when unchanged), so nobody mixes an old page with new styles.
+    Pictures rarely change and may be reused for a day."""
+
+    def file_response(self, full_path, *args, **kwargs):
+        response = super().file_response(full_path, *args, **kwargs)
+        is_picture = str(full_path).endswith((".webp", ".svg", ".png"))
+        response.headers["Cache-Control"] = "public, max-age=86400" if is_picture else "no-cache"
+        return response
+
+
+app.mount("/", FrontendFiles(directory=FRONTEND_DIR, html=True), name="frontend")

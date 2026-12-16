@@ -487,3 +487,9 @@ def test_card_image_reaches_the_api_and_the_file_exists(client):
     for card in cards:
         if card["image"]:
             assert client.get("/img/cards/" + card["image"]).status_code == 200
+
+
+def test_pages_are_revalidated_and_pictures_are_cached(client):
+    for path in ("/", "/cards.html", "/css/style.css", "/js/common.js"):
+        assert client.get(path).headers["cache-control"] == "no-cache", path
+    assert "max-age" in client.get("/img/cards/sab_noon.webp").headers["cache-control"]

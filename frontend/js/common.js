@@ -142,6 +142,19 @@ const Ui = (function () {
 })();
 
 /*
+  The offers tab appears only when an approved offer fits the user's cards, so
+  nobody opens an empty page.
+*/
+(function () {
+  const tab = document.getElementById("offers-tab");
+  const ids = tab ? CardStorage.load() : [];
+  if (ids.length === 0) return;
+  Api.getOffers(ids)
+    .then(function (offers) { tab.hidden = offers.length === 0; })
+    .catch(function () {}); // the tab simply stays hidden
+})();
+
+/*
   Usage counter: tells the server "a page was opened" and nothing else. No
   cookie, no id, no address: the server adds one to today's count for that
   page name. Used to report real numbers (visits, recommendations).

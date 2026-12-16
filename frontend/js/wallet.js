@@ -154,10 +154,15 @@
         if (rate > 0 && (best === null || rate > best.rate)) best = { rate: rate, card: card };
       });
       const row = el("tr");
+      const cell = el("td");
+      const pick = el("div", "pay-card");
+      if (best) pick.appendChild(CardFace.face(best.card, best.card.bank_code, best.card.bank_name_ar));
+      pick.appendChild(el("span", "", best ? best.card.name_ar : "لا شيء من بطاقاتك"));
+      cell.appendChild(pick);
       row.append(
         el("th", "", category.name_ar),
-        el("td", "", best ? best.card.name_ar : "لا شيء من بطاقاتك"),
-        el("td", "", best ? best.rate + "%" : "—")
+        cell,
+        el("td", "pay-rate", best ? best.rate + "%" : "-")
       );
       tbody.appendChild(row);
     });
