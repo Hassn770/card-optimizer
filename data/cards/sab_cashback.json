@@ -36,8 +36,8 @@
           "rate_percent": 10
         }
       ],
-      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
-      "verified_at": "2026-11-29"
+      "source_url": "https://www.sab.com/content/dam/sabpws/sab-mobile/terms-and-conditions-of-sab-credit-cards-issuing.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "category": "groceries",
@@ -61,8 +61,8 @@
           "rate_percent": 10
         }
       ],
-      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
-      "verified_at": "2026-11-29"
+      "source_url": "https://www.sab.com/content/dam/sabpws/sab-mobile/terms-and-conditions-of-sab-credit-cards-issuing.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "category": "fuel",
@@ -86,22 +86,29 @@
           "rate_percent": 10
         }
       ],
-      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
-      "verified_at": "2026-11-29"
+      "source_url": "https://www.sab.com/content/dam/sabpws/sab-mobile/terms-and-conditions-of-sab-credit-cards-issuing.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "category": "international",
       "rate_percent": 2,
       "monthly_cap_sar": null,
-      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
-      "verified_at": "2026-11-29"
+      "source_url": "https://www.sab.com/content/dam/sabpws/sab-mobile/terms-and-conditions-of-sab-credit-cards-issuing.pdf",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "category": "online_shopping",
+      "rate_percent": 1,
+      "monthly_cap_sar": null,
+      "source_url": "https://www.sab.com/content/dam/sabpws/sab-mobile/terms-and-conditions-of-sab-credit-cards-issuing.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "category": null,
-      "rate_percent": 1,
+      "rate_percent": 0,
       "monthly_cap_sar": null,
-      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-visa-cashback-credit-card/Cashback%20terms%20and%20Conditions.pdf",
-      "verified_at": "2026-11-29"
+      "source_url": "https://www.sab.com/content/dam/sabpws/sab-mobile/terms-and-conditions-of-sab-credit-cards-issuing.pdf",
+      "verified_at": "2026-12-16"
     }
   ],
   "fees": [
@@ -146,11 +153,12 @@
   ],
   "pros": [
     "مجانية مدى الحياة",
-    "1% على المشتريات المحلية الأخرى و2% على الدولية بلا سقف"
+    "1% على الشراء الإلكتروني المحلي و2% على المشتريات الدولية بلا سقف"
   ],
   "cons": [
     "المطاعم والسوبرماركت والوقود 0% إذا كان صرفك الشهري أقل من 2,000 ريال",
-    "سقف المطاعم 200 ريال والسوبرماركت 100 والوقود 100 شهرياً (البند 13 يذكر 400 لكل فئة ويخالف الجدول، فاعتمدنا الجدول)",
-    "لا كاش باك على المحافظ الرقمية (STC Pay وurpay) ولا خطط التقسيط"
+    "سقف المطاعم 200 ريال والسوبرماركت 100 والوقود 100 شهرياً",
+    "لا كاش باك على المحافظ الرقمية (STC Pay وurpay) ولا خطط التقسيط",
+    "نسبة 1% للشراء الإلكتروني المحلي فقط حسب شروط 29 أكتوبر 2026 (البند 10.23). الشراء من المحلات خارج المطاعم والسوبرماركت والوقود لا يرجع شيئاً، وصفحة البطاقة ما زالت تعرض 1% لكل المشتريات المحلية"
   ]
 }

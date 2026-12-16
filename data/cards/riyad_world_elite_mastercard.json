@@ -94,29 +94,29 @@
       "fee_type": "annual",
       "amount": 1725.0,
       "unit": "SAR",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/world-elite-mastercard",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "foreign_transaction",
       "amount": 1.9,
       "unit": "percent",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/world-elite-mastercard",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/world-elite-mastercard",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "card_replacement",
       "amount": 17.25,
       "unit": "SAR",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/world-elite-mastercard",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     }
   ],
   "spending_limits": [],
@@ -135,8 +135,6 @@
     "صلاحية نقاط حصاد 12 شهراً، ولا نقاط على سداد والمحافظ الرقمية والتحويلات والسحب النقدي",
     "رسوم السحب النقدي 3% بحد أقصى 75 ريال",
     "رسوم العمليات الدولية تنطبق على الدفع بالريال لتاجر خارج المملكة حسب مثال الإفصاح المبدئي للبنك",
-    "صفحة البطاقة لا تذكر هل الرسوم شاملة الضريبة؛ افترضنا أنها قبل الضريبة وأضفنا 15%",
-    "الإفصاح المبدئي (6 نوفمبر 2026) يعلن جدول رسوم جديداً للعقود الجديدة أرقامه غير مقروءة، فقد تختلف الرسوم لمن يتعاقد بعده",
     "متاحة لعملاء المصرفية الخاصة أو مصرفية العائلة الخاصة فقط",
     "الضيف الإضافي في الصالات بـ32 دولار",
     "الرسوم السنوية 1,500 ريال (1,725 مع الضريبة) لمن لا يستحق الإعفاء"

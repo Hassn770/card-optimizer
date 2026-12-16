@@ -35,10 +35,10 @@
   "fees": [
     {
       "fee_type": "annual",
-      "amount": 172.5,
+      "amount": 316.25,
       "unit": "SAR",
-      "source_url": "https://www.alahli.com/en/pages/personal-banking/credit-cards/global-multi-currency-credit-card",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.alahli.com/-/jssmedia/project/snb/snb-web/documents/2026/banking-fees-and-charges-06-may-26.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "foreign_transaction",
@@ -49,10 +49,17 @@
     },
     {
       "fee_type": "card_replacement",
-      "amount": 0,
+      "amount": 17.25,
       "unit": "SAR",
-      "source_url": "https://www.alahli.com/en/pages/personal-banking/credit-cards/global-multi-currency-credit-card",
-      "verified_at": "2026-12-04"
+      "source_url": "https://www.alahli.com/-/jssmedia/project/snb/snb-web/documents/2026/banking-fees-and-charges-06-may-26.pdf",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "source_url": "https://www.alahli.com/-/jssmedia/project/snb/snb-web/documents/2026/banking-fees-and-charges-06-may-26.pdf",
+      "verified_at": "2026-12-16"
     }
   ],
   "spending_limits": [],
@@ -73,10 +80,9 @@
   "cons": [
     "القيمة محسوبة على الاسترداد النقدي: كل 1,000 نقطة لك = 8 ريال، أي 0.8% محلياً",
     "الصفحة تذكر نقطة واحدة لكل 3 دولياً، أي نحو 0.27% فقط، ولا تحدد العملة صراحة، فافترضنا الريال",
-    "رسوم سنوية 172.5 ريال شاملة الضريبة لعملاء الشريحة العامة والوسام الذهبي، ومجانية لعملاء الوسام البلاتيني وإيليت والمصرفية الخاصة. سجّلنا 172.5 لأنها تنطبق على أغلب العملاء",
-    "تحويل الرصيد بين محافظ العملات برسوم 1%، وإضافة عملة جديدة برسوم 25",
-    "الصفحة تطلب إضافة 2% كرسوم خدمة بنكية على سعر الصرف عند تقدير التكلفة، فقد لا تكون العمليات الأجنبية مجانية فعلاً. لم نجد ملف شروط يحسم ذلك",
-    "لا نقاط على المدفوعات عبر سداد",
-    "لم نتمكن من فتح ملف الشروط والأحكام اليوم، فالأرقام من صفحة البطاقة فقط"
+    "رسوم سنوية 275 ريال قبل الضريبة (316.25 شاملة) حسب جدول الرسوم المنشور في نوفمبر 2026. صفحة البطاقة ما زالت تعرض 172.5، وتذكر أنها مجانية للوسام البلاتيني وإيليت والخاصة",
+    "إضافة عملة جديدة برسوم 25 ريال قبل الضريبة",
+    "رسم 1% إذا دفعت بعملة ما في محفظتها رصيد كافٍ، و1% على التحويل بين المحافظ أو شحنها أو إرجاعها للريال",
+    "لا نقاط على المدفوعات عبر سداد"
   ]
 }

@@ -86,29 +86,29 @@
       "fee_type": "annual",
       "amount": 1150.0,
       "unit": "SAR",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-signature-credit-card",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-signature-credit-card",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-signature-credit-card",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "card_replacement",
       "amount": 17.25,
       "unit": "SAR",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-signature-credit-card",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     }
   ],
   "spending_limits": [],
@@ -129,7 +129,7 @@
     "فئات مخفضة تكسب ميلاً لكل 12.5 ريال فقط: الحكومية، الوقود، الاتصالات، التعليم، العقار، البقالة والسوبرماركت، المطاعم والمقاهي، الوجبات السريعة، الملابس وغيرها (سجلنا منها ما له فئة في التطبيق)",
     "دول الاتحاد الأوروبي تُعامل بمعدل الكسب المحلي لا الدولي",
     "لا أميال على سداد والمحافظ الرقمية والرسوم والسحب النقدي",
-    "الإفصاح المبدئي (6 نوفمبر 2026) يعلن جدول رسوم جديداً للعقود الجديدة أرقامه غير مقروءة، فقد تختلف الرسوم لمن يتعاقد بعده",
-    "رسوم الإصدار والأهلية غير موضحة في المصدر الرسمي"
+    "رسوم الإصدار والأهلية غير موضحة في المصدر الرسمي",
+    "من 20 نوفمبر 2026 صار الكسب المحلي 1 ميل لكل 4 ريال بعد ما كان أعلى، وتغيرت شروط الأميال الترحيبية والربعية"
   ]
 }

@@ -200,29 +200,29 @@
       "fee_type": "annual",
       "amount": 575,
       "unit": "SAR",
-      "source_url": "https://riyadbank.com/en/personal-banking/credit-cards/cashback-visa-signature",
-      "verified_at": "2026-12-04"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
-      "source_url": "https://riyadbank.com/en/personal-banking/credit-cards/cashback-visa-signature",
-      "verified_at": "2026-12-04"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
-      "source_url": "https://riyadbank.com/en/personal-banking/credit-cards/cashback-visa-signature",
-      "verified_at": "2026-12-04"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "card_replacement",
       "amount": 17.25,
       "unit": "SAR",
-      "source_url": "https://riyadbank.com/en/personal-banking/credit-cards/cashback-visa-signature",
-      "verified_at": "2026-12-04"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     }
   ],
   "spending_limits": [
@@ -271,7 +271,7 @@
     "لا استرداد إطلاقاً إذا كان مجموع صرف الشهر أقل من 2,500 ريال، ولا استرداد على أي فئة خارج الفئات الخمس",
     "سقف كل فئة 100 ريال في شريحة 5%، و150 في شريحة 7%، و200 في شريحة 10%. والسقف الإجمالي 500 ثم 750 ثم 1,000 ريال",
     "الوقود والتاكسي فئة واحدة عند البنك بسقف واحد، وسجلناهما بسقف مشترك",
-    "الرسوم السنوية 500 ريال قبل الضريبة (575 ريال شاملة ضريبة القيمة المضافة 15%)، والصفحة لا تذكر إن كان المبلغ شاملاً للضريبة فافترضنا أنه قبلها. رسوم الاستبدال 15 ريال قبل الضريبة",
+    "الرسوم السنوية 500 ريال قبل الضريبة (575 شاملة)، ورسوم الاستبدال 15 ريال قبل الضريبة",
     "رسوم السحب النقدي 3% للعمليات أقل من 2,500 ريال وبحد أقصى 75 ريال لما فوقها",
     "لا استرداد على شراء العملات الأجنبية (الصرافة)، ولا على مدفوعات سداد عبر الرياض أونلاين وقنوات البنك، ولا أقساط قسط والتحويل والسحب النقدي. أما الشراء من الخارج فمؤهل حسب الأسئلة الشائعة للبنك، وعليه رسوم عمليات دولية 2%",
     "أمثلة البنك تعدّ الملابس والإلكترونيات وتذاكر الطيران والفنادق غير مؤهلة. المقاهي تُحسب ضمن المطاعم، ومتاجر الحلويات ضمن البقالة، وتصنيف التاجر يحدده البنك المستحوذ",

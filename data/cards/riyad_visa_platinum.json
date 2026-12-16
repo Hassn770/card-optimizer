@@ -94,29 +94,29 @@
       "fee_type": "annual",
       "amount": 448.5,
       "unit": "SAR",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/visa-platinum-credit-card",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/visa-platinum-credit-card",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/visa-platinum-credit-card",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "card_replacement",
       "amount": 17.25,
       "unit": "SAR",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/visa-platinum-credit-card",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     }
   ],
   "spending_limits": [],
@@ -134,11 +134,9 @@
     "صلاحية نقاط حصاد 12 شهراً، ولا نقاط على سداد والمحافظ الرقمية والتحويلات والسحب النقدي",
     "رسوم السحب النقدي 3% بحد أقصى 75 ريال",
     "رسوم العمليات الدولية تنطبق على الدفع بالريال لتاجر خارج المملكة حسب مثال الإفصاح المبدئي للبنك",
-    "صفحة البطاقة لا تذكر هل الرسوم شاملة الضريبة؛ افترضنا أنها قبل الضريبة وأضفنا 15%",
-    "الإفصاح المبدئي (6 نوفمبر 2026) يعلن جدول رسوم جديداً للعقود الجديدة أرقامه غير مقروءة، فقد تختلف الرسوم لمن يتعاقد بعده",
     "الصفحة لا تذكر معدلات الكسب؛ أخذناها من شروط حصاد (فيزا/ماستركارد بلاتينيوم)",
-    "تعارض في نقاط التفعيل: الصفحة 50 نقطة + 800 نقطة عند إنفاق 8,000 ريال خلال 3 أشهر، وشروط حصاد 200 نقطة",
-    "تعارض في الصالات داخل الصفحة: \"أكثر من 25 صالة\" و\"دخول غير محدود لأكثر من 1300 صالة\"؛ جدول الرسوم يقول غير محدود لأكثر من 25 صالة و32 دولار للضيف",
+    "نقاط التفعيل 50 نقطة + 800 عند صرف 8,000 ريال خلال 3 أشهر حسب صفحة البطاقة",
+    "دخول غير محدود لأكثر من 25 صالة، والضيف بـ32 دولار",
     "الرسوم السنوية 390 ريال (448.5 مع الضريبة)، ورسوم إعادة تنشيط 100 ريال"
   ]
 }

@@ -17,34 +17,118 @@
     {
       "category": null,
       "rate_percent": 0.8,
-      "monthly_cap_sar": null,
+      "monthly_cap_sar": 10000,
       "min_transaction_sar": 100,
-      "source_url": "https://www.riyadbank.com/al-hilal-mastercard-platinum-credit-card",
-      "verified_at": "2026-12-04"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-16",
+      "cap_group": "purchases"
     },
     {
       "category": "international",
       "rate_percent": 1,
-      "monthly_cap_sar": null,
+      "monthly_cap_sar": 10000,
       "min_transaction_sar": 100,
-      "source_url": "https://www.riyadbank.com/al-hilal-mastercard-platinum-credit-card",
-      "verified_at": "2026-12-04"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-16",
+      "cap_group": "purchases"
     },
     {
       "category": "online_shopping",
       "rate_percent": 1,
-      "monthly_cap_sar": null,
+      "monthly_cap_sar": 10000,
       "min_transaction_sar": 100,
-      "source_url": "https://www.riyadbank.com/al-hilal-mastercard-platinum-credit-card",
-      "verified_at": "2026-12-04"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-16",
+      "cap_group": "purchases"
     },
     {
       "category": "gaming",
       "rate_percent": 5,
       "monthly_cap_sar": 500,
       "min_transaction_sar": 100,
-      "source_url": "https://www.riyadbank.com/al-hilal-mastercard-platinum-credit-card",
-      "verified_at": "2026-12-04"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "category": "fuel",
+      "rate_percent": 0.5,
+      "monthly_cap_sar": 10000,
+      "min_transaction_sar": 100,
+      "cap_group": "purchases",
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "category": "groceries",
+      "rate_percent": 0.5,
+      "monthly_cap_sar": 10000,
+      "min_transaction_sar": 100,
+      "cap_group": "purchases",
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "category": "dining",
+      "rate_percent": 0.5,
+      "monthly_cap_sar": 10000,
+      "min_transaction_sar": 100,
+      "cap_group": "purchases",
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "category": "fashion",
+      "rate_percent": 0.5,
+      "monthly_cap_sar": 10000,
+      "min_transaction_sar": 100,
+      "cap_group": "purchases",
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "category": "telecom",
+      "rate_percent": 0.5,
+      "monthly_cap_sar": 10000,
+      "min_transaction_sar": 100,
+      "cap_group": "purchases",
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "category": "education",
+      "rate_percent": 0.5,
+      "monthly_cap_sar": 10000,
+      "min_transaction_sar": 100,
+      "cap_group": "purchases",
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "category": "public_transport",
+      "rate_percent": 0.5,
+      "monthly_cap_sar": 10000,
+      "min_transaction_sar": 100,
+      "cap_group": "purchases",
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "category": "cars",
+      "rate_percent": 0.5,
+      "monthly_cap_sar": 10000,
+      "min_transaction_sar": 100,
+      "cap_group": "purchases",
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "category": "real_estate",
+      "rate_percent": 0.5,
+      "monthly_cap_sar": 10000,
+      "min_transaction_sar": 100,
+      "cap_group": "purchases",
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-16"
     }
   ],
   "fees": [
@@ -52,29 +136,29 @@
       "fee_type": "annual",
       "amount": 115.0,
       "unit": "SAR",
-      "source_url": "https://www.riyadbank.com/al-hilal-mastercard-platinum-credit-card",
-      "verified_at": "2026-12-04"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
-      "source_url": "https://www.riyadbank.com/al-hilal-mastercard-platinum-credit-card",
-      "verified_at": "2026-12-04"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
-      "source_url": "https://www.riyadbank.com/al-hilal-mastercard-platinum-credit-card",
-      "verified_at": "2026-12-04"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "card_replacement",
       "amount": 17.25,
       "unit": "SAR",
-      "source_url": "https://www.riyadbank.com/al-hilal-mastercard-platinum-credit-card",
-      "verified_at": "2026-12-04"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     }
   ],
   "spending_limits": [],
@@ -116,7 +200,7 @@
     }
   ],
   "pros": [
-    "استرداد نقدي 0.8% على المشتريات المحلية و1% الدولية و1% عبر الإنترنت بلا سقف شهري",
+    "استرداد نقدي 0.8% على المشتريات المحلية و1% الدولية و1% عبر الإنترنت",
     "5% على منصات الألعاب الإلكترونية"
   ],
   "cons": [
@@ -125,7 +209,8 @@
     "الرسوم السنوية 100 ريال قبل الضريبة (115.0 شاملة ضريبة القيمة المضافة 15%) حسب الصفحة التي تقول إن الرسوم لا تشمل الضريبة، ورسوم الاستبدال 15 ريال قبل الضريبة",
     "رسوم السحب النقدي 3% للعمليات أقل من 2,500 ريال وبحد أقصى 75 ريال لما فوقها",
     "لا استرداد على سداد الفواتير عبر الرياض أونلاين وقنوات البنك، ولا شحن المحافظ الإلكترونية، ولا التحويلات والسحب النقدي",
-    "البنك يحق له تغيير النسب بإشعار 30 يوماً، وملف الشروط لا يذكر النسب نفسها (جدولها فارغ) فالنسب مأخوذة من صفحة البطاقة",
-    "تعريف المنصات الإلكترونية والشراء عبر الإنترنت يحدده تصنيف التاجر لدى البنك المستحوذ"
+    "0.5% فقط على البقالة والمطاعم والوقود والملابس والاتصالات والتعليم والنقل العام والسيارات والعقار والتجميل والمدفوعات الحكومية حسب شروط نوفمبر 2026",
+    "تعريف المنصات الإلكترونية والشراء عبر الإنترنت يحدده تصنيف التاجر لدى البنك المستحوذ",
+    "سقف الاسترداد 10,000 ريال شهرياً على المشتريات المحلية والدولية، وسقف الألعاب منفصل"
   ]
 }

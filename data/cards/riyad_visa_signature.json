@@ -94,29 +94,29 @@
       "fee_type": "annual",
       "amount": 575.0,
       "unit": "SAR",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/visa-signature-card",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/visa-signature-card",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/visa-signature-card",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     },
     {
       "fee_type": "card_replacement",
       "amount": 17.25,
       "unit": "SAR",
-      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/visa-signature-card",
-      "verified_at": "2026-12-14"
+      "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
+      "verified_at": "2026-12-16"
     }
   ],
   "spending_limits": [],
@@ -135,10 +135,7 @@
     "صلاحية نقاط حصاد 12 شهراً، ولا نقاط على سداد والمحافظ الرقمية والتحويلات والسحب النقدي",
     "رسوم السحب النقدي 3% بحد أقصى 75 ريال",
     "رسوم العمليات الدولية تنطبق على الدفع بالريال لتاجر خارج المملكة حسب مثال الإفصاح المبدئي للبنك",
-    "صفحة البطاقة لا تذكر هل الرسوم شاملة الضريبة؛ افترضنا أنها قبل الضريبة وأضفنا 15%",
-    "الإفصاح المبدئي (6 نوفمبر 2026) يعلن جدول رسوم جديداً للعقود الجديدة أرقامه غير مقروءة، فقد تختلف الرسوم لمن يتعاقد بعده",
-    "تعارض في شروط حصاد: جدول يقول 1.5 محلي و2 دولي وآخر 1 و1.5؛ خزّنا أرقام صفحة البطاقة (1.5 و2)",
-    "تعارض في الصالات داخل الصفحة: \"12 زيارة\" و\"دخول غير محدود\"؛ خزّنا 12 حسب جدول الرسوم وتحديث برنامج صالات فيزا",
+    "12 زيارة صالات في السنة حسب جدول صالات فيزا لعام 2026",
     "الرسوم السنوية 500 ريال (575 مع الضريبة) لغير عملاء المصرفية الذهبية"
   ]
 }
