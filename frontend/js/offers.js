@@ -18,7 +18,7 @@
   function offerItem(offer, cardNames) {
     const item = el("li", "offer-item");
     item.append(
-      el("p", "offer-item-bank", offer.bank_name_ar + " · " + offer.merchant_name_ar),
+      Ui.withLogo("p", "offer-item-bank", offer.bank_code, offer.bank_name_ar + " · " + offer.merchant_name_ar),
       el("h2", "offer-item-title", offer.title_ar)
     );
     const facts = ["خصم " + Number(offer.discount_percent) + "%"];

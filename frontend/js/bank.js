@@ -68,7 +68,10 @@
       if (!bank) throw new Error("لم نجد هذا البنك.");
       owned = new Set(CardStorage.load());
       document.title = "بطاقات " + bank.name_ar;
-      document.getElementById("bank-title").textContent = bank.name_ar;
+      const title = document.getElementById("bank-title");
+      title.textContent = bank.name_ar;
+      const logo = Ui.bankLogo(bank.code, "large");
+      if (logo && !document.querySelector(".page-hero .bank-logo")) title.before(logo);
       document.getElementById("bank-subtitle").textContent =
         bank.cards.length + " بطاقة. اضغط على أي بطاقة لتشوف رسومها وشروطها ومصادرها.";
       // Hide type filters the bank has no cards for.

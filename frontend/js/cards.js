@@ -60,7 +60,7 @@
 
       const name = document.createElement("legend");
       name.className = "bank-name";
-      name.textContent = bank.name_ar;
+      name.appendChild(Ui.withLogo("span", "bank-name-row", bank.code, bank.name_ar));
       group.appendChild(name);
 
       const list = document.createElement("ul");

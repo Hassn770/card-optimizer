@@ -13,6 +13,40 @@ const Ui = (function () {
     return node;
   }
 
+  // The banks' own logos, in /img/banks (sources in docs/bank_logos.md).
+  const BANK_LOGOS = {
+    RAJHI: "rajhi.svg", SNB: "snb.svg", RIYAD: "riyad.svg", SAB: "sab.svg", ANB: "anb.png",
+    ALINMA: "alinma.svg", SAIB: "saib.svg", STCBANK: "stcbank.png", ALBILAD: "albilad.png",
+    ALJAZIRA: "aljazira.webp", BSF: "bsf.svg", GIB: "gib.svg", D360: "d360.png", VISION: "vision.svg",
+  };
+
+  // A bank's logo on a light tile, or null when we have no file for it. The
+  // bank's name is always written next to it, so the image has an empty alt.
+  // size: "small", "large" or nothing for the normal one.
+  function bankLogo(code, size) {
+    const file = BANK_LOGOS[code];
+    if (!file) return null;
+    const tile = el("span", "bank-logo" + (size ? " bank-logo-" + size : "") +
+      (code === "ALINMA" ? " bank-logo-alinma" : ""));
+    const image = el("img");
+    image.src = "/img/banks/" + file;
+    image.alt = "";
+    image.decoding = "async";
+    // A missing file must not leave an empty box.
+    image.addEventListener("error", function () { tile.remove(); });
+    tile.appendChild(image);
+    return tile;
+  }
+
+  // Text with the bank's small logo in front of it.
+  function withLogo(tag, className, code, text) {
+    const node = el(tag, className + " has-bank-logo");
+    const logo = bankLogo(code, "small");
+    if (logo) node.appendChild(logo);
+    node.appendChild(el("span", "", text));
+    return node;
+  }
+
   function money(value) {
     return value + " ريال";
   }
@@ -96,6 +130,8 @@ const Ui = (function () {
 
   return {
     el: el,
+    bankLogo: bankLogo,
+    withLogo: withLogo,
     money: money,
     percent: percent,
     formatDate: formatDate,

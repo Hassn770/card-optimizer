@@ -64,6 +64,8 @@
     page.replaceChildren();
 
     const header = el("div", "detail-header");
+    const logo = Ui.bankLogo(card.bank_code);
+    if (logo) header.appendChild(logo);
     header.append(
       el("h2", "detail-name", card.name_ar),
       el("p", "detail-sub",

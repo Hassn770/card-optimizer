@@ -144,7 +144,7 @@
     const link = el("a", "calc-link");
     link.href = "/card.html?id=" + encodeURIComponent(result.card_id);
     const text = el("span", "calc-card");
-    text.append(el("span", "calc-name", result.card_name_ar), el("span", "calc-bank", result.bank_name_ar));
+    text.append(el("span", "calc-name", result.card_name_ar), Ui.withLogo("span", "calc-bank", result.bank_code, result.bank_name_ar));
     const net = el("span", "calc-net");
     net.append(el("b", "", CardFace.formatSar(result.yearly_net_sar)), el("small", "", "صافي في السنة"));
     link.append(el("span", "calc-rank", String(index + 1)), text, net);

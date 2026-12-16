@@ -210,7 +210,7 @@
     const box = el("article", "best-card");
     box.appendChild(el("p", "best-label", nothing ? "لا استرداد من أي بطاقة هنا" : "أفضل بطاقة"));
     box.appendChild(el("h2", "best-name", result.card_name_ar));
-    box.appendChild(el("p", "best-bank", result.bank_name_ar));
+    box.appendChild(Ui.withLogo("p", "best-bank", result.bank_code, result.bank_name_ar));
     box.appendChild(el("p", "best-amount", pointsOnly(result)
       ? Number(result.points_earned) + " نقطة"
       : returnText(result.amount_returned_sar)));
@@ -239,7 +239,7 @@
       const item = el("li", "other-item");
       const top = el("div", "other-top");
       top.append(
-        el("span", "other-name", result.card_name_ar),
+        Ui.withLogo("span", "other-name", result.bank_code, result.card_name_ar),
         el("span", "other-amount", amountText(result))
       );
       item.append(top, el("p", "other-reason", result.reason));

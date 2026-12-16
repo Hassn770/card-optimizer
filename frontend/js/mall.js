@@ -24,6 +24,8 @@
     const link = el("a", "store-link");
     link.href = "/bank.html?code=" + encodeURIComponent(bank.code);
 
+    const logo = Ui.bankLogo(bank.code, "large");
+    if (logo) link.appendChild(logo);
     link.append(el("h2", "store-name", bank.name_ar), el("p", "store-name-en", bank.name_en));
 
     const counts = [

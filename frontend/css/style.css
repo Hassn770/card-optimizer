@@ -2032,3 +2032,38 @@ a.button-ghost,
   background: var(--color-surface); color: inherit;
 }
 .form-error { color: #b91c1c; margin: 0; }
+
+/* ---------- bank logos ----------
+   The banks' own files, unaltered, on a light tile: most are drawn for a
+   white background, so the tile stays light in dark mode too. */
+
+.bank-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 128px;
+  height: 56px;
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+.bank-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.bank-logo-large { width: 152px; height: 72px; margin-bottom: var(--space-2); }
+.bank-logo-small { width: 62px; height: 32px; padding: 3px 5px; border-radius: 6px; }
+.bank-logo-face { width: 78px; height: 32px; padding: 4px 7px; border: 0; border-radius: 6px; }
+.compare-row .bank-logo-face { width: 46px; height: 20px; padding: 2px 4px; border-radius: 4px; }
+/* Alinma publishes a light logo, shown on the navy of its own site. */
+.bank-logo-alinma { background: #002134; }
+
+.has-bank-logo { display: flex; align-items: center; gap: var(--space-2); }
+.has-bank-logo > span:last-child { min-width: 0; }
+.page-hero .bank-logo { display: flex; margin: var(--space-2) auto var(--space-3); }
+.detail-header .bank-logo { margin-bottom: var(--space-3); }
+/* These lines are dimmed as a whole; dim the text and leave the logo alone. */
+.calc-bank.has-bank-logo,
+.best-bank.has-bank-logo { opacity: 1; }
+.calc-bank.has-bank-logo > span:last-child { opacity: 0.7; }
+.best-bank.has-bank-logo > span:last-child { opacity: 0.9; }

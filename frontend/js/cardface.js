@@ -61,7 +61,16 @@ const CardFace = (function () {
     node.setAttribute("aria-hidden", "true");
 
     const top = el("div", "face-top");
-    top.append(el("span", "face-bank", bank.label || bankName || ""), el("span", "face-type", typeLabel(card)));
+    const bankMark = el("span", "face-bank");
+    const label = bank.label || bankName || "";
+    const logo = Ui.bankLogo(bankCode, "face");
+    if (logo) {
+      logo.querySelector("img").addEventListener("error", function () { bankMark.textContent = label; });
+      bankMark.appendChild(logo);
+    } else {
+      bankMark.textContent = label;
+    }
+    top.append(bankMark, el("span", "face-type", typeLabel(card)));
     const chip = el("span", "face-chip");
     const bottom = el("div", "face-bottom");
     bottom.append(

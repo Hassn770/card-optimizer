@@ -57,6 +57,7 @@ class CompareResult(BaseModel):
     card_id: int
     card_name_ar: str
     bank_name_ar: str
+    bank_code: str
     card_type: str
     reward_type: Optional[str]
     monthly_return_sar: Decimal = Field(description="Cashback (or points value) on the monthly spend, after foreign fees.")
@@ -138,6 +139,7 @@ class CardDetailOut(BaseModel):
     card_type: str
     reward_type: Optional[str] = None
     bank_name_ar: str
+    bank_code: str
     total_monthly_cap_sar: Optional[Decimal]
     total_cap_tiers: list[list[Decimal]] = Field(
         default_factory=list,
@@ -213,6 +215,7 @@ class RecommendationOut(BaseModel):
     card_name_ar: str
     card_name_en: str
     bank_name_ar: str
+    bank_code: str
     amount_returned_sar: Decimal
     cashback_sar: Decimal
     discount_sar: Decimal
@@ -340,6 +343,7 @@ class OfferOut(BaseModel):
     id: int
     title_ar: str
     bank_name_ar: str
+    bank_code: str
     merchant_id: int
     merchant_name_ar: str
     discount_percent: Decimal
