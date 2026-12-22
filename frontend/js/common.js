@@ -9,7 +9,42 @@ const Ui = (function () {
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
+    if (text !== undefined) setText(node, text);
+    return node;
+  }
+
+  // "1,725 ريال" or "−300 ريال" anywhere in a text, but not "ريالات".
+  const AMOUNT = /(\u2212?\d[\d,.]*) ريال(?![\u0621-\u064a])/;
+
+  // Like textContent, but "1,725 ريال" is shown with the riyal sign: "⃁ 1,725".
+  // Every text goes through here, so our code, the server and the card files
+  // all keep writing plain words and the sign lives in one place.
+  function setText(node, text) {
+    if (typeof text !== "string") {
+      node.textContent = text;
+      return;
+    }
+    // split() keeps the captured numbers at the odd places.
+    node.replaceChildren.apply(node, text.split(AMOUNT).map(function (part, index) {
+      return index % 2 ? amount(part) : part;
+    }));
+  }
+
+  // The central bank's rules: the sign stands to the left of the number, and
+  // of its minus, with a space between. dir="ltr" keeps that order inside
+  // Arabic text. A screen reader does not know the sign, so it reads the word.
+  // Unicode added the sign in 2025; /fonts/riyal.woff2 draws it.
+  function amount(digits) {
+    const node = document.createElement("bdi");
+    node.className = "sar";
+    node.dir = "ltr";
+    const sign = document.createElement("span");
+    sign.setAttribute("aria-hidden", "true");
+    sign.textContent = "\u20c1\u00a0";
+    const word = document.createElement("span");
+    word.className = "visually-hidden";
+    word.textContent = " ريال";
+    node.append(sign, digits, word);
     return node;
   }
 
@@ -47,9 +82,12 @@ const Ui = (function () {
     return node;
   }
 
-  // "200.00" -> "200 ريال", "1725" -> "1,725 ريال"
+  // "200.00" -> "200 ريال", "1725" -> "1,725 ريال", -300 -> "−300 ريال".
+  // el() and setText() turn the word into the riyal sign.
   function money(value) {
-    return Number(value).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " ريال";
+    const number = Number(value);
+    const digits = Math.abs(number).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    return (number < 0 ? "\u2212" : "") + digits + " ريال";
   }
 
   // "5.00" -> "5%", "2.50" -> "2.5%"
@@ -157,6 +195,7 @@ const Ui = (function () {
     el: el,
     bankLogo: bankLogo,
     withLogo: withLogo,
+    setText: setText,
     money: money,
     percent: percent,
     formatDate: formatDate,

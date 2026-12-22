@@ -176,11 +176,9 @@
       const image = photo.querySelector("img");
       if (image) image.loading = "eager"; // it is the first thing on the page
     }
-    const net = el("span", "stage-net", CardFace.formatSar(result.yearly_net_sar).replace(" ر.س", " "));
-    net.appendChild(el("small", "", "ر.س"));
     const text = el("div", "stage-text");
     text.append(
-      net,
+      el("span", "stage-net", Ui.money(result.yearly_net_sar)),
       el("span", "stage-caption", "صافي في السنة بعد الرسوم"),
       el("span", "stage-name", result.card_name_ar),
       el("span", "stage-bank", result.bank_name_ar)
@@ -194,7 +192,7 @@
     const link = el("a", "runner-link");
     link.href = cardHref(result.card_id);
     link.append(CardFace.thumb(entry), el("span", "runner-name", result.card_name_ar),
-      el("span", "runner-net", CardFace.formatSar(result.yearly_net_sar)));
+      el("span", "runner-net", Ui.money(result.yearly_net_sar)));
     item.appendChild(link);
     return item;
   }
@@ -261,7 +259,8 @@
         }
         name.textContent = best.card_name_ar;
         const net = row.querySelector(".need-net");
-        net.replaceChildren(CardFace.formatSar(best.yearly_net_sar), el("small", "", "في السنة"));
+        Ui.setText(net, Ui.money(best.yearly_net_sar));
+        net.appendChild(el("small", "", "في السنة"));
         if (row.dataset.bestFor === "groceries") renderTraps(data.results);
         row.querySelector(".thumb").replaceWith(CardFace.thumb(await entryOf(best.card_id)));
       } catch (error) {
@@ -287,10 +286,10 @@
       const text = el("span", "trap-card");
       text.append(
         el("span", "trap-name", r.card_name_ar),
-        el("span", "trap-detail", "رسومها " + CardFace.formatSar(r.annual_fee_sar) +
-          " وترجّع " + CardFace.formatSar(Number(r.monthly_return_sar) * 12))
+        el("span", "trap-detail", "رسومها " + Ui.money(r.annual_fee_sar) +
+          " وترجّع " + Ui.money(Number(r.monthly_return_sar) * 12))
       );
-      link.append(CardFace.thumb(entries[index]), text, el("span", "trap-loss", CardFace.formatSar(r.yearly_net_sar)));
+      link.append(CardFace.thumb(entries[index]), text, el("span", "trap-loss", Ui.money(r.yearly_net_sar)));
       item.appendChild(link);
       return item;
     }));

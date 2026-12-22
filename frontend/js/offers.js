@@ -22,8 +22,8 @@
       el("h2", "offer-item-title", offer.title_ar)
     );
     const facts = ["خصم " + Number(offer.discount_percent) + "%"];
-    if (offer.max_discount_sar != null) facts.push("بحد أقصى " + CardFace.formatSar(offer.max_discount_sar));
-    if (offer.min_spend_sar != null) facts.push("لمشتريات من " + CardFace.formatSar(offer.min_spend_sar));
+    if (offer.max_discount_sar != null) facts.push("بحد أقصى " + Ui.money(offer.max_discount_sar));
+    if (offer.min_spend_sar != null) facts.push("لمشتريات من " + Ui.money(offer.min_spend_sar));
     facts.push(offer.stacks_with_cashback ? "ويُجمع مع الكاش باك" : "ولا يُجمع مع الكاش باك");
     item.appendChild(el("p", "offer-item-facts", facts.join("، ")));
     item.appendChild(el("p", "offer-item-cards", "ينطبق على: " + cardNames.join("، ")));

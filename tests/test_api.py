@@ -504,3 +504,13 @@ def test_no_page_asks_another_server_for_fonts(client):
     assert pages
     for page in pages:
         assert "fonts.g" not in page.read_text(encoding="utf-8"), page.name
+
+
+def test_amounts_use_the_riyal_sign(client):
+    """Phones do not have the sign (U+20C1) yet, so the site brings its own font."""
+    assert client.get("/fonts/riyal.woff2").status_code == 200
+    assert "U+20C1" in client.get("/css/style.css").text
+    assert "\\u20c1" in client.get("/js/common.js").text
+    for path in sorted((PROJECT_ROOT / "frontend").rglob("*")):
+        if path.suffix in (".html", ".js"):
+            assert "ر.س" not in path.read_text(encoding="utf-8"), path.name

@@ -19,7 +19,7 @@
   }
 
   function sar(value) {
-    return CardFace.formatSar(Math.max(0, Math.round(Number(value) * 100) / 100));
+    return Ui.money(Math.max(0, Math.round(Number(value) * 100) / 100));
   }
 
   // The highest rate a rule can reach (its top tier, if it has tiers).

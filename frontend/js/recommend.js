@@ -203,8 +203,7 @@
 
   function amountText(result) {
     if (pointsOnly(result)) return Number(result.points_earned) + " نقطة";
-    const amount = Number(result.amount_returned_sar);
-    return amount < 0 ? "−" + money(-amount) : money(result.amount_returned_sar);
+    return money(result.amount_returned_sar);
   }
 
   function renderBest(result, saving, data) {
