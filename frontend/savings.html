@@ -6,10 +6,9 @@
   <meta name="theme-color" content="#fffefb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#202633" media="(prefers-color-scheme: dark)">
   <title>كم أوفّر؟</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="/css/style.css?v=3">
+  <link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css?v=4">
 </head>
 <body>
   <header class="site-header">
@@ -43,7 +42,7 @@
     </div>
   </header>
 
-  <section class="page-hero">
+  <section class="page-hero is-narrow">
     <h1 class="hero-title">كم أوفّر؟</h1>
     <p class="hero-subtitle">اكتب صرفك الشهري التقريبي، ونحسب الفرق لو استخدمت أفضل بطاقة في كل فئة.</p>
     <nav class="sub-nav" aria-label="أقسام بطاقاتي">
@@ -54,7 +53,7 @@
     </nav>
   </section>
 
-  <main class="page">
+  <main class="page is-narrow">
     <!-- Exactly one of these four blocks is visible at a time. -->
     <div id="state-loading" class="state" aria-live="polite">
       <div class="skeleton skeleton-row"></div>
@@ -81,7 +80,11 @@
       </p>
 
       <form id="savings-form" novalidate>
-        <div id="category-fields"></div>
+        <div class="spend-fields" id="common-fields"></div>
+        <details class="more-fields">
+          <summary>فئات أخرى</summary>
+          <div class="spend-fields" id="more-fields"></div>
+        </details>
         <p class="field-error" id="form-error" role="alert" hidden></p>
         <button type="submit" class="button button-block" id="submit-button">احسب التوفير</button>
       </form>
@@ -95,9 +98,9 @@
     <p><a href="/about.html">عن الموقع</a></p>
   </footer>
 
-  <script src="/js/api.js?v=3"></script>
-  <script src="/js/storage.js?v=3"></script>
-  <script src="/js/common.js?v=3"></script>
-  <script src="/js/savings.js?v=3"></script>
+  <script src="/js/api.js?v=4"></script>
+  <script src="/js/storage.js?v=4"></script>
+  <script src="/js/common.js?v=4"></script>
+  <script src="/js/savings.js?v=4"></script>
 </body>
 </html>

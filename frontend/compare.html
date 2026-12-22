@@ -7,10 +7,9 @@
   <meta name="theme-color" content="#202633" media="(prefers-color-scheme: dark)">
   <title>قارن البطاقات حسب صرفك | BestCard</title>
   <meta name="description" content="قارن بطاقات الكاش باك والنقاط من البنوك السعودية، واعرف أي بطاقة تعطيك أكثر حسب صرفك.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="/css/style.css?v=3">
+  <link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css?v=4">
 </head>
 <body>
   <header class="site-header">
@@ -47,42 +46,63 @@
 
   <section class="page-hero">
     <h1 class="hero-title">قارن البطاقات حسب صرفك</h1>
-    <p class="hero-subtitle">اختر نوع الصرف واكتب كم تصرف شهرياً، ونرتّب كل البطاقات حسب صافي ما ترجعه لك في السنة بعد الرسوم.</p>
+    <p class="hero-subtitle">نرتّب البطاقات حسب صافي ما ترجعه لك في السنة، بعد السقف الشهري والرسوم.</p>
   </section>
 
-  <main class="page page-wide">
+  <main class="page compare-layout">
     <form id="compare-form" class="compare-form" novalidate>
       <fieldset class="compare-categories">
         <legend class="field-label">نوع الصرف</legend>
-        <div class="filter-chips" id="category-chips"></div>
+        <div class="filter-chips chip-scroll" id="category-chips"></div>
       </fieldset>
-      <div class="field compare-amount">
-        <label class="field-label" for="monthly-input">كم تصرف شهرياً على هذه الفئة؟ (ريال)</label>
-        <input class="field-input" id="monthly-input" type="text" inputmode="decimal"
-               autocomplete="off" maxlength="10" value="2000">
+      <div class="compare-fields">
+        <div>
+          <label class="field-label" for="monthly-input">صرفك الشهري (ريال)</label>
+          <input class="field-input" id="monthly-input" type="text" inputmode="decimal"
+                 autocomplete="off" maxlength="10" value="2000">
+        </div>
+        <div>
+          <label class="field-label" for="bank-select">البنك</label>
+          <select class="field-input" id="bank-select"><option value="">كل البنوك</option></select>
+        </div>
       </div>
       <p class="field-error" id="form-error" role="alert" hidden></p>
-      <button type="submit" class="button">قارن</button>
+      <div class="filter-chips chip-scroll" role="group" aria-label="نوع البطاقة">
+        <button type="button" class="chip" data-show="all" aria-pressed="true">الكل</button>
+        <button type="button" class="chip" data-show="cashback" aria-pressed="false">كاش باك</button>
+        <button type="button" class="chip" data-show="points" aria-pressed="false">نقاط</button>
+        <button type="button" class="chip" data-show="free" aria-pressed="false">بدون رسوم</button>
+      </div>
     </form>
 
-    <div id="state-loading" class="state" aria-live="polite" hidden>
-      <div class="skeleton skeleton-row"></div>
-      <div class="skeleton skeleton-row"></div>
-      <div class="skeleton skeleton-row"></div>
-      <span class="visually-hidden">جارٍ المقارنة</span>
-    </div>
+    <div>
+      <div id="state-loading" class="state" aria-live="polite" hidden>
+        <div class="skeleton skeleton-block"></div>
+        <div class="skeleton skeleton-row"></div>
+        <div class="skeleton skeleton-row"></div>
+        <div class="skeleton skeleton-row"></div>
+        <span class="visually-hidden">جارٍ المقارنة</span>
+      </div>
 
-    <div id="state-error" class="state state-message" role="alert" hidden>
-      <p class="state-title">تعذّرت المقارنة</p>
-      <p class="state-text" id="error-text">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p>
-    </div>
+      <div id="state-error" class="state state-message" role="alert" hidden>
+        <p class="state-title">تعذّرت المقارنة</p>
+        <p class="state-text" id="error-text">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p>
+        <button type="button" class="button" id="retry-button">إعادة المحاولة</button>
+      </div>
 
-    <section id="results" class="compare-results" aria-live="polite" hidden>
-      <p class="compare-summary" id="compare-summary"></p>
-      <ol class="compare-list" id="compare-list"></ol>
-      <p class="fact-note">العروض المؤقتة لا تدخل في هذه المقارنة لأنها مرتبطة بمتجر وفترة محددة.
-        بطاقات النقاط محسوبة بالقيمة النقدية المعلنة للنقطة.</p>
-    </section>
+      <section id="results" hidden>
+        <p class="compare-summary" id="compare-summary" aria-live="polite"></p>
+        <ol class="compare-list" id="compare-list"></ol>
+        <button type="button" class="button button-outline button-block compare-more" id="more-button" hidden></button>
+        <details class="compare-rest" id="unvalued" hidden>
+          <summary id="unvalued-title"></summary>
+          <p class="fact-note">هذي البنوك ما تنشر كم تساوي النقطة بالريال، فما نقدر نرتّبها مع الباقي بدون ما نخترع رقم.</p>
+          <ul class="compare-list" id="unvalued-list"></ul>
+        </details>
+        <p class="fact-note">العروض المؤقتة لا تدخل في هذه المقارنة لأنها مرتبطة بمتجر وفترة محددة.
+          بطاقات النقاط محسوبة بالقيمة النقدية المعلنة للنقطة.</p>
+      </section>
+    </div>
   </main>
 
   <footer class="app-footer">
@@ -90,9 +110,9 @@
     <p><a href="/about.html">عن الموقع</a></p>
   </footer>
 
-  <script src="/js/api.js?v=3"></script>
-  <script src="/js/common.js?v=3"></script>
-  <script src="/js/cardface.js?v=3"></script>
-  <script src="/js/compare.js?v=3"></script>
+  <script src="/js/api.js?v=4"></script>
+  <script src="/js/common.js?v=4"></script>
+  <script src="/js/cardface.js?v=4"></script>
+  <script src="/js/compare.js?v=4"></script>
 </body>
 </html>

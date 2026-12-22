@@ -17,7 +17,10 @@
     ready: document.getElementById("state-ready"),
   };
   const form = document.getElementById("savings-form");
-  const fields = document.getElementById("category-fields");
+  const commonFields = document.getElementById("common-fields");
+  const moreFields = document.getElementById("more-fields");
+  // What most people spend on every month; the rest waits behind "more".
+  const COMMON = ["groceries", "dining", "fuel", "online_shopping", "food_delivery", "telecom"];
   const formError = document.getElementById("form-error");
   const submitButton = document.getElementById("submit-button");
   const results = document.getElementById("results");
@@ -32,8 +35,10 @@
 
   // One row per category: its name and an amount field.
   function renderFields(categories) {
-    fields.replaceChildren();
-    categories.forEach(function (category) {
+    commonFields.replaceChildren();
+    moreFields.replaceChildren();
+    const order = function (c) { return (COMMON.indexOf(c.code) + 1) || COMMON.length + 1; };
+    categories.slice().sort(function (a, b) { return order(a) - order(b); }).forEach(function (category) {
       const row = el("div", "field-row");
       const input = el("input", "field-input");
       input.type = "text";
@@ -47,14 +52,14 @@
       const label = el("label", "field-label", category.name_ar);
       label.htmlFor = input.id;
       row.append(label, input);
-      fields.appendChild(row);
+      (COMMON.includes(category.code) ? commonFields : moreFields).appendChild(row);
     });
   }
 
   // Reads the form. Returns { spending } or { error, input }.
   function readSpending() {
     const spending = {};
-    const inputs = fields.querySelectorAll("input");
+    const inputs = form.querySelectorAll("input");
     for (let i = 0; i < inputs.length; i++) {
       const input = inputs[i];
       if (input.value.trim() === "") continue; // empty means "nothing here"
@@ -165,6 +170,8 @@
     if (read.error) {
       formError.textContent = read.error;
       formError.hidden = false;
+      const hiddenIn = read.input.closest("details");
+      if (hiddenIn) hiddenIn.open = true;
       read.input.focus();
       return;
     }

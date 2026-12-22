@@ -6,10 +6,9 @@
   <meta name="theme-color" content="#fffefb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#202633" media="(prefers-color-scheme: dark)">
   <title>اختر بطاقاتك</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="/css/style.css?v=3">
+  <link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css?v=4">
 </head>
 <body class="has-save-bar">
   <header class="site-header">
@@ -43,7 +42,7 @@
     </div>
   </header>
 
-  <section class="page-hero">
+  <section class="page-hero is-narrow">
     <h1 class="hero-title">اختر بطاقاتك</h1>
     <p class="hero-subtitle">علّم على اللي عندك، ونرشّح لك الأفضل عند كل شراء.</p>
     <nav class="sub-nav" aria-label="أقسام بطاقاتي">
@@ -54,7 +53,7 @@
     </nav>
   </section>
 
-  <main class="page">
+  <main class="page is-narrow">
     <p class="notice notice-privacy">
       اختيارك يُحفظ على جهازك فقط. لا نطلب رقم بطاقة ولا أي بيانات بنكية، ولا يصل
       اختيارك إلى خادمنا.
@@ -102,15 +101,17 @@
   </footer>
 
   <footer class="save-bar" id="save-bar" hidden>
-    <p class="save-count" id="selected-count" aria-live="polite"></p>
-    <button type="button" class="button button-quiet" id="clear-button">مسح</button>
-    <a class="button button-small" href="/wallet.html">تم</a>
+    <div class="save-bar-inner">
+      <p class="save-count" id="selected-count" aria-live="polite"></p>
+      <button type="button" class="button button-quiet" id="clear-button">مسح</button>
+      <a class="button button-small" href="/wallet.html">تم</a>
+    </div>
   </footer>
 
-  <script src="/js/api.js?v=3"></script>
-  <script src="/js/storage.js?v=3"></script>
-  <script src="/js/common.js?v=3"></script>
-  <script src="/js/cardface.js?v=3"></script>
-  <script src="/js/cards.js?v=3"></script>
+  <script src="/js/api.js?v=4"></script>
+  <script src="/js/storage.js?v=4"></script>
+  <script src="/js/common.js?v=4"></script>
+  <script src="/js/cardface.js?v=4"></script>
+  <script src="/js/cards.js?v=4"></script>
 </body>
 </html>

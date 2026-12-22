@@ -25,6 +25,8 @@
   const submitButton = document.getElementById("submit-button");
   const results = document.getElementById("results");
 
+  const myDeck = document.getElementById("my-deck");
+
   let cardIds = [];
   let selectedMerchant = null; // the merchant picked from the suggestions
   let searchTimer = null;
@@ -316,6 +318,7 @@
   }
 
   function renderResultsLoading() {
+    myDeck.hidden = true;
     results.replaceChildren(
       el("div", "skeleton skeleton-block"),
       el("div", "skeleton skeleton-row"),
@@ -457,10 +460,20 @@
 
   // ------------------------------------------------------------------ load
 
+  // The cards we choose from, shown until there is an answer to show.
+  function renderDeck(cards) {
+    const deck = document.getElementById("deck");
+    document.getElementById("deck-title").textContent =
+      cards.length === 1 ? "عندك بطاقة واحدة مسجّلة" : "نختار لك من بطاقاتك (" + cards.length + ")";
+    deck.replaceChildren.apply(deck, cards.map(CardFace.thumb));
+  }
+
   async function loadPage() {
     show("loading");
     try {
-      cardIds = await Ui.loadMyCardIds();
+      const cards = await Ui.loadMyCards();
+      cardIds = cards.map(function (entry) { return entry.card.id; });
+      renderDeck(cards);
     } catch (error) {
       states.error.querySelector(".state-text").textContent = error.message;
       show("error");

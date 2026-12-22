@@ -63,9 +63,20 @@ const CardFace = (function () {
     image.loading = "lazy";
     image.decoding = "async";
     image.addEventListener("error", function () { node.replaceWith(drawnFace(card, bankCode, bankName)); });
+    image.addEventListener("load", function () {
+      image.classList.toggle("is-portrait", image.naturalHeight > image.naturalWidth);
+    });
     image.src = "/img/cards/" + card.image;
     node.appendChild(image);
     return node;
+  }
+
+  // A small picture to put beside a card's name. entry is { card, bank }, or
+  // undefined when the card is not in the list: the space stays, empty.
+  function thumb(entry) {
+    const box = el("span", "thumb");
+    if (entry) box.appendChild(face(entry.card, entry.bank.code, entry.bank.name_ar));
+    return box;
   }
 
   function drawnFace(card, bankCode, bankName) {
@@ -140,13 +151,33 @@ const CardFace = (function () {
     return formatSar(fee) + " سنوياً";
   }
 
-  // 517.5 -> "517.5 ر.س", 1725 -> "1,725 ر.س"
+  // 517.5 -> "517.5 ر.س", 1725 -> "1,725 ر.س". A minus is a real minus sign,
+  // held to the left of its digits: Arabic text would move it to the right.
   function formatSar(value) {
-    return Number(value).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " ر.س";
+    const number = Number(value);
+    const digits = Math.abs(number).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    return (number < 0 ? "\u2066\u2212" + digits + "\u2069" : digits) + " ر.س";
+  }
+
+  // The bank gives points but does not say what one is worth in riyals, so
+  // the card has no yearly net to rank.
+  function isUnvalued(card) {
+    return card.best_points_per_sar != null && !Number(card.best_rate_percent);
+  }
+
+  // The quick filters on the home and compare pages.
+  function matches(filter, card) {
+    if (filter === "cashback") return card.reward_type !== "points" && card.reward_type !== "none";
+    if (filter === "points") return card.reward_type === "points";
+    if (filter === "free") return !Number(card.annual_fee_sar);
+    return true;
   }
 
   return {
     face: face,
+    thumb: thumb,
+    isUnvalued: isUnvalued,
+    matches: matches,
     typeLabel: typeLabel,
     rewardLine: rewardLine,
     feeText: feeText,

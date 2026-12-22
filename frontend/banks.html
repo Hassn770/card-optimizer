@@ -6,10 +6,9 @@
   <meta name="theme-color" content="#fffefb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#202633" media="(prefers-color-scheme: dark)">
   <title>البنوك وبطاقاتها</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="/css/style.css?v=3">
+  <link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css?v=4">
 </head>
 <body>
   <header class="site-header">
@@ -48,7 +47,7 @@
     <p class="hero-subtitle">اختر بنك وشوف كل بطاقاته.</p>
   </section>
 
-  <main class="page page-wide">
+  <main class="page">
     <div id="state-loading" class="state" aria-live="polite">
       <div class="skeleton skeleton-title"></div>
       <div class="skeleton skeleton-row"></div>
@@ -70,10 +69,10 @@
     <p><a href="/about.html">عن الموقع</a></p>
   </footer>
 
-  <script src="/js/api.js?v=3"></script>
-  <script src="/js/storage.js?v=3"></script>
-  <script src="/js/common.js?v=3"></script>
-  <script src="/js/cardface.js?v=3"></script>
-  <script src="/js/mall.js?v=3"></script>
+  <script src="/js/api.js?v=4"></script>
+  <script src="/js/storage.js?v=4"></script>
+  <script src="/js/common.js?v=4"></script>
+  <script src="/js/cardface.js?v=4"></script>
+  <script src="/js/mall.js?v=4"></script>
 </body>
 </html>
