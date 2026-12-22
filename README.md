@@ -137,8 +137,9 @@ This project is being built in 21 daily steps.
 - [x] Redesign, second pass: the winning card's own picture leads the home page, compare
       shows ten cards at a time with filters, My Wallet is grouped by card, and the fonts
       are served by the site itself (`frontend/fonts/`)
-- [x] Redesign, third pass: one light theme (white and blue), a home page of three
-      sections, and a "is the fee worth it?" calculator
+- [x] Redesign, third pass: one light theme (ice blue to cream, navy, gold coins). On the
+      home page the three best cards stand on stacks of coins that grow with the amount,
+      and "is the card worth its fee?" shows what the fee takes out of the return
 - [x] Data: 152 cards from 14 banks, researched bank by bank from official sources
 - [x] Banks "mall", My Wallet, offers for my cards, offers admin
 - [x] Days 15-16: offer agent ([docs/offer_agent.md](docs/offer_agent.md)) and admin page

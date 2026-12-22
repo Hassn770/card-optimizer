@@ -1,6 +1,6 @@
 /*
-  Home page: the calculator with the three best cards beside it, every card
-  as a scrollable row, and the check of whether a card's fee is worth paying.
+  Home page: the three best cards on their stacks of coins, the check of
+  whether a card's fee is worth paying, and every card in a scrollable row.
 */
 
 (function () {
@@ -8,7 +8,7 @@
   const loading = document.getElementById("state-loading");
   const errorBox = document.getElementById("state-error");
   const carousel = document.getElementById("carousel");
-  const chips = document.querySelectorAll(".chip[data-filter]");
+  const tabs = document.querySelectorAll(".tab");
 
   let allCards = []; // [{ card, bank }]
 
@@ -26,36 +26,34 @@
     carousel.hidden = name !== "ready";
   }
 
+  // "أعلى نسبة على وقود", "أعلى قيمة نقاط على كل المشتريات"
+  function rateText(card) {
+    if (card.reward_type === "none") return "بدون كاش باك أو نقاط";
+    if (CardFace.isUnvalued(card)) return CardFace.unitOf(card) + " لكل ريال";
+    const where = card.best_rate_category_ar ? arabicShopNames(card.best_rate_category_ar) : "كل المشتريات";
+    return (card.reward_type === "points" ? "أعلى قيمة نقاط على " : "أعلى نسبة على ") + where;
+  }
+
+  // The number set large: the one thing people compare first.
+  function rateNumber(card) {
+    if (card.reward_type === "none") return "";
+    if (CardFace.isUnvalued(card)) return String(Math.round(card.best_points_per_sar * 100) / 100);
+    return Number(card.best_rate_percent) + "%";
+  }
+
   function tile(entry) {
     const card = entry.card;
-    const bank = entry.bank;
     const item = el("li", "offer-tile");
     const link = el("a", "offer-link");
-    link.href = "/card.html?id=" + encodeURIComponent(card.id);
-
-    link.appendChild(CardFace.face(card, bank.code, bank.name_ar));
-
-    // The headline number, set large: the one thing people compare first.
-    const rate = Number(card.best_rate_percent);
-    const points = card.best_points_per_sar != null && !rate ? Number(card.best_points_per_sar) : null;
-    const headline = el("div", "offer-rate");
-    if (card.reward_type === "none") {
-      headline.append(el("span", "offer-rate-label", "بدون كاش باك أو نقاط"));
-    } else {
-      headline.append(
-        el("span", "offer-rate-upto", "حتى "),
-        el("span", "offer-rate-num", points !== null ? String(Math.round(points * 100) / 100) : (rate ? rate + "%" : "0%")),
-        el("span", "offer-rate-label", points !== null ? CardFace.unitOf(card) + " لكل ريال" : rewardWhere(card))
-      );
-    }
-    link.appendChild(headline);
-
-    link.appendChild(el("h3", "offer-name", card.name_ar));
-    link.appendChild(el("p", "offer-bank", bank.name_ar + " · " + CardFace.typeLabel(card)));
-
-    const free = !Number(card.annual_fee_sar);
-    link.appendChild(el("span", "fee-pill" + (free ? " is-free" : ""), CardFace.feeText(card.annual_fee_sar)));
-
+    link.href = cardHref(card.id);
+    const picture = el("span", "offer-picture");
+    picture.appendChild(CardFace.face(card, entry.bank.code, entry.bank.name_ar));
+    const fee = Number(card.annual_fee_sar);
+    link.append(picture,
+      el("p", "offer-rate", rateNumber(card)),
+      el("p", "offer-text", rateText(card)),
+      el("h3", "offer-name", card.name_ar),
+      el("p", "offer-text", entry.bank.name_ar + " · " + (fee ? "رسومها " + Ui.money(fee) : "بدون رسوم")));
     item.appendChild(link);
     return item;
   }
@@ -65,15 +63,6 @@
   const SHOP_NAMES_AR = { Noon: "نون", Namshi: "نمشي" };
   function arabicShopNames(text) {
     return text.replace(/[A-Za-z]+/g, function (word) { return SHOP_NAMES_AR[word] || word; });
-  }
-
-  // "كاش باك على وقود", "نقاط على مشتريات دولية"
-  function rewardWhere(card) {
-    const kind = card.reward_type === "points" ? "قيمة نقاط" : "كاش باك";
-    const where = card.best_rate_category_ar
-      ? "على " + arabicShopNames(card.best_rate_category_ar)
-      : "على كل المشتريات";
-    return kind + " " + where;
   }
 
   function render(filter) {
@@ -97,9 +86,6 @@
 
   function showCards(banks) {
     allCards = sortCards(banks);
-    const bankCount = banks.filter(function (b) { return b.cards.length > 0; }).length;
-    document.getElementById("cards-count").textContent =
-      allCards.length + " بطاقة من " + bankCount + " بنكاً، مرتبة من أعلى نسبة معلنة. اضغط أي بطاقة لتشوف شروطها ومصادرها.";
     render("all");
   }
 
@@ -121,10 +107,10 @@
   }
   track(banksLoading);
 
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      chips.forEach(function (other) { other.setAttribute("aria-pressed", String(other === chip)); });
-      render(chip.dataset.filter);
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      tabs.forEach(function (other) { other.setAttribute("aria-pressed", String(other === tab)); });
+      render(tab.dataset.filter);
     });
   });
 
@@ -167,114 +153,150 @@
 
   // Count from the old number to the new one, so a change can be seen.
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-  function countTo(node, from, to) {
-    if (calm.matches || from === to) { Ui.setText(node, Ui.money(to)); return; }
+  function countTo(place, target) {
+    const from = place.shown;
+    place.shown = target;
+    if (calm.matches || from === target) { Ui.setText(place.net, Ui.money(target)); return; }
     const start = performance.now();
     function step(now) {
-      if (!node.isConnected && now > start + 50) return; // replaced by a newer answer
+      if (place.shown !== target) return; // a newer number took over
       const part = Math.min((now - start) / 350, 1);
       const eased = 1 - Math.pow(1 - part, 3);
-      Ui.setText(node, Ui.money(part < 1 ? Math.round(from + (to - from) * eased) : to));
+      Ui.setText(place.net, Ui.money(Math.round(from + (target - from) * eased)));
       if (part < 1) requestAnimationFrame(step);
     }
-    Ui.setText(node, Ui.money(from));
     requestAnimationFrame(step);
   }
 
-  // ------------------------------------------------- hero calculator
+  // Coins are worth more as amounts grow, so a pile stays countable.
+  const COIN_VALUES = [10, 25, 50, 100, 150, 200, 250, 500, 1000];
+  function coinFor(amount, most) {
+    return COIN_VALUES.find(function (value) { return amount / value <= most; }) || 1000;
+  }
+
+  // Yearly figures are estimates, so the big ones are shown without halalas.
+  function riyals(value) {
+    return Ui.money(Math.round(value));
+  }
+
+  // ------------------------------------------------- the three best cards
 
   const calcRange = document.getElementById("calc-range");
   const calcAmount = document.getElementById("calc-amount");
   const calcMore = document.getElementById("calc-more");
-  const calcChips = document.querySelectorAll(".chip[data-calc]");
-  const stageBody = document.getElementById("stage-body");
-  const stageStatus = document.getElementById("stage-status");
+  const kinds = document.querySelectorAll(".kind");
+  const podium = document.getElementById("podium");
+  const podiumNone = document.getElementById("podium-none");
+  const podiumStatus = document.getElementById("podium-status");
+  const coinValue = document.getElementById("coin-value");
+  const MOST_COINS = 15; // the tallest stack that fits under the numbers
   let calcCategory = "groceries";
   let calcTimer = null;
   let calcNumber = 0; // ignore answers that arrive after a newer request
-  let stageCard = null; // the card on the stage, and the number it shows
-  let stageNet = 0;
+  let stackKey = "";  // what the coins on the page stand for
 
-  // The card on the stage: its picture, what it returns in a year, its name.
-  function stageLink(result, entry) {
-    const link = el("a", "stage-link");
-    link.href = cardHref(result.card_id);
-    const photo = el("div", "stage-photo" + (result.card_id !== stageCard ? " is-new" : ""));
-    if (entry) {
-      photo.appendChild(CardFace.face(entry.card, entry.bank.code, entry.bank.name_ar));
-      const image = photo.querySelector("img");
-      if (image) image.loading = "eager"; // it is the first thing on the page
+  // The three places stay on the page, so coins are added and taken away.
+  const places = [0, 1, 2].map(function () {
+    const place = { item: el("li"), link: el("a"), net: el("span", "podium-net"), card: el("span", "podium-card"),
+      stack: el("span", "stack"), name: el("span", "podium-name"), cardId: null, shown: 0 };
+    place.stack.setAttribute("aria-hidden", "true");
+    place.item.hidden = true;
+    place.link.append(place.net, place.card, place.stack, place.name);
+    place.item.appendChild(place.link);
+    podium.appendChild(place.item);
+    return place;
+  });
+
+  function setStack(stack, count) {
+    while (stack.children.length > count) stack.lastChild.remove();
+    for (let order = 0; stack.children.length < count; order++) {
+      const coin = el("span");
+      coin.style.animationDelay = order * 28 + "ms"; // they land one after another
+      stack.appendChild(coin);
     }
-    const net = el("span", "stage-net");
-    const target = Number(result.yearly_net_sar);
-    countTo(net, stageNet, target);
-    // Said once, not on every step of the count.
-    stageStatus.textContent = result.card_name_ar + "، " + Ui.money(target) + " صافي في السنة";
-    stageCard = result.card_id;
-    stageNet = target;
-    link.append(photo, net,
-      el("span", "stage-caption", "صافي في السنة بعد الرسوم"),
-      el("span", "stage-name", result.card_name_ar),
-      el("span", "stage-bank", result.bank_name_ar));
-    return link;
   }
 
-  function showTop(top, entries) {
-    const picks = el("ol", "picks");
-    const buttons = top.map(function (result, index) {
-      const item = el("li");
-      const button = el("button", "pick");
-      button.type = "button";
-      button.setAttribute("aria-pressed", String(index === 0));
-      button.append(CardFace.thumb(entries[index]), el("span", "pick-name", result.card_name_ar),
-        el("span", "pick-net", Ui.money(result.yearly_net_sar)));
-      button.addEventListener("click", function () {
-        buttons.forEach(function (other) { other.setAttribute("aria-pressed", String(other === button)); });
-        stageBody.firstElementChild.replaceWith(stageLink(result, entries[index]));
-      });
-      item.appendChild(button);
-      picks.appendChild(item);
-      return button;
-    });
-    stageBody.replaceChildren(stageLink(top[0], entries[0]), picks);
+  function fillPlace(place, result, entry, value) {
+    const net = Number(result.yearly_net_sar);
+    const cost = Number(result.annual_fee_sar);
+    place.link.href = cardHref(result.card_id);
+    countTo(place, Math.round(net));
+    if (place.cardId !== result.card_id) {
+      place.cardId = result.card_id;
+      place.card.replaceChildren();
+      if (entry) {
+        place.card.appendChild(CardFace.face(entry.card, entry.bank.code, entry.bank.name_ar));
+        const image = place.card.querySelector("img");
+        if (image) image.loading = "eager"; // it is the first thing on the page
+      }
+    }
+    const sums = el("span", "podium-sums");
+    sums.append(el("span", "", "ترجّع " + whole(net + cost)), " ",
+      el("span", "", cost ? "ورسومها " + whole(cost) : "وبدون رسوم"));
+    place.name.replaceChildren(shortName(result.card_name_ar), sums);
+    setStack(place.stack, Math.max(1, Math.round(net / value)));
+  }
+
+  function whole(value) {
+    return Math.round(value).toLocaleString("en-US");
+  }
+
+  // Under a card there is room for its name, not for what every name repeats.
+  function shortName(name) {
+    return name.replace(/ ?(الائتمانية|للاسترداد النقدي|الاسترداد النقدي)/g, "").trim();
   }
 
   function showNone(message) {
-    stageCard = null;
-    stageNet = 0;
-    stageStatus.textContent = message;
-    stageBody.replaceChildren(el("p", "stage-none", message));
+    places.forEach(function (place) { place.item.hidden = true; });
+    podiumNone.hidden = false;
+    podiumNone.textContent = message;
+    podiumStatus.textContent = message;
+  }
+
+  function showTop(top, entries) {
+    const value = coinFor(Number(top[0].yearly_net_sar), MOST_COINS);
+    // Another kind of spending or another coin: build the stacks from the ground.
+    if (stackKey !== calcCategory + value) {
+      stackKey = calcCategory + value;
+      places.forEach(function (place) { place.stack.replaceChildren(); });
+    }
+    podiumNone.hidden = true;
+    Ui.setText(coinValue, "القطعة الواحدة " + Ui.money(value));
+    places.forEach(function (place, index) {
+      place.item.hidden = !top[index];
+      if (top[index]) fillPlace(place, top[index], entries[index], value);
+    });
+    podiumStatus.textContent = "الأفضل " + top[0].card_name_ar + "، " + riyals(top[0].yearly_net_sar) + " صافي في السنة";
   }
 
   async function runCalc() {
     const amount = calcRange.value;
     calcMore.href = "/compare.html?category=" + calcCategory + "&monthly=" + amount;
     const number = ++calcNumber;
-    stageBody.setAttribute("aria-busy", "true");
+    podium.setAttribute("aria-busy", "true");
     try {
       const data = await compare(calcCategory, amount);
       const top = data.results.slice(0, 3).filter(function (r) { return Number(r.yearly_net_sar) > 0; });
       const entries = await Promise.all(top.map(function (r) { return entryOf(r.card_id); }));
       if (number !== calcNumber) return;
-      if (top.length === 0) showNone("ولا بطاقة تربّحك هنا بعد رسومها ورسوم العملة.");
+      if (top.length === 0) showNone("ولا بطاقة تربّحك هنا بعد رسومها.");
       else showTop(top, entries);
     } catch (error) {
       if (number !== calcNumber) return;
       showNone(error.message);
     }
-    stageBody.removeAttribute("aria-busy");
+    podium.removeAttribute("aria-busy");
   }
 
   calcRange.addEventListener("input", function () {
     paintRange(calcRange, calcAmount);
-    stageBody.setAttribute("aria-busy", "true");
     clearTimeout(calcTimer);
-    calcTimer = setTimeout(runCalc, 180);
+    calcTimer = setTimeout(runCalc, 90);
   });
-  calcChips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      calcChips.forEach(function (other) { other.setAttribute("aria-pressed", String(other === chip)); });
-      calcCategory = chip.dataset.calc;
+  kinds.forEach(function (kind) {
+    kind.addEventListener("click", function () {
+      kinds.forEach(function (other) { other.setAttribute("aria-pressed", String(other === kind)); });
+      calcCategory = kind.dataset.kind;
       clearTimeout(calcTimer);
       runCalc();
     });
@@ -289,46 +311,12 @@
   const feeRange = document.getElementById("fee-range");
   const feeAmount = document.getElementById("fee-amount");
   const feeFind = document.getElementById("fee-find");
-  const feeResult = document.getElementById("fee-result");
   const feeAnswer = document.getElementById("fee-answer");
+  const feeVerdict = document.getElementById("fee-verdict");
+  const feeCoins = document.getElementById("fee-coins");
+  const feeKey = document.getElementById("fee-key");
   let feeTimer = null;
   let feeNumber = 0;
-
-  // The answer keeps its elements between amounts, so the bars can move.
-  const fee = {
-    head: el("div", "fee-head"),
-    picture: el("span", "thumb"),
-    verdict: el("p", "fee-verdict"),
-    link: el("a", "fee-card-link", "شروط البطاقة ومصادرها"),
-    back: bar("ترجّع لك في السنة", ""),
-    cost: bar("رسومها السنوية", " is-fee"),
-  };
-  (function () {
-    const words = el("div");
-    words.append(fee.verdict, fee.link);
-    fee.head.append(fee.picture, words);
-    const bars = el("div", "bars");
-    bars.append(fee.back.box, fee.cost.box);
-    feeAnswer.append(fee.head, bars,
-      el("p", "fee-note", "نحسب الكاش باك والنقاط فقط. مزاياها الأخرى مثل صالات المطارات والتأمين مو داخلة في الرقم."));
-  })();
-
-  function bar(label, kind) {
-    const box = el("div");
-    const value = el("span", "bar-value");
-    const fill = el("div", "bar-fill" + kind);
-    const line = el("div", "bar-label");
-    const track = el("div", "bar-track");
-    line.append(el("span", "", label), value);
-    track.appendChild(fill);
-    box.append(line, track);
-    return { box: box, value: value, fill: fill };
-  }
-
-  function paintBar(part, amount, scale) {
-    Ui.setText(part.value, Ui.money(amount));
-    part.fill.style.width = Math.max(0, Math.min(100, (amount / scale) * 100)) + "%";
-  }
 
   function resultOf(data, cardId) {
     return data.results.find(function (r) { return String(r.card_id) === String(cardId); });
@@ -345,57 +333,77 @@
         groups[name] = el("optgroup");
         groups[name].label = name;
       }
-      const option = el("option");
-      option.textContent = entry.card.name_ar;
+      const option = el("option", "", entry.card.name_ar);
       option.value = entry.card.id;
       groups[name].appendChild(option);
     });
     feeCard.replaceChildren.apply(feeCard, Object.keys(groups).map(function (name) { return groups[name]; }));
   }
 
-  async function runFee() {
+  function verdict(back, cost) {
+    if (!back) return "ما ترجّع لك شي هنا، ورسومها " + riyals(cost);
+    if (back > cost) return "تكسب " + riyals(back - cost) + " في السنة بعد الرسوم";
+    if (back < cost) return "تخسر " + riyals(cost - back) + " في السنة بعد الرسوم";
+    return "ترجّع لك قد رسومها بالضبط";
+  }
+
+  // The coins stay on the page between answers, so each one can change colour.
+  function showCoins(back, cost, value) {
+    const returned = Math.round(back / value);
+    const taken = Math.round(cost / value);
+    const count = Math.max(returned, taken);
+    while (feeCoins.children.length > count) feeCoins.lastChild.remove();
+    while (feeCoins.children.length < count) feeCoins.appendChild(el("span", "coin", "\u20c1"));
+    Array.from(feeCoins.children).forEach(function (coin, index) {
+      coin.className = "coin" + (index >= returned ? " is-owed" : index < taken ? " is-taken" : "");
+    });
+  }
+
+  function showKey(back, cost, value) {
+    const lines = [
+      ["", "يبقى لك ", back - cost],
+      [" is-taken", "راح للرسوم ", Math.min(back, cost)],
+      [" is-owed", "تدفعه من جيبك ", cost - back],
+    ].filter(function (line) { return line[2] > 0; }).map(function (line) {
+      const box = el("span");
+      box.append(el("span", "coin is-key" + line[0]), el("span", "", line[1] + riyals(line[2])));
+      return box;
+    });
+    const coin = el("span");
+    coin.appendChild(el("span", "", "القطعة الواحدة " + Ui.money(value)));
+    lines.push(coin);
+    feeKey.replaceChildren.apply(feeKey, lines);
+  }
+
+  // message: shown instead of the usual verdict, as the answer to the button.
+  async function runFee(message) {
     const number = ++feeNumber;
     const cardId = feeCard.value;
     feeAnswer.setAttribute("aria-busy", "true");
     try {
-      const data = await compare(feeCategory.value, feeRange.value);
-      const entry = await entryOf(Number(cardId));
+      const result = resultOf(await compare(feeCategory.value, feeRange.value), cardId);
       if (number !== feeNumber) return;
-      const result = resultOf(data, cardId);
       const cost = Number(result.annual_fee_sar);
-      const back = Number(result.monthly_return_sar) * 12;
-      const net = Number(result.yearly_net_sar);
-      if (fee.link.dataset.card !== cardId) {
-        fee.link.dataset.card = cardId;
-        fee.link.href = cardHref(cardId);
-        const picture = CardFace.thumb(entry);
-        picture.classList.add("is-new");
-        fee.picture.replaceWith(picture);
-        fee.picture = picture;
-      }
-      Ui.setText(fee.verdict, net > 0 ? "تستاهل، تكسب " + Ui.money(net) + " في السنة"
-        : net < 0 ? "تخسّرك " + Ui.money(-net) + " في السنة" : "تغطي رسومها بالضبط");
-      fee.verdict.classList.toggle("is-loss", net < 0);
-      const scale = Math.max(cost * 1.5, back);
-      paintBar(fee.back, back, scale);
-      paintBar(fee.cost, cost, scale);
+      const back = Number(result.yearly_net_sar) + cost;
+      const value = coinFor(Math.max(back, cost), 20);
+      Ui.setText(feeVerdict, message || verdict(back, cost));
+      showCoins(back, cost, value);
+      showKey(back, cost, value);
     } catch (error) {
       if (number !== feeNumber) return;
-      fee.verdict.textContent = error.message;
+      feeVerdict.textContent = error.message;
     }
     feeAnswer.removeAttribute("aria-busy");
   }
 
   function changeFee(delay) {
-    feeResult.textContent = "";
     paintRange(feeRange, feeAmount);
-    feeAnswer.setAttribute("aria-busy", "true");
     clearTimeout(feeTimer);
     feeTimer = setTimeout(runFee, delay);
   }
 
   // The smallest amount on the slider that pays the fee back. A bigger spend
-  // never returns less, so halving the range finds it in six steps.
+  // never returns less, so halving the range finds it in a few steps.
   async function findBreakEven() {
     const cardId = feeCard.value;
     const category = feeCategory.value;
@@ -413,43 +421,44 @@
     return low * step;
   }
 
-  feeRange.addEventListener("input", function () { changeFee(180); });
+  feeRange.addEventListener("input", function () { changeFee(90); });
   feeCard.addEventListener("change", function () { changeFee(0); });
   feeCategory.addEventListener("change", function () { changeFee(0); });
   feeFind.addEventListener("click", async function () {
-    const asked = feeCard.value + feeCategory.value;
+    const asked = feeCard.value + "/" + feeCategory.value;
     feeFind.disabled = true;
     try {
       const amount = await findBreakEven();
-      if (asked !== feeCard.value + feeCategory.value) return; // the question changed meanwhile
+      if (asked !== feeCard.value + "/" + feeCategory.value) return; // the question changed meanwhile
+      clearTimeout(feeTimer);
       feeRange.value = amount === null ? feeRange.max : amount;
-      changeFee(0);
-      Ui.setText(feeResult, amount === null
-        ? "حتى لو صرفت " + Ui.money(feeRange.max) + " بالشهر هنا، ما تغطي رسومها."
-        : "تغطي رسومها من " + Ui.money(amount) + " بالشهر تقريباً.");
+      paintRange(feeRange, feeAmount);
+      await runFee(amount === null
+        ? "حتى لو صرفت " + Ui.money(feeRange.max) + " شهرياً، ما تغطي رسومها"
+        : "اصرف " + Ui.money(amount) + " شهرياً وتغطي رسومها");
     } catch (error) {
-      feeResult.textContent = error.message;
+      feeVerdict.textContent = error.message;
     } finally {
       feeFind.disabled = false;
     }
   });
 
-  // Opens on the card that loses the most at this amount: the clearest example.
+  // Opens on the dearest card that still pays for itself: both kinds of coin
+  // show, the fee's and the user's.
   async function startFee() {
+    paintRange(feeRange, feeAmount);
     try {
       const data = await compare(feeCategory.value, feeRange.value);
       await banksLoading;
       fillFeeCards();
-      const worst = data.results
-        .filter(function (r) { return Number(r.monthly_return_sar) > 0; })
-        .sort(function (a, b) { return Number(a.yearly_net_sar) - Number(b.yearly_net_sar); })
+      const start = data.results
+        .filter(function (r) { return Number(r.yearly_net_sar) > 0; })
+        .sort(function (a, b) { return Number(b.annual_fee_sar) - Number(a.annual_fee_sar); })
         .find(function (r) { return feeCard.querySelector('option[value="' + r.card_id + '"]'); });
-      if (!worst) return;
-      feeCard.value = worst.card_id;
-      document.getElementById("fee-section").hidden = false;
-      changeFee(0);
+      if (start) feeCard.value = start.card_id;
+      runFee();
     } catch (error) {
-      // the section stays hidden without its numbers
+      document.getElementById("fee-section").hidden = true; // no numbers, no section
     }
   }
   startFee();
