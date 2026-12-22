@@ -1,7 +1,6 @@
 /*
-  Home page: the calculator with the winning card's picture beside it, the
-  best card per kind of spending, every card as a scrollable row, and the
-  cards whose fee is bigger than what they return.
+  Home page: the calculator with the three best cards beside it, every card
+  as a scrollable row, and the check of whether a card's fee is worth paying.
 */
 
 (function () {
@@ -143,6 +142,45 @@
 
   load();
 
+  // ------------------------------------------- shared by both calculators
+
+  function cardHref(cardId) {
+    return "/card.html?id=" + encodeURIComponent(cardId);
+  }
+
+  // Each answer covers every card, so it is worth keeping: moving the slider
+  // back, or choosing another card, then needs no new request.
+  const answers = {};
+  function compare(category, amount) {
+    const key = category + "/" + amount;
+    if (!answers[key]) {
+      answers[key] = Api.compare(category, amount);
+      answers[key].catch(function () { delete answers[key]; });
+    }
+    return answers[key];
+  }
+
+  function paintRange(range, output) {
+    output.textContent = Number(range.value).toLocaleString("en-US");
+    range.style.setProperty("--fill", ((range.value - range.min) / (range.max - range.min)) * 100 + "%");
+  }
+
+  // Count from the old number to the new one, so a change can be seen.
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function countTo(node, from, to) {
+    if (calm.matches || from === to) { Ui.setText(node, Ui.money(to)); return; }
+    const start = performance.now();
+    function step(now) {
+      if (!node.isConnected && now > start + 50) return; // replaced by a newer answer
+      const part = Math.min((now - start) / 350, 1);
+      const eased = 1 - Math.pow(1 - part, 3);
+      Ui.setText(node, Ui.money(part < 1 ? Math.round(from + (to - from) * eased) : to));
+      if (part < 1) requestAnimationFrame(step);
+    }
+    Ui.setText(node, Ui.money(from));
+    requestAnimationFrame(step);
+  }
+
   // ------------------------------------------------- hero calculator
 
   const calcRange = document.getElementById("calc-range");
@@ -150,51 +188,62 @@
   const calcMore = document.getElementById("calc-more");
   const calcChips = document.querySelectorAll(".chip[data-calc]");
   const stageBody = document.getElementById("stage-body");
+  const stageStatus = document.getElementById("stage-status");
   let calcCategory = "groceries";
   let calcTimer = null;
   let calcNumber = 0; // ignore answers that arrive after a newer request
-  let winnerId = null;
+  let stageCard = null; // the card on the stage, and the number it shows
+  let stageNet = 0;
 
-  function cardHref(cardId) {
-    return "/card.html?id=" + encodeURIComponent(cardId);
-  }
-
-  function paintAmount() {
-    const range = calcRange;
-    calcAmount.textContent = Number(range.value).toLocaleString("en-US");
-    range.style.setProperty("--fill", ((range.value - range.min) / (range.max - range.min)) * 100 + "%");
-  }
-
-  // The winner: its picture, what it returns in a year, then its name.
-  function winner(result, entry) {
+  // The card on the stage: its picture, what it returns in a year, its name.
+  function stageLink(result, entry) {
     const link = el("a", "stage-link");
     link.href = cardHref(result.card_id);
-    const photo = el("div", "stage-photo" + (result.card_id !== winnerId ? " is-new" : ""));
-    winnerId = result.card_id;
+    const photo = el("div", "stage-photo" + (result.card_id !== stageCard ? " is-new" : ""));
     if (entry) {
       photo.appendChild(CardFace.face(entry.card, entry.bank.code, entry.bank.name_ar));
       const image = photo.querySelector("img");
       if (image) image.loading = "eager"; // it is the first thing on the page
     }
-    const text = el("div", "stage-text");
-    text.append(
-      el("span", "stage-net", Ui.money(result.yearly_net_sar)),
+    const net = el("span", "stage-net");
+    const target = Number(result.yearly_net_sar);
+    countTo(net, stageNet, target);
+    // Said once, not on every step of the count.
+    stageStatus.textContent = result.card_name_ar + "، " + Ui.money(target) + " صافي في السنة";
+    stageCard = result.card_id;
+    stageNet = target;
+    link.append(photo, net,
       el("span", "stage-caption", "صافي في السنة بعد الرسوم"),
       el("span", "stage-name", result.card_name_ar),
-      el("span", "stage-bank", result.bank_name_ar)
-    );
-    link.append(photo, text);
+      el("span", "stage-bank", result.bank_name_ar));
     return link;
   }
 
-  function runner(result, entry) {
-    const item = el("li");
-    const link = el("a", "runner-link");
-    link.href = cardHref(result.card_id);
-    link.append(CardFace.thumb(entry), el("span", "runner-name", result.card_name_ar),
-      el("span", "runner-net", Ui.money(result.yearly_net_sar)));
-    item.appendChild(link);
-    return item;
+  function showTop(top, entries) {
+    const picks = el("ol", "picks");
+    const buttons = top.map(function (result, index) {
+      const item = el("li");
+      const button = el("button", "pick");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(index === 0));
+      button.append(CardFace.thumb(entries[index]), el("span", "pick-name", result.card_name_ar),
+        el("span", "pick-net", Ui.money(result.yearly_net_sar)));
+      button.addEventListener("click", function () {
+        buttons.forEach(function (other) { other.setAttribute("aria-pressed", String(other === button)); });
+        stageBody.firstElementChild.replaceWith(stageLink(result, entries[index]));
+      });
+      item.appendChild(button);
+      picks.appendChild(item);
+      return button;
+    });
+    stageBody.replaceChildren(stageLink(top[0], entries[0]), picks);
+  }
+
+  function showNone(message) {
+    stageCard = null;
+    stageNet = 0;
+    stageStatus.textContent = message;
+    stageBody.replaceChildren(el("p", "stage-none", message));
   }
 
   async function runCalc() {
@@ -203,30 +252,21 @@
     const number = ++calcNumber;
     stageBody.setAttribute("aria-busy", "true");
     try {
-      const data = await Api.compare(calcCategory, amount);
+      const data = await compare(calcCategory, amount);
       const top = data.results.slice(0, 3).filter(function (r) { return Number(r.yearly_net_sar) > 0; });
       const entries = await Promise.all(top.map(function (r) { return entryOf(r.card_id); }));
       if (number !== calcNumber) return;
-      if (top.length === 0) {
-        winnerId = null;
-        stageBody.replaceChildren(el("p", "stage-none", "ولا بطاقة تربّحك هنا بعد رسومها ورسوم العملة."));
-      } else {
-        const others = el("ol", "runners");
-        others.start = 2;
-        top.slice(1).forEach(function (r, i) { others.appendChild(runner(r, entries[i + 1])); });
-        stageBody.replaceChildren(winner(top[0], entries[0]));
-        if (top.length > 1) stageBody.appendChild(others);
-      }
+      if (top.length === 0) showNone("ولا بطاقة تربّحك هنا بعد رسومها ورسوم العملة.");
+      else showTop(top, entries);
     } catch (error) {
       if (number !== calcNumber) return;
-      winnerId = null;
-      stageBody.replaceChildren(el("p", "stage-none", error.message));
+      showNone(error.message);
     }
     stageBody.removeAttribute("aria-busy");
   }
 
   calcRange.addEventListener("input", function () {
-    paintAmount();
+    paintRange(calcRange, calcAmount);
     stageBody.setAttribute("aria-busy", "true");
     clearTimeout(calcTimer);
     calcTimer = setTimeout(runCalc, 180);
@@ -235,66 +275,182 @@
     chip.addEventListener("click", function () {
       calcChips.forEach(function (other) { other.setAttribute("aria-pressed", String(other === chip)); });
       calcCategory = chip.dataset.calc;
+      clearTimeout(calcTimer);
       runCalc();
     });
   });
-  paintAmount();
+  paintRange(calcRange, calcAmount);
   runCalc();
 
-  // ------------------------------------ best card per need, fee traps
+  // ------------------------------------------------- is the fee worth it?
 
-  const NEEDS_MONTHLY = 2000;
+  const feeCard = document.getElementById("fee-card");
+  const feeCategory = document.getElementById("fee-category");
+  const feeRange = document.getElementById("fee-range");
+  const feeAmount = document.getElementById("fee-amount");
+  const feeFind = document.getElementById("fee-find");
+  const feeResult = document.getElementById("fee-result");
+  const feeAnswer = document.getElementById("fee-answer");
+  let feeTimer = null;
+  let feeNumber = 0;
 
-  async function loadNeeds() {
-    const rows = document.querySelectorAll("[data-best-for]");
-    await Promise.all(Array.prototype.map.call(rows, async function (row) {
-      const name = row.querySelector(".need-card");
-      try {
-        const data = await Api.compare(row.dataset.bestFor, NEEDS_MONTHLY);
-        const best = data.results[0];
-        if (!best || Number(best.yearly_net_sar) <= 0) {
-          // Say it plainly: an empty line would look like a loading bug.
-          name.textContent = "ولا بطاقة تربّحك هنا بعد الرسوم";
-          return;
-        }
-        name.textContent = best.card_name_ar;
-        const net = row.querySelector(".need-net");
-        Ui.setText(net, Ui.money(best.yearly_net_sar));
-        net.appendChild(el("small", "", "في السنة"));
-        if (row.dataset.bestFor === "groceries") renderTraps(data.results);
-        row.querySelector(".thumb").replaceWith(CardFace.thumb(await entryOf(best.card_id)));
-      } catch (error) {
-        // The row still works as a link without the number.
+  // The answer keeps its elements between amounts, so the bars can move.
+  const fee = {
+    head: el("div", "fee-head"),
+    picture: el("span", "thumb"),
+    verdict: el("p", "fee-verdict"),
+    link: el("a", "fee-card-link", "شروط البطاقة ومصادرها"),
+    back: bar("ترجّع لك في السنة", ""),
+    cost: bar("رسومها السنوية", " is-fee"),
+  };
+  (function () {
+    const words = el("div");
+    words.append(fee.verdict, fee.link);
+    fee.head.append(fee.picture, words);
+    const bars = el("div", "bars");
+    bars.append(fee.back.box, fee.cost.box);
+    feeAnswer.append(fee.head, bars,
+      el("p", "fee-note", "نحسب الكاش باك والنقاط فقط. مزاياها الأخرى مثل صالات المطارات والتأمين مو داخلة في الرقم."));
+  })();
+
+  function bar(label, kind) {
+    const box = el("div");
+    const value = el("span", "bar-value");
+    const fill = el("div", "bar-fill" + kind);
+    const line = el("div", "bar-label");
+    const track = el("div", "bar-track");
+    line.append(el("span", "", label), value);
+    track.appendChild(fill);
+    box.append(line, track);
+    return { box: box, value: value, fill: fill };
+  }
+
+  function paintBar(part, amount, scale) {
+    Ui.setText(part.value, Ui.money(amount));
+    part.fill.style.width = Math.max(0, Math.min(100, (amount / scale) * 100)) + "%";
+  }
+
+  function resultOf(data, cardId) {
+    return data.results.find(function (r) { return String(r.card_id) === String(cardId); });
+  }
+
+  // Only cards with a fee, and only if their return can be counted in riyals:
+  // a miles card with no published value would look like it returns nothing.
+  function fillFeeCards() {
+    const groups = {};
+    allCards.forEach(function (entry) {
+      if (!Number(entry.card.annual_fee_sar) || CardFace.isUnvalued(entry.card) || entry.card.reward_type === "none") return;
+      const name = entry.bank.name_ar;
+      if (!groups[name]) {
+        groups[name] = el("optgroup");
+        groups[name].label = name;
       }
-    }));
+      const option = el("option");
+      option.textContent = entry.card.name_ar;
+      option.value = entry.card.id;
+      groups[name].appendChild(option);
+    });
+    feeCard.replaceChildren.apply(feeCard, Object.keys(groups).map(function (name) { return groups[name]; }));
   }
 
-  // Only cards whose return we can count in riyals. A miles card with no
-  // published point value would show as "returns 0", which is not true.
-  async function renderTraps(results) {
-    const losers = results
-      .filter(function (r) { return Number(r.monthly_return_sar) > 0 && Number(r.yearly_net_sar) < 0; })
-      .sort(function (a, b) { return Number(a.yearly_net_sar) - Number(b.yearly_net_sar); })
-      .slice(0, 3);
-    if (losers.length === 0) return;
-    const entries = await Promise.all(losers.map(function (r) { return entryOf(r.card_id); }));
-    const list = document.getElementById("trap-list");
-    list.replaceChildren.apply(list, losers.map(function (r, index) {
-      const item = el("li", "trap-row");
-      const link = el("a", "trap-link");
-      link.href = cardHref(r.card_id);
-      const text = el("span", "trap-card");
-      text.append(
-        el("span", "trap-name", r.card_name_ar),
-        el("span", "trap-detail", "رسومها " + Ui.money(r.annual_fee_sar) +
-          " وترجّع " + Ui.money(Number(r.monthly_return_sar) * 12))
-      );
-      link.append(CardFace.thumb(entries[index]), text, el("span", "trap-loss", Ui.money(r.yearly_net_sar)));
-      item.appendChild(link);
-      return item;
-    }));
-    document.getElementById("trap-section").hidden = false;
+  async function runFee() {
+    const number = ++feeNumber;
+    const cardId = feeCard.value;
+    feeAnswer.setAttribute("aria-busy", "true");
+    try {
+      const data = await compare(feeCategory.value, feeRange.value);
+      const entry = await entryOf(Number(cardId));
+      if (number !== feeNumber) return;
+      const result = resultOf(data, cardId);
+      const cost = Number(result.annual_fee_sar);
+      const back = Number(result.monthly_return_sar) * 12;
+      const net = Number(result.yearly_net_sar);
+      if (fee.link.dataset.card !== cardId) {
+        fee.link.dataset.card = cardId;
+        fee.link.href = cardHref(cardId);
+        const picture = CardFace.thumb(entry);
+        picture.classList.add("is-new");
+        fee.picture.replaceWith(picture);
+        fee.picture = picture;
+      }
+      Ui.setText(fee.verdict, net > 0 ? "تستاهل، تكسب " + Ui.money(net) + " في السنة"
+        : net < 0 ? "تخسّرك " + Ui.money(-net) + " في السنة" : "تغطي رسومها بالضبط");
+      fee.verdict.classList.toggle("is-loss", net < 0);
+      const scale = Math.max(cost * 1.5, back);
+      paintBar(fee.back, back, scale);
+      paintBar(fee.cost, cost, scale);
+    } catch (error) {
+      if (number !== feeNumber) return;
+      fee.verdict.textContent = error.message;
+    }
+    feeAnswer.removeAttribute("aria-busy");
   }
 
-  loadNeeds();
+  function changeFee(delay) {
+    feeResult.textContent = "";
+    paintRange(feeRange, feeAmount);
+    feeAnswer.setAttribute("aria-busy", "true");
+    clearTimeout(feeTimer);
+    feeTimer = setTimeout(runFee, delay);
+  }
+
+  // The smallest amount on the slider that pays the fee back. A bigger spend
+  // never returns less, so halving the range finds it in six steps.
+  async function findBreakEven() {
+    const cardId = feeCard.value;
+    const category = feeCategory.value;
+    const step = Number(feeRange.step);
+    async function pays(steps) {
+      return Number(resultOf(await compare(category, steps * step), cardId).yearly_net_sar) >= 0;
+    }
+    let low = Number(feeRange.min) / step;
+    let high = Number(feeRange.max) / step;
+    if (!(await pays(high))) return null;
+    while (low < high) {
+      const middle = Math.floor((low + high) / 2);
+      if (await pays(middle)) high = middle; else low = middle + 1;
+    }
+    return low * step;
+  }
+
+  feeRange.addEventListener("input", function () { changeFee(180); });
+  feeCard.addEventListener("change", function () { changeFee(0); });
+  feeCategory.addEventListener("change", function () { changeFee(0); });
+  feeFind.addEventListener("click", async function () {
+    const asked = feeCard.value + feeCategory.value;
+    feeFind.disabled = true;
+    try {
+      const amount = await findBreakEven();
+      if (asked !== feeCard.value + feeCategory.value) return; // the question changed meanwhile
+      feeRange.value = amount === null ? feeRange.max : amount;
+      changeFee(0);
+      Ui.setText(feeResult, amount === null
+        ? "حتى لو صرفت " + Ui.money(feeRange.max) + " بالشهر هنا، ما تغطي رسومها."
+        : "تغطي رسومها من " + Ui.money(amount) + " بالشهر تقريباً.");
+    } catch (error) {
+      feeResult.textContent = error.message;
+    } finally {
+      feeFind.disabled = false;
+    }
+  });
+
+  // Opens on the card that loses the most at this amount: the clearest example.
+  async function startFee() {
+    try {
+      const data = await compare(feeCategory.value, feeRange.value);
+      await banksLoading;
+      fillFeeCards();
+      const worst = data.results
+        .filter(function (r) { return Number(r.monthly_return_sar) > 0; })
+        .sort(function (a, b) { return Number(a.yearly_net_sar) - Number(b.yearly_net_sar); })
+        .find(function (r) { return feeCard.querySelector('option[value="' + r.card_id + '"]'); });
+      if (!worst) return;
+      feeCard.value = worst.card_id;
+      document.getElementById("fee-section").hidden = false;
+      changeFee(0);
+    } catch (error) {
+      // the section stays hidden without its numbers
+    }
+  }
+  startFee();
 })();
