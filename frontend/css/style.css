@@ -5,12 +5,13 @@
   RTL: the page is dir="rtl". Spacing uses "inline-start/end" instead of
   left/right, so the layout follows the text direction on its own.
 
-  Two families, both served from /fonts: Alexandria for titles and big
-  numbers, IBM Plex Sans Arabic for everything else. A third file holds one
-  glyph, the riyal sign, which phones and computers do not have yet.
+  One family, served from /fonts: Rubik, a single file for every weight. A
+  second file holds one glyph, the riyal sign, which phones and computers do
+  not have yet.
 
-  One idea repeats on every page: the winning card always stands on ink
-  (.stage, .best-card, .compare-row.is-best), everything else on paper.
+  Two ideas repeat on every page: the top fades from ice blue to cream under
+  fine dots, and the winning card stands on navy (.best-card,
+  .compare-row.is-best).
 
   Order: tokens, base, header, page head, buttons and forms, states, card
   pictures, home, compare, card page, wallet, recommend, savings, banks,
@@ -20,44 +21,16 @@
 /* ---------- fonts ---------- */
 
 @font-face {
-  font-family: "Alexandria";
-  src: url("/fonts/alexandria-arabic.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Rubik";
+  src: url("/fonts/rubik-arabic.woff2") format("woff2");
+  font-weight: 300 900;
   font-display: swap;
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }
 @font-face {
-  font-family: "Alexandria";
-  src: url("/fonts/alexandria-latin.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-200B, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
-}
-@font-face {
-  font-family: "Plex Arabic";
-  src: url("/fonts/plex-arabic-400.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "Plex Arabic";
-  src: url("/fonts/plex-latin-400.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-200B, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
-}
-@font-face {
-  font-family: "Plex Arabic";
-  src: url("/fonts/plex-arabic-700.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "Plex Arabic";
-  src: url("/fonts/plex-latin-700.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "Rubik";
+  src: url("/fonts/rubik-latin.woff2") format("woff2");
+  font-weight: 300 900;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-200B, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
 }
@@ -72,36 +45,38 @@
 /* ---------- tokens ---------- */
 
 :root {
-  /* The palette: sand, stone, steel, slate, ink. */
-  --color-sand: #d9d2c2;
-  --color-stone: #b7b5b0;
-  --color-steel: #7d8491;
-  --color-slate: #424957;
-  --color-ink: #202633;
+  /* One light theme for everyone, also on a phone set to dark mode. */
+  color-scheme: only light;
 
-  --color-bg: #f4f1ea;
-  --color-surface: #fffefb;
-  --color-text: #202633;
-  --color-text-muted: #596070;
-  --color-border: #e2dccf;
-  --color-primary: #202633;
+  /* The palette: navy, steel, ice, sage and cream. Gold is for money. */
+  --color-bg: #f3e8d7;
+  --color-sage: #d9dccf;
+  --color-ice: #a7c3c5;
+  --color-steel: #54798a;
+  --color-primary: #1d3345;
+  --coin: #e9bd5e;
+  --coin-rim: #b98728;
+
+  --color-surface: #fffcf6;
+  --color-text: #1d3345;
+  --color-text-muted: #314a59;
+  --color-border: #d8d2c3;
+  --color-field: #728692;        /* edges of inputs */
   --color-primary-text: #ffffff;
-  --color-primary-soft: #ebe6da;
-  --color-link: #35527d;
-  --color-accent: #27684c;
-  --color-negative: #b42318;
-  --color-warning-bg: #fff4d6;
-  --color-warning-text: #6b4a00;
+  --color-primary-shadow: #0e1d29;
+  --color-primary-soft: #d5e0dc;
+  --color-link: #24566e;
+  --color-accent: #0b6647;
+  --color-negative: #b02a35;
+  --color-warning-bg: #fae3ac;
+  --color-warning-text: #644500;
   --color-danger: #a12a2a;
 
-  /* Text on ink, the same in both themes. */
-  --on-ink: #f4efe2;
-  --on-ink-muted: #b9bcc4;
-  --on-ink-gain: #a9dcc3;
-  --on-ink-line: rgba(244, 239, 226, 0.16);
+  --dots: radial-gradient(circle, rgba(255, 255, 255, 0.34) 0 1.7px, transparent 2.3px) 0 0 / 13px 13px;
+  --dots-faint: radial-gradient(circle, rgba(243, 232, 215, 0.13) 0 1.7px, transparent 2.3px) 0 0 / 13px 13px;
+  --spring: cubic-bezier(0.3, 1.6, 0.5, 1); /* passes its end, then settles */
 
-  --font-body: "Plex Arabic", "Riyal Sign", "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", sans-serif;
-  --font-display: "Alexandria", "Plex Arabic", "Riyal Sign", "Segoe UI", Tahoma, sans-serif;
+  --font: "Rubik", "Riyal Sign", "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", sans-serif;
 
   --radius: 12px;        /* controls and small boxes */
   --radius-large: 18px;  /* panels and tiles */
@@ -121,26 +96,6 @@
   :root { --tabs: 0px; --gutter: 24px; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #171b25;
-    --color-surface: #202633;
-    --color-text: #ece8de;
-    --color-text-muted: #a9adb6;
-    --color-border: #363d4b;
-    --color-primary: #d9d2c2;
-    --color-primary-text: #202633;
-    --color-primary-soft: #2d3442;
-    --color-link: #b4c4dc;
-    --color-accent: #93cbb0;
-    --color-ink: #0f131b;
-    --color-negative: #ff8a80;
-    --color-warning-bg: #3d3210;
-    --color-warning-text: #f5dc94;
-    --color-danger: #ff9a9a;
-  }
-}
-
 /* ---------- base ---------- */
 
 *,
@@ -149,9 +104,9 @@
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  background: linear-gradient(transparent, var(--color-bg) 440px), var(--dots), var(--color-ice);
   color: var(--color-text);
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-size: 16px;
   line-height: 1.7;
   /* A short page still keeps its footer at the bottom of the screen. */
@@ -186,22 +141,6 @@ h1, h2, h3 { text-wrap: balance; }
 /* An amount in riyals: the sign, a space, the number, kept on one line. */
 .sar { position: relative; white-space: nowrap; }
 
-/* Numbers people compare: same width per digit, always in the title face. */
-.figure,
-.stage-net,
-.offer-rate-num,
-.need-net,
-.trap-loss,
-.compare-net,
-.fact-value,
-.pay-rate,
-.best-amount,
-.saving-amount,
-.other-amount {
-  font-family: var(--font-display);
-  font-variant-numeric: tabular-nums;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -214,8 +153,7 @@ h1, h2, h3 { text-wrap: balance; }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  background: var(--dots), var(--color-ice);
 }
 
 .site-header-inner {
@@ -241,29 +179,26 @@ h1, h2, h3 { text-wrap: balance; }
 
 .brand-mark {
   position: relative;
-  width: 30px;
-  height: 21px;
-  border-radius: 5px;
-  background: var(--color-text);
+  width: 32px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--color-primary);
+  transform: rotate(-8deg);
 }
+/* A coin at the card's corner. */
 .brand-mark::after {
   content: "";
   position: absolute;
-  left: 5px;
-  top: 7px;
-  width: 8px;
-  height: 6px;
-  border-radius: 2px;
-  background: var(--color-surface);
+  left: -4px;
+  bottom: -4px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--coin);
 }
-
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 1.1875rem;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-}
-.brand-name b { font-weight: 700; }
+.brand-name { font-size: 1.375rem; font-weight: 900; }
+.brand-name b { font-weight: inherit; }
 
 /* Phone: the five pages sit in a bar at the bottom, under the thumb. */
 .site-nav {
@@ -306,8 +241,8 @@ h1, h2, h3 { text-wrap: balance; }
   stroke-linejoin: round;
 }
 
-.nav-link[aria-current] { color: var(--color-text); font-weight: 700; }
-.nav-link[aria-current] .nav-icon { background: var(--color-sand); color: #202633; }
+.nav-link[aria-current] { color: var(--color-primary); font-weight: 700; }
+.nav-link[aria-current] .nav-icon { background: var(--color-primary-soft); }
 
 @media (min-width: 760px) {
   .site-nav {
@@ -317,12 +252,13 @@ h1, h2, h3 { text-wrap: balance; }
     height: auto;
     padding: 0;
     border: 0;
+    background: none;
     margin-inline-end: calc(var(--space-4) * -1);
   }
-  .nav-link { min-height: 56px; padding: 0 var(--space-4); font-size: 0.9375rem; }
+  .nav-link { min-height: 64px; padding: 0 var(--space-4); color: var(--color-text); font-size: 1rem; font-weight: 500; }
   .nav-icon { display: none; }
-  .nav-link:hover { color: var(--color-text); }
-  .nav-link[aria-current] { box-shadow: inset 0 -3px 0 var(--color-text); }
+  .nav-link:hover { text-decoration: underline; text-underline-offset: 8px; }
+  .nav-link[aria-current] { font-weight: 800; box-shadow: inset 0 -5px 0 var(--coin); }
 }
 
 /* ---------- page head and page width ----------
@@ -345,20 +281,15 @@ h1, h2, h3 { text-wrap: balance; }
 .page.is-narrow { max-width: calc(760px + 2 * var(--gutter)); }
 
 .hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.625rem, 4vw, 2.25rem);
-  line-height: 1.4;
-  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.3;
+  font-weight: 900;
 }
 
 .hero-subtitle { max-width: 38rem; margin-top: var(--space-1); color: var(--color-text-muted); }
 
-.section-title,
-.section-title-lg { font-family: var(--font-display); line-height: 1.5; }
-.section-title { font-size: 1.125rem; margin-bottom: var(--space-2); }
-.section-title-lg { font-size: clamp(1.375rem, 3vw, 1.75rem); }
-.section-subtitle,
-.section-note { max-width: 40rem; color: var(--color-text-muted); font-size: 0.9375rem; }
+.section-title { font-size: 1.25rem; line-height: 1.5; font-weight: 800; margin-bottom: var(--space-2); }
+.section-subtitle { max-width: 40rem; color: var(--color-text-muted); font-size: 0.9375rem; }
 .section-subtitle { margin-bottom: var(--space-3); }
 
 /* The sections of "my cards". */
@@ -372,7 +303,7 @@ h1, h2, h3 { text-wrap: balance; }
   text-decoration: none;
 }
 .sub-nav a:hover { color: var(--color-text); }
-.sub-nav a[aria-current] { color: var(--color-text); font-weight: 700; box-shadow: inset 0 -3px 0 var(--color-text); }
+.sub-nav a[aria-current] { color: var(--color-primary); font-weight: 700; box-shadow: inset 0 -5px 0 var(--coin); }
 
 @media (min-width: 760px) {
   .page-hero { padding-top: 44px; padding-bottom: 28px; }
@@ -387,26 +318,31 @@ h1, h2, h3 { text-wrap: balance; }
   min-height: var(--tap);
   padding: 0 var(--space-5);
   border: 0;
-  border-radius: var(--radius);
+  border-radius: 28px;
   background: var(--color-primary);
+  box-shadow: 0 var(--depth) 0 var(--color-primary-shadow);
   color: var(--color-primary-text);
   font: inherit;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.12s ease, opacity 0.12s ease;
+  /* A key with an edge under it, which goes down when pressed. */
+  --depth: 4px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
-.button:hover { opacity: 0.88; }
-.button:active { transform: translateY(1px); }
+.button:hover { transform: translateY(1px); --depth: 3px; }
+.button:active { transform: translateY(4px); --depth: 0px; }
 .button:disabled { opacity: 0.5; cursor: default; }
+.button-gold { --color-primary: var(--coin); --color-primary-text: #1d3345; --color-primary-shadow: var(--coin-rim); }
+.button-large { min-height: 56px; padding: 0 28px; font-size: 1.125rem; }
 
 .button-block { width: 100%; }
 .button-small { min-height: 44px; padding: 0 var(--space-4); font-size: 0.9375rem; }
-.button-quiet { background: transparent; color: var(--color-text); padding: 0 var(--space-3); }
+.button-quiet { background: transparent; box-shadow: none; color: var(--color-text); padding: 0 var(--space-3); }
 .button-outline { background: transparent; color: var(--color-text); box-shadow: inset 0 0 0 1.5px currentColor; }
 
 /* Inside a notice: line up with the text and inherit the notice colour. */
-.button-inline { padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.button-inline { padding: 0; background: none; box-shadow: none; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
 
 /* A text link that leads somewhere, with room for a thumb. */
 .go-link {
@@ -474,7 +410,7 @@ h1, h2, h3 { text-wrap: balance; }
   width: 100%;
   min-height: var(--tap);
   padding: 0 var(--space-3);
-  border: 1px solid var(--color-stone);
+  border: 1px solid var(--color-field);
   border-radius: var(--radius);
   background: var(--color-surface);
   color: var(--color-text);
@@ -487,7 +423,7 @@ h1, h2, h3 { text-wrap: balance; }
 select.field-input {
   appearance: none;
   padding-inline-end: 36px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%237d8491' stroke-width='2'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231d3345' stroke-width='2'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: left 14px center; /* the end side in RTL */
   background-size: 12px;
@@ -537,7 +473,7 @@ select.field-input {
   border-radius: var(--radius-large);
   text-align: center;
 }
-.state-title { font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; }
+.state-title { font-size: 1.125rem; font-weight: 700; }
 .state-text { margin: var(--space-1) 0 var(--space-4); color: var(--color-text-muted); }
 #state-error .state-title,
 .state-title.is-danger { color: var(--color-danger); }
@@ -595,7 +531,7 @@ select.field-input {
 .thumb .card-face > * { display: none; }
 
 /* The banks' own files, unaltered, on a light plate: most are drawn for a
-   white background, so the plate stays light in dark mode too. */
+   white background. */
 .bank-logo {
   display: inline-flex;
   align-items: center;
@@ -625,310 +561,342 @@ select.field-input {
   font-size: 0.8125rem;
   font-weight: 700;
 }
-.fee-pill.is-free { background: var(--color-sand); color: #202633; }
+.fee-pill.is-free { background: #cfe6d8; color: #0a5138; }
 
 /* ---------- home: hero ----------
-   The light falls from sand to ink. The question and its controls stand in the
-   light; the answer, the winning card's own picture, stands on the ink. */
+   Three cards stand on stacks of coins: the taller the stack, the more the
+   card returns in a year. Behind them a pale sun and a hill; the hill's
+   colour runs into the fee section below. */
 
-.hero-band {
-  --hero-text: #202633;
-  --hero-sub: #3a4150;
-  position: relative;
-  overflow: hidden;
-  background: radial-gradient(70% 34% at 85% 0%, #ece5d3, transparent), #d9d2c2;
-  color: var(--hero-text);
-}
-
-/* A fine grain, so the wide gradient does not band. */
-.hero-band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
-  opacity: 0.35;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.hero-inner {
-  position: relative;
-  max-width: calc(var(--page) + 2 * var(--gutter));
-  margin: 0 auto;
-  display: grid;
-}
-
-.hero-ask { padding: 28px var(--gutter) 20px; min-width: 0; }
-
+.hero { position: relative; text-align: center; background: var(--dots), linear-gradient(var(--color-ice), var(--color-sage) 52%, var(--color-bg) 88%); }
 .hero-headline {
-  font-family: var(--font-display);
-  font-size: clamp(1.875rem, 5vw, 3.375rem);
-  line-height: 1.4;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  padding-top: 8px;
+  font-size: clamp(2.5rem, 7.6vw, 6rem);
+  line-height: 1.25;
+  font-weight: 900;
+  letter-spacing: -0.01em;
 }
-/* The word the whole site is about, underlined the way a pen would. */
-.hl {
-  background: linear-gradient(currentColor, currentColor) 0 88% / 100% 0.09em no-repeat;
+.band-title { font-size: clamp(2.125rem, 5.6vw, 4.25rem); line-height: 1.25; font-weight: 900; letter-spacing: -0.01em; }
+
+.kinds { display: flex; justify-content: space-between; margin-top: 18px; }
+.kind {
+  width: 20%;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
 }
+.kind svg { display: block; width: 54px; height: 54px; margin: 0 auto 2px; opacity: 0.6; transition: transform 0.25s var(--spring); }
+.kind:hover svg { transform: translateY(-4px) rotate(-4deg); }
+.kind[aria-pressed="true"] { color: var(--color-text); font-weight: 800; }
+.kind[aria-pressed="true"] svg { opacity: 1; transform: scale(1.16); }
 
-.hero-lede { max-width: 31rem; margin-top: var(--space-2); color: var(--hero-sub); }
-
-.calc { margin-top: var(--space-4); }
-.hero-band .chip { border-color: transparent; }
-.hero-band .chip:hover { border-color: currentColor; }
-
-.calc-label { display: block; margin-top: var(--space-4); color: var(--hero-sub); }
-.calc-label .sar {
-  margin-inline: 2px;
-  font-family: var(--font-display);
-  font-size: 1.625rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--hero-text);
-}
-
+/* The spending slider, here and in the fee section. Its thumb is a coin. */
+.amount { max-width: 640px; margin: 14px auto 0; font-weight: 500; text-align: start; }
+.amount label { display: block; }
+.amount .sar { font-size: 1.875rem; font-weight: 900; }
 .calc-range {
   --fill: 16%;
+  --track: rgba(255, 255, 255, 0.62);
   appearance: none;
   display: block;
   width: 100%;
   height: 44px;
   margin: 0;
-  background: linear-gradient(to left, var(--hero-text) var(--fill), rgba(125, 132, 145, 0.45) var(--fill)) center / 100% 6px no-repeat;
-  cursor: pointer;
+  border-radius: 8px;
+  background: linear-gradient(to left, var(--color-text) var(--fill), var(--track) var(--fill)) center / 100% 12px no-repeat;
+  cursor: grab;
 }
+.calc-range:active { cursor: grabbing; }
 .calc-range::-webkit-slider-thumb {
   appearance: none;
-  width: 28px;
-  height: 28px;
-  border: 3px solid var(--color-surface);
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: var(--hero-text);
-  box-shadow: 0 2px 6px rgba(15, 19, 27, 0.35);
+  background: radial-gradient(circle, var(--coin) 0 52%, var(--coin-rim) 53% 58%, var(--coin) 59%);
+  box-shadow: 0 3px 0 var(--coin-rim);
+  transition: transform 0.15s ease;
 }
+.calc-range:active::-webkit-slider-thumb { transform: scale(1.15) rotate(20deg); }
 .calc-range::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border: 3px solid var(--color-surface);
+  width: 38px;
+  height: 38px;
+  border: 0;
   border-radius: 50%;
-  background: var(--hero-text);
+  background: var(--coin);
+  box-shadow: 0 3px 0 var(--coin-rim);
 }
 
-.stage {
-  min-width: 0;
-  padding: 12px var(--gutter) 28px;
-  background: linear-gradient(180deg, transparent 0, #b7b5b0 40px, #7d8491 84px, #424957 128px, #202633 176px);
-  color: var(--on-ink);
+/* A fixed height, so the page does not move while the stacks do. */
+.scene { position: relative; height: 560px; margin-top: 6px; overflow: hidden; }
+.scene::before {
+  content: "";
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  width: min(760px, 130vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 253, 246, 0.62);
+  transform: translateX(-50%);
 }
-
-.stage-link { display: block; color: inherit; text-decoration: none; }
-.stage-link:focus-visible,
-.stage .go-link:focus-visible,
-.runner-link:focus-visible { outline-color: var(--on-ink); }
-
-.stage-photo { width: min(270px, 74%); margin: 0 auto; }
-.stage-photo .card-photo img { filter: drop-shadow(0 18px 24px rgba(8, 11, 17, 0.5)); }
-
-.stage-text { display: grid; justify-items: center; margin-top: var(--space-4); text-align: center; }
-.stage-net { font-size: clamp(2.375rem, 6vw, 3.5rem); line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; }
-.stage-caption { color: var(--on-ink-muted); font-size: 0.9375rem; }
-.stage-name { margin-top: var(--space-2); font-weight: 700; line-height: 1.5; }
-.stage-bank { color: var(--on-ink-muted); font-size: 0.875rem; }
-.stage-none { padding-top: 100px; text-align: center; }
-
-.runners { list-style: none; margin: var(--space-4) 0 0; padding: 0; border-top: 1px solid var(--on-ink-line); }
-.runners li + li { border-top: 1px solid var(--on-ink-line); }
-.runner-link {
-  display: grid;
-  grid-template-columns: 56px 1fr auto;
+.scene::after {
+  --w: max(1900px, 150vw);
+  content: "";
+  position: absolute;
+  bottom: -440px;
+  left: 50%;
+  width: var(--w);
+  height: 660px;
+  margin-left: calc(var(--w) / -2);
+  border-radius: 50%;
+  background: var(--color-steel);
+}
+.scene-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
-  min-height: 60px;
-  color: inherit;
-  text-decoration: none;
-}
-.runner-link .thumb { width: 56px; }
-.runner-name { font-size: 0.875rem; line-height: 1.5; }
-.runner-link:hover .runner-name { text-decoration: underline; text-underline-offset: 4px; }
-.runner-net { font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.stage-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-2); }
-
-/* Holds its height, so the page does not jump between answers. */
-.stage-body { display: grid; align-content: center; min-height: 420px; }
-/* The old answer fades while the new one is on its way. */
-.stage-body,
-#results { transition: opacity 0.15s ease; }
-[aria-busy="true"] { opacity: 0.45; }
-
-/* A new winner is dealt onto the table. */
-@media (prefers-reduced-motion: no-preference) {
-  .stage-photo.is-new { animation: deal 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-}
-@keyframes deal {
-  from { opacity: 0; transform: translateY(22px) rotate(-3deg); }
-  to { opacity: 1; transform: none; }
-}
-
-@media (min-width: 960px) {
-  .hero-band {
-    background:
-      radial-gradient(30% 80% at 96% 0%, #ece5d3, transparent),
-      linear-gradient(270deg, #d9d2c2 0%, #d3cec2 37%, #b7b5b0 45%, #7d8491 51%, #424957 57%, #202633 68%);
-  }
-  .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 0 120px; align-items: center; padding: 44px var(--gutter) 48px; }
-  .hero-ask,
-  .stage { padding: 0; }
-  .stage { background: none; }
-  .hero-ask { max-width: 32rem; }
-  .hero-lede { font-size: 1.0625rem; margin-top: var(--space-3); }
-  .calc { margin-top: 28px; }
-  .stage-photo { width: 330px; }
-  .stage-body { min-height: 470px; }
-  .stage-none { padding-top: 0; }
-}
-
-@media (prefers-color-scheme: dark) {
-  .hero-band {
-    --hero-text: #f4efe2;
-    --hero-sub: #cfccc4;
-    background: radial-gradient(70% 34% at 85% 0%, #596070, transparent), #424957;
-  }
-  .hero-band .chip { background: rgba(15, 19, 27, 0.45); color: var(--on-ink); }
-  .hero-band .chip[aria-pressed="true"] { background: var(--color-sand); color: #202633; }
-  .stage { background: linear-gradient(180deg, transparent 0, #202633 150px); }
-  .calc-range::-webkit-slider-thumb { border-color: #202633; }
-  .calc-range::-moz-range-thumb { border-color: #202633; }
-}
-@media (prefers-color-scheme: dark) and (min-width: 960px) {
-  .hero-band { background: radial-gradient(40% 90% at 96% 0%, #596070, transparent), linear-gradient(270deg, #424957 0%, #2f3645 45%, #11151d 75%); }
-  .stage { background: none; }
-}
-
-/* ---------- home: sections ---------- */
-
-.home-section {
   max-width: calc(var(--page) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: var(--space-6) var(--gutter) 0;
+  padding: 0 var(--gutter);
+  font-size: 0.875rem;
 }
-.home-section:last-child { padding-bottom: var(--space-6); }
-@media (min-width: 760px) {
-  .home-section { padding-top: 72px; }
-  .home-section:last-child { padding-bottom: 72px; }
-}
+.coin-value { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); }
+.coin-value:has(> :empty) { visibility: hidden; } /* before the first answer */
 
-/* Best card per kind of spending: one list, one line each. */
-.needs { list-style: none; margin: var(--space-4) 0 0; padding: 0; }
-.needs li { border-top: 1px solid var(--color-border); }
-.need {
+/* Drawn over the hill. First place in the middle, second at the start. */
+.podium {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 66px;
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0 var(--space-3);
-  min-height: 84px;
-  padding: var(--space-3) 0;
-  color: inherit;
-  text-decoration: none;
+  grid-template-columns: 1fr 1.12fr 1fr;
+  align-items: end;
+  gap: 4px;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 6px;
+  list-style: none;
+  transition: opacity 0.15s ease;
 }
-.need-text { display: grid; }
-.need-title { font-family: var(--font-display); font-weight: 700; line-height: 1.6; }
-.need-card { color: var(--color-text-muted); font-size: 0.875rem; line-height: 1.6; }
-.need:hover .need-title { text-decoration: underline; text-underline-offset: 6px; }
-.need-net { display: grid; justify-items: end; color: var(--color-accent); font-size: 1.125rem; font-weight: 700; line-height: 1.4; white-space: nowrap; }
-.need-net small { font-family: var(--font-body); font-size: 0.75rem; font-weight: 400; color: var(--color-text-muted); }
-.need .thumb { aspect-ratio: 1.586; border-radius: 6px; }
-.need .thumb:empty { background: var(--color-border); }
+.podium li { min-width: 0; }
+.podium li:nth-child(1) { order: 2; margin-bottom: 12px; }
+.podium li:nth-child(2) { order: 1; }
+.podium li:nth-child(3) { order: 3; }
+.podium a { display: block; border-radius: var(--radius); color: inherit; text-decoration: none; }
+.podium-net { display: block; margin-bottom: 6px; font-size: clamp(1.25rem, 4vw, 2.375rem); line-height: 1.2; font-weight: 900; }
+.podium li:nth-child(1) .podium-net { font-size: clamp(1.75rem, 6vw, 3.75rem); }
+.podium-card { position: relative; z-index: 1; display: block; width: 94%; margin: 0 auto -9px; transition: transform 0.3s var(--spring); }
+.podium-card img { filter: drop-shadow(0 8px 10px rgba(29, 51, 69, 0.3)); }
+.podium a:hover .podium-card { transform: translateY(-8px) rotate(-2deg); }
+.podium-name { display: block; height: 104px; padding-top: 12px; color: #fff; font-size: 0.8125rem; line-height: 1.4; font-weight: 700; }
+.podium-sums { display: block; font-weight: 400; }
+.podium-sums span { display: block; }
+.podium-none { position: absolute; z-index: 1; inset: 130px var(--gutter) auto; font-size: 1.5rem; font-weight: 800; text-wrap: balance; }
+
+.stack { display: flex; flex-direction: column-reverse; align-items: center; }
+.stack span {
+  width: 72%;
+  height: 11px;
+  margin-top: -1px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, var(--coin-rim) 0 7%, var(--coin) 7% 60%, #f7e0a3 60% 72%, var(--coin) 72% 93%, var(--coin-rim) 93%);
+  box-shadow: inset 0 -3px 0 var(--coin-rim);
+  animation: drop 0.42s cubic-bezier(0.4, 0, 0.6, 1.3) backwards;
+}
+/* Nobody stacks coins perfectly straight. */
+.stack span:nth-child(3n) { transform: translateX(3px); }
+.stack span:nth-child(4n) { transform: translateX(-4px); }
+@keyframes drop { from { opacity: 0; translate: 0 -140px; } }
+
+/* The old answer fades only if the new one is slow to arrive. */
+#results { transition: opacity 0.15s ease; }
+[aria-busy="true"] { opacity: 0.45; }
+.podium[aria-busy="true"],
+.fee-answer[aria-busy="true"] { transition-delay: 0.3s; }
 
 @media (min-width: 760px) {
-  .needs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; }
-  .need { grid-template-columns: 104px minmax(0, 1fr) auto; min-height: 104px; gap: 0 var(--space-4); }
-  .need .thumb { width: 104px; }
+  .kinds { justify-content: center; gap: 20px; }
+  .kind { width: 104px; font-size: 1rem; }
+  .kind svg { width: 72px; height: 72px; }
+  .amount { display: flex; align-items: center; gap: 20px; }
+  .amount label { flex: none; min-width: 205px; }
+  .scene { height: 620px; }
+  .podium { gap: 40px; padding: 0 12px; }
+  .podium-card { width: 86%; }
+  .podium-name { height: 96px; font-size: 0.9375rem; }
+  .podium-sums { font-size: 0.875rem; }
+  .podium-sums span { display: inline; }
+  .stack span { width: 62%; height: 13px; }
 }
 
-/* Every card, in a row that scrolls. */
-.section-head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
-.carousel-controls { display: none; gap: var(--space-2); }
-.carousel-arrow {
+/* ---------- home: is the fee worth it? ----------
+   What the card returns, as coins: the fee takes its share first, and what
+   it lacks is drawn as empty coins the user pays from their own pocket. */
+
+.fee-band {
+  position: relative;
+  padding: 20px 0 100px;
+  background: var(--dots-faint), linear-gradient(var(--color-primary) 30%, #41657a);
+  color: #fff;
+  text-align: center;
+}
+.fee-band :focus-visible { outline-color: #fff; }
+/* A band's curved top, laid over the section before it. */
+.fee-band::before,
+.end-band::before {
+  content: "";
+  position: absolute;
+  inset: -79px 0 auto;
+  height: 120px;
+  background: var(--color-primary);
+  clip-path: ellipse(75% 100% at 50% 100%);
+}
+.fee-band .home-inner,
+.end-band .home-inner { position: relative; }
+
+.fee-fields { display: grid; gap: var(--space-2) var(--space-3); margin-top: 20px; font-size: 1.125rem; font-weight: 500; }
+.fee-fields select {
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  height: var(--tap);
+  padding: 0 18px 0 42px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231d3345' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left 16px center;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+.fee-band .calc-range { --track: var(--color-steel); background-image: linear-gradient(to left, var(--color-bg) var(--fill), var(--track) var(--fill)); }
+
+.fee-answer { min-height: 300px; margin-top: 26px; transition: opacity 0.15s ease; }
+.fee-verdict { margin-bottom: 18px; font-size: clamp(1.75rem, 4vw, 2.875rem); line-height: 1.3; font-weight: 900; text-wrap: balance; }
+.fee-coins { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; max-width: 900px; margin: 0 auto; }
+
+.coin {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--color-border);
   border-radius: 50%;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: 1.5rem;
+  background-color: var(--coin);
+  box-shadow: inset 0 0 0 5px var(--coin-rim);
+  color: #6b4a0c;
+  font-size: 1.125rem;
   line-height: 1;
-  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s, scale 0.35s var(--spring);
 }
-.carousel-arrow:hover { border-color: var(--color-text); }
+.coin.is-taken { background-color: transparent; box-shadow: inset 0 0 0 3px #8fb0bd; color: #8fb0bd; scale: 0.82; }
+.coin.is-owed { background-color: transparent; border: 3px dashed var(--color-bg); box-shadow: none; color: var(--color-bg); }
+/* The small coin beside a line of text. */
+.coin.is-key { width: 22px; height: 22px; box-shadow: inset 0 0 0 3px var(--coin-rim); font-size: 0.6875rem; scale: 1; }
+.coin.is-key.is-taken { box-shadow: inset 0 0 0 2px #8fb0bd; }
+.coin.is-key.is-owed { border-width: 2px; box-shadow: none; }
+
+.fee-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; margin-top: 22px; }
+.fee-key > span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.fee-find { margin-top: 28px; }
+.fee-note { margin-top: 20px; font-size: 0.875rem; }
+
+@media (min-width: 760px) {
+  .fee-fields { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .fee-answer { min-height: 330px; margin-top: 44px; }
+  .fee-coins { gap: 12px; }
+  .fee-coins .coin { width: 72px; height: 72px; font-size: 1.875rem; }
+}
+
+/* ---------- home: every card, in a row that scrolls ---------- */
+
+.home-inner { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding-inline: var(--gutter); }
+.all-cards { padding: 72px 0 0; overflow: hidden; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 14px; }
+.tab { min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-text-muted); font: inherit; font-size: 1.125rem; font-weight: 500; cursor: pointer; }
+.tab:hover { color: var(--color-text); }
+.tab[aria-pressed="true"] { color: var(--color-text); font-weight: 800; box-shadow: inset 0 -5px 0 var(--coin); }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-3); }
+.carousel-controls { display: none; gap: var(--space-2); }
+.carousel-arrow { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--color-primary); color: #fff; font: inherit; font-size: 1.625rem; line-height: 1; cursor: pointer; }
+.carousel-arrow:hover { background: var(--color-steel); }
 
 .carousel {
-  list-style: none;
+  --edge: max(var(--gutter), calc(50vw - var(--page) / 2));
   display: flex;
-  gap: var(--space-3);
-  margin: var(--space-4) calc(var(--gutter) * -1) 0;
-  padding: 2px var(--gutter) var(--space-2);
+  gap: 34px;
+  margin: 0;
+  padding: 40px var(--edge) 32px;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--edge);
   overscroll-behavior-x: contain;
   scrollbar-width: none;
+  list-style: none;
 }
-
-.offer-tile {
-  flex: 0 0 min(74%, 268px);
-  scroll-snap-align: start;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-large);
-  transition: border-color 0.15s ease;
-}
-.offer-tile:hover { border-color: var(--color-text-muted); }
-.offer-link { display: flex; flex-direction: column; height: 100%; padding: var(--space-3); border-radius: var(--radius-large); color: inherit; text-decoration: none; }
-.offer-rate { margin-top: var(--space-3); }
+.carousel:focus-visible { outline-offset: -4px; }
+.offer-tile { flex: 0 0 230px; scroll-snap-align: start; }
+.offer-link { display: block; border-radius: var(--radius); color: inherit; text-decoration: none; }
+.offer-picture { display: block; transition: transform 0.3s var(--spring); }
+.offer-picture img { filter: drop-shadow(0 10px 12px rgba(29, 51, 69, 0.26)); }
+.offer-tile:nth-child(odd) .offer-picture { transform: rotate(-4deg); }
+.offer-tile:nth-child(even) .offer-picture { transform: rotate(3deg) translateY(10px); }
+.offer-link:hover .offer-picture { transform: scale(1.05); }
 /* Its own direction: after an Arabic word the % would jump to the left. */
-.offer-rate-num { display: inline-block; direction: ltr; font-size: 2rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; }
-.offer-rate-upto { margin-inline-end: var(--space-1); color: var(--color-text-muted); font-size: 0.875rem; }
-.offer-rate-label { display: block; color: var(--color-text-muted); font-size: 0.875rem; }
-.offer-name { margin-top: var(--space-3); font-size: 0.9375rem; line-height: 1.6; }
-.offer-bank { margin-bottom: var(--space-3); color: var(--color-text-muted); font-size: 0.8125rem; }
-.offer-tile .fee-pill { margin-top: auto; }
-.skeleton-tile { height: 380px; background: var(--color-border); animation: pulse 1.2s ease-in-out infinite; }
+.offer-rate { min-height: 44px; margin-top: 26px; font-size: 2.75rem; line-height: 1; font-weight: 900; direction: ltr; text-align: right; }
+.offer-text { color: var(--color-text-muted); font-size: 0.9375rem; line-height: 1.5; }
+.offer-name { margin-top: 6px; font-size: 0.9375rem; line-height: 1.5; }
+.skeleton-tile { height: 300px; border-radius: var(--radius-large); background: var(--color-border); animation: pulse 1.2s ease-in-out infinite; }
+.all-cards .state-message { margin: var(--space-5) var(--gutter); }
 
 @media (min-width: 900px) {
   .carousel-controls { display: flex; }
+  .offer-tile { flex-basis: 270px; }
 }
 
-/* Cards whose fee is bigger than what they return. */
-.trap-inner { display: grid; gap: var(--space-4); padding: var(--space-5) var(--space-4); border-radius: var(--radius-large); background: var(--color-primary-soft); }
-.trap-text { max-width: 34rem; margin-top: var(--space-2); }
-.trap-list { list-style: none; margin: 0; padding: 0; }
-.trap-row { border-top: 1px solid var(--color-stone); }
-.trap-link { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); min-height: 76px; padding: var(--space-2) 0; color: inherit; text-decoration: none; }
-.trap-link .thumb { width: 64px; }
-.trap-card { display: grid; }
-.trap-name { font-weight: 700; line-height: 1.5; }
-.trap-link:hover .trap-name { text-decoration: underline; text-underline-offset: 4px; }
-.trap-detail { font-size: 0.8125rem; }
-.trap-loss { color: var(--color-negative); font-size: 1.125rem; font-weight: 700; white-space: nowrap; }
+/* ---------- home: the way to "which card?" ---------- */
 
-@media (min-width: 900px) {
-  .trap-inner { grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; padding: 40px; }
-  .trap-list { margin: -8px 0; }
-  .trap-row:first-child { border-top: 0; }
-}
-@media (prefers-color-scheme: dark) {
-  .trap-row { border-color: var(--color-slate); }
-}
+.end-band { position: relative; margin-top: 110px; padding: 24px 0 56px; background: var(--dots), linear-gradient(var(--color-sage), var(--color-ice)); text-align: center; }
+.end-band::before { background: var(--color-sage); }
+.end-band .button { margin-top: 20px; }
 
-.tools { display: grid; gap: var(--space-5); }
-.tool-title { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.5; }
-.tool-text { max-width: 30rem; margin: var(--space-1) 0 var(--space-3); color: var(--color-text-muted); }
-.tool + .tool { padding-top: var(--space-5); border-top: 1px solid var(--color-border); }
-@media (min-width: 760px) {
-  .tools { grid-template-columns: 1fr 1fr; gap: 64px; }
-  .tool + .tool { padding-top: 0; border-top: 0; }
+/* ---------- the winner's navy panel ----------
+   The same tokens with other values, so what stands on it needs no rules of
+   its own. Boxes with a light ground inside it get the page's values back. */
+
+.best-card,
+.saving-total,
+.compare-row.is-best {
+  --color-text: #fff;
+  --color-text-muted: #c6d8da;
+  --color-primary: var(--coin);
+  --color-primary-text: #1d3345;
+  --color-primary-shadow: var(--coin-rim);
+  --color-primary-soft: #35526a;
+  --color-link: #fff;
+  --color-negative: #ffb9b0;
+  background: var(--dots-faint), linear-gradient(#1d3345 30%, #2f4e62);
+  color: var(--color-text);
+}
+.compare-row.is-best { --color-warning-text: #f7e0a3; }
+.best-card .notice-warning,
+.best-card .offer {
+  --color-text: #1d3345;
+  --color-text-muted: #314a59;
+  --color-primary: #1d3345;
+  --color-primary-text: #fff;
+  --color-primary-shadow: #0e1d29;
+  --color-link: #24566e;
 }
 
 /* ---------- compare ---------- */
@@ -947,7 +915,7 @@ select.field-input {
 .compare-categories legend { padding: 0; }
 
 .compare-fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-3); }
-#monthly-input { font-family: var(--font-display); font-weight: 700; }
+#monthly-input { font-weight: 700; }
 
 .compare-summary { margin-bottom: var(--space-3); color: var(--color-text-muted); }
 .compare-list { list-style: none; margin: 0; padding: 0; }
@@ -969,7 +937,7 @@ select.field-input {
 .compare-sums { color: var(--color-text-muted); font-size: 0.875rem; }
 .compare-condition { margin-top: var(--space-1); color: var(--color-warning-text); font-size: 0.8125rem; }
 .compare-numbers { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); }
-.compare-net { color: var(--color-accent); font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
+.compare-net { color: var(--color-primary); font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
 .compare-net.is-negative { color: var(--color-negative); }
 
 .compare-row.is-best {
@@ -977,15 +945,10 @@ select.field-input {
   padding: var(--space-4);
   border: 0;
   border-radius: var(--radius-large);
-  background: #202633;
-  color: var(--on-ink);
 }
 .compare-row.is-best .thumb { width: 104px; }
-.compare-row.is-best .compare-bank,
-.compare-row.is-best .compare-sums { color: var(--on-ink-muted); }
-.compare-row.is-best .compare-condition { color: #f5dc94; }
-.compare-row.is-best .compare-net { color: var(--on-ink-gain); font-size: 1.75rem; }
-.best-badge { display: block; color: var(--on-ink-muted); font-size: 0.8125rem; }
+.compare-row.is-best .compare-net { font-size: 1.75rem; }
+.best-badge { display: block; color: var(--color-text-muted); font-size: 0.8125rem; }
 
 .compare-more { margin-top: var(--space-4); }
 
@@ -1031,12 +994,12 @@ select.field-input {
 
 .detail-layout { display: grid; gap: var(--space-5); }
 .detail-photo { width: min(100%, 340px); }
-.detail-name { margin-top: var(--space-4); font-family: var(--font-display); font-size: 1.5rem; line-height: 1.5; overflow-wrap: anywhere; }
+.detail-name { margin-top: var(--space-4); font-size: 1.5rem; line-height: 1.5; overflow-wrap: anywhere; }
 .detail-sub { margin-top: var(--space-1); color: var(--color-text-muted); }
 
 .key-facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin: var(--space-4) 0; padding: var(--space-3) 0; border-block: 1px solid var(--color-border); }
 .key-facts dt { color: var(--color-text-muted); font-size: 0.875rem; }
-.key-facts dd { margin: 0; font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; line-height: 1.6; }
+.key-facts dd { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.6; }
 .detail-header .own-button { width: 100%; margin-bottom: var(--space-3); }
 
 .detail-section { margin-bottom: var(--space-6); }
@@ -1066,12 +1029,12 @@ select.field-input {
 .pay-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-border); }
 .pay-group { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-2) var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); }
 .pay-group .thumb { width: 104px; }
-.pay-name { align-self: center; font-family: var(--font-display); font-size: 1rem; line-height: 1.6; }
+.pay-name { align-self: center; font-size: 1rem; line-height: 1.6; }
 .pay-name a { color: inherit; text-decoration: none; }
 .pay-name a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .pay-rates { grid-column: 1 / -1; display: grid; gap: var(--space-2); margin: 0; }
 .pay-rates div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-3); align-items: baseline; }
-.pay-rate { color: var(--color-accent); font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+.pay-rate { color: var(--color-primary); font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
 .pay-rates dd { margin: 0; }
 .pay-none { margin-top: var(--space-3); color: var(--color-text-muted); font-size: 0.9375rem; }
 
@@ -1092,7 +1055,7 @@ select.field-input {
 .wallet-card-bank { color: var(--color-text-muted); font-size: 0.875rem; }
 .tip-list { list-style: none; margin: 0; padding: 0; }
 .tip { position: relative; margin-top: var(--space-3); padding-inline-start: 20px; font-size: 0.9375rem; }
-.tip::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.6em; width: 9px; height: 9px; border-radius: 50%; background: var(--color-stone); }
+.tip::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.6em; width: 9px; height: 9px; border-radius: 50%; background: var(--color-field); }
 .tip-warn::before { background: var(--color-negative); }
 .tip-goal::before { background: var(--color-link); }
 .tip-good::before { background: var(--color-accent); }
@@ -1107,7 +1070,7 @@ select.field-input {
 
 /* The user's own cards, overlapping like a hand of cards. */
 .deck { display: flex; flex-wrap: wrap; row-gap: var(--space-2); padding-inline-start: 34px; }
-.deck .thumb { width: 92px; margin-inline-start: -34px; filter: drop-shadow(0 2px 5px rgba(15, 19, 27, 0.35)); }
+.deck .thumb { width: 92px; margin-inline-start: -34px; filter: drop-shadow(0 2px 5px rgba(29, 51, 69, 0.25)); }
 @media (min-width: 900px) {
   .deck { padding-inline-start: 72px; }
   .deck .thumb { width: 190px; margin-inline-start: -72px; }
@@ -1115,7 +1078,7 @@ select.field-input {
 .deck-title { font-weight: 700; margin-bottom: var(--space-3); }
 .deck-links { margin-top: var(--space-2); }
 
-.suggestions { list-style: none; margin: var(--space-2) 0 0; padding: 0; background: var(--color-surface); border: 1px solid var(--color-stone); border-radius: var(--radius); overflow: hidden; }
+.suggestions { list-style: none; margin: var(--space-2) 0 0; padding: 0; background: var(--color-surface); border: 1px solid var(--color-field); border-radius: var(--radius); overflow: hidden; }
 .suggestions li + li { border-top: 1px solid var(--color-border); }
 .suggestion { display: block; width: 100%; min-height: var(--tap); padding: var(--space-2) var(--space-4); border: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
 .suggestion:hover,
@@ -1131,23 +1094,22 @@ select.field-input {
 .merchant-line { margin-bottom: var(--space-3); font-weight: 700; overflow-wrap: anywhere; }
 
 .best-card,
-.saving-total { padding: var(--space-5) var(--space-4); margin-bottom: var(--space-5); border-radius: var(--radius-large); background: #202633; color: var(--on-ink); }
+.saving-total { padding: var(--space-5) var(--space-4); margin-bottom: var(--space-5); border-radius: var(--radius-large); }
 @media (min-width: 760px) {
   .best-card,
   .saving-total { padding: var(--space-5); }
 }
-.best-label { color: var(--on-ink-muted); font-size: 0.9375rem; }
-.best-photo { display: block; max-width: min(100%, 260px); max-height: 180px; margin: var(--space-3) 0; filter: drop-shadow(0 12px 18px rgba(8, 11, 17, 0.45)); }
+.best-label { color: var(--color-text-muted); font-size: 0.9375rem; }
+.best-photo { display: block; max-width: min(100%, 260px); max-height: 180px; margin: var(--space-3) 0; filter: drop-shadow(0 12px 18px rgba(29, 51, 69, 0.22)); }
 .best-name { font-size: 1.125rem; line-height: 1.6; overflow-wrap: anywhere; }
-.best-bank { margin-top: var(--space-1); color: var(--on-ink-muted); font-size: 0.9375rem; }
+.best-bank { margin-top: var(--space-1); color: var(--color-text-muted); font-size: 0.9375rem; }
 .best-amount,
-.saving-amount { margin-top: var(--space-2); color: var(--on-ink-gain); font-size: 1.875rem; font-weight: 700; line-height: 1.5; }
+.saving-amount { margin-top: var(--space-2); color: var(--color-primary); font-size: 1.875rem; font-weight: 700; line-height: 1.5; }
 .best-reason,
 .best-saving { margin-top: var(--space-2); }
 .best-saving { font-weight: 700; }
 /* Its own line, so it never runs into the "I paid with this card" button. */
 .best-details { display: flex; align-items: center; width: fit-content; min-height: 44px; color: inherit; font-size: 0.9375rem; text-underline-offset: 4px; }
-.best-card :focus-visible { outline-color: var(--on-ink); }
 .best-card .notice { margin: var(--space-3) 0; }
 .offer { margin-top: var(--space-3); padding: var(--space-3); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); }
 .offer-title { font-weight: 700; }
@@ -1172,7 +1134,7 @@ select.field-input {
 .spend-fields { display: grid; gap: var(--space-2) 48px; }
 .field-row { display: flex; align-items: center; gap: var(--space-3); }
 .field-row .field-label { flex: 1; min-width: 0; margin: 0; font-weight: 400; }
-.field-row .field-input { flex: none; width: 8rem; font-family: var(--font-display); }
+.field-row .field-input { flex: none; width: 8rem; }
 .more-fields { margin: var(--space-3) 0; }
 .more-fields summary { display: flex; align-items: center; min-height: var(--tap); font-weight: 700; cursor: pointer; }
 .more-fields summary::marker { content: ""; }
@@ -1277,12 +1239,12 @@ select.field-input {
 .admin-form input,
 .admin-form select,
 .admin-form textarea,
-.admin-login input { padding: var(--space-2); border: 1px solid var(--color-stone); border-radius: 8px; background: var(--color-surface); color: inherit; font: inherit; }
+.admin-login input { padding: var(--space-2); border: 1px solid var(--color-field); border-radius: 8px; background: var(--color-surface); color: inherit; font: inherit; }
 .form-error { color: var(--color-danger); }
 
 /* ---------- about ---------- */
 
-.prose h2 { margin: var(--space-6) 0 var(--space-2); font-family: var(--font-display); font-size: 1.25rem; line-height: 1.5; }
+.prose h2 { margin: var(--space-6) 0 var(--space-2); font-size: 1.25rem; line-height: 1.5; }
 .prose p + p { margin-top: var(--space-2); }
 .prose ul { margin: var(--space-2) 0 0; padding-inline-start: var(--space-5); }
 .prose li + li { margin-top: var(--space-1); }
@@ -1296,12 +1258,9 @@ select.field-input {
   align-items: center;
   justify-content: space-between;
   gap: 0 var(--space-5);
-  width: 100%;
-  max-width: calc(var(--page) + 2 * var(--gutter));
-  margin: auto auto 0;
-  padding: var(--space-4) var(--gutter);
-  color: var(--color-text-muted);
+  margin-top: auto;
+  padding: var(--space-4) max(var(--gutter), calc(50% - var(--page) / 2));
+  background: var(--color-ice);
   font-size: 0.875rem;
 }
-.app-footer::before { content: ""; flex: 0 0 100%; height: 1px; margin-bottom: var(--space-4); background: var(--color-border); }
 .app-footer a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: 4px; }

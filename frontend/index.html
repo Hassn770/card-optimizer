@@ -3,13 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffefb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#202633" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#a7c3c5">
   <title>BestCard | قارن البطاقات الائتمانية في السعودية</title>
   <meta name="description" content="قارن بطاقات الكاش باك والنقاط من البنوك السعودية، واعرف أي بطاقة تعطيك أكثر حسب صرفك.">
-  <link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=5">
+  <link rel="preload" href="/fonts/rubik-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css?v=7">
 </head>
 <body>
   <header class="site-header">
@@ -43,104 +41,96 @@
     </div>
   </header>
 
-
   <main>
-    <section class="hero-band">
-      <div class="hero-inner">
-        <div class="hero-ask">
-          <h1 class="hero-headline">كم ترجّع لك بطاقتك <span class="hl">فعلاً</span>؟</h1>
-          <p class="hero-lede">البنوك تعلن "حتى 10%". نحن نحسب كم يرجع لك بالريال بعد السقف الشهري والرسوم السنوية.</p>
-
-          <div class="calc">
-            <div class="filter-chips chip-scroll" role="group" aria-label="نوع الصرف">
-              <button type="button" class="chip" data-calc="groceries" aria-pressed="true">بقالة</button>
-              <button type="button" class="chip" data-calc="dining" aria-pressed="false">مطاعم</button>
-              <button type="button" class="chip" data-calc="fuel" aria-pressed="false">وقود</button>
-              <button type="button" class="chip" data-calc="online_shopping" aria-pressed="false">أونلاين</button>
-              <button type="button" class="chip" data-calc="international" aria-pressed="false">بالخارج</button>
-            </div>
-            <label class="calc-label" for="calc-range">
-              أصرف شهرياً <bdi class="sar" dir="ltr"><span aria-hidden="true">&#x20C1;&nbsp;</span><output id="calc-amount" for="calc-range">2,000</output><span class="visually-hidden"> ريال</span></bdi>
-            </label>
-            <input class="calc-range" id="calc-range" type="range" min="500" max="10000" step="250" value="2000">
-          </div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="home-inner">
+        <h1 class="hero-headline" id="hero-title">كم ترجّع لك بطاقتك فعلاً؟</h1>
+        <div class="kinds" role="group" aria-label="نوع الصرف">
+          <button type="button" class="kind" data-kind="groceries" aria-pressed="true">
+            <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M6 34h60l-7 28a5 5 0 0 1-5 4H18a5 5 0 0 1-5-4z" fill="#54798a"/><path d="M24 42v16M36 42v16M48 42v16" stroke="#d9dccf" stroke-width="4" stroke-linecap="round"/><circle cx="25" cy="25" r="11" fill="#f3e8d7"/><path d="M25 14c0-5 3-8 7-8" stroke="#54798a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M40 33l6-27 10 3-5 24z" fill="#e9bd5e"/><rect x="3" y="30" width="66" height="8" rx="4" fill="#1d3345"/></svg>
+            بقالة
+          </button>
+          <button type="button" class="kind" data-kind="dining" aria-pressed="false">
+            <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M14 24h38v22a16 16 0 0 1-16 16h-6a16 16 0 0 1-16-16z" fill="#f3e8d7"/><path d="M52 30h5a8 8 0 0 1 0 17h-6" fill="none" stroke="#54798a" stroke-width="6"/><ellipse cx="33" cy="24" rx="19" ry="5" fill="#1d3345"/><rect x="8" y="61" width="50" height="7" rx="3.5" fill="#e9bd5e"/><path d="M26 14c-4-4 4-6 0-10M39 14c-4-4 4-6 0-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+            مطاعم
+          </button>
+          <button type="button" class="kind" data-kind="fuel" aria-pressed="false">
+            <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="12" y="8" width="34" height="56" rx="6" fill="#54798a"/><rect x="18" y="15" width="22" height="16" rx="3" fill="#f3e8d7"/><path d="M46 34h6v18a5 5 0 0 0 10 0V26l-9-9" fill="none" stroke="#1d3345" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 38c5 6 6 8 6 11a6 6 0 0 1-12 0c0-3 1-5 6-11z" fill="#e9bd5e"/><rect x="7" y="61" width="44" height="7" rx="3.5" fill="#1d3345"/></svg>
+            وقود
+          </button>
+          <button type="button" class="kind" data-kind="online_shopping" aria-pressed="false">
+            <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M8 24l28-13 28 13-28 13z" fill="#f7e0a3"/><path d="M8 24l28 13v30L8 54z" fill="#e9bd5e"/><path d="M64 24L36 37v30l28-13z" fill="#b98728"/><path d="M22 17.5l28 13v11l-6-3V33.5L15 20.5z" fill="#54798a"/></svg>
+            أونلاين
+          </button>
+          <button type="button" class="kind" data-kind="travel" aria-pressed="false">
+            <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M5 40l58-24c6-2 9 4 4 7L20 50c-4 2-8 1-10-2z" fill="#54798a"/><path d="M34 32L18 14l7-3 25 14zM36 41l4 20 6-3 5-25z" fill="#f3e8d7"/><path d="M11 38L4 27l5-2 11 9z" fill="#e9bd5e"/><path d="M8 66h54" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+            سفر
+          </button>
         </div>
-
-        <div class="stage" aria-live="polite">
-          <div class="stage-body" id="stage-body"><span class="visually-hidden">جارٍ الحساب</span></div>
-          <div class="stage-links">
-            <a class="go-link" id="calc-more" href="/compare.html">الترتيب الكامل</a>
-            <a class="go-link" href="/recommend.html">أي بطاقة أستخدم الحين؟</a>
-          </div>
+        <div class="amount">
+          <label for="calc-range">
+            أصرف شهرياً <bdi class="sar" dir="ltr"><span aria-hidden="true">&#x20C1;&nbsp;</span><output id="calc-amount" for="calc-range">2,000</output><span class="visually-hidden"> ريال</span></bdi>
+          </label>
+          <input class="calc-range" id="calc-range" type="range" min="500" max="10000" step="500" value="2000">
         </div>
+      </div>
+      <div class="scene">
+        <div class="scene-bar">
+          <p class="coin-value"><span class="coin is-key" aria-hidden="true">&#x20C1;</span><span id="coin-value"></span></p>
+          <a class="go-link" id="calc-more" href="/compare.html?category=groceries">الترتيب الكامل</a>
+        </div>
+        <p class="visually-hidden" id="podium-status" role="status">جارٍ الحساب</p>
+        <ol class="podium" id="podium"></ol>
+        <p class="podium-none" id="podium-none" hidden></p>
       </div>
     </section>
 
-    <section class="home-section" aria-labelledby="needs-title">
-      <h2 class="section-title-lg" id="needs-title">الأفضل لكل نوع صرف</h2>
-      <p class="section-note">لو صرفت <bdi class="sar" dir="ltr"><span aria-hidden="true">&#x20C1;&nbsp;</span>2,000<span class="visually-hidden"> ريال</span></bdi> بالشهر على كل فئة، هذا الصافي في السنة بعد الرسوم.</p>
-      <ul class="needs">
-        <li>
-          <a class="need" href="/compare.html?category=groceries" data-best-for="groceries">
-            <span class="thumb"></span>
-            <span class="need-text"><span class="need-title">البقالة والسوبرماركت</span><span class="need-card"></span></span>
-            <span class="need-net"></span>
-          </a>
-        </li>
-        <li>
-          <a class="need" href="/compare.html?category=dining" data-best-for="dining">
-            <span class="thumb"></span>
-            <span class="need-text"><span class="need-title">المطاعم والمقاهي</span><span class="need-card"></span></span>
-            <span class="need-net"></span>
-          </a>
-        </li>
-        <li>
-          <a class="need" href="/compare.html?category=fuel" data-best-for="fuel">
-            <span class="thumb"></span>
-            <span class="need-text"><span class="need-title">الوقود</span><span class="need-card"></span></span>
-            <span class="need-net"></span>
-          </a>
-        </li>
-        <li>
-          <a class="need" href="/compare.html?category=online_shopping" data-best-for="online_shopping">
-            <span class="thumb"></span>
-            <span class="need-text"><span class="need-title">التسوق أونلاين</span><span class="need-card"></span></span>
-            <span class="need-net"></span>
-          </a>
-        </li>
-        <li>
-          <a class="need" href="/compare.html?category=travel" data-best-for="travel">
-            <span class="thumb"></span>
-            <span class="need-text"><span class="need-title">السفر والطيران</span><span class="need-card"></span></span>
-            <span class="need-net"></span>
-          </a>
-        </li>
-        <li>
-          <a class="need" href="/compare.html?category=international" data-best-for="international">
-            <span class="thumb"></span>
-            <span class="need-text"><span class="need-title">الشراء بالعملات الأجنبية</span><span class="need-card"></span></span>
-            <span class="need-net"></span>
-          </a>
-        </li>
-      </ul>
+    <section class="fee-band" id="fee-section" aria-labelledby="fee-title">
+      <div class="home-inner">
+        <h2 class="band-title" id="fee-title">هل البطاقة تستاهل رسومها؟</h2>
+        <div class="fee-fields">
+          <label for="fee-card">بطاقتي</label>
+          <select id="fee-card"></select>
+          <label for="fee-category">وأصرف على</label>
+          <select id="fee-category">
+            <option value="groceries">البقالة</option>
+            <option value="dining">المطاعم</option>
+            <option value="fuel">الوقود</option>
+            <option value="online_shopping">التسوق أونلاين</option>
+            <option value="travel">السفر</option>
+          </select>
+        </div>
+        <div class="amount">
+          <label for="fee-range">
+            شهرياً <bdi class="sar" dir="ltr"><span aria-hidden="true">&#x20C1;&nbsp;</span><output id="fee-amount" for="fee-range">2,000</output><span class="visually-hidden"> ريال</span></bdi>
+          </label>
+          <input class="calc-range" id="fee-range" type="range" min="500" max="10000" step="500" value="2000">
+        </div>
+        <div class="fee-answer" id="fee-answer">
+          <p class="fee-verdict" id="fee-verdict" role="status"></p>
+          <div class="fee-coins" id="fee-coins" aria-hidden="true"></div>
+          <div class="fee-key" id="fee-key"></div>
+        </div>
+        <button type="button" class="button button-gold button-large fee-find" id="fee-find">كم أصرف عشان أغطي رسومها؟</button>
+        <p class="fee-note">نحسب الكاش باك والنقاط بس، بدون المزايا الثانية مثل صالات المطار.</p>
+      </div>
     </section>
 
-    <section class="home-section" aria-labelledby="carousel-title">
-      <div class="section-head">
+    <section class="all-cards" aria-labelledby="carousel-title">
+      <div class="home-inner section-head">
         <div>
-          <h2 class="section-title-lg" id="carousel-title">كل البطاقات في مكان واحد</h2>
-          <p class="section-note" id="cards-count">مرتبة من أعلى نسبة معلنة. اضغط أي بطاقة لتشوف شروطها ومصادرها.</p>
+          <h2 class="band-title" id="carousel-title">كل البطاقات</h2>
+          <div class="tabs" role="group" aria-label="تصفية البطاقات">
+            <button type="button" class="tab" data-filter="all" aria-pressed="true">الكل</button>
+            <button type="button" class="tab" data-filter="cashback" aria-pressed="false">كاش باك</button>
+            <button type="button" class="tab" data-filter="points" aria-pressed="false">نقاط</button>
+            <button type="button" class="tab" data-filter="free" aria-pressed="false">بدون رسوم</button>
+          </div>
         </div>
         <div class="carousel-controls">
           <button type="button" class="carousel-arrow" id="carousel-prev" aria-label="البطاقات السابقة">›</button>
           <button type="button" class="carousel-arrow" id="carousel-next" aria-label="البطاقات التالية">‹</button>
         </div>
-      </div>
-      <div class="filter-chips chip-scroll" role="group" aria-label="تصفية البطاقات">
-        <button type="button" class="chip" data-filter="all" aria-pressed="true">الكل</button>
-        <button type="button" class="chip" data-filter="cashback" aria-pressed="false">كاش باك</button>
-        <button type="button" class="chip" data-filter="points" aria-pressed="false">نقاط</button>
-        <button type="button" class="chip" data-filter="free" aria-pressed="false">بدون رسوم سنوية</button>
       </div>
 
       <div id="state-loading" class="carousel" aria-live="polite">
@@ -157,30 +147,14 @@
         <button type="button" class="button" id="retry-button">إعادة المحاولة</button>
       </div>
 
-      <ul class="carousel" id="carousel" tabindex="0" aria-label="بطاقات البنوك" hidden></ul>
+      <ul class="carousel" id="carousel" tabindex="0" aria-label="البطاقات" hidden></ul>
     </section>
 
-    <section class="home-section" aria-labelledby="trap-title" hidden id="trap-section">
-      <div class="trap-inner">
-        <div>
-          <h2 class="section-title-lg" id="trap-title">بطاقات رسومها أكبر من اللي ترجّعه</h2>
-          <p class="trap-text">لو تصرف <bdi class="sar" dir="ltr"><span aria-hidden="true">&#x20C1;&nbsp;</span>2,000<span class="visually-hidden"> ريال</span></bdi> بالشهر على البقالة، هذي البطاقات تخسّرك فلوس في السنة.
-            مزاياها الأخرى (صالات المطارات والتأمين) ممكن تستاهل، بس اعرف السعر قبل.</p>
-        </div>
-        <ol class="trap-list" id="trap-list"></ol>
-      </div>
-    </section>
-
-    <section class="home-section tools" aria-label="أدوات الموقع">
-      <div class="tool">
-        <h2 class="tool-title">عندك أكثر من بطاقة؟</h2>
-        <p class="tool-text">اكتب اسم المتجر والمبلغ، ونقول لك أي بطاقة من بطاقاتك تدفع بها.</p>
-        <a class="button" href="/recommend.html">أي بطاقة أستخدم؟</a>
-      </div>
-      <div class="tool">
-        <h2 class="tool-title">كم تخسر بدون تخطيط؟</h2>
-        <p class="tool-text">احسب كم توفّر شهرياً لو استخدمت البطاقة الصحيحة في كل فئة.</p>
-        <a class="button button-outline" href="/savings.html">احسب توفيرك</a>
+    <section class="end-band" aria-labelledby="end-title">
+      <div class="home-inner">
+        <h2 class="band-title" id="end-title">عندك أكثر من بطاقة؟</h2>
+        <p>اكتب اسم المتجر ونقول لك بأي بطاقة تدفع.</p>
+        <a class="button button-large" href="/recommend.html">أي بطاقة أستخدم؟</a>
       </div>
     </section>
   </main>
@@ -190,9 +164,9 @@
     <p><a href="/about.html">عن الموقع</a></p>
   </footer>
 
-  <script src="/js/api.js?v=5"></script>
-  <script src="/js/common.js?v=5"></script>
-  <script src="/js/cardface.js?v=5"></script>
-  <script src="/js/home.js?v=5"></script>
+  <script src="/js/api.js?v=7"></script>
+  <script src="/js/common.js?v=7"></script>
+  <script src="/js/cardface.js?v=7"></script>
+  <script src="/js/home.js?v=7"></script>
 </body>
 </html>

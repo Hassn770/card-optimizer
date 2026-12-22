@@ -495,7 +495,7 @@ def test_pages_are_revalidated_and_pictures_are_cached(client):
     for path in ("/", "/cards.html", "/css/style.css", "/js/common.js"):
         assert client.get(path).headers["cache-control"] == "no-cache", path
     assert "max-age" in client.get("/img/cards/sab_noon.webp").headers["cache-control"]
-    assert "max-age" in client.get("/fonts/alexandria-arabic.woff2").headers["cache-control"]
+    assert "max-age" in client.get("/fonts/rubik-arabic.woff2").headers["cache-control"]
 
 
 def test_no_page_asks_another_server_for_fonts(client):
