@@ -9,7 +9,7 @@
   <meta name="description" content="قارن بطاقات الكاش باك والنقاط من البنوك السعودية، واعرف أي بطاقة تعطيك أكثر حسب صرفك.">
   <link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=4">
+  <link rel="stylesheet" href="/css/style.css?v=5">
 </head>
 <body>
   <header class="site-header">
@@ -60,7 +60,7 @@
               <button type="button" class="chip" data-calc="international" aria-pressed="false">بالخارج</button>
             </div>
             <label class="calc-label" for="calc-range">
-              أصرف شهرياً <output id="calc-amount" for="calc-range">2,000</output> ر.س
+              أصرف شهرياً <bdi class="sar" dir="ltr"><span aria-hidden="true">&#x20C1;&nbsp;</span><output id="calc-amount" for="calc-range">2,000</output><span class="visually-hidden"> ريال</span></bdi>
             </label>
             <input class="calc-range" id="calc-range" type="range" min="500" max="10000" step="250" value="2000">
           </div>
@@ -78,7 +78,7 @@
 
     <section class="home-section" aria-labelledby="needs-title">
       <h2 class="section-title-lg" id="needs-title">الأفضل لكل نوع صرف</h2>
-      <p class="section-note">لو صرفت 2,000 ريال بالشهر على كل فئة، هذا الصافي في السنة بعد الرسوم.</p>
+      <p class="section-note">لو صرفت <bdi class="sar" dir="ltr"><span aria-hidden="true">&#x20C1;&nbsp;</span>2,000<span class="visually-hidden"> ريال</span></bdi> بالشهر على كل فئة، هذا الصافي في السنة بعد الرسوم.</p>
       <ul class="needs">
         <li>
           <a class="need" href="/compare.html?category=groceries" data-best-for="groceries">
@@ -164,7 +164,7 @@
       <div class="trap-inner">
         <div>
           <h2 class="section-title-lg" id="trap-title">بطاقات رسومها أكبر من اللي ترجّعه</h2>
-          <p class="trap-text">لو تصرف 2,000 ريال بالشهر على البقالة، هذي البطاقات تخسّرك فلوس في السنة.
+          <p class="trap-text">لو تصرف <bdi class="sar" dir="ltr"><span aria-hidden="true">&#x20C1;&nbsp;</span>2,000<span class="visually-hidden"> ريال</span></bdi> بالشهر على البقالة، هذي البطاقات تخسّرك فلوس في السنة.
             مزاياها الأخرى (صالات المطارات والتأمين) ممكن تستاهل، بس اعرف السعر قبل.</p>
         </div>
         <ol class="trap-list" id="trap-list"></ol>
@@ -190,9 +190,9 @@
     <p><a href="/about.html">عن الموقع</a></p>
   </footer>
 
-  <script src="/js/api.js?v=4"></script>
-  <script src="/js/common.js?v=4"></script>
-  <script src="/js/cardface.js?v=4"></script>
-  <script src="/js/home.js?v=4"></script>
+  <script src="/js/api.js?v=5"></script>
+  <script src="/js/common.js?v=5"></script>
+  <script src="/js/cardface.js?v=5"></script>
+  <script src="/js/home.js?v=5"></script>
 </body>
 </html>

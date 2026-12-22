@@ -148,15 +148,7 @@ const CardFace = (function () {
   function feeText(amount) {
     const fee = Number(amount);
     if (!fee) return "بدون رسوم سنوية";
-    return formatSar(fee) + " سنوياً";
-  }
-
-  // 517.5 -> "517.5 ر.س", 1725 -> "1,725 ر.س". A minus is a real minus sign,
-  // held to the left of its digits: Arabic text would move it to the right.
-  function formatSar(value) {
-    const number = Number(value);
-    const digits = Math.abs(number).toLocaleString("en-US", { maximumFractionDigits: 2 });
-    return (number < 0 ? "\u2066\u2212" + digits + "\u2069" : digits) + " ر.س";
+    return Ui.money(fee) + " سنوياً";
   }
 
   // The bank gives points but does not say what one is worth in riyals, so
@@ -183,6 +175,5 @@ const CardFace = (function () {
     feeText: feeText,
     pointsRate: pointsRate,
     unitOf: unitOf,
-    formatSar: formatSar,
   };
 })();

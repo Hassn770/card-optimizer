@@ -105,7 +105,7 @@
   }
 
   function feeWords(result) {
-    return Number(result.annual_fee_sar) ? "رسومها " + CardFace.formatSar(result.annual_fee_sar) : "بدون رسوم";
+    return Number(result.annual_fee_sar) ? "رسومها " + Ui.money(result.annual_fee_sar) : "بدون رسوم";
   }
 
   // A card we can count: the yearly net is the number that decides.
@@ -114,8 +114,8 @@
     const net = Number(result.yearly_net_sar);
     const numbers = el("div", "compare-numbers");
     numbers.append(
-      el("span", "compare-net" + (net < 0 ? " is-negative" : ""), CardFace.formatSar(net)),
-      el("span", "compare-sums", "يرجع " + CardFace.formatSar(result.monthly_return_sar) + " شهرياً · " + feeWords(result))
+      el("span", "compare-net" + (net < 0 ? " is-negative" : ""), Ui.money(net)),
+      el("span", "compare-sums", "يرجع " + Ui.money(result.monthly_return_sar) + " شهرياً · " + feeWords(result))
     );
     item.appendChild(numbers);
     return item;
@@ -143,10 +143,10 @@
     const ranked = wanted.filter(function (r) { return Number(r.monthly_return_sar) > 0; });
     const points = wanted.filter(isUnvalued);
 
-    summary.textContent = ranked.length === 0
+    Ui.setText(summary, ranked.length === 0
       ? "ولا بطاقة بهذه الشروط ترجّع لك مبلغاً نقدر نحسبه على " + answer.category_name_ar + ". غيّر الفلتر أو البنك."
-      : "صافي السنة لو صرفت " + CardFace.formatSar(answer.monthly_spend_sar) + " شهرياً على " +
-        answer.category_name_ar + ". ترجّع لك مبلغاً هنا: " + ranked.length + " من " + answer.results.length + " بطاقة.";
+      : "صافي السنة لو صرفت " + Ui.money(answer.monthly_spend_sar) + " شهرياً على " +
+        answer.category_name_ar + ". ترجّع لك مبلغاً هنا: " + ranked.length + " من " + answer.results.length + " بطاقة.");
     list.replaceChildren.apply(list, ranked.slice(0, shownRows).map(function (result, index) {
       return valuedRow(result, index === 0 && Number(result.yearly_net_sar) > 0);
     }));
