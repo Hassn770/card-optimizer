@@ -6,10 +6,9 @@
   <meta name="theme-color" content="#fffefb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#202633" media="(prefers-color-scheme: dark)">
   <title>بطاقات البنك</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="/css/style.css?v=3">
+  <link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css?v=4">
 </head>
 <body>
   <header class="site-header">
@@ -45,14 +44,15 @@
 
   <section class="page-hero">
     <a class="back-link" href="/banks.html">→ كل البنوك</a>
-    <h1 class="hero-title" id="bank-title">بطاقات البنك</h1>
-    <p class="hero-subtitle" id="bank-subtitle"></p>
+    <div class="bank-head" id="bank-head">
+      <div>
+        <h1 class="hero-title" id="bank-title">بطاقات البنك</h1>
+        <p class="hero-subtitle" id="bank-subtitle"></p>
+      </div>
+    </div>
   </section>
 
-  <main class="page page-wide">
-    <p class="notice notice-privacy">
-      اختيارك يُحفظ على جهازك فقط. لا نطلب رقم بطاقة ولا أي بيانات بنكية.
-    </p>
+  <main class="page">
     <div id="state-loading" class="state" aria-live="polite">
       <div class="skeleton skeleton-title"></div>
       <div class="skeleton skeleton-row"></div>
@@ -74,6 +74,7 @@
         <button type="button" class="chip" data-type="mada" aria-pressed="false">خصم مباشر</button>
       </div>
       <ul class="store-cards" id="store-cards"></ul>
+      <p class="fact-note">اختيارك يُحفظ على جهازك فقط. لا نطلب رقم بطاقة ولا أي بيانات بنكية.</p>
     </div>
   </main>
 
@@ -82,10 +83,10 @@
     <p><a href="/about.html">عن الموقع</a></p>
   </footer>
 
-  <script src="/js/api.js?v=3"></script>
-  <script src="/js/storage.js?v=3"></script>
-  <script src="/js/common.js?v=3"></script>
-  <script src="/js/cardface.js?v=3"></script>
-  <script src="/js/bank.js?v=3"></script>
+  <script src="/js/api.js?v=4"></script>
+  <script src="/js/storage.js?v=4"></script>
+  <script src="/js/common.js?v=4"></script>
+  <script src="/js/cardface.js?v=4"></script>
+  <script src="/js/bank.js?v=4"></script>
 </body>
 </html>

@@ -47,8 +47,9 @@ const Ui = (function () {
     return node;
   }
 
+  // "200.00" -> "200 ريال", "1725" -> "1,725 ريال"
   function money(value) {
-    return value + " ريال";
+    return Number(value).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " ريال";
   }
 
   // "5.00" -> "5%", "2.50" -> "2.5%"
@@ -109,23 +110,47 @@ const Ui = (function () {
     return line;
   }
 
-  // The ids of the user's cards that still exist on the server. A card that
-  // was removed from the database is dropped from the device as well.
+  // The user's cards that still exist on the server, as [{ card, bank }]. A
+  // card that was removed from the database is dropped from the device too.
   // Makes no request when nothing is saved. Throws if the server is unreachable.
-  async function loadMyCardIds() {
+  async function loadMyCards() {
     const saved = CardStorage.load();
     if (saved.length === 0) return [];
 
-    const banks = await Api.getBanks();
-    const existingIds = new Set();
-    banks.forEach(function (bank) {
-      bank.cards.forEach(function (card) { existingIds.add(card.id); });
+    const byId = new Map();
+    (await Api.getBanks()).forEach(function (bank) {
+      bank.cards.forEach(function (card) { byId.set(card.id, { card: card, bank: bank }); });
     });
-    const valid = saved.filter(function (id) { return existingIds.has(id); });
+    const valid = saved.filter(function (id) { return byId.has(id); });
     if (valid.length !== saved.length) {
       CardStorage.save(valid);
     }
-    return valid;
+    return valid.map(function (id) { return byId.get(id); });
+  }
+
+  async function loadMyCardIds() {
+    return (await loadMyCards()).map(function (entry) { return entry.card.id; });
+  }
+
+  // "I have this card": saved on the device like the "my cards" page does.
+  function ownButton(cardId) {
+    const button = el("button", "button own-button");
+    button.type = "button";
+    function paint() {
+      const has = CardStorage.load().includes(cardId);
+      button.textContent = has ? "✓ عندي" : "عندي هذه البطاقة";
+      button.classList.toggle("button-outline", !has);
+      button.setAttribute("aria-pressed", String(has));
+    }
+    button.addEventListener("click", function () {
+      const ids = CardStorage.load();
+      CardStorage.save(ids.includes(cardId)
+        ? ids.filter(function (id) { return id !== cardId; })
+        : ids.concat(cardId));
+      paint();
+    });
+    paint();
+    return button;
   }
 
   return {
@@ -137,7 +162,9 @@ const Ui = (function () {
     formatDate: formatDate,
     parseAmount: parseAmount,
     sourceLine: sourceLine,
+    loadMyCards: loadMyCards,
     loadMyCardIds: loadMyCardIds,
+    ownButton: ownButton,
   };
 })();
 

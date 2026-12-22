@@ -1,7 +1,8 @@
 /*
   Card details page (card.html?id=3): every fact we hold about one card.
-  Under each fact is a line with its source link and the date we last
-  checked it, so the user can verify it at the bank themselves.
+  Every fact has a source link and the date we last checked it, so the user
+  can verify it at the bank. Facts in a section mostly share one source: it is
+  written once under the section, and a fact from elsewhere carries its own.
 */
 
 (function () {
@@ -37,7 +38,7 @@
     });
   }
 
-  // One fact: label and value on a line, an optional note, then its source.
+  // One fact: label and value on a line, and an optional note.
   function fact(label, value, extra, source) {
     const item = el("li", "fact");
     const top = el("div", "fact-top");
@@ -45,40 +46,91 @@
     if (value) top.appendChild(el("span", "fact-value", value));
     item.appendChild(top);
     if (extra) item.appendChild(el("p", "fact-extra", extra));
-    if (source) item.appendChild(Ui.sourceLine(source));
-    return item;
+    return { item: item, source: source };
   }
 
-  function section(title, items) {
+  function sourceKey(source) {
+    return source.source_url + " " + source.verified_at;
+  }
+
+  // The source most of these facts share, or null when none has one.
+  function mainSource(facts) {
+    const counts = {};
+    let main = null;
+    facts.forEach(function (f) {
+      if (!f.source) return;
+      const key = sourceKey(f.source);
+      counts[key] = (counts[key] || 0) + 1;
+      if (!main || counts[key] > counts[sourceKey(main)]) main = f.source;
+    });
+    return main;
+  }
+
+  function section(title, facts) {
     const box = el("section", "detail-section");
     box.appendChild(el("h2", "section-title", title));
     const list = el("ul", "fact-list");
-    items.forEach(function (item) { list.appendChild(item); });
+    const main = mainSource(facts);
+    let others = false;
+    facts.forEach(function (f) {
+      if (f.source && sourceKey(f.source) !== sourceKey(main)) {
+        f.item.appendChild(Ui.sourceLine(f.source));
+        others = true;
+      }
+      list.appendChild(f.item);
+    });
     box.appendChild(list);
+    if (main) {
+      const line = Ui.sourceLine(main);
+      if (others) line.prepend("باقي الأرقام، ");
+      box.appendChild(line);
+    }
     return box;
+  }
+
+  function keyFact(list, label, value) {
+    const box = el("div");
+    box.append(el("dt", "", label), el("dd", "", value));
+    list.appendChild(box);
+  }
+
+  // The best rate the card can reach, for the summary beside its picture.
+  function topReward(card) {
+    if (card.reward_type === "none") return null;
+    const points = card.cashback_rules.filter(function (r) { return r.points_per_sar != null; });
+    if (points.length > 0) {
+      return CardFace.pointsRate(card, Math.max.apply(null, points.map(function (r) { return Number(r.points_per_sar); })));
+    }
+    const rates = card.cashback_rules.map(function (r) {
+      return Math.max.apply(null, [Number(r.rate_percent)].concat(r.tiers.map(function (t) { return Number(t[1]); })));
+    });
+    return rates.length > 0 ? Math.max.apply(null, rates) + "%" : null;
   }
 
   function render(card) {
     document.title = card.name_ar;
-    const page = states.ready;
-    page.replaceChildren();
+    const layout = states.ready;
+    layout.replaceChildren();
 
     const header = el("div", "detail-header");
-    const logo = Ui.bankLogo(card.bank_code);
-    if (logo) header.appendChild(logo);
-    if (card.image) {
-      const photo = CardFace.face(card, card.bank_code, card.bank_name_ar);
-      photo.classList.add("card-photo-detail");
-      header.appendChild(photo);
-    }
+    const photo = el("div", "detail-photo");
+    photo.appendChild(CardFace.face(card, card.bank_code, card.bank_name_ar));
+    const annual = card.fees.find(function (fee) { return fee.fee_type === "annual"; });
+    const keys = el("dl", "key-facts");
+    const reward = topReward(card);
+    if (reward) keyFact(keys, "أعلى مكافأة", reward);
+    if (annual) keyFact(keys, "الرسوم السنوية", Number(annual.amount) ? money(annual.amount) : "بدون رسوم");
     header.append(
-      el("h2", "detail-name", card.name_ar),
-      el("p", "detail-sub",
+      photo,
+      el("h1", "detail-name", card.name_ar),
+      Ui.withLogo("p", "detail-sub", card.bank_code,
         card.bank_name_ar + " · " + (CARD_TYPE_LABELS[card.card_type] || card.card_type) +
-        (card.reward_type === "points" ? " · مكافآت بالنقاط" : "")),
-      Ui.sourceLine(card)
+        (card.reward_type === "points" ? " · مكافآت بالنقاط" : ""))
     );
-    page.appendChild(header);
+    if (keys.children.length > 0) header.appendChild(keys);
+    header.append(Ui.ownButton(card.id), Ui.sourceLine(card));
+    const page = el("div", "detail-facts");
+    layout.append(header, page);
 
     if (card.needs_verification) {
       page.appendChild(el("p", "notice notice-warning",

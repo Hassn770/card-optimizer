@@ -1,7 +1,7 @@
 /*
-  Home page: every card in the database as a scrollable row of tiles, with
-  quick filters. The category tiles below it are plain links to the compare
-  page and need no JavaScript.
+  Home page: the calculator with the winning card's picture beside it, the
+  best card per kind of spending, every card as a scrollable row, and the
+  cards whose fee is bigger than what they return.
 */
 
 (function () {
@@ -12,6 +12,14 @@
   const chips = document.querySelectorAll(".chip[data-filter]");
 
   let allCards = []; // [{ card, bank }]
+
+  // The compare answers name a card by id; its picture comes from this list.
+  // Without the list the numbers still show, only the pictures are missing.
+  let banksLoading = Api.getBanks();
+  async function entryOf(cardId) {
+    try { await banksLoading; } catch (error) { return undefined; }
+    return allCards.find(function (entry) { return entry.card.id === cardId; });
+  }
 
   function show(name) {
     loading.hidden = name !== "loading";
@@ -36,7 +44,7 @@
       headline.append(el("span", "offer-rate-label", "بدون كاش باك أو نقاط"));
     } else {
       headline.append(
-        el("span", "offer-rate-upto", "حتى"),
+        el("span", "offer-rate-upto", "حتى "),
         el("span", "offer-rate-num", points !== null ? String(Math.round(points * 100) / 100) : (rate ? rate + "%" : "0%")),
         el("span", "offer-rate-label", points !== null ? CardFace.unitOf(card) + " لكل ريال" : rewardWhere(card))
       );
@@ -69,15 +77,8 @@
     return kind + " " + where;
   }
 
-  function matches(filter, card) {
-    if (filter === "cashback") return card.reward_type !== "points";
-    if (filter === "points") return card.reward_type === "points";
-    if (filter === "free") return !Number(card.annual_fee_sar);
-    return true;
-  }
-
   function render(filter) {
-    const list = allCards.filter(function (entry) { return matches(filter, entry.card); });
+    const list = allCards.filter(function (entry) { return CardFace.matches(filter, entry.card); });
     carousel.replaceChildren.apply(carousel, list.map(tile));
     carousel.scrollTo({ left: 0 });
   }
@@ -95,20 +96,31 @@
     return list;
   }
 
+  function showCards(banks) {
+    allCards = sortCards(banks);
+    const bankCount = banks.filter(function (b) { return b.cards.length > 0; }).length;
+    document.getElementById("cards-count").textContent =
+      allCards.length + " بطاقة من " + bankCount + " بنكاً، مرتبة من أعلى نسبة معلنة. اضغط أي بطاقة لتشوف شروطها ومصادرها.";
+    render("all");
+  }
+
   async function load() {
     show("loading");
     try {
-      const banks = await Api.getBanks();
-      allCards = sortCards(banks);
-      const bankCount = banks.filter(function (b) { return b.cards.length > 0; }).length;
-      document.getElementById("hero-count").textContent =
-        allCards.length + " بطاقة من " + bankCount + " بنكاً سعودياً، وكل رقم معه مصدره";
-      render("all");
+      await banksLoading;
       show("ready");
     } catch (error) {
       show("error");
     }
   }
+
+  // The list is filled as part of the request itself, so whoever waits for
+  // the request finds the cards ready.
+  function track(request) {
+    banksLoading = request.then(showCards);
+    banksLoading.catch(function () {}); // load() shows the error
+  }
+  track(banksLoading);
 
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () {
@@ -124,7 +136,10 @@
   }
   document.getElementById("carousel-prev").addEventListener("click", function () { scrollPage(1); });
   document.getElementById("carousel-next").addEventListener("click", function () { scrollPage(-1); });
-  document.getElementById("retry-button").addEventListener("click", load);
+  document.getElementById("retry-button").addEventListener("click", function () {
+    track(Api.getBanks());
+    load();
+  });
 
   load();
 
@@ -132,43 +147,89 @@
 
   const calcRange = document.getElementById("calc-range");
   const calcAmount = document.getElementById("calc-amount");
-  const calcResults = document.getElementById("calc-results");
   const calcMore = document.getElementById("calc-more");
   const calcChips = document.querySelectorAll(".chip[data-calc]");
+  const stageBody = document.getElementById("stage-body");
   let calcCategory = "groceries";
   let calcTimer = null;
   let calcNumber = 0; // ignore answers that arrive after a newer request
+  let winnerId = null;
 
-  function calcRow(result, index) {
-    const row = el("li", "calc-row" + (index === 0 ? " is-best" : ""));
-    const link = el("a", "calc-link");
-    link.href = "/card.html?id=" + encodeURIComponent(result.card_id);
-    const text = el("span", "calc-card");
-    text.append(el("span", "calc-name", result.card_name_ar), Ui.withLogo("span", "calc-bank", result.bank_code, result.bank_name_ar));
-    const net = el("span", "calc-net");
-    net.append(el("b", "", CardFace.formatSar(result.yearly_net_sar)), el("small", "", "صافي في السنة"));
-    link.append(el("span", "calc-rank", String(index + 1)), text, net);
-    row.appendChild(link);
-    return row;
+  function cardHref(cardId) {
+    return "/card.html?id=" + encodeURIComponent(cardId);
+  }
+
+  function paintAmount() {
+    const range = calcRange;
+    calcAmount.textContent = Number(range.value).toLocaleString("en-US");
+    range.style.setProperty("--fill", ((range.value - range.min) / (range.max - range.min)) * 100 + "%");
+  }
+
+  // The winner: its picture, what it returns in a year, then its name.
+  function winner(result, entry) {
+    const link = el("a", "stage-link");
+    link.href = cardHref(result.card_id);
+    const photo = el("div", "stage-photo" + (result.card_id !== winnerId ? " is-new" : ""));
+    winnerId = result.card_id;
+    if (entry) {
+      photo.appendChild(CardFace.face(entry.card, entry.bank.code, entry.bank.name_ar));
+      const image = photo.querySelector("img");
+      if (image) image.loading = "eager"; // it is the first thing on the page
+    }
+    const net = el("span", "stage-net", CardFace.formatSar(result.yearly_net_sar).replace(" ر.س", " "));
+    net.appendChild(el("small", "", "ر.س"));
+    const text = el("div", "stage-text");
+    text.append(
+      net,
+      el("span", "stage-caption", "صافي في السنة بعد الرسوم"),
+      el("span", "stage-name", result.card_name_ar),
+      el("span", "stage-bank", result.bank_name_ar)
+    );
+    link.append(photo, text);
+    return link;
+  }
+
+  function runner(result, entry) {
+    const item = el("li");
+    const link = el("a", "runner-link");
+    link.href = cardHref(result.card_id);
+    link.append(CardFace.thumb(entry), el("span", "runner-name", result.card_name_ar),
+      el("span", "runner-net", CardFace.formatSar(result.yearly_net_sar)));
+    item.appendChild(link);
+    return item;
   }
 
   async function runCalc() {
     const amount = calcRange.value;
-    calcAmount.textContent = Number(amount).toLocaleString("en-US");
     calcMore.href = "/compare.html?category=" + calcCategory + "&monthly=" + amount;
     const number = ++calcNumber;
+    stageBody.setAttribute("aria-busy", "true");
     try {
       const data = await Api.compare(calcCategory, amount);
+      const top = data.results.slice(0, 3).filter(function (r) { return Number(r.yearly_net_sar) > 0; });
+      const entries = await Promise.all(top.map(function (r) { return entryOf(r.card_id); }));
       if (number !== calcNumber) return;
-      calcResults.replaceChildren.apply(calcResults, data.results.slice(0, 3).map(calcRow));
+      if (top.length === 0) {
+        winnerId = null;
+        stageBody.replaceChildren(el("p", "stage-none", "ولا بطاقة تربّحك هنا بعد رسومها ورسوم العملة."));
+      } else {
+        const others = el("ol", "runners");
+        others.start = 2;
+        top.slice(1).forEach(function (r, i) { others.appendChild(runner(r, entries[i + 1])); });
+        stageBody.replaceChildren(winner(top[0], entries[0]));
+        if (top.length > 1) stageBody.appendChild(others);
+      }
     } catch (error) {
       if (number !== calcNumber) return;
-      calcResults.replaceChildren(el("li", "calc-error", error.message));
+      winnerId = null;
+      stageBody.replaceChildren(el("p", "stage-none", error.message));
     }
+    stageBody.removeAttribute("aria-busy");
   }
 
   calcRange.addEventListener("input", function () {
-    calcAmount.textContent = Number(calcRange.value).toLocaleString("en-US");
+    paintAmount();
+    stageBody.setAttribute("aria-busy", "true");
     clearTimeout(calcTimer);
     calcTimer = setTimeout(runCalc, 180);
   });
@@ -179,6 +240,7 @@
       runCalc();
     });
   });
+  paintAmount();
   runCalc();
 
   // ------------------------------------ best card per need, fee traps
@@ -186,50 +248,49 @@
   const NEEDS_MONTHLY = 2000;
 
   async function loadNeeds() {
-    const slots = document.querySelectorAll("[data-best-for]");
-    await Promise.all(Array.prototype.map.call(slots, async function (slot) {
+    const rows = document.querySelectorAll("[data-best-for]");
+    await Promise.all(Array.prototype.map.call(rows, async function (row) {
+      const name = row.querySelector(".need-card");
       try {
-        const data = await Api.compare(slot.dataset.bestFor, NEEDS_MONTHLY);
+        const data = await Api.compare(row.dataset.bestFor, NEEDS_MONTHLY);
         const best = data.results[0];
         if (!best || Number(best.yearly_net_sar) <= 0) {
-          // Say it plainly: an empty box would look like a loading bug.
-          slot.replaceChildren(
-            el("span", "best-label", "الأفضل الآن"),
-            el("span", "best-card-name", "ولا بطاقة تربّحك هنا بعد الرسوم ورسوم العملة")
-          );
-          slot.classList.add("is-none");
+          // Say it plainly: an empty line would look like a loading bug.
+          name.textContent = "ولا بطاقة تربّحك هنا بعد الرسوم";
           return;
         }
-        slot.replaceChildren(
-          el("span", "best-label", "الأفضل الآن"),
-          el("span", "best-card-name", best.card_name_ar),
-          el("span", "best-card-net", "+" + CardFace.formatSar(best.yearly_net_sar) + " في السنة")
-        );
-        if (slot.dataset.bestFor === "groceries") renderTraps(data.results);
+        name.textContent = best.card_name_ar;
+        const net = row.querySelector(".need-net");
+        net.replaceChildren(CardFace.formatSar(best.yearly_net_sar), el("small", "", "في السنة"));
+        if (row.dataset.bestFor === "groceries") renderTraps(data.results);
+        row.querySelector(".thumb").replaceWith(CardFace.thumb(await entryOf(best.card_id)));
       } catch (error) {
-        // The tile still works as a link without the number.
+        // The row still works as a link without the number.
       }
     }));
   }
 
-  function renderTraps(results) {
+  // Only cards whose return we can count in riyals. A miles card with no
+  // published point value would show as "returns 0", which is not true.
+  async function renderTraps(results) {
     const losers = results
-      .filter(function (r) { return Number(r.yearly_net_sar) < 0; })
+      .filter(function (r) { return Number(r.monthly_return_sar) > 0 && Number(r.yearly_net_sar) < 0; })
       .sort(function (a, b) { return Number(a.yearly_net_sar) - Number(b.yearly_net_sar); })
       .slice(0, 3);
     if (losers.length === 0) return;
+    const entries = await Promise.all(losers.map(function (r) { return entryOf(r.card_id); }));
     const list = document.getElementById("trap-list");
-    list.replaceChildren.apply(list, losers.map(function (r) {
+    list.replaceChildren.apply(list, losers.map(function (r, index) {
       const item = el("li", "trap-row");
       const link = el("a", "trap-link");
-      link.href = "/card.html?id=" + encodeURIComponent(r.card_id);
+      link.href = cardHref(r.card_id);
       const text = el("span", "trap-card");
       text.append(
         el("span", "trap-name", r.card_name_ar),
-        el("span", "trap-detail", "رسوم " + CardFace.formatSar(r.annual_fee_sar) +
-          " مقابل " + CardFace.formatSar(Number(r.monthly_return_sar) * 12) + " مكافأة")
+        el("span", "trap-detail", "رسومها " + CardFace.formatSar(r.annual_fee_sar) +
+          " وترجّع " + CardFace.formatSar(Number(r.monthly_return_sar) * 12))
       );
-      link.append(text, el("span", "trap-loss", CardFace.formatSar(r.yearly_net_sar)));
+      link.append(CardFace.thumb(entries[index]), text, el("span", "trap-loss", CardFace.formatSar(r.yearly_net_sar)));
       item.appendChild(link);
       return item;
     }));

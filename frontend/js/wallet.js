@@ -10,7 +10,8 @@
     all[name] = document.getElementById("state-" + name);
     return all;
   }, {});
-  const payMap = document.getElementById("pay-map");
+  const payList = document.getElementById("pay-list");
+  const payNone = document.getElementById("pay-none");
   const list = document.getElementById("wallet-cards");
 
   function show(name) {
@@ -121,52 +122,73 @@
     return tips;
   }
 
+  function thumbOf(card) {
+    return CardFace.thumb({ card: card, bank: { code: card.bank_code, name_ar: card.bank_name_ar } });
+  }
+
   function renderCard(card) {
     const item = el("li", "wallet-card");
     const head = el("a", "wallet-card-head");
     head.href = "/card.html?id=" + encodeURIComponent(card.id);
-    if (card.image) head.appendChild(CardFace.face(card, card.bank_code, card.bank_name_ar));
-    head.append(el("h3", "wallet-card-name", card.name_ar), Ui.withLogo("span", "wallet-card-bank", card.bank_code, card.bank_name_ar));
+    const names = el("div");
+    names.append(el("h3", "wallet-card-name", card.name_ar), el("p", "wallet-card-bank", card.bank_name_ar));
+    head.append(thumbOf(card), names);
     const tips = el("ul", "tip-list");
     tipsFor(card).forEach(function (tip) { tips.appendChild(el("li", "tip tip-" + tip[0], tip[1])); });
     item.append(head, tips);
     return item;
   }
 
-  function renderPayMap(cards, categories) {
-    payMap.replaceChildren();
-    const headRow = el("tr");
-    headRow.append(el("th", "", "نوع الصرف"), el("th", "", "أفضل بطاقة عندك"), el("th", "", "حتى"));
-    const thead = el("thead");
-    thead.appendChild(headRow);
-    const tbody = el("tbody");
-    categories.forEach(function (category) {
-      let best = null;
-      cards.forEach(function (card) {
-        if (card.reward_type === "none") return;
-        const plain = card.cashback_rules.filter(function (r) { return !r.merchants.length && r.points_per_sar == null; });
-        const rule = plain.find(function (r) { return r.category_code === category.code; }) ||
-          plain.find(function (r) { return r.category_code === null; });
-        if (!rule) return;
-        const excluded = card.exclusions.some(function (e) { return e.category_name_ar === category.name_ar; });
-        if (excluded) return;
-        const rate = topRate(rule);
-        if (rate > 0 && (best === null || rate > best.rate)) best = { rate: rate, card: card };
-      });
-      const row = el("tr");
-      const cell = el("td");
-      const pick = el("div", "pay-card");
-      if (best) pick.appendChild(CardFace.face(best.card, best.card.bank_code, best.card.bank_name_ar));
-      pick.appendChild(el("span", "", best ? best.card.name_ar : "لا شيء من بطاقاتك"));
-      cell.appendChild(pick);
-      row.append(
-        el("th", "", category.name_ar),
-        cell,
-        el("td", "pay-rate", best ? best.rate + "%" : "-")
-      );
-      tbody.appendChild(row);
+  // The card with the highest rate for a category, or null.
+  function bestFor(category, cards) {
+    let best = null;
+    cards.forEach(function (card) {
+      if (card.reward_type === "none") return;
+      const plain = card.cashback_rules.filter(function (r) { return !r.merchants.length && r.points_per_sar == null; });
+      const rule = plain.find(function (r) { return r.category_code === category.code; }) ||
+        plain.find(function (r) { return r.category_code === null; });
+      if (!rule) return;
+      const excluded = card.exclusions.some(function (e) { return e.category_name_ar === category.name_ar; });
+      if (excluded) return;
+      const rate = topRate(rule);
+      if (rate > 0 && (best === null || rate > best.rate)) best = { rate: rate, card: card };
     });
-    payMap.append(thead, tbody);
+    return best;
+  }
+
+  // Grouped by card, then by rate: "pay with this one: 10% dining, 5% groceries".
+  // One line per category repeated the same card a dozen times.
+  function renderPayList(cards, categories) {
+    const groups = new Map(); // card -> Map(rate -> [category names])
+    const none = [];
+    categories.forEach(function (category) {
+      const best = bestFor(category, cards);
+      if (!best) { none.push(category.name_ar); return; }
+      if (!groups.has(best.card)) groups.set(best.card, new Map());
+      const rates = groups.get(best.card);
+      rates.set(best.rate, (rates.get(best.rate) || []).concat(category.name_ar));
+    });
+
+    const topOf = function (group) { return Math.max.apply(null, Array.from(group[1].keys())); };
+    const sorted = Array.from(groups).sort(function (a, b) { return topOf(b) - topOf(a); });
+    payList.replaceChildren.apply(payList, sorted.map(function (group) {
+      const card = group[0];
+      const item = el("li", "pay-group");
+      const name = el("h3", "pay-name");
+      const link = el("a", "", card.name_ar);
+      link.href = "/card.html?id=" + encodeURIComponent(card.id);
+      name.appendChild(link);
+      const list = el("dl", "pay-rates");
+      Array.from(group[1]).sort(function (a, b) { return b[0] - a[0]; }).forEach(function (entry) {
+        const row = el("div");
+        row.append(el("dt", "pay-rate", entry[0] + "%"), el("dd", "", entry[1].join("، ")));
+        list.appendChild(row);
+      });
+      item.append(thumbOf(card), name, list);
+      return item;
+    }));
+    payNone.hidden = none.length === 0;
+    payNone.textContent = "ولا بطاقة عندك ترجّع شي معلن على: " + none.join("، ") + ".";
   }
 
   async function load() {
@@ -180,7 +202,7 @@
       const categories = results[0].filter(function (c) { return c.code !== "other"; });
       const cards = results.slice(1).filter(Boolean);
       if (cards.length === 0) { show("empty"); return; }
-      renderPayMap(cards, categories);
+      renderPayList(cards, categories);
       list.replaceChildren.apply(list, cards.map(renderCard));
       show("ready");
     } catch (error) {

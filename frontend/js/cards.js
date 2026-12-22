@@ -113,7 +113,7 @@
 
         const text = Ui.el("span", "card-text");
         text.append(cardName, type);
-        label.append(checkbox, CardFace.face(card, bank.code, bank.name_ar), text);
+        label.append(checkbox, CardFace.thumb({ card: card, bank: bank }), text);
 
         // Outside the label, so tapping it opens the page instead of ticking.
         const details = document.createElement("a");

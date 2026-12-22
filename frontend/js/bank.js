@@ -14,30 +14,11 @@
   const code = new URLSearchParams(location.search).get("code") || "";
 
   let bank = null;
-  let owned = new Set();
 
   function show(name) {
     loading.hidden = name !== "loading";
     errorBox.hidden = name !== "error";
     ready.hidden = name !== "ready";
-  }
-
-  function ownButton(card) {
-    const button = el("button", "button button-small own-button");
-    button.type = "button";
-    function paint() {
-      const has = owned.has(card.id);
-      button.textContent = has ? "✓ عندي" : "عندي هذه البطاقة";
-      button.classList.toggle("button-outline", !has);
-      button.setAttribute("aria-pressed", String(has));
-    }
-    button.addEventListener("click", function () {
-      if (owned.has(card.id)) owned.delete(card.id); else owned.add(card.id);
-      CardStorage.save(Array.from(owned));
-      paint();
-    });
-    paint();
-    return button;
   }
 
   function cardItem(card) {
@@ -50,7 +31,7 @@
     link.appendChild(el("p", "store-card-reward", CardFace.rewardLine(card)));
     const free = !Number(card.annual_fee_sar);
     link.appendChild(el("span", "fee-pill" + (free ? " is-free" : ""), CardFace.feeText(card.annual_fee_sar)));
-    item.append(link, ownButton(card));
+    item.append(link, Ui.ownButton(card.id));
     return item;
   }
 
@@ -66,12 +47,12 @@
       const banks = await Api.getBanks();
       bank = banks.find(function (b) { return b.code === code; });
       if (!bank) throw new Error("لم نجد هذا البنك.");
-      owned = new Set(CardStorage.load());
       document.title = "بطاقات " + bank.name_ar;
       const title = document.getElementById("bank-title");
       title.textContent = bank.name_ar;
       const logo = Ui.bankLogo(bank.code, "large");
-      if (logo && !document.querySelector(".page-hero .bank-logo")) title.before(logo);
+      const head = document.getElementById("bank-head");
+      if (logo && !head.querySelector(".bank-logo")) head.prepend(logo);
       document.getElementById("bank-subtitle").textContent =
         bank.cards.length + " بطاقة. اضغط على أي بطاقة لتشوف رسومها وشروطها ومصادرها.";
       // Hide type filters the bank has no cards for.

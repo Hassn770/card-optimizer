@@ -28,10 +28,13 @@
 
     const logo = Ui.bankLogo(bank.code, "large");
     if (logo) link.appendChild(logo);
-    link.append(el("h2", "store-name", bank.name_ar), el("p", "store-counts", cardCount(bank.cards.length)));
+    const text = el("div", "store-text");
+    const counts = el("p", "store-counts", cardCount(bank.cards.length));
+    text.append(el("h2", "store-name", bank.name_ar), counts);
 
     const mine = bank.cards.filter(function (card) { return owned.has(card.id); }).length;
-    if (mine > 0) link.appendChild(el("span", "store-owned", "عندك " + mine));
+    if (mine > 0) counts.append(" · ", el("span", "store-owned", "عندك " + mine));
+    link.appendChild(text);
 
     item.appendChild(link);
     return item;
