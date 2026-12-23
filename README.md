@@ -109,46 +109,6 @@ uvicorn backend.main:app --reload
 Then open http://127.0.0.1:8000/docs to try the API, and run the tests with
 `python -m pytest`.
 
-## Work in progress
-
-This project is being built in 21 daily steps.
-
-- [x] Day 1: repository and structure
-- [x] Day 2: database design
-- [x] Day 3: MCC codes and categories
-- [x] Day 4: card data: 27 cards read from the banks' pages and T&C PDFs on 2026-11-29. 9 cashback cards (Al Rajhi 4, SNB 3, SAB 2) and 18 points cards (Alinma 6, SAB 5, SNB 7 including 3 prepaid) whose rates are the points' published cash value. Al Rajhi Mokafaa and Bank Aljazira Ajwaa points are left out: neither bank publishes what a point is worth in riyals
-- [x] Day 5: merchants and search
-- [x] Day 6: recommendation engine
-- [x] Day 7: tests
-- [x] Day 8: API
-- [x] Day 9: user corrections and savings calculator
-- [x] Day 10: "My cards" page
-- [x] Day 11: recommendation page (merchant search, ranked cards, offers, category correction)
-- [x] Day 12: savings page, card details with a source and date on every fact, About page
-- [x] Day 13: deployed on Render (free plan) with a Neon PostgreSQL database:
-      <https://card-optimizer-han2.onrender.com> (the first visit after 15 idle minutes
-      takes about a minute to wake up). See [docs/deployment.md](docs/deployment.md)
-- [ ] Day 14: usability test. The guide is ready ([docs/usability_test.md](docs/usability_test.md));
-      the five sessions are pending, and they need real cards on the site first
-- [x] Redesign: a home page with every card in a scrollable row (fee and best
-      rate on each tile), a "best card for your needs" grid, and a new compare
-      page (`/compare.html`) that ranks all cards for one category by yearly
-      net after the annual fee. The recommendation tool moved to `/recommend.html`
-- [x] Redesign, second pass: the winning card's own picture leads the home page, compare
-      shows ten cards at a time with filters, My Wallet is grouped by card, and the fonts
-      are served by the site itself (`frontend/fonts/`)
-- [x] Redesign, third pass: one light theme (ice blue to cream, navy, gold coins). On the
-      home page the three best cards stand on stacks of coins that grow with the amount,
-      and "is the card worth its fee?" shows what the fee takes out of the return
-- [x] Data: 152 cards from 14 banks, researched bank by bank from official sources
-- [x] Banks "mall", My Wallet, offers for my cards, offers admin
-- [x] Days 15-16: offer agent ([docs/offer_agent.md](docs/offer_agent.md)) and admin page
-- [ ] Day 17: agent accuracy (needs 10 offers verified by hand)
-- [x] Day 18: data freshness (expired offers hidden, 60-day warnings, admin list)
-- [x] Day 19: privacy-friendly usage counters and launch posts ([docs/launch.md](docs/launch.md))
-- [x] Day 20: README
-- [ ] Day 21: CV and interview prep
-
 ## Data sources
 
 - MCC list: [greggles/mcc-codes](https://github.com/greggles/mcc-codes), released under The Unlicense (public domain).
