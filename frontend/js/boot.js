@@ -8,7 +8,9 @@
   let saved = null;
   try {
     saved = localStorage.getItem("bc.theme");
-    if (localStorage.getItem("bc.signedIn")) root.dataset.signedIn = "";
+    if (localStorage.getItem("bc.signedIn") || document.cookie.includes("__Host-signed-in=1")) { // see store.js
+      root.dataset.signedIn = "";
+    }
     if (/\d/.test(localStorage.getItem("cardOptimizer.myCards.v1"))) root.dataset.hasCards = "";
   } catch (error) {
     // storage is blocked: follow the device

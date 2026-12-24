@@ -178,19 +178,20 @@ def run_script():
     """Run one of the site's own scripts: run_script("words.js", code, data).
 
     The code sees what the script exports as "script", and the data as "data".
-    "stored" is what the browser had in its localStorage before.
+    "stored" is what the browser had in its localStorage before, and "cookie"
+    the cookies a script can read.
     Without Node on the computer the test is skipped.
     """
     node = shutil.which("node")
     if node is None:
         pytest.skip("Node is not installed")
 
-    def run(name, code, data=None, lang="ar", stored=None):
+    def run(name, code, data=None, lang="ar", stored=None, cookie=""):
         program = f"""
             let text = "";
             for await (const part of process.stdin) text += part;
             const data = JSON.parse(text);
-            globalThis.document = {{ documentElement: {{ lang: {json.dumps(lang)}, dataset: {{}},
+            globalThis.document = {{ cookie: {json.dumps(cookie)}, documentElement: {{ lang: {json.dumps(lang)}, dataset: {{}},
                 attributes: new Set(),
                 toggleAttribute(name, isOn) {{ this.attributes[isOn ? "add" : "delete"](name); }} }} }};
             const kept = new Map(Object.entries({json.dumps(stored or {})}));

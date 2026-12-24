@@ -42,6 +42,12 @@ from backend.schemas import (
 
 COOKIE = "__Host-session"
 
+# Next to it, a cookie that says only that there is one, for the pages' scripts
+# to read. Safari empties a site's storage after seven days without a visit but
+# keeps the cookies a server set, so a page that forgot everything still knows
+# to ask for the account.
+MARK = "__Host-signed-in"
+
 # One address may ask for 10 codes an hour. Phones on the same network share an
 # address, so this cannot be much lower; the daily total in accounts.py is what
 # bounds the cost.
@@ -192,20 +198,21 @@ def sign_in(
     user, token = accounts.sign_in(session, body.challenge, body.code, now)
     if old_token:  # this browser was signed in already, perhaps as someone else
         accounts.sign_out(session, old_token)
-    response.set_cookie(
-        COOKIE,
-        token,
-        max_age=accounts.SESSION_DAYS * 24 * 60 * 60,
-        path="/",
-        secure=True,
-        httponly=True,
-        samesite="lax",
-    )
+    keep_cookies(response, token)
     return account_out(session, user)
 
 
-def drop_cookie(response: Response) -> None:
-    response.delete_cookie(COOKIE, path="/", secure=True, httponly=True, samesite="lax")
+def keep_cookies(response: Response, token: str) -> None:
+    lifetime = accounts.SESSION_DAYS * 24 * 60 * 60
+    for name, value, hidden in ((COOKIE, token, True), (MARK, "1", False)):
+        response.set_cookie(
+            name, value, max_age=lifetime, path="/", secure=True, httponly=hidden, samesite="lax"
+        )
+
+
+def drop_cookies(response: Response) -> None:
+    for name, hidden in ((COOKIE, True), (MARK, False)):
+        response.delete_cookie(name, path="/", secure=True, httponly=hidden, samesite="lax")
 
 
 @router.delete("/auth/session", status_code=204, summary="Sign out of this browser")
@@ -215,7 +222,7 @@ def sign_out(
     session: Session = Depends(get_session),
 ):
     accounts.sign_out(session, token)
-    drop_cookie(response)
+    drop_cookies(response)
 
 
 @router.delete("/auth/sessions", status_code=204, summary="Sign out of every browser")
@@ -225,7 +232,7 @@ def sign_out_everywhere(
     session: Session = Depends(get_session),
 ):
     accounts.sign_out_everywhere(session, user)
-    drop_cookie(response)
+    drop_cookies(response)
 
 
 # --------------------------------------------------------------- the account
@@ -243,7 +250,7 @@ def delete_account(
     session: Session = Depends(get_session),
 ):
     accounts.delete_user(session, user)
-    drop_cookie(response)
+    drop_cookies(response)
 
 
 @router.post("/me/device", response_model=AccountOut, summary="Bring what this browser had saved")

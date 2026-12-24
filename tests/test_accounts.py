@@ -195,11 +195,50 @@ def test_sign_in_by_email(web, services):
 
 def test_the_cookie_is_closed_to_scripts_and_to_other_sites(web, services):
     challenge = ask(web).json()["challenge"]
-    cookie = enter(web, challenge, services.last_email_code()).headers["set-cookie"].lower()
-    assert cookie.startswith("__host-session=")
-    for rule in ("httponly", "secure", "samesite=lax", "path=/", "max-age=7776000"):
-        assert rule in cookie
-    assert "domain" not in cookie
+    answer = enter(web, challenge, services.last_email_code())
+    session, mark = [cookie.lower() for cookie in answer.headers.get_list("set-cookie")]
+    assert session.startswith("__host-session=")
+    assert mark.startswith("__host-signed-in=1;")
+    for cookie in (session, mark):
+        for rule in ("secure", "samesite=lax", "path=/", "max-age=7776000"):
+            assert rule in cookie
+        assert "domain" not in cookie
+    assert "httponly" in session
+    assert "httponly" not in mark  # all it says is that there is a session
+
+
+def test_a_browser_that_emptied_its_storage_is_still_signed_in(run_script):
+    """Safari does that after seven days without a visit. A card added before
+    the account has arrived joins the cards in it, and does not replace them."""
+    was_signed_in, cards, account = run_script("store.js", """
+        const wait = (ms) => new Promise((go) => setTimeout(go, ms));
+        let account = [78, 22];
+        globalThis.fetch = async (path, { method, body }) => {
+            const sent = JSON.parse(body ?? "{}").card_ids ?? [];
+            if (method === "PUT") account = sent;
+            else account = [...new Set([...account, ...sent])];
+            const answer = { card_ids: account, monthly_spending: {}, purchases: [] };
+            await wait(20);
+            return { ok: true, status: 200, json: async () => answer };
+        };
+        const wasSignedIn = script.my.signedIn;
+        const arriving = script.refresh();
+        await wait(5);
+        script.setCard(5, true);
+        await arriving;
+        await script.refresh();
+        return [wasSignedIn, script.my.cards, account];
+    """, cookie="lang=en; __Host-signed-in=1")
+    assert was_signed_in
+    assert cards == account == [78, 22, 5]
+
+
+def test_a_browser_signed_out_from_elsewhere_stops_saying_that_it_is_in(run_script):
+    assert run_script("store.js", """
+        globalThis.fetch = async () => ({ ok: false, status: 401, json: async () => ({ code: "signed_out" }) });
+        await script.refresh();
+        return [script.my.signedIn, document.cookie];
+    """, cookie="__Host-signed-in=1") == [False, "__Host-signed-in=; path=/; secure; max-age=0"]
 
 
 def test_the_email_speaks_the_language_of_the_page(web, services, clock):
@@ -617,7 +656,7 @@ def test_signing_out_ends_the_session_in_the_database_too(web, services):
     sign_in(web, services)
     token = web.cookies["__Host-session"]
     assert web.delete("/api/auth/session").status_code == 204
-    assert "__Host-session" not in web.cookies
+    assert not web.cookies
     stolen = browser()
     stolen.cookies.set("__Host-session", token)
     assert stolen.get("/api/me").status_code == 401

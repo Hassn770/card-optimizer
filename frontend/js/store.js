@@ -76,8 +76,19 @@ function flag(what) {
 
 const readAll = () => ({ cards: read("cards"), month: read("month"), purchases: read("purchases") });
 
+/* Safari empties the storage after seven days without a visit. The cookie that
+   keeps them signed in stays, and so does this one, which the server sets next
+   to it for us to read (see backend/account_api.py). */
+const MARK = "__Host-signed-in";
+const isMarked = () => document.cookie.split("; ").includes(MARK + "=1");
+
 let state = readAll();
 let signedIn = flag("signedIn");
+if (!signedIn && isMarked()) { // as right after signing in: nothing here may replace what the account has
+  write("signedIn", 1);
+  write("toBring", 1);
+  signedIn = true;
+}
 
 const listeners = new Set();
 export const onChange = (listener) => listeners.add(listener);
@@ -215,6 +226,7 @@ async function bring() {
 function forget() {
   write("signedIn", null);
   write("toBring", null);
+  document.cookie = MARK + "=; path=/; secure; max-age=0";
   showSignedIn(false);
   keep({ cards: [], month: null, purchases: [] });
 }
