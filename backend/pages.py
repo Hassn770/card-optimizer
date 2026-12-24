@@ -66,7 +66,7 @@ class NavItem:
 NAV = (
     NavItem("/", ("الرئيسية", "Home"), "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"),
     NavItem("/compare", ("قارن", "Compare"), "M6 3h12v18l-3-2-3 2-3-2-3 2zM9.5 8h5M9.5 12h5"),
-    NavItem("/pay", ("وش أستخدم؟", "Which to use"), "M4.5 11v8.5h15V11M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 19.5V15h4v4.5"),
+    NavItem("/pay", ("وش أستخدم؟", "Pay"), "M4.5 11v8.5h15V11M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 19.5V15h4v4.5"),
     NavItem("/my-cards", ("بطاقاتي", "My cards"), "M5 6h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM3 10.5h18M7 15h4"),
     NavItem("/cards", ("كل البطاقات", "All cards")),
     NavItem("/points", ("النقاط", "Points")),

@@ -48,12 +48,14 @@ export function listed(items) {
 export const number = (value, digits = 0) =>
   (value < 0 ? "\u2212" : "") +
   Math.abs(value).toLocaleString("en-US", { maximumFractionDigits: digits });
+const withPlus = (value, digits) => (value > 0 ? "+" : "") + number(value, digits);
 
 /* The central bank's rule: the sign stands to the left of the number. A screen
    reader does not know the sign yet (Unicode added it in 2025), so it gets the
    word. /fonts/riyal.woff2 draws it. */
-export const sar = (value, digits = 0) => html`<bdi class="sar" dir="ltr"
-  ><i aria-hidden="true">\u20c1</i>${number(value, digits)}<span class="sr"> ${riyal()}</span></bdi>`;
+export const sar = (value, digits = 0, write = number) => html`<bdi class="sar" dir="ltr"
+  ><i aria-hidden="true">\u20c1</i>${write(value, digits)}<span class="sr"> ${riyal()}</span></bdi>`;
+export const sarChange = (value, digits = 0) => sar(value, digits, withPlus); // +200
 
 const riyal = () => say("ريال", "riyals");
 export const spokenSar = (value) => number(value) + " " + riyal(); // for labels only heard
@@ -75,6 +77,13 @@ export function longDate(iso) {
   const [year, month, day] = iso.split("-").map(Number);
   return new Date(year, month - 1, day).toLocaleDateString(
     say("ar-u-ca-gregory-nu-latn", "en-GB"), { day: "numeric", month: "long", year: "numeric" });
+}
+
+/* "2026-12" -> "December 2026" */
+export function monthName(iso) {
+  const [year, month] = iso.split("-").map(Number);
+  return new Date(year, month - 1).toLocaleDateString(
+    say("ar-u-ca-gregory-nu-latn", "en-GB"), { month: "long", year: "numeric" });
 }
 
 /* ---------- addresses ---------- */

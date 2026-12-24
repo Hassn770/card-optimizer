@@ -1,10 +1,11 @@
 /*
-  What every page has: the header's buttons, the sign-in window, the message at
-  the bottom when something was not saved, and the page counter.
+  What every page has: the header's buttons, the sign-in window, a word when a
+  change was not saved, and the page counter.
 */
 
 import { said } from "./data.js";
 import { kindIcon } from "./icons.js";
+import { notify } from "./notice.js";
 import { my, onTrouble, refresh } from "./store.js";
 import { draw, lang, say } from "./words.js";
 
@@ -44,14 +45,6 @@ if (my.signedIn) refresh().catch(() => {});
 
 /* ---------- a change that was not saved in the account ---------- */
 
-let hide;
-export function notify(text) {
-  const box = document.getElementById("notice");
-  box.textContent = text;
-  box.classList.add("shown");
-  clearTimeout(hide);
-  hide = setTimeout(() => box.classList.remove("shown"), 6000);
-}
 onTrouble((error) => notify(say("ما انحفظ في حسابك. ", "Not saved to your account. ") + said(error)));
 
 /* ---------- drawings the server left a place for ---------- */

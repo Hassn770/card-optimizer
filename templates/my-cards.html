@@ -1,2 +1,48 @@
 {% extends "base.html" %}
-{% block main_class %}page{% endblock %}
+{% from "wallet.html" import wallet with context %}
+{% block page %}my-cards{% endblock %}
+{% block title %}{{ say("بطاقاتي | BestCard", "My cards | BestCard") }}{% endblock %}
+{% block description %}{{ say("حط بطاقاتك في المحفظة، وشوف وين تستخدم كل وحدة وكم ترجّع لك بالسنة.", "Put your cards in the wallet, and see where to use each one and what they pay you back in a year.") }}{% endblock %}
+{% block head %}
+  {{ script("my-cards.js") }}
+{% endblock %}
+
+{% block main %}
+<section class="stage" aria-labelledby="title">
+  <h1 id="title">{{ say("بطاقاتي", "My cards") }}</h1>
+  <p class="lede" id="lede">&nbsp;</p>
+  {% call wallet(say("بطاقاتك", "Your cards")) %}
+  <div id="pocket"></div>
+  {% endcall %}
+</section>
+
+<div id="with-cards" hidden>
+  <section class="band alt">
+    <div class="wrap halves">
+      <div>
+        <h2>{{ say("وش تستخدم وين", "What to use where") }}</h2>
+        <p class="fine" id="month-note"></p>
+        <ul class="routes" id="routes"></ul>
+      </div>
+      <div>
+        <h2>{{ say("وش تجيب لك كل بطاقة", "What each card brings") }}</h2>
+        <p class="fine">{{ say("اللي ترجّعه لك بالسنة، ناقص رسومها.", "What it pays back in a year, less its fee.") }}</p>
+        <ul class="owned" id="owned"></ul>
+      </div>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="advice-title">
+    <div class="wrap">
+      <h2 id="advice-title">{{ say("نصيحتنا لك", "Our advice") }}</h2>
+      <ul class="advice" id="advice"></ul>
+    </div>
+  </section>
+</div>
+
+<section class="band alt" id="history" aria-labelledby="history-title">
+  <div class="wrap">
+    <h2 id="history-title">{{ say("سجلك", "Your history") }}</h2>
+    <div class="history" id="months"></div>
+  </div>
+</section>
+{% endblock %}

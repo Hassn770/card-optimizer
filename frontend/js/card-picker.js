@@ -30,13 +30,14 @@ export function pickFrom(catalog, bankList, cardList, onPick, { first = null, wi
   fillCards();
 }
 
-/* The two lists with a button that adds the card to theirs. */
-export function addingPicker(node, catalog, mine) {
+/* The two lists with a button that adds the card to theirs. beside: markup to
+   put next to that button. */
+export function addingPicker(node, catalog, mine, beside = "") {
   let card = null;
   draw(node, html`<div class="pick">
     <span class="select"><select aria-label="${say("البنك", "Bank")}"></select></span>
     <span class="select"><select aria-label="${say("البطاقة", "Card")}"></select></span>
-    <button class="button" type="button">${say("أضفها", "Add it")}</button></div>`);
+    <button class="button" type="button">${say("أضفها", "Add it")}</button>${beside}</div>`);
   const [banks, cards] = node.querySelectorAll("select");
   pickFrom(catalog, banks, cards, (picked) => { card = picked; }, {
     first: catalog.byId.get(mine.at(-1)) ?? null, // the bank they added from last
