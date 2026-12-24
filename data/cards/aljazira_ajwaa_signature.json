@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "ajwaa",
     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-signature",
     "verified_at": "2026-12-14",
     "image": "aljazira_ajwaa_signature.svg"
@@ -19,17 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 2.25,
-      "monthly_cap_sar": null,
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-signature",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 3,
-      "monthly_cap_sar": null,
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-signature",
       "verified_at": "2026-12-14"
     }
@@ -159,14 +155,12 @@
     }
   ],
   "pros": [
-    "2.25 نقطة أجواء لكل ريال محلياً و3 دولياً",
     "البطاقات الإضافية مجانية",
     "استبدال النقاط بالطيران والفنادق والقسائم والاسترجاع النقدي وتحويلها لبرامج أخرى",
     "دخول مجاني لأكثر من 1,200 صالة مطار عبر Visa Airport Companion (عدد الزيارات غير منشور)",
     "تأمين سفر متعدد الرحلات وتذاكر الفعاليات وحماية المشتريات"
   ],
   "cons": [
-    "رسوم سنوية 500 ريال قبل الضريبة (575.0 شاملة)",
     "تُسترجع الرسوم السنوية عند مشتريات سنوية 150,000 ريال، وذلك بعد السنة الثانية",
     "رسوم العمليات الدولية 2% + الضريبة، وتنطبق على الدفع بالريال لتاجر خارج المملكة",
     "السحب النقدي 3% (+الضريبة) للعمليات أقل من 2,500 ريال وبحد أقصى 75 ريال لما فوقها، وحد السحب 30% من الحد",
@@ -174,7 +168,6 @@
     "النقاط صالحة سنة واحدة وتُلغى عند إلغاء البطاقة",
     "0.5 نقطة فقط لكل ريال على فئات تجار محلية مختارة لا تسميها الصفحة",
     "التسجيل في موقع أجواء شرط لكسب النقاط، والنقاط تُلغى عند التأخر أكثر من 59 يوماً",
-    "البنك لا ينشر قيمة النقطة بالريال، فلا يمكن حساب نسبة الاسترداد الفعلية",
-    "APR 40.95%"
+    "معدل النسبة السنوي (APR) 40.95%"
   ]
 }

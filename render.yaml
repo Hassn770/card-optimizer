@@ -17,7 +17,7 @@ services:
     # --port $PORT       Render chooses the port and passes it in this variable
     # No --proxy-headers: Render's proxy appends to X-Forwarded-For instead of
     # replacing it, so trusting it let any visitor pick their own IP. The
-    # visitor's IP is read from CLIENT_IP_HEADER below (see backend/main.py).
+    # visitor's IP is read from CLIENT_IP_HEADER below (see backend/deps.py).
     startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
@@ -25,7 +25,24 @@ services:
         value: 3.13.9
       - key: DATABASE_URL
         sync: false
-      # Set by Cloudflare, which sits in front of Render. Not yet verified on
-      # the live site: check the logs after deploying (docs/deployment.md).
+      # Written by Cloudflare, which sits in front of Render. A visitor cannot
+      # send one of their own (see backend/deps.py).
       - key: CLIENT_IP_HEADER
-        value: true-client-ip
+        value: cf-connecting-ip
+      # Only for a domain of our own: Render's own address is known by itself.
+      - key: SITE_URL
+        sync: false
+      # Whom to write to about one's data, on the privacy page.
+      - key: CONTACT_EMAIL
+        sync: false
+      # Turns on /admin.html, where offers are approved.
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Signing in by email (Brevo) and by mobile (Tawked). Without its key,
+      # that way of signing in is off. See .env.example.
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: TAWKED_API_KEY
+        sync: false

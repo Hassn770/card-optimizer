@@ -8,22 +8,6 @@ run.
 
 import pytest
 
-from backend.database import PROJECT_ROOT
-
-
-# ---------------------------------------------------------------- GET /api/banks
-
-
-def test_banks_lists_banks_with_their_cards(client):
-    response = client.get("/api/banks")
-
-    assert response.status_code == 200
-    banks = response.json()
-    assert len(banks) == 1
-    assert banks[0]["code"] == "DEMO"
-    assert [card["name_en"] for card in banks[0]["cards"]] == ["Dining Card", "Flat Card"]
-    assert banks[0]["cards"][0]["verified_at"] == "2026-11-15"
-
 
 # ------------------------------------------------------ GET /api/merchants/search
 
@@ -208,103 +192,6 @@ def test_hosted_postgres_urls_get_the_installed_driver():
     assert with_driver("postgresql+psycopg://u:p@host/db") == "postgresql+psycopg://u:p@host/db"
 
 
-# --------------------------------------------------------------- card details
-
-
-def test_card_details_carry_a_source_and_date_on_every_fact(client):
-    response = client.get("/api/cards/1")
-    assert response.status_code == 200
-    card = response.json()
-
-    assert card["name_en"] == "Dining Card"
-    assert card["bank_name_ar"] == "بنك تجريبي"
-    facts = [card] + card["cashback_rules"] + card["fees"] + card["spending_limits"] + card["exclusions"]
-    assert len(facts) == 6
-    for fact in facts:
-        assert fact["source_url"].startswith("https://")
-        assert fact["verified_at"]
-
-    # Each fact keeps its own source, not the card's.
-    assert card["fees"][0]["source_url"] == "https://example.com/fees"
-    assert card["fees"][0]["verified_at"] == "2026-11-01"
-
-
-def test_card_details_list_the_base_rate_first(client):
-    rules = client.get("/api/cards/1").json()["cashback_rules"]
-    assert [rule["category_code"] for rule in rules] == [None, "dining"]
-    assert rules[1]["category_name_ar"] == "مطاعم"
-    assert rules[1]["rate_percent"] == "5.00"
-    assert rules[1]["monthly_cap_sar"] == "100.00"
-
-
-def test_card_details_split_notes_into_pros_and_cons(client):
-    card = client.get("/api/cards/1").json()
-    assert card["pros"] == ["نسبة عالية في المطاعم"]
-    assert card["cons"] == ["رسوم سنوية"]
-    assert card["exclusions"][0]["mcc"] == "5541"
-
-
-def test_card_details_of_an_unknown_card_is_404_in_arabic(client):
-    response = client.get("/api/cards/999")
-    assert response.status_code == 404
-    assert response.json()["detail"] == "البطاقة غير موجودة"
-
-
-# ------------------------------------------------------------------- frontend
-
-
-def test_home_is_the_card_showcase_and_frontend_files_are_served(client):
-    home = client.get("/")
-    assert home.status_code == 200
-    assert 'id="carousel"' in home.text
-    assert "/compare.html?category=" in home.text
-    assert client.get("/js/home.js").status_code == 200
-
-    recommend = client.get("/recommend.html")
-    assert recommend.status_code == 200
-    assert 'id="purchase-form"' in recommend.text
-    assert client.get("/js/recommend.js").status_code == 200
-
-    page = client.get("/cards.html")
-    assert page.status_code == 200
-    assert 'dir="rtl"' in page.text
-    assert client.get("/js/storage.js").status_code == 200
-    for name in ("savings.html", "card.html", "about.html", "compare.html",
-                 "js/common.js", "js/cardface.js", "js/compare.js"):
-        assert client.get("/" + name).status_code == 200, name
-
-
-# ------------------------------------------------------------ GET /api/compare
-
-
-def test_banks_list_carries_fee_and_best_rate(client):
-    cards = client.get("/api/banks").json()[0]["cards"]
-    for card in cards:
-        assert "annual_fee_sar" in card
-        assert "best_rate_percent" in card
-        assert "E" not in card["best_rate_percent"]  # never "1E+1"
-
-
-def test_compare_ranks_every_card_by_yearly_net(client):
-    response = client.get("/api/compare", params={"category": "dining", "monthly_sar": "1000"})
-
-    assert response.status_code == 200
-    body = response.json()
-    assert body["category_code"] == "dining"
-    nets = [float(row["yearly_net_sar"]) for row in body["results"]]
-    assert nets == sorted(nets, reverse=True)
-    assert len(body["results"]) == len(client.get("/api/banks").json()[0]["cards"])
-    for row in body["results"]:
-        expected = float(row["monthly_return_sar"]) * 12 - float(row["annual_fee_sar"])
-        assert float(row["yearly_net_sar"]) == pytest.approx(expected)
-
-
-def test_compare_unknown_category_is_404_in_arabic(client):
-    response = client.get("/api/compare", params={"category": "nope"})
-    assert response.status_code == 404
-    assert response.json()["detail"] == "الفئة غير موجودة"
-
-
 # ---------------------------------------------------- conditions and fees
 
 
@@ -318,7 +205,7 @@ def test_minimum_monthly_spend_is_stated_with_what_is_left(client):
     # The dining card needs 1000 SAR a month; 300 recorded + 100 now = 400.
     conditions = body["results"][0]["conditions"]
     assert len(conditions) == 1
-    assert "1000" in conditions[0] and "600" in conditions[0]
+    assert "1,000" in conditions[0] and "600" in conditions[0]
 
 
 def test_minimum_monthly_spend_reached_says_so(client):
@@ -328,7 +215,7 @@ def test_minimum_monthly_spend_reached_says_so(client):
               "spent_this_month": {"1": {"other": "900"}}},
     ).json()
 
-    assert "يحقق الشرط" in body["results"][0]["conditions"][0]
+    assert "يكفي" in body["results"][0]["conditions"][0]
 
 
 def test_card_without_conditions_has_an_empty_list(client):
@@ -340,20 +227,27 @@ def test_card_without_conditions_has_an_empty_list(client):
     assert body["results"][0]["conditions"] == []
 
 
-def test_savings_show_each_card_yearly_net_after_its_annual_fee(client):
-    body = client.post(
-        "/api/savings",
-        json={"card_ids": [1, 2], "monthly_spending": {"dining": "400"}},
-    ).json()
+# --------------------------------------------------------------- the catalog
 
-    totals = {row["card_id"]: row for row in body["single_card_totals"]}
-    # Dining card: 5% of 400 = 20 a month, 240 a year, minus a 300 fee.
-    assert totals[1]["returned_sar"] == "20.00"
-    assert totals[1]["annual_fee_sar"] == "300.00"
-    assert totals[1]["yearly_net_sar"] == "-60.00"
-    # Flat card: 2% of 400 = 8 a month, no fee.
-    assert totals[2]["annual_fee_sar"] == "0"
-    assert totals[2]["yearly_net_sar"] == "96.00"
+
+def test_catalog_has_what_the_browser_needs_to_compare(client):
+    body = client.get("/api/catalog").json()
+
+    dining, flat = body["cards"]
+    assert dining == {
+        "id": 1, "bank": "DEMO", "name": ["بطاقة المطاعم", "Dining"], "type": "credit",
+        "reward": "cashback", "fee": 300.0, "min_month": 1000.0,
+        "rules": [{"category": "dining", "rate": 5.0, "cap": 100.0}, {"rate": 1.0}],
+    }
+    assert flat["fee"] == 0.0  # free, and not "unknown"
+    assert body["categories"][0] == {"code": "dining", "name": ["مطاعم", "Dining"]}
+    assert body["checked_on"] == "2026-11-15"
+
+
+def test_an_unchanged_catalog_is_not_sent_again(client):
+    first = client.get("/api/catalog")
+    again = client.get("/api/catalog", headers={"If-None-Match": first.headers["etag"]})
+    assert (again.status_code, again.content) == (304, b"")
 
 
 # ------------------------------------------------------------- client IP
@@ -379,17 +273,44 @@ def test_rate_limit_ignores_a_spoofed_x_forwarded_for(client):
 def test_client_ip_header_is_used_only_when_configured(monkeypatch):
     from starlette.requests import Request
 
-    import backend.main as main
+    import backend.deps as deps
 
     scope = {
         "type": "http",
-        "headers": [(b"true-client-ip", b"203.0.113.7"), (b"x-forwarded-for", b"1.2.3.4")],
+        "headers": [(b"cf-connecting-ip", b"203.0.113.7"), (b"x-forwarded-for", b"1.2.3.4")],
         "client": ("10.1.1.1", 5000),
     }
-    monkeypatch.setattr(main, "CLIENT_IP_HEADER", "")
-    assert main.client_ip(Request(scope)) == "10.1.1.1"
-    monkeypatch.setattr(main, "CLIENT_IP_HEADER", "true-client-ip")
-    assert main.client_ip(Request(scope)) == "203.0.113.7"
+    monkeypatch.setattr(deps, "CLIENT_IP_HEADER", "")
+    assert deps.client_ip(Request(scope)) == "10.1.1.1"
+    monkeypatch.setattr(deps, "CLIENT_IP_HEADER", "cf-connecting-ip")
+    assert deps.client_ip(Request(scope)) == "203.0.113.7"
+
+
+# ---------------------------------------------------- a request too large
+
+
+@pytest.mark.parametrize("states_its_size", [True, False])
+def test_a_huge_request_is_turned_away(client, states_its_size):
+    from backend.body_limit import MAX_BYTES
+
+    huge = b'{"page": "' + b"x" * MAX_BYTES + b'"}'
+    response = client.post(
+        "/api/usage",
+        content=huge if states_its_size else iter([huge[:MAX_BYTES], huge[MAX_BYTES:]]),
+        headers={"Content-Type": "application/json"},
+    )
+    assert response.status_code == 413
+
+
+@pytest.mark.parametrize("number", [2**31, 2**63, 0, -1])
+def test_a_number_no_row_can_have_is_turned_away(client, number):
+    """PostgreSQL answers one above 32 bits with an error of its own, which the
+    tests on SQLite would not see."""
+    ask = {"merchant_id": 1, "amount_sar": "100", "card_ids": [1]}
+    for wrong in ({"merchant_id": number}, {"card_ids": [number]}, {"spent_this_month": {str(number): {}}}):
+        assert client.post("/api/recommendations", json={**ask, **wrong}).status_code == 422
+    vote = {"category_code": "dining", "device_id": "a-browser-of-its-own"}
+    assert client.post(f"/api/merchants/{number}/corrections", json=vote).status_code == 422
 
 
 # ------------------------------------------------------------ real card files
@@ -406,11 +327,11 @@ def test_every_card_file_in_data_cards_is_valid():
 
     from backend.validate_cards import find_card_files, load_reference_data, validate_file
 
-    known_categories, known_mccs = load_reference_data()
+    reference = load_reference_data()
     paths = find_card_files([])
     assert paths, "data/cards has no card files"
     for path in paths:
-        _, errors = validate_file(path, date(2026, 12, 16), known_categories, known_mccs)
+        _, errors = validate_file(path, date(2026, 12, 24), *reference)
         assert errors == [], f"{path}: {errors}"
 
 
@@ -441,76 +362,3 @@ def test_card_data_expiry_warning(tmp_path):
     assert "expires in 8 days" in message
     [message] = expiry_warnings([card], date(2027, 2, 1))
     assert "EXPIRED" in message
-
-
-def _points_card_file(point_value, rule):
-    src = {"source_url": "https://example.com/terms", "verified_at": "2026-12-15"}
-    return {
-        "bank": {"code": "X", "name_ar": "س", "name_en": "X", "website_url": "https://x.sa"},
-        "card": {"name_ar": "ب", "name_en": "B", "card_type": "credit",
-                 "total_monthly_cap_sar": None, "reward_type": "points",
-                 "point_value_sar": point_value, **src},
-        "cashback_rules": [{"category": None, "monthly_cap_sar": None, **rule, **src}],
-        "fees": [], "spending_limits": [], "exclusions": [], "pros": [], "cons": [],
-    }
-
-
-def test_points_card_without_a_value_needs_points_per_riyal():
-    from datetime import date
-
-    from backend.validate_cards import load_reference_data, validate_card
-
-    categories, mccs = load_reference_data()
-    today = date(2026, 12, 15)
-    ok = _points_card_file(None, {"rate_percent": 0, "points_per_sar": 1.5})
-    assert validate_card(ok, today, categories, mccs) == []
-    missing = _points_card_file(None, {"rate_percent": 0})
-    assert any("points_per_sar" in e for e in validate_card(missing, today, categories, mccs))
-    guessed = _points_card_file(None, {"rate_percent": 1, "points_per_sar": 1})
-    assert any("rate_percent" in e for e in validate_card(guessed, today, categories, mccs))
-
-
-def test_card_without_rewards_must_have_no_rules():
-    from datetime import date
-
-    from backend.validate_cards import load_reference_data, validate_card
-
-    categories, mccs = load_reference_data()
-    data = _points_card_file(None, {"rate_percent": 0, "points_per_sar": 1})
-    data["card"]["reward_type"] = "none"
-    errors = validate_card(data, date(2026, 12, 15), categories, mccs)
-    assert any("none" in e for e in errors)
-
-
-def test_card_image_reaches_the_api_and_the_file_exists(client):
-    """Every picture a card names is served, so no page shows a broken image."""
-    cards = [card for bank in client.get("/api/banks").json() for card in bank["cards"]]
-    assert cards and all("image" in card for card in cards)
-    for card in cards:
-        if card["image"]:
-            assert client.get("/img/cards/" + card["image"]).status_code == 200
-
-
-def test_pages_are_revalidated_and_pictures_are_cached(client):
-    for path in ("/", "/cards.html", "/css/style.css", "/js/common.js"):
-        assert client.get(path).headers["cache-control"] == "no-cache", path
-    assert "max-age" in client.get("/img/cards/sab_noon.webp").headers["cache-control"]
-    assert "max-age" in client.get("/fonts/rubik-arabic.woff2").headers["cache-control"]
-
-
-def test_no_page_asks_another_server_for_fonts(client):
-    """A font from Google would send every visitor's address to Google."""
-    pages = sorted((PROJECT_ROOT / "frontend").glob("*.html"))
-    assert pages
-    for page in pages:
-        assert "fonts.g" not in page.read_text(encoding="utf-8"), page.name
-
-
-def test_amounts_use_the_riyal_sign(client):
-    """Phones do not have the sign (U+20C1) yet, so the site brings its own font."""
-    assert client.get("/fonts/riyal.woff2").status_code == 200
-    assert "U+20C1" in client.get("/css/style.css").text
-    assert "\\u20c1" in client.get("/js/common.js").text
-    for path in sorted((PROJECT_ROOT / "frontend").rglob("*")):
-        if path.suffix in (".html", ".js"):
-            assert "ر.س" not in path.read_text(encoding="utf-8"), path.name

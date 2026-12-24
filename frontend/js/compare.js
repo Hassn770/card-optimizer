@@ -1,254 +1,288 @@
 /*
-  Compare page: every card in the database ranked for one kind of spending.
-  The ranking is done by the server (GET /api/compare) with the same engine
-  as the recommendation page. This file reads the form, filters the answer by
-  kind of card and bank, and draws the rows, a page at a time.
+  "Compare": a month of spending on a receipt, and every card ranked by what it
+  leaves in a year of such months.
 */
 
-(function () {
-  const el = Ui.el;
-  const form = document.getElementById("compare-form");
-  const chipsBox = document.getElementById("category-chips");
-  const monthlyInput = document.getElementById("monthly-input");
-  const formError = document.getElementById("form-error");
-  const bankSelect = document.getElementById("bank-select");
-  const showChips = document.querySelectorAll(".chip[data-show]");
-  const states = {
-    loading: document.getElementById("state-loading"),
-    error: document.getElementById("state-error"),
-    results: document.getElementById("results"),
-  };
-  const list = document.getElementById("compare-list");
-  const summary = document.getElementById("compare-summary");
-  const moreButton = document.getElementById("more-button");
-  const unvalued = document.getElementById("unvalued");
+import { loadCatalog, sayNoCards } from "./data.js";
+import { forOneRiyal, inWhole, minimumNote, notCash, pointsNote } from "./explain.js";
+import { picture } from "./face.js";
+import { kindIcon } from "./icons.js";
+import { mineButton } from "./mine-button.js";
+import { paintSlider } from "./slider.js";
+import { my, onChange, saveMonth, USUAL_MONTH } from "./store.js";
+import { at, cardLink, draw, html, listed, number, pct, readNumber, sar, say } from "./words.js";
 
-  // "other" is the catch-all bucket, not something a person shops for.
-  const HIDDEN_CATEGORIES = ["other"];
-  const DEFAULT_CATEGORY = "groceries";
-  const FIRST_ROWS = 10;
-  const MORE_ROWS = 20;
-  const TYPING_DELAY_MS = 400;
+const $ = (id) => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-  let selected = null;
-  let entries = {}; // card id -> { card, bank }, for the picture and filters
-  let answer = null; // the last answer from the server
-  let shownRows = FIRST_ROWS;
-  let filter = "all";
-  let runNumber = 0; // ignore answers that arrive after a newer request
-  let typingTimer = null;
+/* A slider moves over these: small steps where most people are, large ones above. */
+const STEPS = [0, 100, 200, 300, 400, 500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000, 4000, 5000, 7500, 10000];
+const MOST = 200000; // a month
+const nearest = (amount) => STEPS.reduce(
+  (best, step, i) => (Math.abs(step - amount) < Math.abs(STEPS[best] - amount) ? i : best), 0);
 
-  function show(name) {
-    Object.keys(states).forEach(function (key) { states[key].hidden = key !== name; });
+const EXAMPLES = {
+  single: { groceries: 800, dining: 1200, fuel: 400, online_shopping: 500, travel: 0, other: 600 },
+  family: { groceries: 3000, dining: 1200, fuel: 800, online_shopping: 800, travel: 500, other: 2000 },
+  flyer: { groceries: 1000, dining: 1500, fuel: 300, online_shopping: 800, travel: 3000, other: 800, international: 2000 },
+};
+
+let catalog;
+let month = {};
+const wants = { type: "", bank: "", reward: "", fee: "" };
+
+/* ---------- the month ---------- */
+
+/* Theirs, or the usual one, with what the address asks for on top:
+   /compare?dining=3000 is how the home page brings its choice along. */
+function startingMonth() {
+  const known = my.month ?? USUAL_MONTH;
+  const start = {};
+  for (const { code } of catalog.categories) {
+    if (known[code] > 0 || code in USUAL_MONTH) start[code] = known[code] ?? 0;
   }
-
-  function showError(message) {
-    document.getElementById("error-text").textContent = message;
-    show("error");
+  for (const [code, text] of new URLSearchParams(location.search)) {
+    const amount = readNumber(text);
+    if (code in catalog.kind && amount !== null) start[code] = Math.min(amount, MOST);
   }
+  return start;
+}
 
-  function selectChip(code) {
-    selected = code;
-    chipsBox.querySelectorAll(".chip").forEach(function (chip) {
-      chip.setAttribute("aria-pressed", String(chip.dataset.code === code));
-    });
-  }
+/* Under the title: whose month this is, and where it is kept. */
+function sayWhose() {
+  $("whose").textContent = my.month === null
+    ? say("هذي أرقام مثال. حرّكها لين تصير مثل صرفك.", "Example amounts. Set them to yours.")
+    : my.signedIn ? say("محفوظ في حسابك.", "Saved in your account.") : say("محفوظ في هذا المتصفح.", "Saved in this browser.");
+}
 
-  // On a phone the chips are one scrolling row: bring the chosen one into it.
-  function revealChip() {
-    const chip = chipsBox.querySelector('[aria-pressed="true"]');
-    if (!chip) return;
-    const row = chipsBox.getBoundingClientRect();
-    const box = chip.getBoundingClientRect();
-    chipsBox.scrollLeft += box.left + box.width / 2 - (row.left + row.width / 2);
-  }
+let saving = null;
+function changed() {
+  drawResults();
+  clearTimeout(saving);
+  saving = setTimeout(save, 700);
+}
+function save() {
+  if (saving === null) return;
+  clearTimeout(saving);
+  saving = null;
+  history.replaceState(null, "", location.pathname); // it is in their month now
+  saveMonth(month);
+}
+addEventListener("pagehide", save);
 
-  function renderChips(categories) {
-    chipsBox.replaceChildren();
-    categories
-      .filter(function (c) { return HIDDEN_CATEGORIES.indexOf(c.code) === -1; })
-      .forEach(function (category) {
-        const chip = el("button", "chip", category.name_ar);
-        chip.type = "button";
-        chip.dataset.code = category.code;
-        chip.setAttribute("aria-pressed", "false");
-        chip.addEventListener("click", function () {
-          selectChip(category.code);
-          run();
-        });
-        chipsBox.appendChild(chip);
-      });
-  }
+function drawLines() {
+  // In the order the site uses everywhere, "all the rest" last.
+  const codes = catalog.categories.map((category) => category.code);
+  draw($("lines"), codes.filter((code) => code in month).map((code) => html`<div class="line" data-kind="${code}">
+    ${kindIcon(code)}<label for="line-${code}">${catalog.kind[code]}</label>
+    <input type="range" id="line-${code}" min="0" max="${STEPS.length - 1}" value="${nearest(month[code])}">
+    <input class="value" inputmode="numeric" autocomplete="off" aria-label="${say(`${catalog.kind[code]}، ريال بالشهر`, `${catalog.kind[code]}, riyals a month`)}" value="${number(month[code])}"></div>`));
+  for (const line of $("lines").children) paintSlider(line.querySelector("[type=range]"), month[line.dataset.kind]);
+  draw($("add-line"), [html`<option value="">${say("زد بند", "Add a line")}</option>`,
+    ...codes.filter((code) => !(code in month)).map((code) => html`<option value="${code}">${catalog.kind[code]}</option>`)]);
+}
 
-  function renderBanks(banks) {
-    bankSelect.replaceChildren(bankSelect.options[0]);
-    banks.forEach(function (bank) {
-      if (bank.cards.length === 0) return;
-      const option = el("option", "", bank.name_ar);
-      option.value = bank.code;
-      bankSelect.appendChild(option);
-    });
-  }
-
-  // ------------------------------------------------------------------ rows
-
-  function row(result, isBest) {
-    const item = el("li", "compare-row" + (isBest ? " is-best" : ""));
-    const main = el("div");
-    if (isBest) main.appendChild(el("span", "best-badge", "الأفضل لصرفك"));
-    const name = el("a", "compare-name", result.card_name_ar);
-    name.href = "/card.html?id=" + encodeURIComponent(result.card_id);
-    main.append(name, el("p", "compare-bank", result.bank_name_ar + " · " + result.reason));
-    result.conditions.forEach(function (text) { main.appendChild(el("p", "compare-condition", text)); });
-    item.append(CardFace.thumb(entries[result.card_id]), main);
-    return item;
-  }
-
-  function feeWords(result) {
-    return Number(result.annual_fee_sar) ? "رسومها " + Ui.money(result.annual_fee_sar) : "بدون رسوم";
-  }
-
-  // A card we can count: the yearly net is the number that decides.
-  function valuedRow(result, isBest) {
-    const item = row(result, isBest);
-    const net = Number(result.yearly_net_sar);
-    const numbers = el("div", "compare-numbers");
-    numbers.append(
-      el("span", "compare-net" + (net < 0 ? " is-negative" : ""), Ui.money(net)),
-      el("span", "compare-sums", "يرجع " + Ui.money(result.monthly_return_sar) + " شهرياً · " + feeWords(result))
-    );
-    item.appendChild(numbers);
-    return item;
-  }
-
-  function unvaluedRow(result) {
-    const item = row(result, false);
-    const numbers = el("div", "compare-numbers");
-    numbers.appendChild(el("span", "compare-net", CardFace.feeText(result.annual_fee_sar)));
-    item.appendChild(numbers);
-    return item;
-  }
-
-  function render() {
-    const wanted = answer.results.filter(function (result) {
-      const entry = entries[result.card_id];
-      if (!entry) return filter === "all" && !bankSelect.value;
-      return CardFace.matches(filter, entry.card) && (!bankSelect.value || entry.bank.code === bankSelect.value);
-    });
-    const isUnvalued = function (result) {
-      const entry = entries[result.card_id];
-      return Boolean(entry) && CardFace.isUnvalued(entry.card) && Number(result.monthly_return_sar) === 0;
-    };
-    // Cards that return nothing here have nothing to compare.
-    const ranked = wanted.filter(function (r) { return Number(r.monthly_return_sar) > 0; });
-    const points = wanted.filter(isUnvalued);
-
-    Ui.setText(summary, ranked.length === 0
-      ? "ولا بطاقة بهذه الشروط ترجّع لك مبلغاً نقدر نحسبه على " + answer.category_name_ar + ". غيّر الفلتر أو البنك."
-      : "صافي السنة لو صرفت " + Ui.money(answer.monthly_spend_sar) + " شهرياً على " +
-        answer.category_name_ar + ". ترجّع لك مبلغاً هنا: " + ranked.length + " من " + answer.results.length + " بطاقة.");
-    list.replaceChildren.apply(list, ranked.slice(0, shownRows).map(function (result, index) {
-      return valuedRow(result, index === 0 && Number(result.yearly_net_sar) > 0);
-    }));
-
-    const left = ranked.length - shownRows;
-    moreButton.hidden = left <= 0;
-    moreButton.textContent = "اعرض المزيد (باقي " + left + ")";
-
-    unvalued.hidden = points.length === 0;
-    document.getElementById("unvalued-title").textContent = "بطاقات نقاط قيمتها غير معلنة (" + points.length + ")";
-    const unvaluedList = document.getElementById("unvalued-list");
-    unvaluedList.replaceChildren.apply(unvaluedList, points.map(unvaluedRow));
-  }
-
-  // ------------------------------------------------------------------- run
-
-  async function run() {
-    clearTimeout(typingTimer);
-    formError.hidden = true;
-    const amount = Ui.parseAmount(monthlyInput.value);
-    if (amount === null || Number(amount) <= 0) {
-      formError.textContent = "اكتب مبلغاً صحيحاً أكبر من صفر، مثل 2000.";
-      formError.hidden = false;
-      return;
+function listenToTheBill() {
+  const amountOf = (target) => target.closest(".line").dataset.kind;
+  $("lines").addEventListener("input", ({ target }) => {
+    const [slider, value] = target.closest(".line").querySelectorAll("input");
+    const kind = amountOf(target);
+    if (target === slider) {
+      month[kind] = STEPS[slider.value];
+      value.value = number(month[kind]);
+    } else {
+      month[kind] = Math.min(readNumber(value.value) ?? 0, MOST);
+      slider.value = nearest(month[kind]);
     }
-    const url = new URL(window.location.href);
-    url.searchParams.set("category", selected);
-    url.searchParams.set("monthly", amount);
-    history.replaceState(null, "", url);
+    paintSlider(slider, month[kind]);
+    changed();
+  });
+  $("lines").addEventListener("focusout", ({ target }) => {
+    if (target.matches(".value")) target.value = number(month[amountOf(target)]);
+  });
+  $("add-line").addEventListener("change", ({ target }) => {
+    const kind = target.value;
+    if (!kind) return;
+    month[kind] = 500;
+    drawLines();
+    changed();
+    $("line-" + kind).focus();
+  });
+  $("examples").addEventListener("click", ({ target }) => {
+    const example = EXAMPLES[target.dataset.example];
+    if (!example) return;
+    month = { ...example };
+    drawLines();
+    changed();
+  });
+}
 
-    const number = ++runNumber;
-    if (states.results.hidden) show("loading");
-    else states.results.setAttribute("aria-busy", "true"); // the rows stay until the answer comes
-    try {
-      const data = await Api.compare(selected, amount);
-      if (number !== runNumber) return;
-      states.results.removeAttribute("aria-busy");
-      answer = data;
-      shownRows = FIRST_ROWS;
-      render();
-      show("results");
-    } catch (error) {
-      if (number !== runNumber) return;
-      states.results.removeAttribute("aria-busy");
-      showError(error.message);
+/* ---------- which cards ---------- */
+
+const fits = (card) =>
+  (!wants.type || (card.type === "credit") === (wants.type === "credit")) &&
+  (!wants.bank || card.bank === wants.bank) &&
+  (!wants.reward || card.reward === wants.reward) &&
+  (!wants.fee || card.fee === 0);
+
+function listenToTheSentence() {
+  $("wants").addEventListener("change", ({ target }) => {
+    wants[target.dataset.want] = target.value;
+    target.previousElementSibling.textContent = target.selectedOptions[0].textContent;
+    shown = FIRST_SHOWN;
+    drawResults();
+  });
+}
+
+/* ---------- the ranking ---------- */
+
+const FIRST_SHOWN = 8;
+let shown = FIRST_SHOWN;
+let open = null; // the id of the card whose sums are open
+let rows = new Map(); // card id -> its <li>
+
+const yearlyFee = (fee) => (fee === null ? say("البنك ما نشرها", "Not published")
+  : fee ? sar(-fee) : say("بدون رسوم", "No fee"));
+
+function summary({ back, fee }) {
+  if (fee === null) return html`${say("ترجّع", "Pays")} ${sar(back)}${say("، ورسومها غير منشورة", ", fee not published")}`;
+  if (fee === 0) return html`${say("ترجّع", "Pays")} ${sar(back)}${say("، بدون رسوم", ", no fee")}`;
+  return html`${say("ترجّع", "Pays")} ${sar(back)}${say("، رسومها", ", costs")} ${sar(fee)}`;
+}
+
+function lineNote(card, line) {
+  if (line.excluded) return say("مستثناة من البنك", "left out by the bank");
+  if (!line.rate) return say("ما ترجّع شي", "pays nothing");
+  const { min_purchase: minimum, purchase_cap: each } = line.rule;
+  return listed([
+    html`${pct(line.rate)} ${say("من", "of")} ${sar(line.amount)} ${say("بالشهر", "a month")}`,
+    line.capped && each == null && say("وصلت السقف", "limit reached"),
+    minimum != null && html`${say("للعمليات من", "on purchases of")} ${sar(minimum)} ${say("وفوق", "or more")}`,
+    each != null && html`${say("أقصى شي", "at most")} ${sar(each, 2)} ${say("للعملية", "a purchase")}`,
+    line.abroad > 0 && html`${say("بعد رسوم العمليات الدولية", "after the foreign purchase fee of")} ${pct(card.abroad_fee)}`,
+  ]);
+}
+
+function sums(result) {
+  const { card } = result, { lines, back, fee, net } = inWhole(result);
+  const program = catalog.program[card.program];
+  return html`<div class="detail"><table><tbody>
+    ${lines.map((line) => html`<tr><th scope="row">${catalog.kind[line.category]}<small>${lineNote(card, line)}</small></th><td>${sar(line.year)}</td></tr>`)}
+    <tr class="line-above"><th scope="row">${say("ترجّع بالسنة", "Pays back in a year")}</th><td>${sar(back)}</td></tr>
+    <tr><th scope="row">${say("الرسوم السنوية", "Yearly fee")}</th><td>${yearlyFee(fee)}</td></tr>
+    <tr class="line-above"><th scope="row">${say("يبقى لك بالسنة", "You keep in a year")}</th><td>${sar(net)}</td></tr></tbody></table>
+    ${minimumNote(card) && html`<p class="note">${minimumNote(card)}${result.month.belowMinimum ? say(" وصرفك أقل، فما ترجّع شي.", " Your month is below that, so it pays nothing.") : ""}</p>`}
+    ${program && html`<p class="note">${pointsNote(program)}</p>`}
+    <div class="after">${mineButton(card)}<a class="quiet" href="${cardLink(card)}">${say("كل تفاصيلها", "All its details")}</a></div></div>`;
+}
+
+function rowHead({ card, whole }, longest) {
+  const kept = Math.max(0, Math.min(whole.back, whole.net)), cost = Math.max(0, whole.back - kept);
+  const program = catalog.program[card.program];
+  return html`${picture(card, catalog.bank[card.bank])}
+    <span class="name">${card.name[at]}<span class="bank">${listed([catalog.bank[card.bank], program && notCash(program)])}</span></span>
+    <strong class="net ${whole.net < 0 ? "loss" : ""}">${sar(whole.net)}</strong>
+    <span class="meter" aria-hidden="true"><i class="keep" style="width:${(kept / longest) * 100}%"></i><i class="cost" style="width:${(cost / longest) * 100}%"></i></span>
+    <span class="why">${summary(whole)}</span>`;
+}
+
+function newRow(card) {
+  const row = document.createElement("li");
+  row.className = "rank";
+  draw(row, html`<button type="button" aria-expanded="false"></button><div class="more"><div></div></div>`);
+  row.querySelector("button").addEventListener("click", () => {
+    const before = rows.get(open);
+    open = open === card.id ? null : card.id;
+    if (before) setOpen(before, false);
+    if (open !== null) setOpen(row, true);
+  });
+  return row;
+}
+
+function setOpen(row, isOpen) {
+  if (isOpen) draw(row.querySelector(".more > div"), sums(row.result));
+  row.getBoundingClientRect(); // so that it grows from closed
+  row.classList.toggle("open", isOpen);
+  row.firstElementChild.setAttribute("aria-expanded", String(isOpen));
+}
+
+function drawResults() {
+  const total = Object.values(month).reduce((sum, amount) => sum + amount, 0);
+  draw($("total"), sar(total));
+  const results = total > 0 ? catalog.engine.rank(catalog.cards, month).filter(({ card }) => fits(card)) : [];
+  const top = results.slice(0, shown).map((result) => ({ ...result, whole: inWhole(result) }));
+  $("show-more").hidden = results.length <= shown;
+  drawWinner(top[0]);
+
+  const places = new Map([...rows].map(([id, row]) => [id, row.getBoundingClientRect().top]));
+  rows.forEach((row) => row.getAnimations().forEach((animation) => animation.cancel()));
+  if (!top.length) {
+    rows = new Map();
+    draw($("ranking"), html`<li class="none">${total > 0
+      ? say("ما فيه بطاقة بهالشروط. وسّع اختيارك فوق.", "No card fits. Widen your choice above.")
+      : say("اكتب كم تصرف بالشهر، وترتب البطاقات هنا.", "Write what you spend in a month, and the cards line up here.")}</li>`);
+    return;
+  }
+  const longest = Math.max(1, ...top.map(({ whole }) => Math.max(whole.back, whole.fee ?? 0)));
+  const next = new Map();
+  top.forEach((result, i) => {
+    const row = rows.get(result.card.id) ?? newRow(result.card);
+    row.result = result;
+    row.classList.toggle("first", i === 0);
+    draw(row.firstElementChild, rowHead(result, longest));
+    if (open === result.card.id) draw(row.querySelector(".more > div"), sums(result));
+    next.set(result.card.id, row);
+  });
+  if (!next.has(open)) open = null;
+  rows = next;
+  $("ranking").replaceChildren(...rows.values());
+  move(places);
+}
+
+/* A card that changed its place slides there; a new one fades in. */
+function move(places) {
+  if (calm.matches || !places.size) return;
+  rows.forEach((row, id) => {
+    const was = places.get(id), now = row.getBoundingClientRect().top;
+    if (was === undefined) {
+      row.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
+        { duration: 220, easing: "cubic-bezier(.23,1,.32,1)" });
+    } else if (Math.abs(was - now) > 1) {
+      row.animate([{ transform: `translateY(${was - now}px)` }, { transform: "none" }],
+        { duration: 280, easing: "cubic-bezier(.23,1,.32,1)" });
     }
-  }
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    run();
   });
-  monthlyInput.addEventListener("input", function () {
-    clearTimeout(typingTimer);
-    typingTimer = setTimeout(run, TYPING_DELAY_MS);
-  });
+}
 
-  function refilter() {
-    shownRows = FIRST_ROWS;
-    if (answer) render();
-  }
-  showChips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      filter = chip.dataset.show;
-      showChips.forEach(function (other) { other.setAttribute("aria-pressed", String(other === chip)); });
-      refilter();
-    });
-  });
-  bankSelect.addEventListener("change", refilter);
+/* On a phone the ranking is below the receipt, so the receipt ends with its first. */
+function drawWinner(best) {
+  draw($("winner"), best && html`${picture(best.card, catalog.bank[best.card.bank])}
+    <p>${say("أعلى بطاقة لصرفك", "Best card for your spending")}: ${best.card.name[at]}
+      <strong>${sar(best.whole.net)} <small>${say("بالسنة", "a year")}</small></strong></p>`);
+  $("winner").hidden = !best;
+}
 
-  moreButton.addEventListener("click", function () {
-    const next = shownRows;
-    shownRows += MORE_ROWS;
-    render();
-    // Keep the keyboard where the new rows start, not on a button that moved.
-    const first = list.children[next];
-    if (first) first.querySelector("a").focus({ preventScroll: true });
-  });
+/* ---------- start ---------- */
 
-  async function start() {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("monthly")) monthlyInput.value = params.get("monthly");
-    show("loading");
-    try {
-      const both = await Promise.all([Api.getCategories(), Api.getBanks()]);
-      renderChips(both[0]);
-      renderBanks(both[1]);
-      both[1].forEach(function (bank) {
-        bank.cards.forEach(function (card) { entries[card.id] = { card: card, bank: bank }; });
-      });
-      const wanted = params.get("category");
-      const known = both[0].some(function (c) { return c.code === wanted; });
-      selectChip(known ? wanted : DEFAULT_CATEGORY);
-      revealChip();
-      run();
-    } catch (error) {
-      showError(error.message);
-    }
-  }
-
-  document.getElementById("retry-button").addEventListener("click", function () {
-    if (selected) run(); else start();
+loadCatalog().then((loaded) => {
+  catalog = loaded;
+  month = startingMonth();
+  drawLines();
+  drawResults();
+  sayWhose();
+  listenToTheBill();
+  listenToTheSentence();
+  $("show-more").addEventListener("click", () => { shown += 12; drawResults(); });
+  // Changed in another tab, or on another device and brought by the account.
+  let seen = JSON.stringify(my.month);
+  onChange(() => {
+    sayWhose();
+    const now = JSON.stringify(my.month);
+    if (now === seen || saving !== null) return;
+    seen = now;
+    if (now === JSON.stringify(month)) return;
+    month = startingMonth();
+    drawLines();
+    drawResults();
   });
-  start();
-})();
+}).catch(() => sayNoCards($("ranking")));

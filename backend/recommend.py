@@ -8,10 +8,12 @@ All money is Decimal. Amounts shown to the user are rounded DOWN to the
 halala, so the app never promises more than the bank pays.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date
 from decimal import ROUND_DOWN, ROUND_UP, Decimal
 from typing import Mapping, Optional, Sequence
+
+from backend.wording import MILES, POINTS, count, number, say
 
 HALALA = Decimal("0.01")
 ZERO = Decimal("0")
@@ -58,10 +60,20 @@ class RuleInfo:
     # Lower-case English merchant names. Non-empty = this rule applies only to
     # these merchants, before any category rule.
     merchants: frozenset = frozenset()
-    # Points earned per riyal, for a points card whose bank does not publish
-    # what a point is worth. Its rate_percent is then 0: the app cannot turn
-    # the points into riyals, so it reports the points instead.
+    # Points earned per riyal, on points cards. rate_percent is then what those
+    # points are worth, so the card can be ranked against cashback cards.
     points_per_sar: Optional[Decimal] = None
+
+
+@dataclass(frozen=True)
+class ProgramInfo:
+    """The rewards programme of a points card."""
+
+    name_ar: str
+    name_en: str
+    unit: str  # "point", "mile" or "riyal" (credit in a shop's wallet)
+    value_sar: Decimal  # what one of them is worth
+    is_estimate: bool = False  # True when the value is ours, not the bank's
 
 
 @dataclass(frozen=True)
@@ -83,8 +95,9 @@ class CardInfo:
     # international purchase returns, so a 1% cashback card with a 2% fee
     # shows a loss instead of a gain.
     foreign_fee_percent: Decimal = Decimal("0")
-    # "points": the rates are the cash value of the points earned.
+    # "points": the rates are what the points earned are worth.
     reward_type: str = "cashback"
+    program: Optional[ProgramInfo] = None  # points cards only
 
 
 @dataclass(frozen=True)
@@ -116,6 +129,7 @@ class Recommendation:
     cashback_sar: Decimal
     discount_sar: Decimal
     reason: str  # shown to the user, in Arabic
+    reason_en: str  # the same in English
     applied_rule: Optional[str]  # category code, "base", or None if no cashback rule
     applied_offer_id: Optional[int]
     offer_end_date: Optional[date]
@@ -126,9 +140,9 @@ class Recommendation:
     # The engine cannot know the month's final spending, so it does not drop
     # the cashback; it states the condition instead.
     conditions: tuple = ()
+    conditions_en: tuple = ()
     foreign_fee_sar: Decimal = Decimal("0.00")
-    # Points earned when the bank does not publish a point's value in riyals.
-    # None for cashback cards and for points cards with a known value.
+    # Points, miles or wallet riyals earned. None for cashback cards.
     points_earned: Optional[Decimal] = None
 
 
@@ -225,21 +239,22 @@ def _evaluate_card(
         foreign_fee = (amount * card.foreign_fee_percent / HUNDRED).quantize(
             HALALA, rounding=ROUND_UP  # a fee: never show less than the bank charges
         )
-    reason = _build_reason(best, cashback_plan, amount)
-    if card.reward_type == "points":
-        reason = reason.replace("الكاش باك", "النقاط")
-        reason = reason.replace("كاش باك", "نقاط تعادل نقداً")
-    points_earned = _unvalued_points(cashback_plan, amount)
-    if points_earned is not None:
-        reason = (
-            f"تكسب {_format_money(points_earned)} نقطة، والبنك لا ينشر قيمة النقطة بالريال"
-            if points_earned > ZERO
-            else "لا تكسب نقاطاً على هذه العملية"
-        )
-    elif card.reward_type == "none":
-        reason = "هذه البطاقة لا تعطي كاش باك ولا نقاط"
-    if foreign_fee > ZERO:
-        reason += f"، ناقص رسوم العمليات الدولية {foreign_fee} ريال"
+    # What the reward is worked out on: the price after a discount, and nothing
+    # at all when the offer takes the place of the card's own reward.
+    charged = amount - best.discount
+    points = cashback_plan.points_for(charged if best.earns else ZERO)
+
+    def reason(language: str) -> str:
+        text = _build_reason(best, cashback_plan, charged, points, language)
+        if foreign_fee > ZERO:
+            key = "foreign_fee" if best.total > ZERO else "foreign_fee_only"
+            text = say(language, key, text=text, fee=number(foreign_fee))
+        return text
+
+    def conditions(language: str) -> tuple:
+        if best.cashback > ZERO or (cashback_plan.rule and cashback_plan.rule.tiers):
+            return _conditions(card, spent, amount, cashback_plan, language)
+        return ()
 
     return Recommendation(
         card_id=card.id,
@@ -247,7 +262,8 @@ def _evaluate_card(
         amount_returned_sar=best.total - foreign_fee,
         cashback_sar=best.cashback,
         discount_sar=best.discount,
-        reason=reason,
+        reason=reason("ar"),
+        reason_en=reason("en"),
         applied_rule=cashback_plan.rule_label if best.cashback > ZERO else None,
         applied_offer_id=best.offer.id if best.offer else None,
         offer_end_date=best.offer.end_date if best.offer else None,
@@ -255,59 +271,32 @@ def _evaluate_card(
         is_estimated=merchant is None or merchant.classification_source == "estimated",
         merchant_known=merchant is not None,
         foreign_fee_sar=foreign_fee,
-        points_earned=points_earned,
-        conditions=(
-            _conditions(card, spent, amount, cashback_plan)
-            if best.cashback > ZERO or (cashback_plan.rule and cashback_plan.rule.tiers)
-            else ()
-        ),
+        points_earned=points,
+        conditions=conditions("ar"),
+        conditions_en=conditions("en"),
     )
 
 
-def _unvalued_points(plan: "_CashbackPlan", amount: Decimal) -> Optional[Decimal]:
-    """Points for this purchase when the card's points have no published value.
-
-    Caps on points are not applied: they are rare and stated in points, not riyals.
-    """
-    rule = plan.rule
-    if rule is None or rule.points_per_sar is None:
-        return None
-    if plan.excluded:
-        return ZERO
-    return (amount * rule.points_per_sar).quantize(HALALA, rounding=ROUND_DOWN)
-
-
 def _conditions(
-    card: CardInfo, spent: Mapping[str, Decimal], amount: Decimal, plan: "_CashbackPlan"
+    card: CardInfo,
+    spent: Mapping[str, Decimal],
+    amount: Decimal,
+    plan: "_CashbackPlan",
+    language: str,
 ) -> tuple:
     """Conditions the user should know: tiers and a minimum monthly spend."""
     notes = []
     if plan.rule is not None and plan.rule.tiers:
-        notes.append(
-            "النسبة تعتمد على مجموع صرفك الشهري على البطاقة: حسبناها على "
-            f"{_format_money(plan.month_total)} ريال (المسجّل مع هذه العملية)، "
-            "والبنك يحسبها على مجموع الشهر كاملاً"
-        )
-    return tuple(notes) + _min_spend_condition(card, spent, amount)
-
-
-def _min_spend_condition(card: CardInfo, spent: Mapping[str, Decimal], amount: Decimal) -> tuple:
-    """The minimum-monthly-spend condition, with how far the user still is."""
+        notes.append(say(language, "tiers", total=number(_round_down(plan.month_total))))
     minimum = card.min_monthly_spend_sar
-    if minimum is None or minimum <= ZERO:
-        return ()
-    total = sum((Decimal(v) for v in spent.values()), ZERO) + amount
-    text = f"الكاش باك مشروط بصرف {_format_money(minimum)} ريال على البطاقة خلال الشهر"
-    if total >= minimum:
-        return (f"{text}، وصرفك المسجّل مع هذه العملية يحقق الشرط",)
-    left = _round_down(minimum - total)
-    return (f"{text}. باقي {_format_money(left)} ريال لتحقيق الشرط",)
-
-
-def _format_money(value: Decimal) -> str:
-    """Decimal("1000.00") -> "1000", Decimal("12.50") -> "12.50"."""
-    value = _round_down(Decimal(value))
-    return str(value.to_integral_value()) if value == value.to_integral_value() else str(value)
+    if minimum is not None and minimum > ZERO:
+        left = minimum - sum((Decimal(v) for v in spent.values()), ZERO) - amount
+        notes.append(
+            say(language, "minimum_reached", minimum=number(minimum))
+            if left <= ZERO
+            else say(language, "minimum_left", minimum=number(minimum), left=number(left))
+        )
+    return tuple(notes)
 
 
 @dataclass
@@ -319,6 +308,11 @@ class _Outcome:
     @property
     def total(self) -> Decimal:
         return self.cashback + self.discount
+
+    @property
+    def earns(self) -> bool:
+        """False when the offer takes the place of the card's own reward."""
+        return self.offer is None or self.offer.stacks_with_cashback
 
 
 class _CashbackPlan:
@@ -346,6 +340,8 @@ class _CashbackPlan:
         amount: Decimal,
         tier_basis_sar: Optional[Decimal] = None,
     ):
+        self.reward_type = card.reward_type
+        self.program = card.program
         self.excluded = merchant is not None and (
             (merchant.mcc is not None and merchant.mcc in card.excluded_mccs)
             or merchant.category in card.excluded_categories
@@ -403,6 +399,23 @@ class _CashbackPlan:
         if self.cap_left is not None:
             cashback = min(cashback, self.cap_left)
         return _round_down(max(ZERO, cashback))
+
+    def points_for(self, amount: Decimal) -> Optional[Decimal]:
+        """Points earned on this amount, cut to the same caps as the riyals.
+        None when the card does not earn points."""
+        if self.program is None:
+            return None
+        if self.excluded or self.rule is None or self.rule.points_per_sar is None:
+            return ZERO
+        points = amount * self.rule.points_per_sar
+        for limit in (self.rule.per_transaction_cap_sar, self.cap_left):
+            if limit is not None:
+                points = min(points, limit / self.program.value_sar)
+        if self.program.unit == "riyal":
+            return _round_down(points)
+        # Whole points, as banks add them; small numbers keep one decimal.
+        step = Decimal("1") if points >= 10 else Decimal("0.1")
+        return points.quantize(step, rounding=ROUND_DOWN)
 
 
 def _rule_applies(rule: RuleInfo, amount: Optional[Decimal]) -> bool:
@@ -536,48 +549,65 @@ def _round_down(value: Decimal) -> Decimal:
 # --------------------------------------------------------------------------
 
 
-def _format_percent(value: Decimal) -> str:
-    """Decimal("5.00") -> "5", Decimal("2.50") -> "2.5"."""
-    return format(value.normalize(), "f")
-
-
-def _build_reason(outcome: _Outcome, plan: _CashbackPlan, amount: Decimal) -> str:
+def _build_reason(
+    outcome: _Outcome,
+    plan: _CashbackPlan,
+    amount: Decimal,
+    points: Optional[Decimal],
+    language: str,
+) -> str:
+    """Why the card returns this. amount: what is charged after any discount."""
     offer = outcome.offer
     if offer is None:
-        return _cashback_reason(plan, amount)
+        return _reward_reason(plan, amount, points, language)
+    key = (
+        "offer_instead" if not outcome.earns
+        else "offer_and_cashback" if outcome.cashback > ZERO
+        else "offer_only"
+    )
+    return say(language, key, rate=number(offer.discount_percent),
+               discount=number(outcome.discount), cashback=number(outcome.cashback))
 
-    rate = _format_percent(offer.discount_percent)
-    discount_text = f"عرض خصم {rate}% ({outcome.discount} ريال)"
-    if not offer.stacks_with_cashback:
-        return f"{discount_text} بدلاً من الكاش باك"
-    if outcome.cashback > ZERO:
-        return f"{discount_text} + كاش باك {outcome.cashback} ريال"
-    return f"{discount_text}، بدون كاش باك إضافي"
 
-
-def _cashback_reason(plan: _CashbackPlan, amount: Decimal) -> str:
+def _reward_reason(
+    plan: _CashbackPlan, amount: Decimal, points: Optional[Decimal], language: str
+) -> str:
     """Explain a result that used no offer."""
+    if plan.reward_type == "none":
+        return say(language, "no_rewards")
     if plan.excluded:
-        return "هذه العملية مستثناة من الكاش باك في هذه البطاقة"
+        return say(language, "excluded")
     if plan.rule is None:
-        return "لا يوجد كاش باك على هذه الفئة في هذه البطاقة"
+        return say(language, "no_rule")
     if plan.rate <= ZERO:
-        return "لا كاش باك على هذه العملية بمستوى صرفك الشهري الحالي"
+        return say(language, "below_first_tier")
 
-    rate = _format_percent(plan.rate)
-    if plan.rule.merchants:
-        kind = "على هذا المتجر"
+    rate = number(_round_down(plan.rate))
+    if plan.program is not None:
+        text = _points_text(plan.program, points or ZERO, rate, language)
+    elif plan.rule.merchants:
+        text = say(language, "cashback_shop", rate=rate)
     elif plan.rule.category is None:
-        kind = "أساسي"
+        text = say(language, "cashback_base", rate=rate)
     else:
-        kind = "على هذه الفئة"
-    text = f"كاش باك {rate}% {kind}"
+        text = say(language, "cashback_category", rate=rate)
+
     per_purchase = plan.rule.per_transaction_cap_sar
     if per_purchase is not None and amount * plan.rate / HUNDRED > per_purchase:
-        text += f" بحد أقصى {_format_money(per_purchase)} ريال للعملية"
+        text = say(language, "per_purchase_cap", text=text, cap=number(per_purchase))
     cap_left = plan.cap_left
     if cap_left is not None and cap_left <= ZERO:
-        return f"{text}، لكن السقف الشهري مستهلك بالكامل"
+        return say(language, "cap_used_up", text=text)
     if cap_left is not None and plan.uncapped_cashback_for(amount) > cap_left:
-        return f"{text}، لكن المتبقي من السقف الشهري {_round_down(cap_left)} ريال فقط"
+        return say(language, "cap_left", text=text, left=number(_round_down(cap_left)))
     return text
+
+
+def _points_text(program: ProgramInfo, points: Decimal, rate: str, language: str) -> str:
+    if program.unit == "riyal":
+        name = program.name_ar if language == "ar" else program.name_en
+        text = say(language, "wallet", points=number(points), rate=rate, program=name)
+    else:
+        counted = count(language, points, MILES if program.unit == "mile" else POINTS)
+        text = say(language, "points", points=counted, rate=rate)
+    return say(language, "our_estimate", text=text) if program.is_estimate else text

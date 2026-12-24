@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "woow",
     "source_url": "https://www.sib.com.sa/en/personal/cards/credit-cards/visa-signature",
     "verified_at": "2026-12-15",
     "image": "saib_visa_signature.webp"
@@ -19,17 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 0.5,
-      "monthly_cap_sar": null,
       "source_url": "https://www.sib.com.sa/en/personal/cards/credit-cards/visa-signature",
       "verified_at": "2026-12-15"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 1,
-      "monthly_cap_sar": null,
       "source_url": "https://www.sib.com.sa/en/personal/cards/credit-cards/visa-signature",
       "verified_at": "2026-12-15"
     }
@@ -80,9 +76,8 @@
     "كونسيرج 24/7"
   ],
   "cons": [
-    "رسوم سنوية 500 ريال قبل الضريبة حسب ملف الشروط (المخزنة)، والصفحة تذكرها 250 لشريحة Gold ومجاناً لشريحة Platinum",
-    "البنك لا ينشر قيمة النقطة بالريال، وشروط برنامج WooW تنص على أن النقاط بلا قيمة نقدية، بينما صفحة برنامج SIB Rewards تذكر الاستبدال نقداً دون نسبة",
-    "المعدل الدولي المخزن 1 نقطة لكل ريال (الاتحاد الأوروبي وبريطانيا)، وباقي الدول خارج الخليج 1.5 نقطة لكل ريال؛ اخترنا الأقل لأن التطبيق يقبل معدلاً دولياً واحداً",
+    "رسوم سنوية 500 ريال قبل الضريبة حسب ملف الشروط (المعروضة هنا)، والصفحة تذكرها 250 لشريحة Gold ومجاناً لشريحة Platinum",
+    "نحسب الدولي نقطة لكل ريال (الاتحاد الأوروبي وبريطانيا) وهو الأقل، وباقي الدول خارج الخليج 1.5 نقطة لكل ريال",
     "رسوم العمليات الدولية 2% تطبق أيضاً على العمليات خارج المملكة حتى لو كانت بالريال",
     "السحب النقدي 3% بحد أقصى 75 ريال قبل الضريبة، وحد السحب 30% من الحد الائتماني و5,000 ريال للعملية",
     "لا نقاط على سداد والفواتير وشحن المحافظ الرقمية",

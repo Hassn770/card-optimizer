@@ -11,7 +11,7 @@
     "card_type": "credit",
     "source_url": "https://anb.com.sa/web/anb/almatar-infinite-card",
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "almatar",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
     "image": "anb_almatar_infinite.webp"
@@ -19,24 +19,18 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 2,
       "source_url": "https://anb.com.sa/documents/55607/0/AlMatar+Credit+Card+T%26C+_EN_V4.pdf/f72fe46a-9c9f-4b8d-0351-264310cff533?t=1789055303484",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 4,
       "source_url": "https://anb.com.sa/documents/55607/0/AlMatar+Credit+Card+T%26C+_EN_V4.pdf/f72fe46a-9c9f-4b8d-0351-264310cff533?t=1789055303484",
       "verified_at": "2026-12-14"
     },
     {
       "category": "travel",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 4,
       "merchants": [
         "almatar"
@@ -93,7 +87,7 @@
   "exclusions": [],
   "pros": [
     "بلا رسوم عمليات دولية",
-    "2 نقطة لكل ريال محلياً و4 دولياً وعبر تطبيق المطار",
+    "نقطتان لكل ريال محلياً و4 دولياً وعبر تطبيق المطار",
     "10 نقاط لكل ريال على المطاعم والنقل خارج المملكة بحد 100,000 نقطة",
     "200,000 نقطة ترحيبية عند إنفاق 1,000 ريال في 30 يوماً، و20,000 كل ربع عند 30,000 ريال",
     "صالات +1,300 مع ضيفين بشرط إنفاق دولي 100 دولار خلال 90 يوماً",
@@ -101,8 +95,6 @@
     "تحويل الراتب غير مطلوب"
   ],
   "cons": [
-    "البنك لا ينشر قيمة نقطة المطار بالريال",
-    "رسوم سنوية 1,000 ريال قبل الضريبة",
     "يشترط حداً ائتمانياً 30,000 ريال فأكثر",
     "الوقود بحد 30 نقطة للعملية؛ الحكومية والفواتير 2 نقطة بحد 200؛ السيارات بحد 80,000 نقطة للعملية",
     "سقف 100,000 نقطة شهرياً على المطاعم والنقل الدولية حسب شروط سبتمبر 2026",

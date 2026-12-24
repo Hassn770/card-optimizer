@@ -13,7 +13,7 @@ The database it fills is the one DATABASE_URL points at (see database.py).
 import sys
 from datetime import date
 
-from backend import load_cards, load_mcc, load_merchants, migrate
+from backend import load_cards, load_mcc, load_merchants, migrate, points
 from backend.validate_cards import expiry_warnings, find_card_files
 
 
@@ -32,6 +32,11 @@ def main() -> int:
     # Cards are different. A card file is rejected when its "verified_at" date
     # is too old, and that must not take the whole site down: the cards
     # already in the database stay, and the message below says what to fix.
+    # The same goes for the value of the points: the last good values stay.
+    print("--- Loading point programmes ---")
+    if points.main() != 0:
+        print("WARNING: point programmes were NOT loaded. Fix the errors above.")
+
     print("--- Loading cards ---")
     for message in expiry_warnings(find_card_files([]), date.today()):
         print(f"WARNING: re-check this card on the bank's site: {message}")

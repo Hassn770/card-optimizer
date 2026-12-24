@@ -177,13 +177,6 @@ def test_eleventh_correction_in_an_hour_is_rate_limited(client):
     assert "حاول مرة أخرى" in response.json()["detail"]
 
 
-def test_categories_endpoint_lists_all_categories(client):
-    response = client.get("/api/categories")
-
-    assert response.status_code == 200
-    assert [c["code"] for c in response.json()] == ["dining", "fuel", "other"]
-
-
 # ----------------------------------------------------------- the rate limiter
 
 
@@ -208,3 +201,14 @@ def test_rate_limiter_counts_each_key_separately():
     assert limiter.allow("1.1.1.1") is True
     assert limiter.allow("2.2.2.2") is True
     assert limiter.allow("1.1.1.1") is False
+
+
+def test_rate_limiter_forgets_addresses_that_went_quiet(monkeypatch):
+    monkeypatch.setattr("backend.rate_limit.MAX_IDLE_KEYS", 3)
+    now = [0.0]
+    limiter = RateLimiter(max_events=1, window_seconds=60, clock=lambda: now[0])
+    for number in range(4):
+        limiter.allow(f"10.0.0.{number}")
+    now[0] = 61.0
+    limiter.allow("10.0.0.9")
+    assert list(limiter._events) == ["10.0.0.9"]

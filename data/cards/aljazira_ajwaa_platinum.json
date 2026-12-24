@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "ajwaa",
     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-platinum",
     "verified_at": "2026-12-14",
     "image": "aljazira_ajwaa_platinum.svg"
@@ -19,17 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 1.5,
-      "monthly_cap_sar": null,
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-platinum",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 2.25,
-      "monthly_cap_sar": null,
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-platinum",
       "verified_at": "2026-12-14"
     }
@@ -159,14 +155,12 @@
     }
   ],
   "pros": [
-    "1.5 نقطة أجواء لكل ريال محلياً و2.25 دولياً",
     "البطاقات الإضافية مجانية",
     "استبدال النقاط بالطيران والفنادق والقسائم والاسترجاع النقدي وتحويلها لبرامج أخرى",
     "دخول مجاني إلى 25 صالة مطار عبر Visa Airport Companion",
     "حماية المشتريات وضمان ممتد سنة"
   ],
   "cons": [
-    "رسوم سنوية 300 ريال قبل الضريبة (345.0 شاملة)",
     "تُسترجع الرسوم السنوية عند مشتريات سنوية 75,000 ريال، وذلك بعد السنة الثانية",
     "رسوم العمليات الدولية 2% + الضريبة، وتنطبق على الدفع بالريال لتاجر خارج المملكة",
     "السحب النقدي 3% (+الضريبة) للعمليات أقل من 2,500 ريال وبحد أقصى 75 ريال لما فوقها، وحد السحب 30% من الحد",
@@ -174,8 +168,7 @@
     "النقاط صالحة سنة واحدة وتُلغى عند إلغاء البطاقة",
     "0.5 نقطة فقط لكل ريال على فئات تجار محلية مختارة لا تسميها الصفحة",
     "التسجيل في موقع أجواء شرط لكسب النقاط، والنقاط تُلغى عند التأخر أكثر من 59 يوماً",
-    "البنك لا ينشر قيمة النقطة بالريال، فلا يمكن حساب نسبة الاسترداد الفعلية",
-    "APR 42.99%",
-    "تأمين السفر غير مذكور"
+    "معدل النسبة السنوي (APR) 42.99%",
+    "البنك لا يذكر تأمين السفر"
   ]
 }

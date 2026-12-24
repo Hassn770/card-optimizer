@@ -12,25 +12,55 @@ recommendation function, and shapes the answer. No business rule lives here.
 
 import hmac
 import json
+import logging
 import os
-from datetime import date
+from contextlib import asynccontextmanager
+from dataclasses import replace
+from datetime import date, datetime, timezone
 from decimal import Decimal
-from typing import Iterator, Optional
+from typing import Optional
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi.exception_handlers import http_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select, text
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from backend import account_api, accounts, pages
+from backend.body_limit import BodyLimit
+from backend.card_facts import is_stale, oldest_verified
+from backend.catalog import Catalog, get_catalog
 from backend.corrections import record_correction
 from backend.database import PROJECT_ROOT, SessionLocal
-from backend.models import Bank, Card, CashbackRule, Category, Merchant, Offer, UsageCount
-from backend.recommend import CardInfo, MerchantInfo, OfferInfo, RuleInfo, recommend
+from backend.deps import client_ip, get_session, get_today
+from backend.headers import SecurityHeaders
+from backend.models import (
+    Bank,
+    Card,
+    CashbackRule,
+    Category,
+    Merchant,
+    Offer,
+    PointProgram,
+    UsageCount,
+)
+from backend.recommend import (
+    CardInfo,
+    MerchantInfo,
+    OfferInfo,
+    ProgramInfo,
+    RuleInfo,
+    recommend,
+)
 from backend.rate_limit import RateLimiter
-from backend.savings import monthly_saving, purchase_saving
+from backend.savings import purchase_saving
 from backend.schemas import (
+    AdminBankOut,
+    Id,
     OfferIn,
     OfferOut,
     OfferStatusIn,
@@ -39,15 +69,6 @@ from backend.schemas import (
     ExtractRequest,
     UsageIn,
     UsageOut,
-    BankOut,
-    CardDetailOut,
-    CardOut,
-    CompareResponse,
-    CompareResult,
-    CardExclusionOut,
-    CashbackRuleOut,
-    CategoryOut,
-    CategorySavingOut,
     CorrectionRequest,
     CorrectionResponse,
     ErrorOut,
@@ -56,59 +77,62 @@ from backend.schemas import (
     RecommendationOut,
     RecommendationRequest,
     RecommendationResponse,
-    SavingsRequest,
-    SavingsResponse,
-    SingleCardTotalOut,
 )
 from backend.offer_agent import AgentUnavailable, extract_offers
 from backend.search import search_merchants
 from rapidfuzz import fuzz
 
+log = logging.getLogger("uvicorn.error")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """On every start, throw away yesterday's sign-in codes. The free server
+    starts several times a day, so nothing else has to remember to do it."""
+    try:
+        with SessionLocal() as session:
+            accounts.forget_old(session, datetime.now(timezone.utc))
+    except SQLAlchemyError:  # the site still works; the health check will tell
+        log.exception("could not delete old sign-in codes")
+    yield
+
+
 app = FastAPI(
     title="Card Optimizer API",
     description="Which of the cards you own should you use at this merchant?",
     version="0.1.0",
+    lifespan=lifespan,
 )
+app.include_router(account_api.router)
+app.include_router(pages.router)
+app.add_exception_handler(accounts.AccountError, account_api.account_error)
+app.add_middleware(BodyLimit)
+app.add_middleware(SecurityHeaders)
 
 
-# ---------------------------------------------------------------------------
-# Dependencies: things an endpoint needs, handed to it by FastAPI.
-# Tests replace them (a test database, a fixed date) without touching the code.
-# ---------------------------------------------------------------------------
+def is_for_a_person(request: Request) -> bool:
+    """Someone opening an address, as opposed to a script asking the API."""
+    return not request.url.path.startswith("/api/") and "text/html" in request.headers.get("accept", "")
 
 
-def get_session() -> Iterator[Session]:
-    """One database session per request, always closed afterwards."""
-    session = SessionLocal()
-    try:
-        yield session
-    finally:
-        session.close()
+@app.exception_handler(StarletteHTTPException)
+async def no_such_page(request: Request, error: StarletteHTTPException):
+    if error.status_code == 404 and is_for_a_person(request):
+        return pages.not_found(request)
+    return await http_exception_handler(request, error)
 
 
-def get_today() -> date:
-    return date.today()
+@app.exception_handler(SQLAlchemyError)
+async def database_does_not_answer(request: Request, error: SQLAlchemyError):
+    log.error("database error on %s", request.url.path, exc_info=error)
+    if is_for_a_person(request):
+        return pages.not_working(request)
+    return JSONResponse(status_code=503, content={"detail": "الخدمة متوقفة لحظات. حاول بعد قليل."})
 
 
 # At most 10 corrections per IP address per hour. See rate_limit.py for what
 # this does and does not protect against.
 correction_limiter = RateLimiter(max_events=10, window_seconds=3600)
-
-
-# The header that holds the visitor's real IP, set by a proxy we trust. Empty
-# means "use the address of the direct connection". X-Forwarded-For is never
-# read: Render's proxy appends to it instead of replacing it, so its first
-# entry is whatever the visitor typed. On Render set CLIENT_IP_HEADER to
-# True-Client-IP (added by Cloudflare, which sits in front of Render).
-CLIENT_IP_HEADER = os.environ.get("CLIENT_IP_HEADER", "").strip().lower()
-
-
-def client_ip(request: Request) -> str:
-    if CLIENT_IP_HEADER:
-        value = request.headers.get(CLIENT_IP_HEADER, "").strip()
-        if value:
-            return value
-    return request.client.host if request.client else "unknown"
 
 
 def load_cards_or_404(session: Session, card_ids: list[int]) -> list[Card]:
@@ -123,6 +147,7 @@ def load_cards_or_404(session: Session, card_ids: list[int]) -> list[Card]:
             selectinload(Card.spending_limits),
             selectinload(Card.fees),
             selectinload(Card.bank),
+            selectinload(Card.point_program),
         )
     ).all()
     missing = sorted(set(wanted_ids) - {card.id for card in cards})
@@ -225,21 +250,25 @@ def to_merchant_info(merchant: Merchant) -> MerchantInfo:
     )
 
 
-def engine_merchant(merchant: Optional[Merchant], is_international: bool):
+def engine_merchant(
+    merchant: Optional[Merchant], category_code: Optional[str], is_international: bool
+) -> Optional[MerchantInfo]:
     """The merchant as the engine sees it for this purchase.
 
     A foreign purchase earns each card's international rate whatever the
     shop sells, so its category becomes "international". Its MCC is kept, so
     an excluded MCC (cash, government) stays excluded abroad too.
     """
-    if not is_international:
-        return to_merchant_info(merchant) if merchant else None
     if merchant is None:
-        return MerchantInfo(id=0, category="international", mcc=None,
-                            classification_source="official")
+        # Not in our list: the person may say what it sells.
+        category = "international" if is_international else category_code
+        if category is None:
+            return None
+        return MerchantInfo(id=0, category=category, mcc=None, classification_source="official")
     info = to_merchant_info(merchant)
-    return MerchantInfo(id=info.id, category="international", mcc=info.mcc,
-                        classification_source="official", name=info.name)
+    if not is_international:
+        return info
+    return replace(info, category="international", classification_source="official")
 
 
 def to_rule_info(rule: CashbackRule, category_codes: dict[int, str]) -> RuleInfo:
@@ -258,6 +287,16 @@ def to_rule_info(rule: CashbackRule, category_codes: dict[int, str]) -> RuleInfo
     )
 
 
+def to_program_info(program: PointProgram) -> ProgramInfo:
+    return ProgramInfo(
+        name_ar=program.name_ar,
+        name_en=program.name_en,
+        unit=program.unit,
+        value_sar=program.value_sar,
+        is_estimate=program.basis == "estimate",
+    )
+
+
 def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
     return CardInfo(
         id=card.id,
@@ -273,6 +312,7 @@ def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
             category_codes[e.category_id] for e in card.exclusions if e.category_id
         ),
         reward_type=card.reward_type or "cashback",
+        program=to_program_info(card.point_program) if card.point_program else None,
         foreign_fee_percent=sum(
             (fee.amount for fee in card.fees
              if fee.fee_type == "foreign_transaction" and fee.unit == "percent"),
@@ -286,14 +326,6 @@ def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
             ),
             default=None,
         ),
-    )
-
-
-def annual_fee_sar(card: Card) -> Decimal:
-    """The card's annual fee in SAR, 0 when none is on file."""
-    return sum(
-        (fee.amount for fee in card.fees if fee.fee_type == "annual" and fee.unit == "SAR"),
-        Decimal("0"),
     )
 
 
@@ -326,37 +358,28 @@ def health(session: Session = Depends(get_session)):
     return {"status": "ok"}
 
 
-@app.get("/api/banks", response_model=list[BankOut], summary="Banks and their cards")
-def list_banks(session: Session = Depends(get_session)):
-    """Every bank with its cards, for the home page carousel and "My cards"."""
-    banks = session.scalars(
-        select(Bank)
-        .options(
-            selectinload(Bank.cards).selectinload(Card.cashback_rules),
-            selectinload(Bank.cards).selectinload(Card.fees),
-        )
-        .order_by(Bank.name_en)
-    ).all()
-    category_names = {c.id: c.name_ar for c in session.scalars(select(Category)).all()}
-    result = []
-    for bank in banks:
-        cards = sorted(bank.cards, key=lambda card: card.name_en)
-        result.append(
-            BankOut(
-                id=bank.id,
-                code=bank.code,
-                name_ar=bank.name_ar,
-                name_en=bank.name_en,
-                cards=[to_card_out(card, category_names) for card in cards],
-            )
-        )
-    return result
+@app.get("/api/catalog", summary="Every card, for comparing them in the browser")
+def catalog(
+    request: Request,
+    v: str = Query(default="", max_length=40, description="The version a page was made with."),
+    catalog: Catalog = Depends(get_catalog),
+):
+    """See backend/catalog.py for what is in it."""
+    headers = {
+        "ETag": f'"{catalog.tag}"',
+        # The pages ask for the version they were made with. That one never
+        # changes, so a browser keeps it and never asks again.
+        "Cache-Control": "public, max-age=31536000, immutable" if v == catalog.tag else "no-cache",
+    }
+    if headers["ETag"] in request.headers.get("if-none-match", ""):
+        return Response(status_code=304, headers=headers)
+    return Response(catalog.content, media_type="application/json", headers=headers)
 
 
 # Events counted by /api/usage and by the endpoints themselves.
 PAGE_EVENTS = {
-    "home", "banks", "bank", "card", "cards", "wallet", "offers",
-    "compare", "recommend", "savings", "about",
+    "home", "compare", "pay", "my-cards", "cards", "card", "points", "offers",
+    "account", "about", "privacy",
 }
 
 
@@ -373,222 +396,6 @@ def count_usage(session: Session, event: str, today: date) -> None:
         session.commit()
     except Exception:  # a counter must never break the page
         session.rollback()
-
-
-STALE_AFTER_DAYS = 60  # same window as the card validator
-
-
-def oldest_verified(card: Card) -> date:
-    """The oldest "last verified" date among the card and all its facts."""
-    dates = [card.verified_at] + [
-        item.verified_at
-        for items in (card.cashback_rules, card.fees, card.spending_limits, card.exclusions)
-        for item in items
-    ]
-    return min(dates)
-
-
-def is_stale(card: Card, today: date) -> bool:
-    return (today - oldest_verified(card)).days > STALE_AFTER_DAYS
-
-
-def to_card_out(card: Card, category_names: dict[int, str]) -> CardOut:
-    """A card for lists, with its headline numbers: annual fee and best rate."""
-    best_rate = Decimal("0")
-    best_category: Optional[str] = None
-    best_points: Optional[Decimal] = None
-    for rule in card.cashback_rules:
-        if rule.points_per_sar is not None:
-            points = Decimal(rule.points_per_sar)
-            if best_points is None or points > best_points:
-                best_points = points
-                if best_rate == 0:
-                    best_category = (
-                        category_names.get(rule.category_id) if rule.category_id else None
-                    )
-        tiers = json.loads(rule.tiers_json) if rule.tiers_json else []
-        # A tier is [min spend, rate] or [min spend, rate, cap].
-        rates = [Decimal(rule.rate_percent)] + [Decimal(str(tier[1])) for tier in tiers]
-        rate = max(rates)
-        if rate > best_rate:
-            best_rate = rate
-            merchants = json.loads(rule.merchants_json) if rule.merchants_json else []
-            if merchants:  # a rule for named shops only, such as Noon
-                best_category = " و".join(merchants)
-            else:
-                best_category = category_names.get(rule.category_id) if rule.category_id else None
-    return CardOut(
-        id=card.id,
-        name_ar=card.name_ar,
-        name_en=card.name_en,
-        card_type=card.card_type,
-        reward_type=card.reward_type,
-        image=card.image,
-        source_url=card.source_url,
-        verified_at=card.verified_at,
-        annual_fee_sar=annual_fee_sar(card),
-        # normalize() alone turns 10 into "1E+1"; format "f" keeps plain digits.
-        best_rate_percent=Decimal(format(best_rate.normalize(), "f")),
-        best_rate_category_ar=best_category,
-        best_points_per_sar=(
-            Decimal(format(best_points.normalize(), "f")) if best_points is not None else None
-        ),
-    )
-
-
-@app.get(
-    "/api/compare",
-    response_model=CompareResponse,
-    summary="Rank every card for a monthly spend in one category",
-    responses={404: {"model": ErrorOut}},
-)
-def compare_cards(
-    category: str = Query(min_length=1, max_length=40, description="Category code, e.g. travel."),
-    monthly_sar: Decimal = Query(default=Decimal("2000"), gt=0, le=1000000),
-    session: Session = Depends(get_session),
-    today: date = Depends(get_today),
-):
-    """Which card in the whole database pays back the most for this spending?
-
-    Ranked by the yearly net: what the card returns over twelve months of this
-    spending, minus its annual fee. Offers are left out on purpose: they belong
-    to one merchant and a few weeks, not to a monthly budget.
-    """
-    categories = session.scalars(select(Category)).all()
-    category_codes = {c.id: c.code for c in categories}
-    chosen = next((c for c in categories if c.code == category), None)
-    if chosen is None:
-        raise HTTPException(status_code=404, detail="الفئة غير موجودة")
-
-    all_ids = list(session.scalars(select(Card.id)).all())
-    cards = load_cards_or_404(session, all_ids) if all_ids else []
-    merchant = MerchantInfo(id=0, category=chosen.code, mcc=None,
-                            classification_source="official")
-    infos = [to_card_info(card, category_codes) for card in cards]
-    results = recommend(
-        merchant=merchant,
-        amount_sar=monthly_sar,
-        cards=infos,
-        offers=[],
-        spent_this_month={},
-        today=today,
-        tier_basis_sar=monthly_sar,
-    ) if infos else []
-
-    cards_by_id = {card.id: card for card in cards}
-    rows = []
-    for result in results:
-        card = cards_by_id[result.card_id]
-        fee = annual_fee_sar(card)
-        rows.append(
-            CompareResult(
-                card_id=card.id,
-                card_name_ar=card.name_ar,
-                bank_name_ar=card.bank.name_ar,
-                bank_code=card.bank.code,
-                card_type=card.card_type,
-                reward_type=card.reward_type,
-                monthly_return_sar=result.amount_returned_sar,
-                annual_fee_sar=fee,
-                yearly_net_sar=result.amount_returned_sar * 12 - fee,
-                reason=result.reason,
-                conditions=list(result.conditions),
-            )
-        )
-    rows.sort(key=lambda row: (-row.yearly_net_sar, row.annual_fee_sar, row.card_id))
-    return CompareResponse(
-        category_code=chosen.code,
-        category_name_ar=chosen.name_ar,
-        monthly_spend_sar=monthly_sar,
-        results=rows,
-    )
-
-
-@app.get(
-    "/api/cards/{card_id}",
-    response_model=CardDetailOut,
-    summary="Everything we know about one card, with sources",
-    responses={404: {"model": ErrorOut, "description": "No such card."}},
-)
-def card_details(
-    card_id: int, session: Session = Depends(get_session), today: date = Depends(get_today)
-):
-    """Rates, caps, fees, limits and exclusions of one card.
-
-    Each fact comes with its own source link and the date we last checked it.
-    """
-    card = session.scalar(
-        select(Card)
-        .where(Card.id == card_id)
-        .options(
-            selectinload(Card.bank),
-            selectinload(Card.cashback_rules).selectinload(CashbackRule.category),
-            selectinload(Card.fees),
-            selectinload(Card.spending_limits),
-            selectinload(Card.exclusions),
-            selectinload(Card.notes),
-        )
-    )
-    if card is None:
-        raise HTTPException(status_code=404, detail="البطاقة غير موجودة")
-
-    category_names = {
-        category.id: category.name_ar for category in session.scalars(select(Category))
-    }
-    # Base rate (no category) first, then the highest rates.
-    rules = sorted(
-        card.cashback_rules,
-        key=lambda rule: (rule.category_id is not None, -rule.rate_percent),
-    )
-    notes = sorted(card.notes, key=lambda note: (note.sort_order, note.id))
-
-    return CardDetailOut(
-        id=card.id,
-        oldest_verified_at=oldest_verified(card),
-        needs_verification=is_stale(card, today),
-        name_ar=card.name_ar,
-        name_en=card.name_en,
-        card_type=card.card_type,
-        image=card.image,
-        reward_type=card.reward_type,
-        bank_name_ar=card.bank.name_ar,
-        bank_code=card.bank.code,
-        total_monthly_cap_sar=card.total_monthly_cap_sar,
-        total_cap_tiers=[[Decimal(v) for v in t] for t in json.loads(card.total_cap_tiers_json or "[]")],
-        source_url=card.source_url,
-        verified_at=card.verified_at,
-        cashback_rules=[
-            CashbackRuleOut(
-                category_code=rule.category.code if rule.category else None,
-                category_name_ar=rule.category.name_ar if rule.category else None,
-                rate_percent=rule.rate_percent,
-                monthly_cap_sar=rule.monthly_cap_sar,
-                per_transaction_cap_sar=rule.per_transaction_cap_sar,
-                min_transaction_sar=rule.min_transaction_sar,
-                cap_group=rule.cap_group,
-                tiers=[[Decimal(v) for v in tier] for tier in json.loads(rule.tiers_json or "[]")],
-                merchants=json.loads(rule.merchants_json or "[]"),
-                points_per_sar=rule.points_per_sar,
-                source_url=rule.source_url,
-                verified_at=rule.verified_at,
-            )
-            for rule in rules
-        ],
-        fees=card.fees,
-        spending_limits=card.spending_limits,
-        exclusions=[
-            CardExclusionOut(
-                description_ar=exclusion.description_ar,
-                mcc=exclusion.mcc,
-                category_name_ar=category_names.get(exclusion.category_id),
-                source_url=exclusion.source_url,
-                verified_at=exclusion.verified_at,
-            )
-            for exclusion in card.exclusions
-        ],
-        pros=[note.text_ar for note in notes if note.kind == "pro"],
-        cons=[note.text_ar for note in notes if note.kind == "con"],
-    )
 
 
 @app.get(
@@ -637,8 +444,11 @@ def create_recommendation(
 
     cards = load_cards_or_404(session, body.card_ids)
 
-    # --- spending already made this month ---
     known_codes = set(category_codes.values())
+    if body.category_code is not None and body.category_code not in known_codes:
+        raise HTTPException(status_code=422, detail=f"فئة غير معروفة: {body.category_code}")
+
+    # --- spending already made this month ---
     for card_id, by_category in body.spent_this_month.items():
         for code, amount in by_category.items():
             if code not in known_codes:
@@ -658,8 +468,9 @@ def create_recommendation(
         ).all()
 
     # --- the engine ---
+    known_merchant = engine_merchant(merchant, body.category_code, body.is_international)
     results = recommend(
-        merchant=engine_merchant(merchant, body.is_international),
+        merchant=known_merchant,
         amount_sar=body.amount_sar,
         cards=[to_card_info(card, category_codes) for card in cards],
         offers=[to_offer_info(offer) for offer in offers],
@@ -674,8 +485,8 @@ def create_recommendation(
         amount_sar=body.amount_sar,
         saving_vs_other_cards_sar=purchase_saving(results),
         # Abroad the category does not matter, so a guessed one is no risk.
-        is_estimated=not body.is_international
-        and (merchant is None or merchant.classification_source == "estimated"),
+        is_estimated=known_merchant is None
+        or known_merchant.classification_source == "estimated",
         is_international=body.is_international,
         results=[
             RecommendationOut(
@@ -689,23 +500,20 @@ def create_recommendation(
                 cashback_sar=result.cashback_sar,
                 discount_sar=result.discount_sar,
                 reason=result.reason,
+                reason_en=result.reason_en,
                 applied_rule=result.applied_rule,
                 applied_offer_id=result.applied_offer_id,
                 offer_title=offer_titles.get(result.applied_offer_id),
                 offer_end_date=result.offer_end_date,
                 promo_code=result.promo_code,
                 conditions=list(result.conditions),
+                conditions_en=list(result.conditions_en),
                 points_earned=result.points_earned,
+                program=cards_by_id[result.card_id].point_program,
             )
             for result in results
         ],
     )
-
-
-@app.get("/api/categories", response_model=list[CategoryOut], summary="All categories")
-def list_categories(session: Session = Depends(get_session)):
-    """For the "correct this category" list and the savings form."""
-    return session.scalars(select(Category).order_by(Category.id)).all()
 
 
 @app.post(
@@ -715,7 +523,7 @@ def list_categories(session: Session = Depends(get_session)):
     responses={404: {"model": ErrorOut}, 422: {"model": ErrorOut}, 429: {"model": ErrorOut}},
 )
 def create_correction(
-    merchant_id: int,
+    merchant_id: Id,
     body: CorrectionRequest,
     request: Request,
     session: Session = Depends(get_session),
@@ -753,71 +561,6 @@ def create_correction(
     )
 
 
-@app.post(
-    "/api/savings",
-    response_model=SavingsResponse,
-    summary="Monthly saving from always using the best card",
-    responses={404: {"model": ErrorOut}, 422: {"model": ErrorOut}},
-)
-def calculate_savings(body: SavingsRequest, session: Session = Depends(get_session)):
-    """Cashback only. Time-limited offers are not counted, because a monthly
-    budget per category does not say which merchant or which week."""
-    categories = session.scalars(select(Category)).all()
-    category_codes = {category.id: category.code for category in categories}
-    category_names = {category.code: category.name_ar for category in categories}
-
-    for code, amount in body.monthly_spending.items():
-        if code not in category_names:
-            raise HTTPException(status_code=422, detail=f"فئة غير معروفة: {code}")
-        if amount < 0:
-            raise HTTPException(status_code=422, detail="الصرف الشهري لا يمكن أن يكون سالباً")
-
-    cards = load_cards_or_404(session, body.card_ids)
-    card_names = {card.id: card.name_ar for card in cards}
-    annual_fees = {card.id: annual_fee_sar(card) for card in cards}
-
-    result = monthly_saving(
-        [to_card_info(card, category_codes) for card in cards], body.monthly_spending
-    )
-    return SavingsResponse(
-        optimized_sar=result.optimized_sar,
-        baseline_sar=result.baseline_sar,
-        saving_sar=result.saving_sar,
-        yearly_saving_sar=result.yearly_saving_sar,
-        by_category=[
-            CategorySavingOut(
-                category_code=item.category,
-                category_name_ar=category_names[item.category],
-                spending_sar=item.spending_sar,
-                best_card_id=item.best_card_id,
-                best_card_name_ar=card_names.get(item.best_card_id),
-                returned_sar=item.returned_sar,
-            )
-            for item in result.by_category
-        ],
-        single_card_totals=[
-            SingleCardTotalOut(
-                card_id=card_id,
-                card_name_ar=card_names[card_id],
-                returned_sar=total,
-                annual_fee_sar=annual_fees[card_id],
-                yearly_net_sar=total * 12 - annual_fees[card_id],
-            )
-            for card_id, total in result.single_card_totals.items()
-        ],
-    )
-
-
-# ---------------------------------------------------------------------------
-# The frontend: plain files served by the same app.
-# Mounted last, so every /api/... route above is matched first. Serving the
-# pages and the API from one address means the browser needs no CORS setup.
-# ---------------------------------------------------------------------------
-
-FRONTEND_DIR = PROJECT_ROOT / "frontend"
-
-
-# html=True makes "/" serve frontend/index.html, the home page with the card showcase.
 # ---------------------------------------------------------------------------
 # Offers
 #
@@ -860,23 +603,6 @@ def _offer_query():
     )
 
 
-@app.get("/api/offers", response_model=list[OfferOut], summary="Approved offers running today")
-def list_offers(
-    card_ids: str = Query(default="", max_length=2000, description="Comma-separated card ids; empty = all."),
-    session: Session = Depends(get_session),
-    today: date = Depends(get_today),
-):
-    wanted = {int(part) for part in card_ids.split(",") if part.strip().isdigit()}
-    offers = session.scalars(
-        _offer_query().where(
-            Offer.status == "approved", Offer.end_date >= today, Offer.start_date <= today
-        ).order_by(Offer.end_date)
-    ).all()
-    if wanted:
-        offers = [o for o in offers if any(card.id in wanted for card in o.cards)]
-    return [offer_out(offer) for offer in offers]
-
-
 def require_admin(request: Request) -> None:
     if not ADMIN_PASSWORD:
         raise HTTPException(status_code=503, detail="صفحة الإدارة غير مفعّلة على هذا الخادم.")
@@ -894,6 +620,15 @@ def admin_list_offers(request: Request, session: Session = Depends(get_session))
     require_admin(request)
     offers = session.scalars(_offer_query().order_by(Offer.id.desc())).all()
     return [offer_out(offer) for offer in offers]
+
+
+@app.get("/api/admin/banks", response_model=list[AdminBankOut], summary="Whose offer, for which cards?")
+def admin_list_banks(request: Request, session: Session = Depends(get_session)):
+    """What the form for a new offer chooses from."""
+    require_admin(request)
+    return session.scalars(
+        select(Bank).where(Bank.cards.any()).options(selectinload(Bank.cards)).order_by(Bank.name_ar)
+    ).all()
 
 
 @app.post("/api/usage", status_code=204, summary="Count one page view (no personal data)")
@@ -1018,7 +753,7 @@ def admin_create_offer(
 
 @app.post("/api/admin/offers/{offer_id}/status", response_model=OfferOut, summary="Approve or reject an offer")
 def admin_set_offer_status(
-    offer_id: int, body: OfferStatusIn, request: Request, session: Session = Depends(get_session)
+    offer_id: Id, body: OfferStatusIn, request: Request, session: Session = Depends(get_session)
 ):
     require_admin(request)
     offer = session.get(Offer, offer_id)
@@ -1030,16 +765,44 @@ def admin_set_offer_status(
     return offer_out(offer)
 
 
+# ---------------------------------------------------------------------------
+# Everything else: scripts, styles, pictures and fonts, from frontend/.
+# Mounted last, so every route above is matched first. One address for the
+# pages and the API means the browser needs no CORS setup.
+# ---------------------------------------------------------------------------
+
+FRONTEND_DIR = PROJECT_ROOT / "frontend"
+
+
+class VersionedFiles(StaticFiles):
+    """/v/4f1c09.../js/site.js is frontend/js/site.js. The address changes
+    whenever a file does (see pages.py), so a browser may keep it for good."""
+
+    def get_path(self, scope):
+        version, _, path = super().get_path(scope).partition(os.sep)
+        scope["is_current"] = version == pages.files_version()
+        return path
+
+    def file_response(self, full_path, stat_result, scope, status_code=200):
+        response = super().file_response(full_path, stat_result, scope, status_code)
+        # A page opened before the last deployment asks for its old version. It
+        # gets the file as it is now, but must not keep it at that address.
+        response.headers["Cache-Control"] = (
+            "public, max-age=31536000, immutable" if scope["is_current"] else "no-cache"
+        )
+        return response
+
+
 class FrontendFiles(StaticFiles):
-    """Pages, styles and scripts are checked with the server on every visit
-    (a short 304 when unchanged), so nobody mixes an old page with new styles.
-    Pictures and fonts rarely change and may be reused for a day."""
+    """Pictures and fonts rarely change and may be reused for a day. Anything
+    else is checked with the server on every visit (a short 304 if unchanged)."""
 
     def file_response(self, full_path, *args, **kwargs):
         response = super().file_response(full_path, *args, **kwargs)
-        is_asset = str(full_path).endswith((".webp", ".svg", ".png", ".woff2"))
+        is_asset = str(full_path).endswith((".webp", ".svg", ".png", ".jpg", ".woff2"))
         response.headers["Cache-Control"] = "public, max-age=86400" if is_asset else "no-cache"
         return response
 
 
-app.mount("/", FrontendFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+app.mount("/v", VersionedFiles(directory=FRONTEND_DIR))
+app.mount("/", FrontendFiles(directory=FRONTEND_DIR), name="frontend")

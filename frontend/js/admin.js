@@ -1,227 +1,171 @@
 /*
-  Offer admin. The password is kept in this tab only (sessionStorage) and sent
-  in a header; the server checks it against the ADMIN_PASSWORD environment
-  variable. A new offer starts as "pending_review" and reaches users only
-  after it is approved here.
+  Offers, for whoever runs the site. The password is kept in this tab only
+  (sessionStorage) and sent in a header; the server checks it against the
+  ADMIN_PASSWORD environment variable. A new offer starts as "pending_review"
+  and people see it only after it is approved here.
 */
 
-(function () {
-  const el = Ui.el;
-  const KEY = "cardOptimizer.admin";
-  const STATUS_AR = { pending_review: "قيد المراجعة", approved: "معتمد", rejected: "مرفوض" };
-  let password = sessionStorage.getItem(KEY) || "";
-  let banks = [];
+import { draw, html } from "./words.js";
 
-  const $ = function (id) { return document.getElementById(id); };
+const $ = (id) => document.getElementById(id);
+const KEY = "cardOptimizer.admin";
+const STATUS = { pending_review: "قيد المراجعة", approved: "معتمد", rejected: "مرفوض" };
+let password = sessionStorage.getItem(KEY) ?? "";
+let banks = [];
 
-  function fail(box, error) {
-    box.textContent = error.message;
-    box.hidden = false;
-  }
-
-  function numberOrNull(id) {
-    const value = $(id).value.trim();
-    return value === "" ? null : value;
-  }
-
-  function fillBanks() {
-    $("offer-bank").replaceChildren.apply($("offer-bank"), banks.map(function (bank) {
-      const option = el("option", "", bank.name_ar);
-      option.value = String(bank.id);
-      return option;
-    }));
-    fillCards();
-  }
-
-  function fillCards() {
-    const bank = banks.find(function (b) { return String(b.id) === $("offer-bank").value; });
-    const box = $("offer-cards");
-    box.replaceChildren();
-    (bank ? bank.cards : []).forEach(function (card) {
-      const label = el("label", "check");
-      const input = el("input");
-      input.type = "checkbox";
-      input.value = String(card.id);
-      label.append(input, document.createTextNode(" " + card.name_ar));
-      box.appendChild(label);
+async function ask(path, data) {
+  const isAdmin = path.startsWith("admin/");
+  let response;
+  try {
+    response = await fetch("/api/" + path, {
+      method: data ? "POST" : "GET",
+      headers: { ...(isAdmin && { "X-Admin-Password": password }), ...(data && { "Content-Type": "application/json" }) },
+      body: data && JSON.stringify(data),
     });
+  } catch (error) {
+    throw new Error("ما فيه اتصال بالخادم.");
   }
+  const answer = await response.json().catch(() => null);
+  if (response.ok) return answer;
+  throw new Error(typeof answer?.detail === "string" ? answer.detail : "صار خطأ. تأكد من الخانات وجرّب مرة ثانية.");
+}
 
-  let searchTimer = null;
-  $("offer-merchant-search").addEventListener("input", function () {
-    clearTimeout(searchTimer);
-    const query = this.value.trim();
-    if (!query) return;
-    searchTimer = setTimeout(async function () {
-      const found = await Api.searchMerchants(query).catch(function () { return []; });
-      $("offer-merchant").replaceChildren.apply($("offer-merchant"), found.map(function (m) {
-        const option = el("option", "", m.name_ar + " (" + m.name_en + ")");
-        option.value = String(m.id);
-        return option;
-      }));
-    }, 250);
-  });
+/* ---------- the form ---------- */
 
-  async function refreshList() {
-    const offers = await Api.admin("offers", password);
-    const list = $("admin-offers");
-    list.replaceChildren.apply(list, offers.map(function (offer) {
-      const item = el("li", "offer-item");
-      item.append(
-        el("p", "offer-item-bank", offer.bank_name_ar + " · " + offer.merchant_name_ar + " · " + STATUS_AR[offer.status]),
-        el("h3", "offer-item-title", offer.title_ar),
-        el("p", "offer-item-facts", "خصم " + Number(offer.discount_percent) + "% من " + offer.start_date + " إلى " + offer.end_date)
-      );
-      const source = el("a", "offer-item-source", offer.source_url);
-      source.href = offer.source_url;
-      source.rel = "noopener noreferrer";
-      source.target = "_blank";
-      item.appendChild(source);
-      [["approved", "اعتمد"], ["rejected", "ارفض"]].forEach(function (pair) {
-        if (offer.status === pair[0]) return;
-        const button = el("button", "button button-small" + (pair[0] === "rejected" ? " button-outline" : ""), pair[1]);
-        button.type = "button";
-        button.addEventListener("click", async function () {
-          await Api.admin("offers/" + offer.id + "/status", password, { status: pair[0] });
-          refreshList();
-        });
-        item.appendChild(button);
-      });
-      return item;
-    }));
+const options = (items, chosen) => items.map(({ id, name }) => html`<option value="${id}" ${id === chosen ? html`selected` : ""}>${name}</option>`);
+
+function drawCards() {
+  const bank = banks.find(({ id }) => id === Number($("bank").value));
+  draw($("cards"), (bank?.cards ?? []).map((card) => html`<label class="check"><input type="checkbox" value="${card.id}"> ${card.name_ar}</label>`));
+}
+$("bank").addEventListener("change", drawCards);
+
+async function findMerchant(name, chosen) {
+  const found = await ask("merchants/search?limit=5&q=" + encodeURIComponent(name)).catch(() => []);
+  draw($("merchant"), options(found.map((one) => ({ id: one.id, name: `${one.name_ar} (${one.name_en})` })), chosen));
+}
+let typing;
+$("merchant-search").addEventListener("input", ({ target }) => {
+  clearTimeout(typing);
+  if (target.value.trim()) typing = setTimeout(findMerchant, 250, target.value.trim());
+});
+
+function fill(offer) {
+  const values = {
+    title: offer.title_ar, percent: offer.discount_percent, max: offer.max_discount_sar, min: offer.min_spend_sar,
+    start: offer.start_date, end: offer.end_date, code: offer.promo_code,
+  };
+  for (const [id, value] of Object.entries(values)) $(id).value = value ?? "";
+  $("stacks").checked = offer.stacks_with_cashback === true;
+  for (const box of $("cards").querySelectorAll("input")) box.checked = offer.suggested_card_ids.includes(Number(box.value));
+  if (offer.merchant_name) {
+    $("merchant-search").value = offer.merchant_name;
+    findMerchant(offer.merchant_name, offer.suggested_merchant_id);
   }
+}
 
-  async function refreshStale() {
-    const cards = await Api.admin("stale-cards", password);
-    const list = $("stale-cards");
-    list.replaceChildren.apply(list, cards.map(function (card) {
-      const item = el("li", "offer-item");
-      const link = el("a", "", card.name_ar);
-      link.href = "/card.html?id=" + card.id;
-      item.append(el("p", "offer-item-bank", card.bank_name_ar + " · آخر تحقق " + card.oldest_verified_at), link);
-      return item;
-    }));
-    if (cards.length === 0) list.appendChild(el("li", "state-text", "كل البطاقات محدّثة."));
+$("extract").addEventListener("click", async () => {
+  const place = $("extracted");
+  place.textContent = "نقرأ النص...";
+  try {
+    const offers = await ask("admin/offers/extract", { bank_id: Number($("bank").value), text: $("text").value });
+    draw(place, offers.length ? offers.map((offer, i) => html`<div class="found"><b>${offer.title_ar || "عرض بدون عنوان"}</b>
+      ${offer.unclear.map((one) => html`<p class="error">${one.field}: ${one.reason}</p>`)}
+      <button type="button" class="second" data-offer="${i}">املأ النموذج بهذا العرض</button></div>`) : "ما لقينا عرض في النص.");
+    place.onclick = ({ target }) => target.dataset.offer && fill(offers[target.dataset.offer]);
+  } catch (error) {
+    place.textContent = error.message;
   }
+});
 
-  const EVENT_AR = { recommendation: "توصيات", correction: "تصحيحات تصنيف" };
-
-  async function refreshUsage() {
-    const rows = await Api.admin("usage", password);
-    const totals = {};
-    rows.forEach(function (row) { totals[row.event] = (totals[row.event] || 0) + row.count; });
-    const table = $("usage-table");
-    table.replaceChildren();
-    const head = el("tr");
-    head.append(el("th", "", "الحدث"), el("th", "", "المجموع"));
-    table.appendChild(head);
-    Object.keys(totals).sort().forEach(function (event) {
-      const tr = el("tr");
-      const label = EVENT_AR[event] || event.replace("view:", "زيارات صفحة ");
-      tr.append(el("td", "", label), el("td", "", String(totals[event])));
-      table.appendChild(tr);
+$("offer").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  $("offer-error").textContent = "";
+  const text = (id) => $(id).value.trim() || null;
+  try {
+    await ask("admin/offers", {
+      bank_id: Number($("bank").value),
+      merchant_id: Number($("merchant").value),
+      card_ids: [...$("cards").querySelectorAll("input:checked")].map((box) => Number(box.value)),
+      title_ar: text("title"),
+      discount_percent: text("percent"),
+      max_discount_sar: text("max"),
+      min_spend_sar: text("min"),
+      start_date: text("start"),
+      end_date: text("end"),
+      promo_code: text("code"),
+      stacks_with_cashback: $("stacks").checked,
+      source_url: text("source"),
     });
+    $("offer").reset();
+    drawCards();
+    await drawOffers();
+  } catch (error) {
+    $("offer-error").textContent = error.message;
   }
+});
 
-  async function enter() {
-    banks = (await Api.getBanks()).filter(function (b) { return b.cards.length > 0; });
-    await refreshList(); // throws on a wrong password
-    await refreshStale();
-    await refreshUsage();
-    sessionStorage.setItem(KEY, password);
-    $("login-form").hidden = true;
-    $("admin-ready").hidden = false;
-    fillBanks();
+/* ---------- the lists ---------- */
+
+async function drawOffers() {
+  const offers = await ask("admin/offers");
+  draw($("offers"), offers.map((offer) => html`<li><b>${offer.title_ar}</b>
+    <p>${offer.bank_name_ar}، ${offer.merchant_name_ar}. ${STATUS[offer.status]}.
+      خصم ${Number(offer.discount_percent)}% من ${offer.start_date} إلى ${offer.end_date}</p>
+    <p><a href="${offer.source_url}" target="_blank" rel="noopener noreferrer"><bdi>${offer.source_url}</bdi></a></p>
+    ${offer.status !== "approved" && html`<button type="button" data-id="${offer.id}" data-status="approved">اعتمد</button>`}
+    ${offer.status !== "rejected" && html`<button type="button" class="second" data-id="${offer.id}" data-status="rejected">ارفض</button>`}</li>`));
+}
+$("offers").addEventListener("click", async ({ target }) => {
+  const { id, status } = target.dataset;
+  if (!status) return;
+  target.disabled = true;
+  try {
+    await ask(`admin/offers/${id}/status`, { status });
+    await drawOffers();
+  } catch (error) {
+    target.disabled = false;
+    target.textContent = error.message;
   }
+});
 
-  $("login-form").addEventListener("submit", async function (event) {
-    event.preventDefault();
-    $("login-error").hidden = true;
-    password = $("admin-password").value;
-    try { await enter(); } catch (error) { sessionStorage.removeItem(KEY); fail($("login-error"), error); }
-  });
+async function drawStale() {
+  const cards = await ask("admin/stale-cards");
+  draw($("stale"), cards.length ? cards.map((card) => html`<li><a href="/card/${card.id}">${card.name_ar}</a>،
+    ${card.bank_name_ar}، آخر مراجعة ${card.oldest_verified_at}</li>`) : html`<li>كل البطاقات محدّثة.</li>`);
+}
 
-  $("offer-bank").addEventListener("change", fillCards);
+async function drawUsage() {
+  const totals = {};
+  for (const { event, count } of await ask("admin/usage")) totals[event] = (totals[event] ?? 0) + count;
+  const name = (event) => ({ recommendation: "توصيات", correction: "تصحيحات تصنيف" })[event] ?? event.replace("view:", "زيارات صفحة ");
+  draw($("usage"), html`<tr><th>الحدث</th><th>المجموع</th></tr>
+    ${Object.keys(totals).sort().map((event) => html`<tr><td>${name(event)}</td><td>${totals[event]}</td></tr>`)}`);
+}
 
-  function setValue(id, value) { $(id).value = value == null ? "" : String(value); }
+/* ---------- entering ---------- */
 
-  async function useExtracted(offer) {
-    setValue("offer-title", offer.title_ar);
-    setValue("offer-percent", offer.discount_percent);
-    setValue("offer-max", offer.max_discount_sar);
-    setValue("offer-min", offer.min_spend_sar);
-    setValue("offer-start", offer.start_date);
-    setValue("offer-end", offer.end_date);
-    setValue("offer-code", offer.promo_code);
-    $("offer-stacks").checked = offer.stacks_with_cashback === true;
-    $("offer-cards").querySelectorAll("input").forEach(function (input) {
-      input.checked = offer.suggested_card_ids.indexOf(Number(input.value)) !== -1;
-    });
-    if (offer.merchant_name) {
-      $("offer-merchant-search").value = offer.merchant_name;
-      const found = await Api.searchMerchants(offer.merchant_name).catch(function () { return []; });
-      $("offer-merchant").replaceChildren.apply($("offer-merchant"), found.map(function (m) {
-        const option = el("option", "", m.name_ar + " (" + m.name_en + ")");
-        option.value = String(m.id);
-        option.selected = m.id === offer.suggested_merchant_id;
-        return option;
-      }));
-    }
+async function enter() {
+  await drawOffers(); // fails on a wrong password
+  sessionStorage.setItem(KEY, password);
+  $("login").hidden = true;
+  $("inside").hidden = false;
+  banks = await ask("admin/banks");
+  draw($("bank"), options(banks.map((bank) => ({ id: bank.id, name: bank.name_ar }))));
+  drawCards();
+  await Promise.all([drawStale(), drawUsage()]);
+}
+
+$("login").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  password = $("password").value;
+  $("login-error").textContent = "";
+  try {
+    await enter();
+  } catch (error) {
+    sessionStorage.removeItem(KEY);
+    $("login-error").textContent = error.message;
   }
+});
 
-  $("extract-button").addEventListener("click", async function () {
-    const box = $("extract-results");
-    box.replaceChildren(el("p", "state-text", "جارٍ قراءة النص..."));
-    try {
-      const offers = await Api.admin("offers/extract", password, {
-        bank_id: Number($("offer-bank").value),
-        text: $("offer-text").value,
-      });
-      box.replaceChildren();
-      if (offers.length === 0) box.appendChild(el("p", "state-text", "ما لقيت عرض في النص."));
-      offers.forEach(function (offer) {
-        const item = el("div", "offer-item");
-        item.appendChild(el("h3", "offer-item-title", offer.title_ar || "عرض بدون عنوان"));
-        offer.unclear.forEach(function (u) {
-          item.appendChild(el("p", "tip tip-warn", u.field + ": " + u.reason));
-        });
-        const use = el("button", "button button-small", "املأ النموذج بهذا العرض");
-        use.type = "button";
-        use.addEventListener("click", function () { useExtracted(offer); });
-        item.appendChild(use);
-        box.appendChild(item);
-      });
-    } catch (error) {
-      box.replaceChildren(el("p", "form-error", error.message));
-    }
-  });
-
-  $("offer-form").addEventListener("submit", async function (event) {
-    event.preventDefault();
-    $("form-error").hidden = true;
-    const cardIds = Array.from($("offer-cards").querySelectorAll("input:checked")).map(function (i) { return Number(i.value); });
-    try {
-      await Api.admin("offers", password, {
-        bank_id: Number($("offer-bank").value),
-        merchant_id: Number($("offer-merchant").value),
-        card_ids: cardIds,
-        title_ar: $("offer-title").value.trim(),
-        discount_percent: $("offer-percent").value,
-        max_discount_sar: numberOrNull("offer-max"),
-        min_spend_sar: numberOrNull("offer-min"),
-        start_date: $("offer-start").value,
-        end_date: $("offer-end").value,
-        promo_code: $("offer-code").value.trim() || null,
-        stacks_with_cashback: $("offer-stacks").checked,
-        source_url: $("offer-source").value.trim(),
-      });
-      $("offer-form").reset();
-      fillCards();
-      refreshList();
-    } catch (error) {
-      fail($("form-error"), error);
-    }
-  });
-
-  if (password) enter().catch(function () { sessionStorage.removeItem(KEY); });
-})();
+if (password) enter().catch(() => sessionStorage.removeItem(KEY));

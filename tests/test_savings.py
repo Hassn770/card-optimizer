@@ -1,11 +1,11 @@
-"""Tests for the savings calculator: the pure functions, then the endpoint."""
+"""Tests for the savings calculator: a month of spending, then one purchase."""
 
 from decimal import Decimal as D
 
 import pytest
 
 from backend.recommend import CardInfo, RuleInfo
-from backend.savings import monthly_saving
+from backend.savings import monthly_saving, one_card_month
 
 
 @pytest.fixture
@@ -89,44 +89,47 @@ def test_monthly_saving_total_cap_is_shared_across_categories(flat_card):
     assert result.optimized_sar == D("60.00")
 
 
-# ------------------------------------------------------------------ endpoint
+# ------------------------------------------------- a minimum spend a month
 
 
-def test_savings_endpoint_returns_the_breakdown(client):
-    response = client.post(
-        "/api/savings",
-        json={"card_ids": [1, 2], "monthly_spending": {"dining": "1000", "other": "500"}},
+def five_percent(card_id, minimum, category=None):
+    """5% on one category (or on everything), only from a minimum a month."""
+    return CardInfo(
+        id=card_id, name=f"Card {card_id}", rules=[RuleInfo(category, D("5"))],
+        min_monthly_spend_sar=D(minimum),
     )
 
-    assert response.status_code == 200
-    body = response.json()
-    assert body["optimized_sar"] == "60.00"
-    assert body["baseline_sar"] == "42.50"
-    assert body["saving_sar"] == "17.50"
-    assert body["yearly_saving_sar"] == "210.00"
-    assert body["by_category"][0]["category_name_ar"] == "مطاعم"
-    assert body["by_category"][0]["best_card_name_ar"] == "بطاقة المطاعم"
-    assert {t["card_id"]: t["returned_sar"] for t in body["single_card_totals"]} == {
-        1: "55.00",
-        2: "30.00",
-    }
+
+@pytest.mark.parametrize("spent, returned", [("999", "0"), ("1000", "50.00")])
+def test_one_card_pays_only_from_its_minimum(spent, returned):
+    assert one_card_month(five_percent(1, "1000"), {"dining": D(spent)}) == D(returned)
 
 
-@pytest.mark.parametrize(
-    "payload, status, expected_word",
-    [
-        ({"card_ids": [1], "monthly_spending": {"pizza": "5"}}, 422, "فئة غير معروفة"),
-        ({"card_ids": [1], "monthly_spending": {"dining": "-5"}}, 422, "سالباً"),
-        ({"card_ids": [1], "monthly_spending": {}}, 422, "الصرف الشهري"),
-        ({"card_ids": [], "monthly_spending": {"dining": "5"}}, 422, "البطاقات"),
-        ({"card_ids": [77], "monthly_spending": {"dining": "5"}}, 404, "77"),
-    ],
-)
-def test_savings_endpoint_rejects_bad_input_in_arabic(client, payload, status, expected_word):
-    response = client.post("/api/savings", json=payload)
+def test_the_split_leaves_out_a_card_that_misses_its_minimum(flat_card):
+    # 5% beats 2%, but only 600 SAR would go on it and it asks for 1000.
+    picky = five_percent(1, "1000", "dining")
 
-    assert response.status_code == status
-    assert expected_word in response.json()["detail"]
+    result = monthly_saving([picky, flat_card], {"dining": D("600"), "fuel": D("500")})
+
+    assert [c.best_card_id for c in result.by_category] == [2, 2]
+    assert result.optimized_sar == D("22.00")
+
+
+def test_leaving_out_one_card_can_lift_another_over_its_minimum():
+    # Dining goes to card 1 and fuel to card 2, and both miss 1000. Without the
+    # one that returns less, the other gets the whole month and reaches it.
+    dining = CardInfo(id=1, name="1", min_monthly_spend_sar=D("1000"),
+                      rules=[RuleInfo("dining", D("6")), RuleInfo(None, D("1"))])
+    fuel = CardInfo(id=2, name="2", min_monthly_spend_sar=D("1000"),
+                    rules=[RuleInfo("fuel", D("6")), RuleInfo(None, D("1"))])
+
+    result = monthly_saving([dining, fuel], {"dining": D("800"), "fuel": D("600")})
+
+    assert [c.best_card_id for c in result.by_category] == [1, 1]
+    assert result.optimized_sar == D("54.00")  # 6% of 800 + 1% of 600
+
+
+# ------------------------------------------------------------- one purchase
 
 
 def test_recommendation_reports_saving_per_purchase(client):

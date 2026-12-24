@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block page %}about{% endblock %}
+{% block title %}{{ say("كيف نحسب | BestCard", "How we work it out | BestCard") }}{% endblock %}
+{% block description %}{{ say("وش يدخل في حساب كل بطاقة ووش ما يدخل، ومن وين نجيب الأرقام.", "What goes into each card's figure and what does not, and where the numbers come from.") }}{% endblock %}
+{% block main_class %}page{% endblock %}
+
+{% block main %}
+<div class="wrap prose">
+  <h1 class="page-title">{{ say("كيف نحسب", "How we work it out") }}</h1>
+
+  <section>
+    <h2>{{ say("الرقم اللي على كل بطاقة", "The figure on each card") }}</h2>
+    <p>{{ say("هو اللي يبقى لك من البطاقة في سنة كاملة، لو صرفت كل شهر اللي كتبته:", "It is what the card leaves you in a whole year, if you spend what you wrote every month:") }}</p>
+    <p class="equation"><span>{{ say("اللي ترجّعه في 12 شهر", "What it pays back in 12 months") }}</span> <b aria-label="{{ say('ناقص', 'minus') }}">−</b> <span>{{ say("رسومها السنوية", "its yearly fee") }}</span> <b aria-label="{{ say('يساوي', 'equals') }}">=</b> <span>{{ say("يبقى لك", "what you keep") }}</span></p>
+  </section>
+
+  <section class="mark">
+    <h2>{{ say("قبل كل شي: سدد المبلغ كامل كل شهر", "Before anything else: pay the full amount every month") }}</h2>
+    <p>{{ say("كل أرقامنا تفترض إنك تسدد كامل اللي عليك. إذا ما سددته، البنك ياخذ أرباح على الباقي، والنسب السنوية اللي لقيناها منشورة في بطاقات الموقع بين 36% و44%. هذا يمسح أي كاش باك. لو هذا وضعك، لا تدوّر على بطاقة أحسن، سدد اللي عليك أول.", "Every figure here assumes that you pay all you owe. If you do not, the bank charges profit on the rest, and the yearly rates we found published for cards on this site run from 36% to 44%. That wipes out any cash back. If that is you, do not look for a better card. Pay off what you owe first.") }}</p>
+  </section>
+
+  <section>
+    <h2>{{ say("وش يدخل في الحساب", "What we count") }}</h2>
+    <ul class="notes">
+      <li>{{ say("نسبة كل نوع من الصرف لحاله: مقاضي، مطاعم، بنزين وغيرها.", "The rate for each kind of spending on its own: groceries, dining, fuel and so on.") }}</li>
+      <li>{{ say("سقف البنك لكل فئة، وسقف البطاقة كلها بالشهر.", "The bank's limit for each kind, and for the whole card in a month.") }}</li>
+      <li>{{ say("أقل صرف تطلبه البطاقة. إذا ما وصلته، نحسبها ما ترجّع شي.", "The least you must spend on the card. Below it, we count the card as paying nothing.") }}</li>
+      <li>{{ say("رسوم الشراء من برا السعودية.", "The fee on purchases from abroad.") }}</li>
+      <li>{{ say("النقاط والأميال بعد ما نحوّلها لريالات.", "Points and miles, once turned into riyals.") }} <a href="{{ link('/points') }}">{{ say("شوف كيف", "See how") }}</a></li>
+      <li>{{ say("البطاقة اللي رسومها ما نعرفها تطلع آخر القائمة، لأننا ما نقدر نقول إنها الأفضل.", "A card whose fee we do not know comes last, because we cannot say it is the best.") }}</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>{{ say("وش ما يدخل", "What we leave out") }}</h2>
+    <ul class="notes">
+      <li>{{ say("هل البنك بيعطيك البطاقة أصلاً. هذا يعتمد على راتبك والتزاماتك، فاسأل البنك قبل ما تقرر.", "Whether the bank will give you the card at all. That depends on your salary and what you already owe, so ask the bank before you decide.") }}</li>
+      <li>{{ say("صالات المطار والتأمين وخدمة الكونسيرج، لأن قيمتها تختلف من شخص لشخص. تلقاها مكتوبة في صفحة كل بطاقة.", "Airport lounges, insurance and concierge, because they are worth something different to each person. Each card's page lists them.") }}</li>
+      <li>{{ say("رسوم إصدار البطاقة أول مرة، وهدايا الترحيب.", "The fee for issuing the card the first time, and welcome gifts.") }}</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>{{ say("من وين الأرقام", "Where the figures come from") }}</h2>
+    <p>{{ say("من مواقع البنوك نفسها: %d بطاقة من %d بنك. في صفحة كل بطاقة تلقى تحت كل قسم رابط المصدر ومتى تأكدنا منه، وإذا مر على رقم أكثر من 60 يوم ننبهك. وإذا اختلف رقم عندنا عن موقع البنك، فموقع البنك هو الصح.", "From the banks' own sites: %d cards from %d banks. On each card's page, every section links to its source and says when we checked it, and we warn you when a figure is more than 60 days old. If a figure here differs from the bank's site, the bank's site is right.") % (catalog.data.cards | length, catalog.data.banks | length) }}</p>
+  </section>
+
+  <section>
+    <h2>{{ say("ليش البنك ممكن يحسبها غير", "Why the bank may count it differently") }}</h2>
+    <p>{{ say("البنك يعرف نوع كل متجر من رمز ما يظهر لنا. فنوع كثير من المتاجر عندنا تقدير، ونكتب لك إنه تقدير. ممكن مثلاً تحسب شراءك من هايبر مقاضي، والبنك مسجله متجر عام. إذا شفت في كشف حسابك شي ثاني، صححه لنا من صفحة", "The bank knows what kind of shop each one is from a code that we cannot see. So for many shops the kind is our estimate, and we say so. You may think of a purchase as groceries while the bank has the shop down as a general store. If your statement says something else, correct it for us on") }} <a href="{{ link('/pay') }}">{{ say("وش أستخدم؟", "the Pay page") }}</a>.</p>
+  </section>
+
+  <section>
+    <h2>{{ say("مين إحنا", "Who we are") }}</h2>
+    <p>{{ say("BestCard مشروع مستقل وما يتبع أي بنك، والترتيب يطلع من الحساب بس. شعارات البنوك وصور البطاقات ملك لأصحابها، ونعرضها عشان تعرف البطاقة. اللي هنا معلومات للمقارنة ومو نصيحة مالية، والقرار لك.", "BestCard is an independent project that belongs to no bank, and the order of the cards comes from the sums alone. Bank logos and card pictures belong to their owners, and are shown so that you recognise the card. This is information for comparing, not financial advice. The decision is yours.") }}</p>
+    {% if contact_email %}
+    <p>{{ say("لقيت خطأ أو عندك اقتراح؟", "Found a mistake, or have an idea?") }} <a href="mailto:{{ contact_email }}"><bdi>{{ contact_email }}</bdi></a></p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

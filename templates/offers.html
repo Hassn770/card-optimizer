@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block page %}offers{% endblock %}
+{% block title %}{{ say("عروض البطاقات | BestCard", "Card offers | BestCard") }}{% endblock %}
+{% block description %}{{ say("العروض الشغالة الحين على البطاقات السعودية، وعلى أي بطاقة ينطبق كل عرض.", "The offers running now on Saudi cards, and which cards each one is for.") }}{% endblock %}
+{% block main_class %}page{% endblock %}
+
+{% block main %}
+<div class="wrap">
+  <h1 class="page-title">{{ say("العروض", "Offers") }}</h1>
+  {% if offers %}
+  <p class="lede-2">{{ say("شغالة الحين. إذا العرض على بطاقة عندك، نحسبه لك من نفسه في صفحة وش أستخدم؟", "Running now. When an offer is for a card you have, the Pay page counts it by itself.") }}</p>
+  <ul class="offers">
+    {% for offer in offers %}
+    <li>
+      <h2>{% if lang == "ar" %}{{ offer.title_ar }}{% else %}{{ num(offer.discount_percent) }}% off at {{ offer.merchant.name_en }}{% endif %}</h2>
+      <p>{{ banks[offer.bank.code][at] if offer.bank.code in banks else (offer.bank.name_ar, offer.bank.name_en)[at] }}{{ say("، خصم", ",") }} {{ pct(offer.discount_percent) }}{{ say("", " off") }}{% if offer.max_discount_sar is not none %}{{ say("، أقصى شي", ", at most") }} {{ sar(offer.max_discount_sar) }}{% endif %}{% if offer.min_spend_sar is not none %}{{ say("، إذا اشتريت من", ", when you spend") }} {{ sar(offer.min_spend_sar) }} {{ say("وفوق", "or more") }}{% endif %}.
+        {{ say("تاخذه فوق كاش باك البطاقة.", "It comes on top of the card's own cash back.") if offer.stacks_with_cashback else say("بدل كاش باك البطاقة.", "It replaces the card's own cash back.") }}</p>
+      {% if offer.promo_code %}<p>{{ say("الكود:", "Code:") }} <b><bdi>{{ offer.promo_code }}</bdi></b></p>{% endif %}
+      <p>{{ say("على:", "For:") }} {% for card in offer.cards if card.id in cards %}<a href="{{ card_path(cards[card.id]) }}">{{ cards[card.id].name[at] }}</a>{% if not loop.last %}{{ say("، ", ", ") }}{% endif %}{% endfor %}</p>
+      <p class="from">{{ say("ينتهي", "Ends") }} {{ day(offer.end_date) }}. <a href="{{ offer.source_url }}" target="_blank" rel="noopener">{{ say("صفحته عند البنك", "On the bank's site") }}</a></p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="lede-2">{{ say("ما فيه عروض شغالة الحين. نضيف العرض بعد ما نتأكد منه في موقع البنك.", "No offers are running now. We add one once we have checked it on the bank's site.") }}</p>
+  <p class="after"><a class="button" href="{{ link('/cards') }}">{{ say("شوف كل البطاقات", "See every card") }}</a></p>
+  {% endif %}
+</div>
+{% endblock %}

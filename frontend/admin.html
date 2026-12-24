@@ -4,98 +4,62 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#a7c3c5">
-  <title>إدارة العروض</title>
-  <link rel="preload" href="/fonts/rubik-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=7">
+  <title>إدارة العروض | BestCard</title>
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script type="module" src="/js/admin.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="brand" href="/" aria-label="BestCard، الصفحة الرئيسية">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">Best<b>Card</b></span>
-      </a>
-      <nav class="site-nav" aria-label="صفحات الموقع">
-        <a class="nav-link" href="/">
-          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
-          <span>الرئيسية</span>
-        </a>
-        <a class="nav-link" href="/banks.html">
-          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l8-5 8 5H4zM6 12v5M10 12v5M14 12v5M18 12v5M4 20h16"/></svg>
-          <span>البنوك</span>
-        </a>
-        <a class="nav-link" href="/compare.html">
-          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20v-7M12 20V5M18 20v-10"/></svg>
-          <span>قارن</span>
-        </a>
-        <a class="nav-link" href="/recommend.html">
-          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l2 5H5zM5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M9.5 14.5l2 2 3.5-4"/></svg>
-          <span>أي بطاقة؟</span>
-        </a>
-        <a class="nav-link" href="/wallet.html">
-          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h4"/></svg>
-          <span>بطاقاتي</span>
-        </a>
-      </nav>
-    </div>
-  </header>
+  <header><a href="/">BestCard</a></header>
+  <main>
+    <h1>إدارة العروض</h1>
+    <p>أضف العرض من نص البنك الرسمي ثم اعتمده. ما يظهر أي عرض للناس قبل الاعتماد.</p>
 
-  <section class="page-hero">
-    <h1 class="hero-title">إدارة العروض</h1>
-    <p class="hero-subtitle">إضافة عرض من نص البنك الرسمي، ثم اعتماده. لا يظهر عرض للناس قبل الاعتماد.</p>
-  </section>
-
-  <main class="page">
-    <form class="admin-login" id="login-form">
-      <label for="admin-password">كلمة مرور الإدارة</label>
-      <input type="password" id="admin-password" autocomplete="current-password" required>
-      <button type="submit" class="button">دخول</button>
-      <p class="form-error" id="login-error" role="alert" hidden></p>
+    <form id="login">
+      <label>كلمة مرور الإدارة <input type="password" id="password" autocomplete="current-password" required></label>
+      <button type="submit">دخول</button>
+      <p class="error" id="login-error" role="alert"></p>
     </form>
 
-    <div id="admin-ready" hidden>
-      <form class="admin-form" id="offer-form">
-        <h2 class="section-title">عرض جديد</h2>
-        <label>البنك <select id="offer-bank" required></select></label>
-        <label>نص العرض كما نشره البنك (لا يُحفظ)
-          <textarea id="offer-text" rows="5"></textarea></label>
-        <button type="button" class="button button-outline" id="extract-button">اقرأ النص آلياً واملأ النموذج</button>
-        <p class="section-subtitle">القراءة الآلية تقترح فقط. راجع كل خانة مع صفحة البنك قبل الإضافة.</p>
-        <div id="extract-results"></div>
-        <fieldset><legend>البطاقات المشمولة</legend><div id="offer-cards"></div></fieldset>
-        <label>المتجر <input id="offer-merchant-search" autocomplete="off" placeholder="اكتب اسم المتجر"></label>
-        <select id="offer-merchant" required></select>
-        <label>عنوان العرض <input id="offer-title" required minlength="3" maxlength="200"></label>
-        <label>نسبة الخصم % <input id="offer-percent" type="number" step="0.01" min="0.01" max="100" required></label>
-        <label>أقصى خصم بالريال (اختياري) <input id="offer-max" type="number" step="0.01" min="0"></label>
-        <label>أقل مبلغ شراء (اختياري) <input id="offer-min" type="number" step="0.01" min="0"></label>
-        <label>من <input id="offer-start" type="date" required></label>
-        <label>إلى <input id="offer-end" type="date" required></label>
-        <label>كود الخصم (اختياري) <input id="offer-code" maxlength="50"></label>
-        <label class="check"><input id="offer-stacks" type="checkbox"> يُجمع مع الكاش باك</label>
-        <label>رابط العرض الرسمي عند البنك <input id="offer-source" type="url" pattern="https://.*" required></label>
-        <button type="submit" class="button">أضف للمراجعة</button>
-        <p class="form-error" id="form-error" role="alert" hidden></p>
+    <div id="inside" hidden>
+      <form id="offer">
+        <h2>عرض جديد</h2>
+        <label>البنك <select id="bank" required></select></label>
+        <label>نص العرض كما نشره البنك (ما ينحفظ) <textarea id="text" rows="5"></textarea></label>
+        <button type="button" class="second" id="extract">اقرأ النص آلياً واملأ النموذج</button>
+        <p>القراءة الآلية تقترح بس. راجع كل خانة مع صفحة البنك قبل الإضافة.</p>
+        <div id="extracted" aria-live="polite"></div>
+        <fieldset><legend>البطاقات المشمولة</legend><div id="cards"></div></fieldset>
+        <label>المتجر <input id="merchant-search" autocomplete="off" placeholder="اكتب اسم المتجر"></label>
+        <label>اختره من النتائج <select id="merchant" required></select></label>
+        <label>عنوان العرض <input id="title" required minlength="3" maxlength="200"></label>
+        <label>نسبة الخصم % <input id="percent" type="number" step="0.01" min="0.01" max="100" required></label>
+        <label>أقصى خصم بالريال (اختياري) <input id="max" type="number" step="0.01" min="0"></label>
+        <label>أقل مبلغ شراء (اختياري) <input id="min" type="number" step="0.01" min="0"></label>
+        <label>من <input id="start" type="date" required></label>
+        <label>إلى <input id="end" type="date" required></label>
+        <label>كود الخصم (اختياري) <input id="code" maxlength="50"></label>
+        <label class="check"><input id="stacks" type="checkbox"> ينجمع مع الكاش باك</label>
+        <label>رابط العرض في موقع البنك <input id="source" type="url" pattern="https://.*" required></label>
+        <button type="submit">أضف للمراجعة</button>
+        <p class="error" id="offer-error" role="alert"></p>
       </form>
 
-      <h2 class="section-title">الاستخدام</h2>
-      <p class="section-subtitle">عدادات يومية فقط، بدون أي بيانات شخصية. الزيارات تشمل أي متصفح أو روبوت يفتح الصفحة.</p>
-      <div class="table-wrap"><table class="pay-map" id="usage-table"></table></div>
-
-      <h2 class="section-title">بطاقات تحتاج تحقق</h2>
-      <p class="section-subtitle">بطاقات آخر تحقق من أقدم معلومة فيها قبل أكثر من 60 يوماً. حدّث ملفها في data/cards من صفحة البنك.</p>
-      <ul class="offer-list" id="stale-cards"></ul>
-
-      <h2 class="section-title">كل العروض</h2>
-      <ul class="offer-list" id="admin-offers"></ul>
+      <section>
+        <h2>كل العروض</h2>
+        <ul id="offers"></ul>
+      </section>
+      <section>
+        <h2>بطاقات تحتاج مراجعة</h2>
+        <p>أقدم معلومة فيها مر عليها أكثر من 60 يوم. حدّث ملفها في data/cards من صفحة البنك.</p>
+        <ul id="stale"></ul>
+      </section>
+      <section>
+        <h2>الاستخدام</h2>
+        <p>عدّادات يومية بس، بدون أي بيانات شخصية. الزيارات تشمل أي روبوت يفتح الصفحة.</p>
+        <table id="usage"></table>
+      </section>
     </div>
   </main>
-
-  <script src="/js/api.js?v=7"></script>
-  <script src="/js/storage.js?v=7"></script>
-  <script src="/js/common.js?v=7"></script>
-  <script src="/js/cardface.js?v=7"></script>
-  <script src="/js/admin.js?v=7"></script>
 </body>
 </html>

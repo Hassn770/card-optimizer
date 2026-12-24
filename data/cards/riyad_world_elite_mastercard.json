@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "hassad",
     "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/world-elite-mastercard",
     "verified_at": "2026-12-14",
     "image": "riyad_world_elite_mastercard.webp"
@@ -19,72 +19,54 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 2,
       "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/world-elite-mastercard",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 2.5,
       "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/world-elite-mastercard",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fuel",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.5,
       "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "telecom",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.5,
       "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "education",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.5,
       "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "public_transport",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.5,
       "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "groceries",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.5,
       "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "dining",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.5,
       "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fashion",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.5,
       "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
       "verified_at": "2026-12-14"
@@ -130,9 +112,8 @@
     "تأمين سفر وطبي حتى 500,000 دولار وحماية مشتريات 180 يوماً"
   ],
   "cons": [
-    "البنك لا ينشر قيمة نقطة حصاد بالريال، فالتطبيق لا يحسب لها قيمة نقدية",
     "حسب شروط حصاد، فئات المتاجر المخفضة تكسب نقطة لكل 2 ريال: السيارات وصيانتها، المدفوعات الحكومية، الوقود، الاتصالات، التعليم، النقل العام، العقار",
-    "تابع: الوجبات السريعة، الحلويات، الملابس، الهدايا، تأجير السيارات، البقالة والسوبرماركت، المطاعم والمقاهي، التجميل، فواتير الخدمات (سجلنا منها ما له فئة في التطبيق)",
+    "ومثلها: الوجبات السريعة، الحلويات، الملابس، الهدايا، تأجير السيارات، البقالة والسوبرماركت، المطاعم والمقاهي، التجميل، فواتير الخدمات",
     "صلاحية نقاط حصاد 12 شهراً، ولا نقاط على سداد والمحافظ الرقمية والتحويلات والسحب النقدي",
     "رسوم السحب النقدي 3% بحد أقصى 75 ريال",
     "رسوم العمليات الدولية تنطبق على الدفع بالريال لتاجر خارج المملكة حسب مثال الإفصاح المبدئي للبنك",

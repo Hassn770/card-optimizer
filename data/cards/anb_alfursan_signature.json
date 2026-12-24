@@ -11,7 +11,7 @@
     "card_type": "credit",
     "source_url": "https://anb.com.sa/web/anb/alfursan-signature",
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "alfursan",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
     "image": "anb_alfursan_signature.webp"
@@ -19,80 +19,60 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.25,
       "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.4,
       "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
       "verified_at": "2026-12-14"
     },
     {
       "category": "dining",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.1667,
       "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
       "verified_at": "2026-12-14"
     },
     {
       "category": "groceries",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.1667,
       "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fashion",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.1667,
       "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
       "verified_at": "2026-12-14"
     },
     {
       "category": "ride_hailing",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.1667,
       "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fuel",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.0667,
       "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
       "verified_at": "2026-12-14"
     },
     {
       "category": "telecom",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.0667,
       "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
       "verified_at": "2026-12-14"
     },
     {
       "category": "education",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.0667,
       "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
       "verified_at": "2026-12-14"
     },
     {
       "category": "public_transport",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.0667,
       "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
       "verified_at": "2026-12-14"
@@ -143,9 +123,9 @@
     "البطاقة الإضافية مجانية حتى بطاقتين ثم 50%"
   ],
   "cons": [
-    "البنك لا ينشر قيمة ميل الفرسان بالريال (يحتسبه 0.05 ريال فقط عند استرجاع أميال العمليات الملغاة)",
+    "إذا ألغيت عملية يحسب البنك الميل بـ 0.05 ريال عند استرجاع أميالها",
     "ميل لكل 6 ريال على المطاعم والبقالة والملابس والتاكسي، وميل لكل 15 ريال على الوقود والاتصالات والتعليم والنقل العام والعقار والسيارات والحكومية",
-    "ربط حدود الأميال لكل فئة في جدول الشروط غير واضح تماماً",
+    "جدول الشروط ما يوضح تماماً حدود الأميال تنطبق على أي فئات",
     "لا أميال على الرسوم والتحويل النقدي والتبرعات والضرائب والحكومية والسحب والتقسيط وسداد وشحن المحافظ",
     "رسوم العمليات الدولية 2% + ضريبة على الرسم، وتنطبق على الدفع بالريال لتاجر مسجل خارج المملكة",
     "السحب النقدي 3% بحد أقصى 75 ريال قبل الضريبة"

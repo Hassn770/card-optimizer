@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ say("ما لقينا الصفحة", "Page not found") if code == 404 else say("الموقع متعطل", "The site is not working") }} | BestCard{% endblock %}
+{% block address %}<meta name="robots" content="noindex">{% endblock %}
+{% block main_class %}page{% endblock %}
+{% block main %}
+<div class="wrap lost">
+  {% if code == 404 %}
+  <h1>{{ say("هالصفحة مو موجودة", "There is no such page") }}</h1>
+  <p class="lede">{{ say("يمكن الرابط قديم أو فيه حرف ناقص.", "The link may be old, or missing a letter.") }}</p>
+  {% else %}
+  <h1>{{ say("الموقع متعطل لحظات", "The site is not working right now") }}</h1>
+  <p class="lede">{{ say("حدّث الصفحة بعد دقيقة.", "Refresh the page in a minute.") }}</p>
+  {% endif %}
+  <p class="after"><a class="button" href="{{ link('/') }}">{{ say("الرئيسية", "Home") }}</a> <a class="quiet" href="{{ link('/cards') }}">{{ say("كل البطاقات", "All cards") }}</a></p>
+</div>
+{% endblock %}

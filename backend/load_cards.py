@@ -1,6 +1,6 @@
 """Save validated card JSON files into the database.
 
-Run from the project root (after python -m backend.load_mcc):
+Run from the project root (after backend.load_mcc and backend.points):
     python -m backend.load_cards                      all files in data/cards/
     python -m backend.load_cards path/to/card.json    specific files
 
@@ -32,7 +32,9 @@ from backend.models import (
     CardSpendingLimit,
     CashbackRule,
     Category,
+    PointProgram,
 )
+from backend.points import cap_in_sar, rate_percent
 from backend.validate_cards import find_card_files, load_reference_data, validate_file
 
 
@@ -56,7 +58,32 @@ def _source(item: dict) -> dict:
     }
 
 
-def save_card(session: Session, data: dict, category_ids: dict[str, int]) -> str:
+def _reward(rule: dict, program: Optional[PointProgram]) -> dict:
+    """What a rule pays, in riyals. A points card states points, so its rate and
+    its caps are worked out here from what a point of its programme is worth."""
+    if program is None:
+        return {
+            "rate_percent": _money(rule["rate_percent"]),
+            "monthly_cap_sar": _money(rule["monthly_cap_sar"]),
+            "per_transaction_cap_sar": _money(rule.get("per_transaction_cap_sar")),
+        }
+    points = _money(rule["points_per_sar"])
+    return {
+        "points_per_sar": points,
+        "rate_percent": rate_percent(points, program.value_sar),
+        "monthly_cap_sar": cap_in_sar(_money(rule.get("monthly_cap_points")), program.value_sar),
+        "per_transaction_cap_sar": cap_in_sar(
+            _money(rule.get("per_transaction_cap_points")), program.value_sar
+        ),
+    }
+
+
+def save_card(
+    session: Session,
+    data: dict,
+    category_ids: dict[str, int],
+    programs: dict[str, PointProgram],
+) -> str:
     """Insert or update one card. Returns "inserted" or "updated"."""
     bank_data = data["bank"]
     bank = session.scalar(select(Bank).where(Bank.code == bank_data["code"]))
@@ -91,6 +118,8 @@ def save_card(session: Session, data: dict, category_ids: dict[str, int]) -> str
         else None
     )
     card.reward_type = card_data.get("reward_type") or None
+    program = programs[card_data["program"]] if card_data.get("program") else None
+    card.point_program = program
     card.image = card_data.get("image") or None
     card.source_url = _source(card_data)["source_url"]
     card.verified_at = _source(card_data)["verified_at"]
@@ -114,14 +143,7 @@ def save_card(session: Session, data: dict, category_ids: dict[str, int]) -> str
     card.cashback_rules = [
         CashbackRule(
             category_id=category_ids[rule["category"]] if rule["category"] else None,
-            rate_percent=_money(rule["rate_percent"]),
-            points_per_sar=(
-                Decimal(str(rule["points_per_sar"]))
-                if rule.get("points_per_sar") is not None
-                else None
-            ),
-            monthly_cap_sar=_money(rule["monthly_cap_sar"]),
-            per_transaction_cap_sar=_money(rule.get("per_transaction_cap_sar")),
+            **_reward(rule, program),
             min_transaction_sar=_money(rule.get("min_transaction_sar")),
             cap_group=(rule.get("cap_group") or None),
             tiers_json=(
@@ -201,12 +223,13 @@ def main() -> int:
         return 1
 
     # Step 1: validate everything before touching the database.
-    known_categories, known_mccs = load_reference_data()
+    reference = load_reference_data()
+    known_categories, _, known_programs = reference
     today = date.today()
     valid_files = []
     failed = 0
     for path in paths:
-        data, errors = validate_file(path, today, known_categories, known_mccs)
+        data, errors = validate_file(path, today, *reference)
         if errors:
             failed += 1
             print(f"INVALID  {path}  ({len(errors)} errors)")
@@ -225,8 +248,12 @@ def main() -> int:
         if not known_categories <= set(category_ids):
             print("Categories are not in the database. Run: python -m backend.load_mcc")
             return 1
+        programs = {p.code: p for p in session.scalars(select(PointProgram))}
+        if not known_programs <= set(programs):
+            print("Point programmes are not in the database. Run: python -m backend.points")
+            return 1
         for path, data in valid_files:
-            action = save_card(session, data, category_ids)
+            action = save_card(session, data, category_ids, programs)
             print(f"{action:<9}{path}")
         if not sys.argv[1:]:
             # A full load: a card whose file was deleted must leave the site.

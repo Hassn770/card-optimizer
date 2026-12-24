@@ -11,7 +11,7 @@
     "card_type": "credit",
     "source_url": "https://bsf.sa/arabic/personal/cards/credit/alfursan-credit-cards/visa-al-fursan-infinite",
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "alfursan",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
     "image": "bsf_alfursan_infinite.webp"
@@ -19,64 +19,48 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.3333,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/alfursan-credit-cards/visa-al-fursan-infinite",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.6667,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/alfursan-credit-cards/visa-al-fursan-infinite",
       "verified_at": "2026-12-14"
     },
     {
       "category": "dining",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.125,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/alfursan-credit-cards/visa-al-fursan-infinite",
       "verified_at": "2026-12-14"
     },
     {
       "category": "education",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.125,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/alfursan-credit-cards/visa-al-fursan-infinite",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fuel",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.125,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/alfursan-credit-cards/visa-al-fursan-infinite",
       "verified_at": "2026-12-14"
     },
     {
       "category": "ride_hailing",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.125,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/alfursan-credit-cards/visa-al-fursan-infinite",
       "verified_at": "2026-12-14"
     },
     {
       "category": "public_transport",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.125,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/alfursan-credit-cards/visa-al-fursan-infinite",
       "verified_at": "2026-12-14"
     },
     {
       "category": "telecom",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.125,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/alfursan-credit-cards/visa-al-fursan-infinite",
       "verified_at": "2026-12-14"
@@ -129,8 +113,6 @@
     "أول بطاقتين إضافيتين مجاناً"
   ],
   "cons": [
-    "البنك لا ينشر قيمة ميل الفرسان بالريال",
-    "رسوم سنوية 2,000 ريال قبل الضريبة",
     "رسوم السنة الأولى تُسترد بشرط حسب اتفاقية مايو 2026، وليست معفاة تلقائياً كما يوحي عنوان الصفحة",
     "ميل لكل 8 ريال فقط محلياً على المطاعم والتعليم والوقود والنقل والاتصالات والحكومية والتأمين والعقار والسيارات",
     "لا أميال على السحب النقدي وسداد وشحن المحافظ ولا فوق الحد الائتماني",

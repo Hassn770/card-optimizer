@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "mokafaa",
     "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Charge-Credit-Card/Classic-Charge-Credit-Card",
     "verified_at": "2026-12-14",
     "image": "rajhi_charge_classic.webp"
@@ -19,17 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 1,
-      "monthly_cap_sar": null,
       "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Charge-Credit-Card/Classic-Charge-Credit-Card",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 2,
-      "monthly_cap_sar": null,
       "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Charge-Credit-Card/Classic-Charge-Credit-Card",
       "verified_at": "2026-12-14"
     }
@@ -60,16 +56,14 @@
   "spending_limits": [],
   "exclusions": [],
   "pros": [
-    "1 نقطة مكافأة لكل ريال محلياً و2 دولياً",
     "بدون هامش ربح"
   ],
   "cons": [
-    "المصرف لا ينشر قيمة النقطة بالريال، فلا يمكن حساب نسبة استرداد فعلية",
     "بطاقة حسم شهري: يجب سداد 100% من المستحق كل شهر",
     "رسم إصدار 425 ريال والرسم السنوي 370 ريال قبل الضريبة؛ الإضافية إصدار 360 وسنوي 335",
     "رسوم العمليات الدولية 2% تنطبق أيضاً على الدفع بالريال لتاجر خارج المملكة (مثل Apple وAmazon الخارجية)",
     "السحب النقدي 3% بحد 9 ريال من صراف الراجحي و18 ريال من البنوك الأخرى، والتحويل للحساب 3% بحد 9",
     "قد يُطلب تأمين نقدي",
-    "الصالات والتأمين غير موضحة في المصدر الرسمي"
+    "البنك لا يوضح الصالات والتأمين"
   ]
 }

@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "albilad",
     "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/tamkeenplus/Pages/Tamkeen-plus-infinite-credit-card.aspx",
     "verified_at": "2026-12-14",
     "image": "albilad_tamkeen_plus_infinite.webp"
@@ -19,41 +19,31 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 5,
-      "monthly_cap_sar": null,
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/tamkeenplus/Pages/Tamkeen-plus-infinite-credit-card.aspx",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 6.5,
-      "monthly_cap_sar": null,
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/tamkeenplus/Pages/Tamkeen-plus-infinite-credit-card.aspx",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fuel",
-      "rate_percent": 0,
       "points_per_sar": 1,
-      "monthly_cap_sar": null,
       "source_url": "https://www.bankalbilad.com.sa/downloads/personal/202607%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A8%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "telecom",
-      "rate_percent": 0,
       "points_per_sar": 1,
-      "monthly_cap_sar": null,
       "source_url": "https://www.bankalbilad.com.sa/downloads/personal/202607%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A8%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "public_transport",
-      "rate_percent": 0,
       "points_per_sar": 1,
-      "monthly_cap_sar": null,
       "source_url": "https://www.bankalbilad.com.sa/downloads/personal/202607%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A8%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85.pdf",
       "verified_at": "2026-12-14"
     }
@@ -91,7 +81,6 @@
   "spending_limits": [],
   "exclusions": [],
   "pros": [
-    "5 نقطة لكل ريال محلياً و6.5 دولياً",
     "لا يتطلب تحويل الراتب",
     "دخول غير محدود لصالات المطارات لك ولضيف بشرط إنفاق دولي يعادل 100 دولار خلال 90 يوماً",
     "تأمين سفر متعدد السفرات (90 يوماً) وضمان ممدد وحماية مشتريات",
@@ -99,17 +88,15 @@
     "عرض حتى 31-12-2026: استرداد رسوم الإصدار وكاش باك 350 ريال عند إنفاق 10,000 ريال خلال 90 يوماً"
   ],
   "cons": [
-    "رسوم الإصدار/السنوية 575 ريال شاملة الضريبة",
     "رسوم العمليات الدولية 2% + ضريبة القيمة المضافة، وتنطبق أيضاً على الدفع بالريال لتاجر أجنبي",
     "السحب النقدي 3% + الضريبة بحد أقصى 86.25 ريال، وحد السحب 30% من الحد الائتماني",
-    "بطاقة مرابحة: الحد الأدنى للسداد 5% (الموقع: 5% أو 200 ريال أيهما أعلى)، والملف لا يذكر 200",
+    "بطاقة مرابحة: الحد الأدنى للسداد 5%. الموقع يقول 5% أو 200 ريال أيهما أعلى، وملف الشروط لا يذكر 200",
     "لا نقاط على: رسوم البطاقة، السحب والتحويل النقدي، المدفوعات الحكومية والتبرعات والضرائب والغرامات وسداد عبر قنوات البلاد، شحن المحافظ الرقمية",
-    "الوقود والاتصالات والمواصلات تكسب نقطة واحدة حسب شروط يوليو 2026، وبند آخر في نفس الملف يستثني المدفوعات الحكومية والتبرعات",
-    "البنك لا ينشر قيمة النقطة بالريال (الشروط: قيمة النقاط تختلف حسب خيار الاسترداد)، فلا يمكن حساب نسبة الاسترداد الفعلية",
-    "النقاط في نقاط البيع بدول الاتحاد الأوروبي 5 نقطة لكل ريال (لا الدولي)",
+    "الوقود والاتصالات والمواصلات تكسب نقطة واحدة حسب شروط يوليو 2026، وبند آخر في الملف نفسه يستثني المدفوعات الحكومية والتبرعات",
+    "النقاط في نقاط البيع بدول الاتحاد الأوروبي 5 نقاط لكل ريال (لا الدولي)",
     "فئة النقطة الواحدة تشمل أيضاً التأمين ومعارض وتأجير السيارات والمرافق",
     "النقاط صالحة 12 شهراً والتسجيل في مكافآت البلاد إلزامي",
     "البطاقة الإضافية 690 ريال حسب شروط يوليو 2026، والموقع يعرضها مجانية",
-    "أمثلة نسبة الربح في ملف الشروط تستخدم رسوماً أعلى من جدول الرسوم؛ خزّنا رقم جدول الرسوم والموقع"
+    "أمثلة نسبة الربح في ملف الشروط تستخدم رسوماً أعلى من جدول الرسوم؛ المعروض هنا رقم جدول الرسوم والموقع"
   ]
 }

@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "alfursan",
     "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-infinite-credit-card",
     "verified_at": "2026-12-14",
     "image": "riyad_alfursan_infinite.webp"
@@ -19,64 +19,48 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.3333,
       "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-infinite-credit-card",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.6667,
       "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-infinite-credit-card",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fuel",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-infinite-credit-card",
       "verified_at": "2026-12-14"
     },
     {
       "category": "telecom",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-infinite-credit-card",
       "verified_at": "2026-12-14"
     },
     {
       "category": "education",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-infinite-credit-card",
       "verified_at": "2026-12-14"
     },
     {
       "category": "groceries",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-infinite-credit-card",
       "verified_at": "2026-12-14"
     },
     {
       "category": "dining",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-infinite-credit-card",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fashion",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-infinite-credit-card",
       "verified_at": "2026-12-14"
@@ -124,14 +108,12 @@
     "البطاقات التابعة مجاناً"
   ],
   "cons": [
-    "البنك لا ينشر قيمة ميل الفرسان بالريال، فالتطبيق لا يحسب لها قيمة نقدية",
-    "الرسوم السنوية 2,000 ريال لا تشمل الضريبة (2,300.0 مع ضريبة 15%)",
     "رسوم السحب النقدي 3% بحد أقصى 75 ريال",
     "رسوم العمليات الدولية 2% وتنطبق على الدفع بالريال لتاجر خارج المملكة حسب مثال الإفصاح المبدئي للبنك",
-    "فئات مخفضة تكسب ميلاً لكل 12.5 ريال فقط: الحكومية، الوقود، الاتصالات، التعليم، العقار، البقالة والسوبرماركت، المطاعم والمقاهي، الوجبات السريعة، الملابس وغيرها (سجلنا منها ما له فئة في التطبيق)",
+    "فئات مخفضة تكسب ميلاً لكل 12.5 ريال فقط: الحكومية، الوقود، الاتصالات، التعليم، العقار، البقالة والسوبرماركت، المطاعم والمقاهي، الوجبات السريعة، الملابس وغيرها",
     "دول الاتحاد الأوروبي تُعامل بمعدل الكسب المحلي لا الدولي",
     "لا أميال على سداد والمحافظ الرقمية والرسوم والسحب النقدي",
-    "رسوم الإصدار والأهلية غير موضحة في المصدر الرسمي",
+    "البنك لا يوضح رسوم الإصدار ولا شروط الأهلية",
     "رسوم تأخير 50 ريال ورسوم إعادة تنشيط 100 ريال",
     "من 20 نوفمبر 2026 صار الكسب المحلي 1 ميل لكل 3 ريال بعد ما كان أعلى، وتغيرت شروط الأميال الترحيبية والربعية"
   ]

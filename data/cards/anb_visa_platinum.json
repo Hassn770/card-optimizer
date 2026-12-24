@@ -10,8 +10,7 @@
     "name_en": "anb Visa Platinum",
     "card_type": "credit",
     "reward_type": "points",
-    "point_value_sar": 0.007,
-    "point_value_source_url": "https://anb.com.sa/web/anb/anb-rewards-calculator",
+    "program": "anb",
     "source_url": "https://anb.com.sa/web/anb/visa-platinum",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
@@ -20,52 +19,45 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0.56,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.8,
       "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 1.05,
-      "monthly_cap_sar": null,
+      "points_per_sar": 1.5,
       "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
       "verified_at": "2026-12-14"
     },
     {
       "category": "dining",
-      "rate_percent": 0.35,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
       "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
       "verified_at": "2026-12-14"
     },
     {
       "category": "groceries",
-      "rate_percent": 0.35,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
       "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fashion",
-      "rate_percent": 0.35,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.5,
       "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
       "verified_at": "2026-12-14"
     },
     {
       "category": "ride_hailing",
-      "rate_percent": 0.35,
-      "monthly_cap_sar": null,
-      "per_transaction_cap_sar": 0.07,
+      "points_per_sar": 0.5,
+      "per_transaction_cap_points": 10,
       "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fuel",
-      "rate_percent": 0.35,
-      "monthly_cap_sar": null,
-      "per_transaction_cap_sar": 0.13,
+      "points_per_sar": 0.5,
+      "per_transaction_cap_points": 18,
       "source_url": "https://anb.com.sa/documents/55607/0/Loyalty_Changes+Marketin+_EN_V11.pdf/a4d1f464-79fa-0bbd-144a-773e5cd39704?t=1761137896052",
       "verified_at": "2026-12-14"
     }
@@ -118,7 +110,6 @@
     }
   ],
   "pros": [
-    "0.8 نقطة لكل ريال محلياً و1.5 دولياً",
     "6 زيارات صالات سنوياً بشرط إنفاق دولي 100 دولار خلال 90 يوماً",
     "حماية مشتريات وضمان ممتد",
     "البطاقات الإضافية مجانية حتى 5 بطاقات",

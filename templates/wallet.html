@@ -1,0 +1,17 @@
+{# The wallet, closed, as the page arrives. js/wallet.js opens it and deals the
+   cards. What is written on the pocket is the caller's. #}
+{% macro wallet(label) %}
+<div class="wallet" id="wallet" data-state="closed">
+  <div class="shell" aria-hidden="true"></div>
+  <div class="flap" aria-hidden="true"><div class="flap-out"><span>BestCard</span></div><div class="flap-in"></div></div>
+  <div class="deck" id="deck" role="group" aria-label="{{ label }}"></div>
+  <div class="pocket">
+    <div class="face" id="face-front" inert>
+      {{ caller() }}
+    </div>
+    <div class="face" id="face-card" aria-live="polite" inert></div>
+  </div>
+  <div class="floor" id="floor"></div>
+  <button class="snap" id="snap" type="button" aria-label="{{ say('افتح المحفظة', 'Open the wallet') }}"></button>
+</div>
+{% endmacro %}

@@ -6,6 +6,7 @@ affiliated with any bank. If a bank asks, delete the file and the card's `image`
 draws a plain card.
 
 What was done to them: resized to at most 640 px and saved as webp (Bank Aljazira's are its own SVGs).
+`small/` has a 320 px copy of each webp for the wallet and the lists. A new picture needs both.
 Some banks only show the card tilted or inside a photo; those were cropped, and these were also
 straightened: Albilad Tamkeen Plus (4) and Medad multi-currency, anb almatar, BSF Lifestyle, D360 Ehsan
 and Masareef, Vision mada. Nothing was redrawn. In Bank Aljazira's SVGs a plain sans-serif was added as the
@@ -13,7 +14,8 @@ fallback for the bank's own font, which visitors do not have.
 
 - Albilad Medad travel, internet and control share one picture: the bank shows the three together and
   does not say which is which.
-- meem's four are crops of its banners, so the card's tier is written across the picture.
+- meem's three are crops of its banners, so the card's tier is written across the picture. meem Go has no
+  picture here: its banner shows a hand that covers part of the card.
 - D360 cards come in several colours; one is shown.
 - Albilad Medad Digital has no picture on the bank's site.
 
@@ -92,7 +94,6 @@ fallback for the bank's own font, which visitors do not have.
 | d360_masareef_prepaid.webp | https://objectstorage.me-jeddah-1.oraclecloud.com/p/vNQNEuoU0CXW5h0lHEVg4RdcUehCrYTazzRD9_d8jTAiT0cu96UPYHjDYoyo3I4m/n/axa3tigaf4dy/b/webcms-uat-bucket/o/image_4_33dda2a5f8.png |
 | d360_pink.webp | https://objectstorage.me-jeddah-1.oraclecloud.com/n/axa3tigaf4dy/b/webcms-uat-bucket/o/debit_card_pink_c37415bf99.png |
 | gib_infinite.webp | https://meem.com.sa/media/fxikayy5/visa-banners-04.png |
-| gib_meem_go.webp | https://meem.com.sa/media/xmwnvzad/gomeem_v10-smv1_en_website-banner_1920x1080-copy-5.jpg |
 | gib_platinum.webp | https://meem.com.sa/media/4renu4yr/visa-banners-06.png |
 | gib_signature.webp | https://meem.com.sa/media/zbmnttby/visa-banners-05.png |
 | rajhi_cashback_plus_platinum.webp | https://www.alrajhibank.com.sa/Personal/Cards |

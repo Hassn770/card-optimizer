@@ -1,5 +1,7 @@
 """Offers: only approved offers are public, and the admin needs the password."""
 
+from datetime import date
+
 import pytest
 
 import backend.main as main
@@ -25,14 +27,12 @@ NEW_OFFER = {
 }
 
 
-def test_public_list_shows_only_approved_offers(client):
-    titles = [o["title_ar"] for o in client.get("/api/offers").json()]
-    assert titles == ["عرض معتمد"]
-
-
-def test_public_list_filters_by_card(client):
-    assert client.get("/api/offers?card_ids=1").json() == []
-    assert len(client.get("/api/offers?card_ids=2").json()) == 1
+def best_offer(client, card_id):
+    """The offer the site uses for a purchase at that shop with this card."""
+    body = client.post(
+        "/api/recommendations", json={"merchant_id": 1, "amount_sar": "100", "card_ids": [card_id]}
+    ).json()
+    return body["results"][0]["applied_offer_id"]
 
 
 def test_admin_is_off_without_a_password(client, monkeypatch):
@@ -45,18 +45,46 @@ def test_admin_rejects_a_wrong_password(client, admin):
     assert response.status_code == 401
 
 
+def test_nothing_of_the_admin_opens_without_the_password(client, admin):
+    bodies = {
+        "/api/admin/offers": NEW_OFFER,
+        "/api/admin/offers/extract": {"bank_id": 1, "text": "خصم 20% في المطعم"},
+        "/api/admin/offers/{offer_id}/status": {"status": "approved"},
+    }
+    main.admin_failure_limiter.reset()
+    asked = 0
+    for path, methods in main.app.openapi()["paths"].items():
+        for method in methods if path.startswith("/api/admin/") else ():
+            answer = client.request(
+                method, path.replace("{offer_id}", "1"), json=bodies[path] if method == "post" else None
+            )
+            assert answer.status_code == 401, (method, path)
+            asked += 1
+    main.admin_failure_limiter.reset()
+    assert asked == 7
+
+
+def test_the_offer_form_chooses_from_the_banks_and_their_cards(client, admin):
+    assert client.get("/api/admin/banks", headers=admin).json() == [{
+        "id": 1, "name_ar": "بنك تجريبي",
+        "cards": [{"id": 1, "name_ar": "بطاقة المطاعم"}, {"id": 2, "name_ar": "بطاقة ثابتة"}],
+    }]
+
+
 def test_new_offer_waits_for_approval_then_goes_public(client, admin):
     created = client.post("/api/admin/offers", json=NEW_OFFER, headers=admin)
     assert created.status_code == 201
     offer = created.json()
     assert offer["status"] == "pending_review"
-    assert client.get("/api/offers?card_ids=1").json() == []
+    assert best_offer(client, 1) is None
+    assert offer["title_ar"] not in client.get("/offers").text
 
     approved = client.post(
         f"/api/admin/offers/{offer['id']}/status", json={"status": "approved"}, headers=admin
     )
     assert approved.json()["status"] == "approved"
-    assert [o["id"] for o in client.get("/api/offers?card_ids=1").json()] == [offer["id"]]
+    assert best_offer(client, 1) == offer["id"]
+    assert offer["title_ar"] in client.get("/offers").text
 
 
 def test_offer_cards_must_belong_to_the_bank_and_url_must_be_https(client, admin):
@@ -66,28 +94,24 @@ def test_offer_cards_must_belong_to_the_bank_and_url_must_be_https(client, admin
     assert client.post("/api/admin/offers", json=insecure, headers=admin).status_code == 422
 
 
-def test_card_older_than_60_days_needs_verification(client, admin):
-    from datetime import date
-
-    assert client.get("/api/cards/1").json()["needs_verification"] is False
-    main.app.dependency_overrides[main.get_today] = lambda: date(2027, 2, 1)
-    detail = client.get("/api/cards/1").json()
-    assert detail["needs_verification"] is True
-    assert detail["oldest_verified_at"] == "2026-11-01"
-    stale = client.get("/api/admin/stale-cards", headers=admin).json()
-    assert 1 in [card["id"] for card in stale]
+def test_cards_checked_over_60_days_ago_are_listed_for_the_admin(client, admin):
+    assert client.get("/api/admin/stale-cards", headers=admin).json() == []
+    main.app.dependency_overrides[main.get_today] = lambda: date(2027, 1, 1)
+    # Its fee was checked two weeks before the rest: the oldest fact decides.
+    [card] = client.get("/api/admin/stale-cards", headers=admin).json()
+    assert (card["id"], card["oldest_verified_at"]) == (1, "2026-11-01")
 
 
 def test_usage_counts_pages_and_recommendations_without_personal_data(client, admin):
-    assert client.post("/api/usage", json={"page": "banks"}).status_code == 204
-    client.post("/api/usage", json={"page": "banks"})
+    assert client.post("/api/usage", json={"page": "cards"}).status_code == 204
+    client.post("/api/usage", json={"page": "cards"})
     client.post("/api/usage", json={"page": "not-a-page"})
     client.post("/api/recommendations", json={
         "merchant_id": 1, "amount_sar": "100", "card_ids": [1],
         "is_international": False, "spent_this_month": {},
     })
     counts = {row["event"]: row["count"] for row in client.get("/api/admin/usage", headers=admin).json()}
-    assert counts == {"view:banks": 2, "recommendation": 1}
+    assert counts == {"view:cards": 2, "recommendation": 1}
 
 
 def test_extract_is_off_without_an_api_key(client, admin, monkeypatch):

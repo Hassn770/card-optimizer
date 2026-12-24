@@ -22,6 +22,7 @@ from sqlalchemy import (
     Numeric,
     String,
     Text,
+    TypeDecorator,
     UniqueConstraint,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
@@ -46,9 +47,26 @@ def _utc_now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+class UtcDateTime(TypeDecorator):
+    """A moment in UTC. SQLite forgets the time zone, so it is put back on
+    reading; without it, comparing the value with "now" would fail."""
+
+    impl = DateTime(timezone=True)
+    cache_ok = True
+
+    def process_result_value(self, value, dialect):
+        if value is not None and value.tzinfo is None:
+            return value.replace(tzinfo=timezone.utc)
+        return value
+
+
 # Shared column types
 Money = Numeric(10, 2)  # up to 99,999,999.99 SAR
 Percent = Numeric(5, 2)  # 0.00 to 100.00
+# Points are worth fractions of a halala, so what they come to (a rate of
+# 0.170068%, a cap of 0.170068 SAR) needs more digits than a bank ever prints.
+Rate = Numeric(9, 6)
+Cap = Numeric(14, 6)
 
 
 class Bank(Base):
@@ -84,6 +102,33 @@ class MccCode(Base):
     category: Mapped["Category"] = relationship()
 
 
+class PointProgram(SourcedMixin, Base):
+    """A rewards programme and what one of its points is worth in riyals.
+
+    Loaded from data/point_programs.json (see backend/points.py).
+    """
+
+    __tablename__ = "point_programs"
+    __table_args__ = (
+        CheckConstraint("value_sar > 0", name="ck_point_programs_value_positive"),
+        CheckConstraint("unit IN ('point', 'mile', 'riyal')", name="ck_point_programs_unit"),
+        CheckConstraint(
+            "basis IN ('bank', 'partner', 'estimate')", name="ck_point_programs_basis"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    code: Mapped[str] = mapped_column(String(20), unique=True)
+    name_ar: Mapped[str] = mapped_column(String(100))
+    name_en: Mapped[str] = mapped_column(String(100))
+    unit: Mapped[str] = mapped_column(String(10))  # "point", "mile" or "riyal"
+    value_sar: Mapped[Decimal] = mapped_column(Numeric(12, 8))
+    # Who says so: "bank", "partner" or "estimate" (ours).
+    basis: Mapped[str] = mapped_column(String(10))
+    note_ar: Mapped[str] = mapped_column(String(300))
+    note_en: Mapped[str] = mapped_column(String(300))
+
+
 class Card(SourcedMixin, Base):
     __tablename__ = "cards"
     __table_args__ = (
@@ -106,15 +151,18 @@ class Card(SourcedMixin, Base):
     # [[min monthly spend, cap], ...] as JSON text: a total cap that rises with
     # the month's spending. Null = total_monthly_cap_sar always.
     total_cap_tiers_json: Mapped[Optional[str]] = mapped_column(Text)
-    # "points" when the card earns points: its rates are then the points'
-    # cash value (points per SAR x the bank's published cash redemption
-    # value), so they compare with cashback cards. NULL = cashback.
+    # "points" when the card earns points: its rates are then what the points
+    # are worth (points per SAR x the programme's value of a point), so they
+    # compare with cashback cards. NULL = cashback.
     reward_type: Mapped[Optional[str]] = mapped_column(String(10))
+    # The programme a points card belongs to. NULL for every other card.
+    point_program_id: Mapped[Optional[int]] = mapped_column(ForeignKey("point_programs.id"))
     # File name in frontend/img/cards, the bank's own picture of the card.
     # NULL = no official picture; the page draws a plain card instead.
     image: Mapped[Optional[str]] = mapped_column(String(80))
 
     bank: Mapped["Bank"] = relationship(back_populates="cards")
+    point_program: Mapped[Optional["PointProgram"]] = relationship()
     cashback_rules: Mapped[list["CashbackRule"]] = relationship(
         back_populates="card", cascade="all, delete-orphan"
     )
@@ -157,11 +205,11 @@ class CashbackRule(SourcedMixin, Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     card_id: Mapped[int] = mapped_column(ForeignKey("cards.id"))
     category_id: Mapped[Optional[int]] = mapped_column(ForeignKey("categories.id"))
-    rate_percent: Mapped[Decimal] = mapped_column(Percent)
+    rate_percent: Mapped[Decimal] = mapped_column(Rate)
     # Cap for this category alone. NULL = no cap on this rule.
-    monthly_cap_sar: Mapped[Optional[Decimal]] = mapped_column(Money)
+    monthly_cap_sar: Mapped[Optional[Decimal]] = mapped_column(Cap)
     # Most cashback one purchase can earn (e.g. 0.25 SAR at fuel stations).
-    per_transaction_cap_sar: Mapped[Optional[Decimal]] = mapped_column(Money)
+    per_transaction_cap_sar: Mapped[Optional[Decimal]] = mapped_column(Cap)
     # Purchases below this amount do not get this rule's rate.
     min_transaction_sar: Mapped[Optional[Decimal]] = mapped_column(Money)
     # Rules with the same group name share one monthly cap.
@@ -171,7 +219,8 @@ class CashbackRule(SourcedMixin, Base):
     tiers_json: Mapped[Optional[str]] = mapped_column(Text)
     # JSON list of English merchant names. Set = the rule applies only to them.
     merchants_json: Mapped[Optional[str]] = mapped_column(Text)
-    # Points per riyal, set only when the bank does not publish a point's value.
+    # Points per riyal as the bank states them, on points cards only.
+    # rate_percent is worked out from it when the card is loaded.
     points_per_sar: Mapped[Optional[Decimal]] = mapped_column(Numeric(10, 4))
 
     card: Mapped["Card"] = relationship(back_populates="cashback_rules")
@@ -358,3 +407,113 @@ class UsageCount(Base):
     day: Mapped[date] = mapped_column(Date)
     event: Mapped[str] = mapped_column(String(40))
     count: Mapped[int] = mapped_column(Integer, default=0)
+
+
+# ---------------------------------------------------------------------------
+# Accounts (backend/accounts.py). The only tables with personal data: an email
+# or a mobile number, the cards a person says they own, and the purchases they
+# recorded. No password, no card number, no name. Deleting the user row deletes
+# the rest with it, in the database itself.
+# ---------------------------------------------------------------------------
+
+
+class User(Base):
+    __tablename__ = "users"
+    __table_args__ = (
+        CheckConstraint("email IS NOT NULL OR phone IS NOT NULL", name="ck_users_has_contact"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[Optional[str]] = mapped_column(String(254), unique=True)
+    phone: Mapped[Optional[str]] = mapped_column(String(16), unique=True)  # "+9665XXXXXXXX"
+    # Their usual month as JSON text, {category code: riyals}. NULL = not given.
+    mix_json: Mapped[Optional[str]] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=_utc_now)
+
+
+class LoginCode(Base):
+    """One code sent to an email or a phone. Rows are deleted after a day."""
+
+    __tablename__ = "login_codes"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    # The browser that asked holds the challenge; the code goes to the person.
+    # Signing in takes both. Only their fingerprints are kept here.
+    challenge_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    kind: Mapped[str] = mapped_column(String(5))  # "email" or "phone"
+    contact: Mapped[str] = mapped_column(String(254), index=True)
+    # Contact + clock minute. Unique, so a hundred requests sent at the same
+    # instant still send one message.
+    slot: Mapped[str] = mapped_column(String(280), unique=True)
+    code_hash: Mapped[Optional[str]] = mapped_column(String(64))
+    # Set instead of code_hash when the SMS service makes and checks the code.
+    provider_id: Mapped[Optional[str]] = mapped_column(String(100))
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    expires_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    used_at: Mapped[Optional[datetime]] = mapped_column(UtcDateTime)
+
+
+class UserSession(Base):
+    """One signed-in browser. The cookie holds the token; this row holds only
+    its fingerprint, so a leaked database signs nobody in."""
+
+    __tablename__ = "user_sessions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    expires_at: Mapped[datetime] = mapped_column(UtcDateTime)
+
+
+class UserCard(Base):
+    """A card product the user says they own. Never a card number."""
+
+    __tablename__ = "user_cards"
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    # CASCADE: a card whose file is removed from data/cards leaves the site,
+    # and somebody owning it must not stop that.
+    card_id: Mapped[int] = mapped_column(
+        ForeignKey("cards.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    sort_order: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class Purchase(Base):
+    """A purchase the user recorded. Together they are the user's history."""
+
+    __tablename__ = "purchases"
+    __table_args__ = (
+        CheckConstraint("amount_sar > 0", name="ck_purchases_amount_positive"),
+    )
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    # Made by the browser, so sending the same purchase twice records it once.
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    bought_on: Mapped[date] = mapped_column(Date)
+    # NULL when the card or the shop has since left the site: the purchase
+    # still happened, so the row stays.
+    card_id: Mapped[Optional[int]] = mapped_column(
+        ForeignKey("cards.id", ondelete="SET NULL"), index=True
+    )
+    merchant_id: Mapped[Optional[int]] = mapped_column(
+        ForeignKey("merchants.id", ondelete="SET NULL"), index=True
+    )
+    category_code: Mapped[str] = mapped_column(String(30))
+    is_international: Mapped[bool] = mapped_column(Boolean, default=False)
+    amount_sar: Mapped[Decimal] = mapped_column(Money)
+    # What it paid back. Below zero when a foreign fee took more than that.
+    returned_sar: Mapped[Decimal] = mapped_column(Money)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=_utc_now)
+
+    merchant: Mapped[Optional["Merchant"]] = relationship()
+
+    @property
+    def shop(self) -> Optional[tuple[str, str]]:
+        return (self.merchant.name_ar, self.merchant.name_en) if self.merchant else None

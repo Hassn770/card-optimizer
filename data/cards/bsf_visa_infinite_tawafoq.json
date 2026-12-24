@@ -11,7 +11,7 @@
     "card_type": "credit",
     "source_url": "https://bsf.sa/arabic/personal/cards/credit/premium-cards/visa-infinite-tawafoq",
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "jana",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
     "image": "bsf_visa_infinite_tawafoq.webp"
@@ -19,56 +19,42 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 1.5,
       "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
-      "points_per_sar": 2.0,
+      "points_per_sar": 2,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/premium-cards/visa-infinite-tawafoq",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fuel",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.4,
       "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "education",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.4,
       "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "telecom",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.4,
       "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "public_transport",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.4,
       "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "ride_hailing",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.4,
       "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
       "verified_at": "2026-12-14"
@@ -120,11 +106,9 @@
     "استرداد 50% على خدمات البث الإلكترونية بحد 5 دولارات شهرياً (عرض فيزا)"
   ],
   "cons": [
-    "البنك لا ينشر قيمة نقطة جنى بالريال",
     "40 نقطة فقط لكل 100 ريال داخل المملكة على الوقود والسيارات والتعليم والحكومية والتأمين والعقار والاتصالات والمرافق والنقل",
     "لا نقاط فوق الحد الائتماني، وقائمة الاستثناءات غير منشورة في صفحة البطاقة",
     "السحب النقدي 3% للعمليات أقل من 2,500 ريال وبحد أقصى 75 ريال",
-    "رسوم سنوية 1,000 ريال قبل الضريبة",
     "رسوم العمليات الدولية تنطبق أيضاً على الدفع بالريال لتاجر خارج المملكة حسب اتفاقية البطاقات",
     "بطاقتان إضافيتان مجاناً حسب اتفاقية مايو 2026، والصفحة تذكر واحدة"
   ]

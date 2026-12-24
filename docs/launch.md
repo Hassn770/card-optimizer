@@ -9,7 +9,7 @@ table for real visits.
 
 تختار بطاقاتك، تكتب المتجر والمبلغ، ويقول لك أي بطاقة ترجع لك أكثر بالريال بعد السقف والرسوم.
 
-مشروع تخرج، مجاني، بدون تسجيل ولا رقم بطاقة. أي رقم غلط بلغوني.
+مشروع تخرج، مجاني، وما يطلب رقم بطاقة ولا يلزمك حساب. أي رقم غلط بلغوني.
 https://card-optimizer-han2.onrender.com
 
 ## WhatsApp (university groups)
@@ -17,7 +17,7 @@ https://card-optimizer-han2.onrender.com
 السلام عليكم يا شباب 👋
 سويت موقع يقول لك أي بطاقة بنكية من بطاقاتك تستخدم عند كل متجر عشان ترجع لك أكثر فلوس (كاش باك أو نقاط).
 فيه 152 بطاقة من 14 بنك، وكل رقم معه رابط مصدره من البنك.
-ما يطلب رقم بطاقة ولا تسجيل، بطاقاتك تنحفظ على جوالك بس.
+ما يطلب رقم بطاقة. بطاقاتك تنحفظ على جوالك، وإذا تبيها على كل أجهزتك افتح حساب.
 جربوه وقولوا لي وش ناقص أو وش غلط 🙏
 https://card-optimizer-han2.onrender.com
 (أول فتحة ممكن تتأخر دقيقة لأن الخادم مجاني ويرقد)
@@ -30,9 +30,10 @@ most on a given purchase.
 - 152 credit, prepaid and debit cards from 14 banks, each rate and fee linked to the bank's page
 - A ranking engine that applies monthly caps, spending tiers, exclusions and foreign fees
 - A Claude-based agent that reads bank offers into a form; a person approves every offer
-- FastAPI, SQLAlchemy, PostgreSQL, plain JavaScript; 148 tests
+- FastAPI, SQLAlchemy, PostgreSQL, plain JavaScript; Arabic and English; 300 tests
 
-Most Saudi points programmes do not publish what a point is worth, so the app shows points
-instead of guessing a riyal value. Feedback welcome, especially from people who work at banks.
+Points are the hard part: most Saudi programmes do not publish what a point is worth. The app
+shows the value it uses for each of 20 programmes, its source, and which ones are our own estimate.
+Feedback welcome, especially from people who work at banks.
 
 https://card-optimizer-han2.onrender.com

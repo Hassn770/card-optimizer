@@ -10,8 +10,7 @@
     "name_en": "Almosafer Visa Signature",
     "card_type": "credit",
     "reward_type": "points",
-    "point_value_sar": 1,
-    "point_value_source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
+    "program": "almosafer",
     "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
@@ -20,36 +19,33 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 1.0,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.01,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 1.5,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.015,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
       "verified_at": "2026-12-14"
     },
     {
       "category": "dining",
-      "rate_percent": 3.0,
-      "monthly_cap_sar": 200,
+      "points_per_sar": 0.03,
+      "monthly_cap_points": 200,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fashion",
-      "rate_percent": 3.0,
-      "monthly_cap_sar": 200,
+      "points_per_sar": 0.03,
+      "monthly_cap_points": 200,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-signature",
       "verified_at": "2026-12-14"
     },
     {
       "category": "travel",
-      "rate_percent": 7.0,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.07,
       "merchants": [
         "Almosafer"
       ],
@@ -104,9 +100,8 @@
     "تغطية حوادث تأجير السيارات حتى 50,000 دولار"
   ],
   "cons": [
-    "رسوم إصدار 345 ريال ورسوم سنوية 345 ريال",
     "النقاط تنتهي بعد سنة",
-    "خزنّا 7% (طيران المسافر)؛ الفنادق 12% بحد 800 نقطة للحجز و3,000 سنوياً، والطيران بحد 500 للحجز و1,500 سنوياً",
+    "نحسبها 7% (طيران المسافر). الفنادق 12% بحد 800 نقطة للحجز و3,000 سنوياً، والطيران بحد 500 للحجز و1,500 سنوياً",
     "الصالات 12 دخولاً في السنة بلا ضيف بشرط إنفاق دولي 100 دولار حسب جدول فيزا (فبراير 2026)، والصفحة تقول غير محدودة",
     "لا نقاط على تحويل الرصيد والسحب وسداد وشحن المحافظ والحوالات",
     "شحن المحافظ مجاني حسب اتفاقية مايو 2026، والصفحة تذكر 3% بحد 75 ريال",

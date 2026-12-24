@@ -11,8 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": 0.07,
-    "point_value_source_url": "https://www.sab.com/ar/personal/icsab-plus/",
+    "program": "icsab",
     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/icsab-credit-cards/sab-premier-credit-card/",
     "verified_at": "2026-11-29",
     "image": "sab_premier.webp"
@@ -20,64 +19,55 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0.87,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.125,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "international",
-      "rate_percent": 1.05,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.15,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "dining",
-      "rate_percent": 0.08,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.0125,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "food_delivery",
-      "rate_percent": 0.08,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.0125,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "groceries",
-      "rate_percent": 0.08,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.0125,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "fashion",
-      "rate_percent": 0.08,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.0125,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "ride_hailing",
-      "rate_percent": 0.08,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.0125,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "public_transport",
-      "rate_percent": 0.08,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.0125,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "education",
-      "rate_percent": 0.08,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.0125,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     }
@@ -121,7 +111,7 @@
   ],
   "cons": [
     "القيمة محسوبة على الاستبدال النقدي: كل 1,000 نقطة إكسب+ = 70 ريال (القسائم 100 ريال)",
-    "المطاعم والسوبرماركت والملابس والمواصلات والتعليم نقاط أقل بنسبة تصل إلى 90% (حسبناها على أسوأ حالة)، إلا عند الشراء عبر الإنترنت",
+    "المطاعم والسوبرماركت والملابس والمواصلات والتعليم نقاط أقل بنسبة تصل إلى 90%، إلا عند الشراء عبر الإنترنت. نحسبها على أسوأ حالة",
     "لا نقاط على محطات الوقود"
   ]
 }

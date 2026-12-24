@@ -10,151 +10,35 @@ precision is lost on the way to the browser.
 
 from datetime import date
 from decimal import Decimal
-from typing import Literal, Optional
+from typing import Annotated, Literal, Optional
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
-# ---------------------------------------------------------------- banks/cards
+# The number of a row. PostgreSQL keeps it in 32 bits, and a larger one is an
+# error there. frontend/js/store.js keeps to the same limit.
+Id = Annotated[int, Field(ge=1, le=2_147_483_647)]
+
+# -------------------------------------------------------------------- points
 
 
-class CardOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)  # can be built from a Card row
+class PointProgramOut(BaseModel):
+    """A rewards programme and what one of its points is worth."""
 
-    id: int
-    name_ar: str
-    name_en: str
-    card_type: str = Field(examples=["credit"])
-    reward_type: Optional[str] = Field(
-        default=None, description='"points", "none" (no rewards) or null for cashback.'
-    )
-    image: Optional[str] = Field(default=None, description="File in /img/cards, or null.")
-    source_url: str
-    verified_at: date
-    annual_fee_sar: Decimal = Field(default=Decimal("0"), description="0 when the card is free.")
-    best_rate_percent: Decimal = Field(
-        default=Decimal("0"),
-        description="Highest cashback rate (or cash value of points) in any category or tier.",
-    )
-    best_rate_category_ar: Optional[str] = Field(
-        default=None, description="Where the best rate applies; null for the base rate."
-    )
-    best_points_per_sar: Optional[Decimal] = Field(
-        default=None,
-        description="Most points per riyal, for points cards whose point value is not published.",
-    )
-
-
-class BankOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    id: int
-    code: str
+    code: str = Field(examples=["mokafaa"])
     name_ar: str
     name_en: str
-    cards: list[CardOut]
-
-
-class CompareResult(BaseModel):
-    card_id: int
-    card_name_ar: str
-    bank_name_ar: str
-    bank_code: str
-    card_type: str
-    reward_type: Optional[str]
-    monthly_return_sar: Decimal = Field(description="Cashback (or points value) on the monthly spend, after foreign fees.")
-    annual_fee_sar: Decimal
-    yearly_net_sar: Decimal = Field(description="12 x monthly return - annual fee.")
-    reason: str
-    conditions: list[str]
-
-
-class CompareResponse(BaseModel):
-    category_code: str
-    category_name_ar: str
-    monthly_spend_sar: Decimal
-    results: list[CompareResult]
-
-
-# --------------------------------------------------------------- card details
-#
-# Every fact below carries its own source_url and verified_at, so the page can
-# show "where this number came from and when we last checked it" next to it.
-
-
-class CashbackRuleOut(BaseModel):
-    category_code: Optional[str] = Field(description="null for the card's base rate.")
-    category_name_ar: Optional[str]
-    rate_percent: Decimal
-    monthly_cap_sar: Optional[Decimal]
-    per_transaction_cap_sar: Optional[Decimal] = None
-    min_transaction_sar: Optional[Decimal] = None
-    cap_group: Optional[str] = None
-    tiers: list[list[Decimal]] = Field(
-        default_factory=list,
-        description="[min monthly spend, rate] or [min spend, rate, monthly cap]; empty if flat.",
+    unit: str = Field(description='"point", "mile", or "riyal" for credit in a shop\'s wallet.')
+    value_sar: Decimal = Field(description="What one of them is worth in riyals.")
+    basis: str = Field(
+        description='Who says so: "bank", "partner" (a shop that takes the points) or "estimate" (us).'
     )
-    merchants: list[str] = Field(
-        default_factory=list, description="Set when the rule is for named merchants only."
-    )
-    points_per_sar: Optional[Decimal] = Field(
-        default=None,
-        description="Points per riyal when the bank does not publish a point's value.",
-    )
+    note_ar: str
+    note_en: str
     source_url: str
     verified_at: date
-
-
-class CardFeeOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    fee_type: str = Field(examples=["annual"])
-    amount: Decimal
-    unit: str = Field(examples=["SAR"])
-    source_url: str
-    verified_at: date
-
-
-class CardLimitOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    limit_type: str = Field(examples=["min_monthly_spend"])
-    amount_sar: Decimal
-    source_url: str
-    verified_at: date
-
-
-class CardExclusionOut(BaseModel):
-    description_ar: str
-    mcc: Optional[str]
-    category_name_ar: Optional[str]
-    source_url: str
-    verified_at: date
-
-
-class CardDetailOut(BaseModel):
-    id: int
-    oldest_verified_at: date = Field(description="Oldest verified date among all its facts.")
-    needs_verification: bool = Field(description="True when that date is over 60 days old.")
-    name_ar: str
-    name_en: str
-    card_type: str
-    image: Optional[str] = Field(default=None, description="File in /img/cards, or null.")
-    reward_type: Optional[str] = None
-    bank_name_ar: str
-    bank_code: str
-    total_monthly_cap_sar: Optional[Decimal]
-    total_cap_tiers: list[list[Decimal]] = Field(
-        default_factory=list,
-        description="[min monthly spend, total cap] pairs when the total cap rises with spending.",
-    )
-    source_url: str
-    verified_at: date
-    cashback_rules: list[CashbackRuleOut] = Field(description="Base rate first.")
-    fees: list[CardFeeOut]
-    spending_limits: list[CardLimitOut]
-    exclusions: list[CardExclusionOut]
-    pros: list[str] = Field(description="Our opinion, not a bank fact, so no source.")
-    cons: list[str]
 
 
 # ------------------------------------------------------------------ merchants
@@ -178,10 +62,16 @@ class MerchantSearchResult(MerchantOut):
 
 
 class RecommendationRequest(BaseModel):
-    merchant_id: Optional[int] = Field(
+    merchant_id: Optional[Id] = Field(
         default=None,
         description="Id from the merchant search. null if the merchant is not listed.",
         examples=[1],
+    )
+    category_code: Optional[str] = Field(
+        default=None,
+        max_length=30,
+        description="What the shop sells, when it is not listed. Ignored with a merchant_id.",
+        examples=["dining"],
     )
     amount_sar: Decimal = Field(
         gt=0,
@@ -189,7 +79,7 @@ class RecommendationRequest(BaseModel):
         description="Purchase amount in SAR.",
         examples=["250"],
     )
-    card_ids: list[int] = Field(
+    card_ids: list[Id] = Field(
         min_length=1,
         max_length=50,
         description="Ids of the cards the user owns.",
@@ -202,7 +92,7 @@ class RecommendationRequest(BaseModel):
             "their international rate instead of the merchant's category."
         ),
     )
-    spent_this_month: dict[int, dict[str, Decimal]] = Field(
+    spent_this_month: dict[Id, dict[str, Decimal]] = Field(
         default_factory=dict,
         description=(
             "Optional. Card id -> category code -> SAR already spent this month. "
@@ -223,6 +113,7 @@ class RecommendationOut(BaseModel):
     cashback_sar: Decimal
     discount_sar: Decimal
     reason: str
+    reason_en: str
     applied_rule: Optional[str]
     applied_offer_id: Optional[int]
     offer_title: Optional[str]
@@ -232,10 +123,11 @@ class RecommendationOut(BaseModel):
         default_factory=list,
         description="Conditions for the cashback to be paid, such as a minimum monthly spend.",
     )
+    conditions_en: list[str] = Field(default_factory=list)
     points_earned: Optional[Decimal] = Field(
-        default=None,
-        description="Points earned when the bank does not publish a point's value in riyals.",
+        default=None, description="Points, miles or wallet riyals earned, on points cards."
     )
+    program: Optional[PointProgramOut] = Field(default=None, description="Points cards only.")
 
 
 class RecommendationResponse(BaseModel):
@@ -282,56 +174,6 @@ class CorrectionResponse(BaseModel):
     )
 
 
-class CategoryOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    code: str
-    name_ar: str
-    name_en: str
-
-
-# -------------------------------------------------------------------- savings
-
-
-class SavingsRequest(BaseModel):
-    card_ids: list[int] = Field(min_length=1, max_length=50, examples=[[1, 2]])
-    monthly_spending: dict[str, Decimal] = Field(
-        min_length=1,
-        description="Category code -> SAR spent in a typical month.",
-        examples=[{"dining": "1500", "groceries": "2000", "fuel": "400"}],
-    )
-
-
-class CategorySavingOut(BaseModel):
-    category_code: str
-    category_name_ar: str
-    spending_sar: Decimal
-    best_card_id: Optional[int]
-    best_card_name_ar: Optional[str]
-    returned_sar: Decimal
-
-
-class SingleCardTotalOut(BaseModel):
-    card_id: int
-    card_name_ar: str
-    returned_sar: Decimal
-    annual_fee_sar: Decimal = Field(description="0 when the card has no annual fee on file.")
-    yearly_net_sar: Decimal = Field(
-        description="12 x returned_sar minus the annual fee: is this card worth its fee?"
-    )
-
-
-class SavingsResponse(BaseModel):
-    optimized_sar: Decimal = Field(description="Monthly return using the best card each time.")
-    baseline_sar: Decimal = Field(
-        description="Average monthly return of using one single card for everything."
-    )
-    saving_sar: Decimal
-    yearly_saving_sar: Decimal
-    by_category: list[CategorySavingOut]
-    single_card_totals: list[SingleCardTotalOut]
-
-
 # --------------------------------------------------------------------- errors
 
 
@@ -363,9 +205,9 @@ class OfferOut(BaseModel):
 
 
 class OfferIn(BaseModel):
-    bank_id: int
-    merchant_id: int
-    card_ids: list[int] = Field(min_length=1, max_length=50)
+    bank_id: Id
+    merchant_id: Id
+    card_ids: list[Id] = Field(min_length=1, max_length=50)
     title_ar: str = Field(min_length=3, max_length=200)
     discount_percent: Decimal = Field(gt=0, le=100)
     max_discount_sar: Optional[Decimal] = Field(default=None, ge=0)
@@ -382,6 +224,15 @@ class OfferIn(BaseModel):
 
 class OfferStatusIn(BaseModel):
     status: Literal["approved", "rejected", "pending_review"]
+
+
+class AdminCardOut(BaseModel):
+    id: int
+    name_ar: str
+
+
+class AdminBankOut(AdminCardOut):
+    cards: list[AdminCardOut]
 
 
 class StaleCardOut(BaseModel):
@@ -428,3 +279,99 @@ class ExtractedOfferOut(BaseModel):
     unclear: list[UnclearFieldOut]
     suggested_merchant_id: Optional[int]
     suggested_card_ids: list[int]
+
+
+# --------------------------------------------------------------- accounts
+
+
+Riyals = Annotated[Decimal, Field(ge=0, le=1_000_000, decimal_places=2)]
+CategoryCode = Annotated[str, Field(min_length=1, max_length=30)]
+MonthlySpending = Annotated[
+    dict[CategoryCode, Riyals],
+    Field(max_length=50, description="Category code -> SAR in a usual month."),
+]
+CardIds = Annotated[list[Id], Field(max_length=50, description="Cards the person owns.")]
+
+
+class AccountErrorOut(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    code: str = Field(description="What went wrong, as a name.", examples=["wrong_code"])
+    detail: str = Field(description="The same in Arabic.")
+
+
+class SignInOptionsOut(BaseModel):
+    email: bool
+    phone: bool
+
+
+class CodeRequest(BaseModel):
+    contact: str = Field(
+        min_length=1,
+        max_length=300,
+        description="An email or a Saudi mobile number, in any common way of writing it.",
+        examples=["0551234567"],
+    )
+    language: Literal["ar", "en"] = "ar"
+
+
+class CodeSentOut(BaseModel):
+    challenge: str = Field(description="Send it back with the code. Belongs to this browser.")
+    kind: str = Field(examples=["phone"])
+    sent_to: str = Field(examples=["+966551234567"])
+    expires_in_seconds: int
+    resend_in_seconds: int
+
+
+class SignInRequest(BaseModel):
+    challenge: str = Field(min_length=16, max_length=100)
+    code: str = Field(min_length=1, max_length=20)
+
+
+class PurchaseIn(BaseModel):
+    bought_on: date
+    card_id: Optional[Id] = None
+    merchant_id: Optional[Id] = Field(default=None, description="null for a shop we do not list.")
+    category_code: CategoryCode
+    is_international: bool = False
+    amount_sar: Decimal = Field(gt=0, le=1_000_000, decimal_places=2)
+    returned_sar: Decimal = Field(
+        ge=-1_000_000,
+        le=1_000_000,
+        decimal_places=2,
+        description="What it paid back; below zero when a foreign fee took more.",
+    )
+
+
+class DevicePurchaseIn(PurchaseIn):
+    id: UUID
+
+
+class PurchaseOut(DevicePurchaseIn):
+    model_config = ConfigDict(from_attributes=True)
+
+    shop: Optional[tuple[str, str]] = Field(description="The shop's name in Arabic and in English.")
+
+
+class CardsIn(BaseModel):
+    card_ids: CardIds
+
+
+class MixIn(BaseModel):
+    monthly_spending: MonthlySpending
+
+
+class DeviceIn(BaseModel):
+    """What a browser had saved before its owner signed in."""
+
+    card_ids: CardIds = []
+    monthly_spending: MonthlySpending = {}
+    purchases: list[DevicePurchaseIn] = Field(default=[], max_length=5000)
+
+
+class AccountOut(BaseModel):
+    email: Optional[str]
+    phone: Optional[str]
+    card_ids: list[int]
+    monthly_spending: dict[str, Decimal]
+    purchases: list[PurchaseOut] = Field(description="Newest first.")

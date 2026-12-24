@@ -11,7 +11,7 @@
     "card_type": "credit",
     "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "skywards",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
     "image": "sab_emirates_infinite.webp"
@@ -19,24 +19,18 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.2667,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.4,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "travel",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.5333,
       "merchants": [
         "Emirates"
@@ -46,48 +40,36 @@
     },
     {
       "category": "dining",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "groceries",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fashion",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "ride_hailing",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "public_transport",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "education",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
@@ -148,7 +130,6 @@
     "البطاقات الإضافية مجانية"
   ],
   "cons": [
-    "البنك لا ينشر قيمة الميل بالريال",
     "رسوم سنوية 750 ريال قبل الضريبة من السنة الأولى",
     "الإنفاق بالريال يكسب ميلاً لكل 3.75 ريال حتى لو كان خارج المملكة",
     "رسوم العمليات الدولية 2% تنطبق حتى على الدفع بالريال لتاجر أجنبي (الشروط العامة للبنك، البند 13)",

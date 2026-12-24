@@ -25,7 +25,7 @@
       "verified_at": "2026-12-14"
     },
     {
-      "fee_type": "other",
+      "fee_type": "issue",
       "amount": 103.5,
       "unit": "SAR",
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/sab-household-salary-card/",
@@ -47,7 +47,6 @@
   ],
   "cons": [
     "تعمل على شبكة مدى داخل المملكة فقط",
-    "رسوم إصدار 103.5 ريال شاملة الضريبة",
     "حوالة للخارج 17.25 ريال",
     "بلا مكافآت: صفحتها تقول لا استخدام دولي"
   ]

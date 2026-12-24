@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "wallet.html" import wallet with context %}
+{% block page %}home{% endblock %}
+{% block title %}{{ say("BestCard | أي بطاقة ترجّع لك أكثر؟", "BestCard | Which card pays you back most?") }}{% endblock %}
+{% block head %}
+  {{ script("home.js") }}
+{% endblock %}
+
+{% block main %}
+<section class="stage" aria-labelledby="title">
+  <h1 id="title">{{ say("أي بطاقة ترجّع لك أكثر؟", "Which card pays you back most?") }}</h1>
+  <p class="lede">{{ say("قل وش تصرف عليه وكم، وتطلع لك من المحفظة أعلى البطاقات من %d بطاقة سعودية.", "Say what you spend on and how much. The wallet brings up the best of %d Saudi cards.") % (catalog.data.cards | length) }}</p>
+  {% call wallet(say("أعلى البطاقات", "The best cards")) %}
+  <div class="controls">
+    <p class="ask" id="ask-kind">{{ say("وش تصرف عليه؟", "What do you spend on?") }}</p>
+    <div class="kinds" id="kinds" role="group" aria-labelledby="ask-kind">
+      {% for kind in ("groceries", "dining", "fuel", "online_shopping", "travel") %}
+      <button class="kind" type="button" data-kind="{{ kind }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span class="kind-place" data-kind-icon="{{ kind }}"></span><span>{{ say(*kinds[kind]) }}</span></button>
+      {% endfor %}
+    </div>
+    <label class="ask amount" for="range">{{ say("كم بالشهر؟", "How much a month?") }}</label>
+    <div class="money"><input type="range" id="range" min="500" max="10000" step="500" value="2000"><output id="amount" for="range">{{ sar(2000) }}</output></div>
+  </div>
+  <p class="hint">{{ say("الرقم هو اللي يبقى لك بالسنة بعد رسومها.", "What you keep in a year after the card's fee.") }}<span> {{ say("اضغط أي بطاقة تشوف حسبتها.", "Tap a card to see its sums.") }}</span></p>
+  {% endcall %}
+</section>
+
+<section class="band alt" aria-labelledby="mine-title">
+  <div class="wrap">
+    <h2 id="mine-title">{{ say("عندك بطاقة؟ شوف وين تستخدمها", "Got a card? See where to use it") }}</h2>
+    <div class="pick">
+      <span class="select"><select id="mine-bank" aria-label="{{ say('البنك', 'Bank') }}"></select></span>
+      <span class="select"><select id="mine-card" aria-label="{{ say('البطاقة', 'Card') }}"></select></span>
+    </div>
+    <div class="mine" id="mine-result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="points-title">
+  <div class="wrap">
+    <h2 id="points-title">{{ say("كم تسوى نقاطك؟", "What are your points worth?") }}</h2>
+    {% include "points-converter.html" %}
+    <p class="after"><a class="quiet" href="{{ link('/points') }}">{{ say("كل برامج النقاط ومصادر أسعارها", "Every points programme, and where its value comes from") }}</a></p>
+  </div>
+</section>
+{% endblock %}

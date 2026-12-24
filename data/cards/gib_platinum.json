@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "ajeeb",
     "source_url": "https://meem.com.sa/platinum-credit-card/",
     "verified_at": "2026-12-15",
     "image": "gib_platinum.webp"
@@ -19,17 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 0.6,
-      "monthly_cap_sar": null,
       "source_url": "https://meem.com.sa/platinum-credit-card/",
       "verified_at": "2026-12-15"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 1.5,
-      "monthly_cap_sar": null,
       "source_url": "https://meem.com.sa/platinum-credit-card/",
       "verified_at": "2026-12-15"
     }
@@ -74,14 +70,13 @@
   "spending_limits": [],
   "exclusions": [],
   "pros": [
-    "نقاط عجيب: 0.6 نقطة لكل ريال محلياً و1.5 دولياً حسب صفحة البطاقة",
     "دخول 25 صالة مطار، 6 زيارات مجانية سنوياً بشرط إنفاق دولي 100 دولار خلال 90 يوماً",
     "الصفحة تقول إنها بلا رسوم سنوية حتى 31 ديسمبر 2026",
     "تقسيط أسهل حتى 24 شهراً",
     "لا يشترط تاريخ ائتماني"
   ],
   "cons": [
-    "البنك لا ينشر قيمة نقطة عجيب بالريال، والشروط تنص على أن النقاط بلا قيمة نقدية والاستبدال من الكتالوج",
+    "النقاط لا تتحول إلى نقد، والاستبدال من كتالوج عجيب فقط",
     "معدل النقاط من صفحة البطاقة الحالية، وشروط عجيب القديمة (فبراير 2024) تذكر معدلاً أعلى",
     "رسوم سنوية 350 ريال قبل الضريبة والإضافية 50 ريال. الإعفاء: الصفحة حتى 31 ديسمبر 2026، والشروط للبطاقات المصدرة من 1 يناير إلى 30 سبتمبر 2026",
     "رسوم العمليات الدولية 2% تطبق أيضاً على التاجر المسجل خارج المملكة حتى لو بالريال",

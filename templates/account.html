@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block page %}account{% endblock %}
+{% block title %}{{ say("حسابي | BestCard", "My account | BestCard") }}{% endblock %}
+{% block head %}
+  <meta name="robots" content="noindex">
+  {{ script("account.js") }}
+{% endblock %}
+{% block main_class %}page{% endblock %}
+
+{% block main %}
+<div class="narrow">
+  <h1 class="sr">{{ say("حسابي", "My account") }}</h1>
+  {% if sign_in.email or sign_in.phone %}
+  <section class="panel sign-in when-out" id="signing-in"></section>
+  {% else %}
+  <section class="panel when-out">
+    <h2>{{ say("الدخول متوقف الحين", "Signing in is off right now") }}</h2>
+    <p>{{ say("بطاقاتك وسجلك محفوظة في هذا المتصفح، وكل شي في الموقع يشتغل بدون حساب.", "Your cards and history are kept in this browser, and everything on the site works without an account.") }}</p>
+  </section>
+  {% endif %}
+  <section class="panel when-in" id="account"></section>
+</div>
+{% endblock %}

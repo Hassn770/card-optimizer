@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "ajwaa",
     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/mastercard-platinum",
     "verified_at": "2026-12-14",
     "image": "aljazira_mastercard_platinum.svg"
@@ -19,17 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 0.75,
-      "monthly_cap_sar": null,
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/mastercard-platinum",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 1.13,
-      "monthly_cap_sar": null,
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/mastercard-platinum",
       "verified_at": "2026-12-14"
     }
@@ -74,22 +70,19 @@
   "spending_limits": [],
   "exclusions": [],
   "pros": [
-    "0.75 نقطة مكافآتي لكل ريال محلياً و1.13 دولياً",
     "البطاقات الإضافية مجانية",
     "حماية المشتريات 180 يوماً وتأمين التجارة الإلكترونية",
     "خصم HungerStation 30% مرتين شهرياً"
   ],
   "cons": [
-    "رسوم سنوية 200 ريال قبل الضريبة (230.0 شاملة)",
-    "شرط إعفاء الرسوم غير موضح (جدول الإعفاء يذكر ماستركارد تيتانيوم لا البلاتينية)",
+    "شرط إعفاء الرسوم غير موضح: جدول الإعفاء يذكر ماستركارد تيتانيوم لا البلاتينية",
     "رسوم العمليات الدولية 2% + الضريبة، وتنطبق على الدفع بالريال لتاجر خارج المملكة",
     "السحب النقدي 3% (+الضريبة) للعمليات أقل من 2,500 ريال وبحد أقصى 75 ريال لما فوقها، وحد السحب 30% من الحد",
     "شحن المحافظ الإلكترونية يُحتسب ضمن حد السحب النقدي ولا يكسب نقاطاً",
     "النقاط صالحة سنة واحدة وتُلغى عند إلغاء البطاقة",
-    "قائمة الاستثناءات الرسمية تذكر نقاط أجواء صراحة، وانطباقها على مكافآتي غير موضح",
+    "قائمة الاستثناءات الرسمية تذكر نقاط أجواء صراحة، ولا توضح هل تنطبق على مكافآتي",
     "النقاط تُلغى عند التأخر في السداد أكثر من 89 يوماً",
-    "البنك لا ينشر قيمة النقطة بالريال، فلا يمكن حساب نسبة الاسترداد الفعلية",
     "الصالات: الأسئلة الشائعة تذكر 8 زيارات مجانية سنوياً وصفحة البطاقة لا تذكر صالات",
-    "APR 42.25%"
+    "معدل النسبة السنوي (APR) 42.25%"
   ]
 }

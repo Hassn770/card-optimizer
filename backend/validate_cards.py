@@ -5,9 +5,11 @@ Run from the project root:
     python -m backend.validate_cards path/to/card.json    specific files
 
 validate_card() is a pure function: it receives the data, today's date and the
-known categories and MCC codes, and returns a list of error messages. An empty
-list means the file is valid. It collects every error instead of stopping at
-the first one, so a file can be fixed in one pass.
+known categories, MCC codes and point programmes, and returns a list of error
+messages. An empty list means the file is valid. It collects every error
+instead of stopping at the first one, so a file can be fixed in one pass.
+
+validate_programs() does the same for data/point_programs.json.
 """
 
 import json
@@ -22,6 +24,7 @@ from backend.database import PROJECT_ROOT
 from backend.load_mcc import MAPPING_PATH, MCC_CSV_PATH, load_mapping, read_mcc_rows
 
 CARDS_DIR = PROJECT_ROOT / "data" / "cards"
+PROGRAMS_PATH = PROJECT_ROOT / "data" / "point_programs.json"
 
 MAX_AGE_DAYS = 60
 CARD_TYPES = {"credit", "mada", "prepaid"}
@@ -32,6 +35,9 @@ FEE_TYPES = {
     "cash_advance",
     "late_payment",
     "card_replacement",
+    "issue",  # once, when the card is made
+    "monthly",
+    "extra_currency",  # for each currency added to a prepaid card
     "other",
 }
 LIMIT_TYPES = {
@@ -42,14 +48,30 @@ LIMIT_TYPES = {
     "other",
 }
 
+POINT_UNITS = {"point", "mile", "riyal"}
+# Who says what a point is worth: the bank, a partner shop, or us.
+VALUE_BASES = {"bank", "partner", "estimate"}
+
 CARD_IMAGES_DIR = Path(__file__).resolve().parent.parent / "frontend" / "img" / "cards"
 
 MISSING = object()  # marks "key not present", which is different from null
 
 
+def check_points_rule(check: "_Checker", rule: dict, where: str) -> None:
+    """A points card states points only. What they are worth in riyals is worked
+    out from the programme when the card is loaded, so it is never typed here."""
+    check.amount(rule, "points_per_sar", where)
+    for key in ("monthly_cap_points", "per_transaction_cap_points"):
+        if key in rule:
+            check.amount(rule, key, where, nullable=True)
+    for key in ("rate_percent", "monthly_cap_sar", "per_transaction_cap_sar", "tiers"):
+        if key in rule:
+            check.error(where, f'"{key}" does not belong on a points card: state points instead')
+
+
 def check_optional_rule_fields(check: "_Checker", rule: dict, where: str) -> None:
     """Fields only some cards need. Each may be left out."""
-    for key in ("per_transaction_cap_sar", "min_transaction_sar", "points_per_sar"):
+    for key in ("per_transaction_cap_sar", "min_transaction_sar"):
         if key in rule:
             check.amount(rule, key, where, nullable=True)
     group = rule.get("cap_group")
@@ -182,11 +204,39 @@ class _Checker:
             )
 
 
+def validate_programs(programs: Any, today: date) -> list[str]:
+    """Return every problem found in point_programs.json. Empty list = valid."""
+    if not isinstance(programs, list) or not programs:
+        return ["file: must be a list of programmes [ { ... } ]"]
+    check = _Checker(today)
+    seen: set = set()
+    for index, program in enumerate(programs, start=1):
+        where = f"programs[{index}]"
+        if not isinstance(program, dict):
+            check.error(where, "must be an object { }")
+            continue
+        for key, limit in (("code", 20), ("name_ar", 100), ("name_en", 100),
+                           ("note_ar", 300), ("note_en", 300), ("source_url", 500)):
+            check.text(program, key, where)
+            if isinstance(program.get(key), str) and len(program[key]) > limit:
+                check.error(where, f'"{key}" is longer than {limit} characters')
+        check.choice(program, "unit", POINT_UNITS, where)
+        check.choice(program, "basis", VALUE_BASES, where)
+        if check.amount(program, "value_sar", where) == 0:
+            check.error(where, '"value_sar" must be more than zero')
+        if program.get("code") in seen:
+            check.error(where, f"{program['code']!r} is in the file twice")
+        seen.add(program.get("code"))
+        check.source(program, where)
+    return check.errors
+
+
 def validate_card(
     data: Any,
     today: date,
     known_categories: set[str],
     known_mccs: set[str],
+    known_programs: set[str],
 ) -> list[str]:
     """Return every problem found in one card file. Empty list = valid."""
     check = _Checker(today)
@@ -251,32 +301,20 @@ def validate_card(
         if reward_type not in (None, "cashback", "points", "none"):
             check.error("card", '"reward_type" must be "cashback", "points" or "none"')
         rules = data.get("cashback_rules") if isinstance(data.get("cashback_rules"), list) else []
-        if reward_type == "points":
-            # The rates of a points card are the points' cash value; the file
-            # must say what one point is worth and where that was read. When
-            # the bank does not publish it, point_value_sar is null and every
-            # rule gives points_per_sar instead, with rate_percent 0.
-            if card.get("point_value_sar") is None:
-                for number, rule in enumerate(rules, start=1):
-                    if not isinstance(rule, dict):
-                        continue
-                    if rule.get("points_per_sar") is None:
-                        check.error(
-                            f"cashback_rules[{number}]",
-                            'needs "points_per_sar": the card\'s point value is null',
-                        )
-                    if rule.get("rate_percent") not in (0, 0.0) or rule.get("tiers"):
-                        check.error(
-                            f"cashback_rules[{number}]",
-                            '"rate_percent" must be 0 with no tiers when the point value is unknown',
-                        )
-            else:
-                check.amount(card, "point_value_sar", "card")
+        program = card.get("program")
+        if reward_type == "points" and (
+            not isinstance(program, str) or program not in known_programs
+        ):
+            options = ", ".join(sorted(known_programs))
+            check.error("card", f'"program" is {program!r}; a points card must name one of: {options}')
+        if reward_type != "points" and program is not None:
+            check.error("card", '"program" belongs on points cards only')
         if reward_type == "none" and rules:
             check.error("card", 'a card with reward_type "none" must have no cashback_rules')
         check.source(card, "card")
 
     # --- cashback rules ---
+    is_points = (card or {}).get("reward_type") == "points"
     seen_categories: set = set()
     plain_categories: set = set()
     for index, rule in enumerate(sections.get("cashback_rules", []), start=1):
@@ -312,8 +350,11 @@ def validate_card(
                             'for named merchants "category": null',
                         )
                     plain_categories.add(category)
-        check.percent(rule, "rate_percent", where)
-        check.amount(rule, "monthly_cap_sar", where, nullable=True)
+        if is_points:
+            check_points_rule(check, rule, where)
+        else:
+            check.percent(rule, "rate_percent", where)
+            check.amount(rule, "monthly_cap_sar", where, nullable=True)
         check_optional_rule_fields(check, rule, where)
         check.source(rule, where)
 
@@ -401,18 +442,26 @@ def validate_card(
     return check.errors
 
 
-def load_reference_data() -> tuple[set[str], set[str]]:
-    """Known category codes and MCC codes, read from the Day 3 data files."""
+def read_programs(path: Path = PROGRAMS_PATH) -> list[dict]:
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def load_reference_data() -> tuple[set[str], set[str], set[str]]:
+    """The codes a card file may use: categories, MCCs and point programmes."""
     categories, _, _ = load_mapping(MAPPING_PATH)
     known_categories = {category["code"] for category in categories}
     known_mccs = {mcc for mcc, _ in read_mcc_rows(MCC_CSV_PATH)}
-    return known_categories, known_mccs
+    known_programs = {program["code"] for program in read_programs()}
+    return known_categories, known_mccs, known_programs
 
 
 def validate_file(
-    path: Path, today: date, known_categories: set[str], known_mccs: set[str]
+    path: Path, today: date, *reference: set[str]
 ) -> tuple[Any, list[str]]:
-    """Read and validate one file. Returns (data, errors)."""
+    """Read and validate one file. Returns (data, errors).
+
+    reference: what load_reference_data() returned.
+    """
     try:
         data = json.loads(path.read_text(encoding="utf-8-sig"))
     except FileNotFoundError:
@@ -421,7 +470,7 @@ def validate_file(
         return None, [
             f"file: not valid JSON (line {error.lineno}, column {error.colno}): {error.msg}"
         ]
-    return data, validate_card(data, today, known_categories, known_mccs)
+    return data, validate_card(data, today, *reference)
 
 
 WARN_DAYS_BEFORE_EXPIRY = 14
@@ -467,11 +516,11 @@ def main() -> int:
         print(f"No card files found in {CARDS_DIR}")
         return 1
 
-    known_categories, known_mccs = load_reference_data()
+    reference = load_reference_data()
     today = date.today()
     failed = 0
     for path in paths:
-        _, errors = validate_file(path, today, known_categories, known_mccs)
+        _, errors = validate_file(path, today, *reference)
         if errors:
             failed += 1
             print(f"INVALID  {path}  ({len(errors)} errors)")

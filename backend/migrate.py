@@ -4,9 +4,10 @@ create_all() creates missing tables but never changes a table that exists, so
 a database made before a column was added (the live PostgreSQL one, or a
 local SQLite file) would break on the first query that reads the new column.
 
-This file makes the two changes the card data needed, and nothing else:
-1. new optional columns on cashback_rules (tiers, caps per purchase, ...);
-2. "prepaid" as an allowed card_type.
+This file makes the changes the card data needed, and nothing else:
+1. new optional columns on cashback_rules and cards;
+2. "prepaid" as an allowed card_type;
+3. more digits for the rates and caps on cashback_rules.
 
 Each step checks first, so running it twice changes nothing. There is no
 general migration tool here on purpose: for a bigger change, use Alembic.
@@ -36,6 +37,13 @@ NEW_CARD_COLUMNS = {
     "reward_type": "VARCHAR(10)",
     "total_cap_tiers_json": "TEXT",
     "image": "VARCHAR(80)",
+    "point_program_id": "INTEGER REFERENCES point_programs(id)",
+}
+
+SIX_DECIMAL_COLUMNS = {
+    "rate_percent": "NUMERIC(9, 6)",
+    "monthly_cap_sar": "NUMERIC(14, 6)",
+    "per_transaction_cap_sar": "NUMERIC(14, 6)",
 }
 
 CARD_TYPE_CHECK = "card_type IN ('credit', 'mada', 'prepaid')"
@@ -101,6 +109,31 @@ def allow_prepaid_cards(engine: Engine) -> bool:
     return False
 
 
+def keep_six_decimals(engine: Engine) -> list[str]:
+    """Give the rates and caps six decimals. Returns the columns it changed.
+
+    SQLite keeps whatever number it is given, so only PostgreSQL needs this.
+    """
+    if engine.dialect.name != "postgresql":
+        return []
+    changed = []
+    with engine.begin() as connection:
+        rows = connection.execute(
+            text(
+                "SELECT column_name, numeric_scale FROM information_schema.columns "
+                "WHERE table_schema = current_schema() AND table_name = 'cashback_rules'"
+            )
+        )
+        scales = {name: scale for name, scale in rows}
+        for name, sql_type in SIX_DECIMAL_COLUMNS.items():
+            if scales[name] < 6:
+                connection.execute(
+                    text(f"ALTER TABLE cashback_rules ALTER COLUMN {name} TYPE {sql_type}")
+                )
+                changed.append(name)
+    return changed
+
+
 def main(engine: Engine = default_engine) -> int:
     Base.metadata.create_all(engine)
     added = add_missing_rule_columns(engine)
@@ -109,6 +142,9 @@ def main(engine: Engine = default_engine) -> int:
     added = add_missing_columns(engine, "cards", NEW_CARD_COLUMNS)
     if added:
         print(f"cards: added columns {added}")
+    changed = keep_six_decimals(engine)
+    if changed:
+        print(f"cashback_rules: now six decimals in {changed}")
     return 0
 
 

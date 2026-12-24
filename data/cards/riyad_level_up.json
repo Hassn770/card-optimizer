@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "hassad",
     "source_url": "https://www.riyadbank.com/ar/level-up-low-limit-virtual-card",
     "verified_at": "2026-12-14",
     "image": "riyad_level_up.webp"
@@ -19,24 +19,18 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.5,
       "source_url": "https://www.riyadbank.com/ar/level-up-low-limit-virtual-card",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 1,
       "source_url": "https://www.riyadbank.com/ar/level-up-low-limit-virtual-card",
       "verified_at": "2026-12-14"
     },
     {
       "category": "gaming",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 3,
       "source_url": "https://www.riyadbank.com/ar/level-up-low-limit-virtual-card",
       "verified_at": "2026-12-14"
@@ -77,15 +71,14 @@
   "pros": [
     "نقطة حصاد لكل 2 ريال محلياً، ونقطة لكل ريال دولياً، و3 نقاط لكل ريال على الألعاب الإلكترونية",
     "إصدار ورسوم سنوية وإعادة إصدار وهامش ربح مجاناً",
-    "رسوم العمليات الدولية 0% عرضاً من 13 ديسمبر 2026 إلى 13 فبراير 2027 (خزّنا الرسم المعتاد 2%)",
+    "رسوم العمليات الدولية 0% عرضاً من 13 ديسمبر 2026 إلى 13 فبراير 2027 (نحسبها على الرسم المعتاد 2%)",
     "عروض: كاش باك 15% في متجر الهلال الإلكتروني، حتى 10% على أشحنها بحد 1,000، VOX اشترِ تذكرة واحصل على الثانية مرتين شهرياً، شهر جاهز برايم"
   ],
   "cons": [
-    "البنك لا ينشر قيمة نقطة حصاد بالريال، فالتطبيق لا يحسب لها قيمة نقدية",
     "حد ائتماني منخفض لا يمكن رفعه",
     "رسوم السحب والتحويل النقدي 3% بحد أقصى 75 ريال",
     "دول الاتحاد الأوروبي تُعامل بمعدل الكسب المحلي",
     "العروض لا تشمل المحافظ الرقمية",
-    "الشبكة والأهلية غير موضحة في المصدر الرسمي"
+    "البنك لا يوضح الشبكة ولا شروط الأهلية"
   ]
 }
