@@ -321,6 +321,14 @@ def test_one_code_a_minute(web, services, clock):
     assert len(services.emails) == 2
 
 
+def test_the_second_device_does_not_wait_for_its_code(web, services, clock):
+    sign_in(web, services)
+    sign_in(browser(), services)  # the same minute
+    assert ask(web).status_code == 200
+    assert ask(web).json()["code"] == "wait"  # the last one was not used
+    assert len(services.emails) == 3
+
+
 def test_requests_at_the_same_instant_send_one_message(web, services, clock, monkeypatch):
     # The worst moment: the second request has passed every check, because the
     # first one was not saved yet when it looked.
@@ -639,8 +647,11 @@ def test_deleting_the_account_leaves_nothing_of_it(web, services, database, cloc
     for table in (User, UserSession, UserCard, Purchase):
         assert database.scalars(select(table)).all() == []
     assert web.get("/api/me").status_code == 401
-    # Deleting does not open the way to a flood of messages.
-    assert ask(web).json()["code"] == "wait"
+    # Deleting does not open the way to a flood of messages: the codes count on.
+    for _ in range(4):
+        sign_in(web, services)
+        web.delete("/api/me")
+    assert ask(web).json()["code"] == "too_many_codes"
 
 
 def test_a_card_that_leaves_the_site_leaves_the_history_alone(web, services, database):

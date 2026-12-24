@@ -207,7 +207,7 @@ function drawAnswer(data, purchase) {
       <ol class="ranking">${others.map((result, i) => html`<li class="rank other">${picture(result.card, catalog.bank[result.card.bank])}
         <span class="name"><a href="${cardLink(result.card)}">${result.card.name[at]}</a><span class="bank">${catalog.bank[result.card.bank]}</span></span>
         <strong class="net ${returned(result) < 0 ? "loss" : ""}">${sar(returned(result), 2)}</strong>
-        <div class="because">${more(result)}<div data-paid="${i + 1}"></div></div></li>`)}</ol>`}
+        <div class="because">${more(result)}<div class="links" data-paid="${i + 1}"></div></div></li>`)}</ol>`}
     ${data.is_estimated && data.merchant && html`<details class="guess"><summary>${say(
       `حسبنا ${data.merchant.name_ar} على أنه ${catalog.kind[data.merchant.category_code]}، وهذا تقديرنا. طلع في كشفك غير كذا؟`,
       `We count ${data.merchant.name_en} as ${catalog.kind[data.merchant.category_code].toLowerCase()}, which is our guess. Does your statement say otherwise?`)}</summary></details>`}`);

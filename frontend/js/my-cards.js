@@ -71,9 +71,9 @@ function drawPocket() {
         <p class="worth">${sar(Math.abs(year.net))}</p>
         <p>${say("إذا دفعت بكل بطاقة في مكانها.", "If you use each card where it is best.")}</p></div>
       <dl class="sum">
-        <div><dt>${say("ترجّع لك", "They pay back")}</dt><dd>${sar(year.back)}</dd></div>
-        <div><dt>${say("رسومها السنوية", "Yearly fees")}</dt><dd>${sar(year.fees)}</dd></div>
-        <div><dt>${say("على صرف بالشهر", "Spending a month")}</dt><dd>${sar(sum(Object.values(month)))}</dd></div>
+        <div><dt>${say("ترجّع لك", "Paid back")}</dt><dd>${sar(year.back)}</dd></div>
+        <div><dt>${say("رسومها", "Yearly fees")}</dt><dd>${sar(year.fees)}</dd></div>
+        <div><dt>${say("صرفك بالشهر", "Monthly spend")}</dt><dd>${sar(sum(Object.values(month)))}</dd></div>
       </dl></div>
       <p class="hint">${say("فوق كل بطاقة: وش تجيب لك بالسنة.", "Above each card: what it brings in a year.")}</p>`);
   }
@@ -88,9 +88,9 @@ const slip = ({ card, lines, back, fee, net }) => html`<div class="slip">
         : mine().length > 1 ? say("باقي بطاقاتك ترجّع أكثر منها في كل شي تصرف عليه.", "Your other cards pay more for everything you spend on.")
           : say("ما ترجّع شي على صرفك.", "It pays nothing on your spending.")} ${minimumNote(card)}</p></div>
   <dl class="sum">
-    <div><dt>${say("ترجّع لك بالسنة", "Pays back in a year")}</dt><dd>${sar(back)}</dd></div>
-    <div><dt>${say("رسومها السنوية", "Yearly fee")}</dt><dd>${fee === null ? say("البنك ما نشرها", "Not published") : fee ? sar(fee) : say("بدون رسوم", "No fee")}</dd></div>
-    <div class="net"><dt>${say("يبقى لك", "You keep")}</dt><dd>${sar(net)}</dd></div>
+    <div><dt>${say("ترجّع لك", "Pays back")}</dt><dd>${sar(back)}</dd></div>
+    <div><dt>${say("رسومها", "Fee")}</dt><dd>${fee === null ? say("البنك ما نشرها", "Not published") : fee ? sar(fee) : say("بدون رسوم", "No fee")}</dd></div>
+    <div class="net"><dt>${say("يبقى لك بالسنة", "You keep a year")}</dt><dd>${sar(net)}</dd></div>
   </dl></div>`;
 
 const entryOf = (share) => ({

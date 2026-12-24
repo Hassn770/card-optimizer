@@ -3,11 +3,11 @@
   it. The page works the same after signing in here or from the header.
 */
 
-import { ApiError, said } from "./data.js";
+import { ApiError, loadCatalog, said } from "./data.js";
 import { notify } from "./notice.js";
 import { signInForm } from "./sign-in.js";
 import { deleteAccount, my, onChange, refresh, signOut, today } from "./store.js";
-import { count, draw, html, link, say } from "./words.js";
+import { at, count, draw, html, link, say } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
 const place = $("account");
@@ -24,7 +24,7 @@ function drawAccount(account) {
       <button class="quiet" type="button" data-do="everywhere">${say("اطلع من كل الأجهزة", "Sign out everywhere")}</button></p>
     <div class="line-above">
       <h3>${say("بياناتك", "Your data")}</h3>
-      <p><button class="quiet" type="button" data-do="download">${say("نزّل كل بياناتك", "Download all of it")}</button>
+      <p class="links"><button class="quiet" type="button" data-do="download">${say("نزّل كل بياناتك", "Download all of it")}</button>
         <button class="quiet loss" type="button" data-do="ask">${say("احذف الحساب", "Delete the account")}</button></p>
       <div id="sure" hidden><p>${say("ينحذف إيميلك أو رقمك وبطاقاتك وسجلك كله، وما نقدر نرجّعها.", "Your email or number, your cards and your whole history go, and we cannot bring them back.")}</p>
         <p class="after"><button class="button danger" type="button" data-do="delete">${say("احذفه نهائياً", "Delete it for good")}</button>
@@ -60,8 +60,17 @@ async function act(button, account) {
   }
 }
 
-function download(account) {
-  const data = { email: account.email, phone: account.phone, card_ids: my.cards, monthly_spending: my.month ?? {}, purchases: my.purchases };
+/* With the names of the cards: a number means nothing outside this site. */
+async function download(account) {
+  const catalog = await loadCatalog().catch(() => null);
+  const nameOf = (id) => catalog?.byId.get(id)?.name[at] ?? null;
+  const data = {
+    email: account.email,
+    phone: account.phone,
+    cards: my.cards.map((id) => ({ id, name: nameOf(id) })),
+    monthly_spending: my.month ?? {},
+    purchases: my.purchases.map((purchase) => ({ ...purchase, card: nameOf(purchase.card_id) })),
+  };
   const file = document.createElement("a");
   file.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
   file.download = `bestcard-${today()}.json`;

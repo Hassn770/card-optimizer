@@ -11,7 +11,7 @@ What protects the code (it is only six digits, so guessing must be hopeless):
 - It works only together with the "challenge", a long random text given to the
   browser that asked. Somebody else's browser cannot use the code or spend its
   tries.
-- One code a minute, 5 an hour and 10 a day for one email or number, and a
+- One unused code a minute, 5 an hour and 10 a day for one email or number, and a
   daily total for everybody, because each SMS costs money and nobody should
   have their phone flooded. The counts are in the database: the free server
   restarts many times a day, which would reset counters kept in memory.
@@ -133,16 +133,18 @@ def forget_old(session: Session, now: datetime) -> None:
 
 def _check_limits(session: Session, contact: Contact, now: datetime) -> None:
     day = now - timedelta(days=1)
-    sent = session.scalars(
-        select(LoginCode.created_at)
+    sent = session.execute(
+        select(LoginCode.created_at, LoginCode.used_at)
         .where(LoginCode.contact == contact.value, LoginCode.created_at > day)
         .order_by(LoginCode.created_at.desc())
     ).all()
-    if sent:
-        wait = SECONDS_BETWEEN_CODES - (now - sent[0]).total_seconds()
+    # A code that was used shows that the messages reach the person who asks
+    # for them: they are signing in on the next device.
+    if sent and sent[0].used_at is None:
+        wait = SECONDS_BETWEEN_CODES - (now - sent[0].created_at).total_seconds()
         if wait > 0:
             raise AccountError("wait", 429, seconds=ceil(wait))
-    last_hour = [moment for moment in sent if moment > now - timedelta(hours=1)]
+    last_hour = [code for code in sent if code.created_at > now - timedelta(hours=1)]
     if len(last_hour) >= CODES_PER_HOUR or len(sent) >= CODES_PER_DAY:
         raise AccountError("too_many_codes", 429)
     everybody = session.scalar(
@@ -277,7 +279,7 @@ def sign_in(session: Session, challenge: str, typed: str, now: datetime) -> tupl
     used = session.execute(
         update(LoginCode)
         .where(LoginCode.id == row.id, LoginCode.used_at.is_(None))
-        .values(used_at=now)
+        .values(used_at=now, slot=f"{row.contact}|used|{row.id}")  # the minute is free again
     )
     if used.rowcount != 1:  # the same code was sent twice at the same moment
         session.rollback()

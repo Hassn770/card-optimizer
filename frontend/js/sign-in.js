@@ -21,11 +21,35 @@ const FIELD = {
   email: { label: say("إيميلك", "Your email"), example: "name@example.com", keys: "email" },
 };
 
+/* The code that was asked for, until it is used. Reading the message takes a
+   person out of the browser, and a phone may drop the page meanwhile: they come
+   back to the place where the code goes, not to the start. */
+const PENDING = "bc.code";
+const pending = {
+  get() {
+    try {
+      const sent = JSON.parse(sessionStorage.getItem(PENDING));
+      return sent?.at + sent?.expires_in_seconds * 1000 > Date.now() ? sent : null;
+    } catch (error) {
+      return null;
+    }
+  },
+  set(sent) {
+    try {
+      if (sent) sessionStorage.setItem(PENDING, JSON.stringify(sent));
+      else sessionStorage.removeItem(PENDING);
+    } catch (error) {
+      // blocked: the code works as long as the page stays open
+    }
+  },
+};
+
 /* Runs the two steps inside node, and calls done() once they are signed in. */
 export function signInForm(node, done) {
   const [first, second] = ways();
   const field = FIELD[second ? "both" : first ?? "email"];
-  let contact = "", timer;
+  const waiting = pending.get();
+  let contact = waiting?.contact ?? "", timer;
 
   function trouble(text) {
     const place = node.querySelector(".trouble");
@@ -69,7 +93,13 @@ export function signInForm(node, done) {
     });
   }
 
-  const sendCode = () => ask("POST", "/api/auth/code", { contact, language: root.lang });
+  async function sendCode() {
+    const sent = await ask("POST", "/api/auth/code", { contact, language: root.lang });
+    sent.contact = contact;
+    sent.at = Date.now();
+    pending.set(sent);
+    return sent;
+  }
 
   function askCode(sent) {
     draw(node, html`<form novalidate>
@@ -79,7 +109,7 @@ export function signInForm(node, done) {
       <input class="field code" id="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-describedby="sign-in-trouble">
       <p class="trouble" id="sign-in-trouble" role="alert" hidden></p>
       <button class="button" type="submit">${say("ادخل", "Sign in")}</button>
-      <p class="fine"><button class="quiet" type="button" id="again" disabled></button>
+      <p class="fine links"><button class="quiet" type="button" id="again" disabled></button>
         <button class="quiet" type="button" id="change">${say("غيّر الرقم أو الإيميل", "Change it")}</button></p>
     </form>`);
     const form = node.querySelector("form"), input = form.querySelector("input");
@@ -90,18 +120,27 @@ export function signInForm(node, done) {
       event.preventDefault();
       if (submit.disabled) return;
       if (digits().length !== 6) { trouble(say("الرمز 6 أرقام.", "The code has 6 digits.")); input.focus(); return; }
-      during(submit, async () => { await signIn(sent.challenge, digits()); clearInterval(timer); done(); });
+      during(submit, async () => {
+        await signIn(sent.challenge, digits());
+        clearInterval(timer);
+        pending.set(null);
+        done();
+      });
     });
     // The sixth digit is enough: no need to look for the button.
     input.addEventListener("input", () => { if (digits().length === 6) form.requestSubmit(); });
 
-    form.querySelector("#change").addEventListener("click", () => { askContact(); node.querySelector("input").focus(); });
+    form.querySelector("#change").addEventListener("click", () => {
+      pending.set(null);
+      askContact();
+      node.querySelector("input").focus();
+    });
     again.addEventListener("click", () => during(again, async () => askCode(await sendCode())));
-    let left = sent.resend_in_seconds;
-    const tick = () => {
+    const tick = () => { // by the clock: timers stop while they read the message
+      const left = Math.ceil(sent.resend_in_seconds - (Date.now() - sent.at) / 1000);
       again.disabled = left > 0;
       again.textContent = left > 0 ? say(`أرسل رمز ثاني بعد ${left} ثانية`, `Send another in ${left} seconds`) : say("أرسل رمز ثاني", "Send another code");
-      if (left-- <= 0) clearInterval(timer);
+      if (left <= 0) clearInterval(timer);
     };
     clearInterval(timer);
     timer = setInterval(tick, 1000);
@@ -109,7 +148,8 @@ export function signInForm(node, done) {
     input.focus();
   }
 
-  askContact();
+  if (waiting) askCode(waiting);
+  else askContact();
 }
 
 /* ---------- the window ---------- */

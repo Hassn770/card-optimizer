@@ -32,7 +32,7 @@ const wallet = createWallet({
 
 function howItPays(catalog, { card, month }) {
   const [line] = month.lines;
-  const name = catalog.kind[kind];
+  const name = catalog.kind[kind].toLowerCase();
   if (!line?.rate) return html`${say(`ما ترجّع شي على ${name}.`, `Pays nothing on ${name}.`)}`;
   const cap = catalog.engine.capOf(line.rule, month.total);
   const program = catalog.program[card.program];
@@ -50,9 +50,9 @@ function slip(catalog, result) {
       <p class="by">${listed([catalog.bank[result.card.bank], CARD_TYPES[result.card.type]])}</p>
       <p class="how">${howItPays(catalog, result)}</p></div>
     <dl class="sum">
-      <div><dt>${say("ترجّع لك بالسنة", "Pays back in a year")}</dt><dd>${sar(back)}</dd></div>
-      <div><dt>${say("رسومها السنوية", "Yearly fee")}</dt><dd>${fee ? sar(fee) : say("بدون رسوم", "No fee")}</dd></div>
-      <div class="net"><dt>${say("يبقى لك", "You keep")}</dt><dd>${sar(net)}</dd></div>
+      <div><dt>${say("ترجّع لك", "Pays back")}</dt><dd>${sar(back)}</dd></div>
+      <div><dt>${say("رسومها", "Fee")}</dt><dd>${fee ? sar(fee) : say("بدون رسوم", "No fee")}</dd></div>
+      <div class="net"><dt>${say("يبقى لك بالسنة", "You keep a year")}</dt><dd>${sar(net)}</dd></div>
     </dl></div>`;
 }
 
