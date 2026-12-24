@@ -25,8 +25,7 @@ const compareLink = () => link(`/compare?${kind}=${range.value}`);
 
 const wallet = createWallet({
   floor: (held) => (held === null
-    ? html`<a class="button" id="to-compare" href="${compareLink()}">${say("احسبها على صرفك كله", "Work it out on all my spending")}</a>
-        <p>${say("الرقم هو اللي يبقى لك بالسنة بعد رسومها.", "What you keep in a year after the card's fee.")}<span> ${say("اضغط أي بطاقة تشوف حسبتها.", "Tap a card to see its sums.")}</span></p>`
+    ? html`<a class="button" id="to-compare" href="${compareLink()}">${say("احسبها على صرفك كله", "Work it out on all my spending")}</a>`
     : html`<a class="button" href="${cardLink(held.card)}">${say("كل تفاصيلها", "All its details")}</a>
         <button class="quiet" type="button" data-put-back>${say("رجّعها للمحفظة", "Put it back")}</button>`),
 });

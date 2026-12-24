@@ -28,6 +28,7 @@
 <div class="wrap">
   <h1 class="page-title">{{ say("كم تسوى نقاطك؟", "What are your points worth?") }}</h1>
   <p class="lede-2">{{ say("نقطة كل بنك لها سعر. اكتب كم نقطة عندك ونحوّلها لك لريالات.", "Every bank's point has its own price. Write how many you have, and see them in riyals.") }}</p>
+  {% set heading = "h2" %}
   <div class="paper-box">{% include "points-converter.html" %}</div>
 
   <section class="part" aria-labelledby="how">

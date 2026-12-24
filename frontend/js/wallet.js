@@ -27,8 +27,8 @@ const FAN = {
 const toward = at ? -1 : 1; // the second card goes to the side reading starts from
 const later = (run, ms) => (calm.matches || ms === 0 ? run() : setTimeout(run, ms));
 
-/* floor(entry): what stands on both sides of the snap, for the card that is
-   pulled out or for none (null). A [data-put-back] in it returns the card. */
+/* floor(entry): the buttons beside the snap, for the card that is pulled out or
+   for none (null). A [data-put-back] in it returns the card. */
 export function createWallet({ floor }) {
   const wallet = document.getElementById("wallet");
   const deck = document.getElementById("deck");

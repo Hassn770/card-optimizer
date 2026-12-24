@@ -47,9 +47,7 @@ const wallet = createWallet({
       return html`<a class="button" href="${cardLink(held.card)}">${say("كل تفاصيلها", "All its details")}</a>
         <button class="quiet" type="button" data-put-back>${say("رجّعها للمحفظة", "Put it back")}</button>`;
     }
-    if (isAdding) return html`<span></span><p>${say("نحتاج اسم البطاقة بس، مو رقمها.", "Only the card's name, never its number.")}</p>`;
-    return html`<button class="button" type="button" id="add">${say("زد بطاقة", "Add a card")}</button>
-      <p>${say("فوق كل بطاقة: وش تجيب لك بالسنة.", "Above each card: what it brings in a year.")}</p>`;
+    return isAdding ? "" : html`<button class="button" type="button" id="add">${say("زد بطاقة", "Add a card")}</button>`;
   },
 });
 
@@ -63,7 +61,8 @@ $("wallet").addEventListener("click", (event) => {
 
 function drawPocket() {
   if (isAdding) {
-    draw($("pocket"), html`<p class="ask">${my.cards.length ? say("وش عندك بعد؟", "What else do you have?") : say("وش عندك من بطاقات؟", "Which cards do you have?")}</p><div id="picker"></div>`);
+    draw($("pocket"), html`<p class="ask">${my.cards.length ? say("وش عندك بعد؟", "What else do you have?") : say("وش عندك من بطاقات؟", "Which cards do you have?")}</p><div id="picker"></div>
+      <p class="hint">${say("نحتاج اسم البطاقة بس، مو رقمها.", "Only the card's name, never its number.")}</p>`);
     addingPicker($("picker"), catalog, my.cards,
       my.cards.length > 0 && html`<button class="quiet" type="button" id="done">${say("خلصت", "Done")}</button>`);
   } else {
@@ -75,7 +74,8 @@ function drawPocket() {
         <div><dt>${say("ترجّع لك", "They pay back")}</dt><dd>${sar(year.back)}</dd></div>
         <div><dt>${say("رسومها السنوية", "Yearly fees")}</dt><dd>${sar(year.fees)}</dd></div>
         <div><dt>${say("على صرف بالشهر", "Spending a month")}</dt><dd>${sar(sum(Object.values(month)))}</dd></div>
-      </dl></div>`);
+      </dl></div>
+      <p class="hint">${say("فوق كل بطاقة: وش تجيب لك بالسنة.", "Above each card: what it brings in a year.")}</p>`);
   }
   wallet.redraw();
 }

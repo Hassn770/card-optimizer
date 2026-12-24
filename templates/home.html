@@ -21,6 +21,7 @@
     <label class="ask amount" for="range">{{ say("كم بالشهر؟", "How much a month?") }}</label>
     <div class="money"><input type="range" id="range" min="500" max="10000" step="500" value="2000"><output id="amount" for="range">{{ sar(2000) }}</output></div>
   </div>
+  <p class="hint">{{ say("الرقم هو اللي يبقى لك بالسنة بعد رسومها.", "What you keep in a year after the card's fee.") }}<span> {{ say("اضغط أي بطاقة تشوف حسبتها.", "Tap a card to see its sums.") }}</span></p>
   {% endcall %}
 </section>
 

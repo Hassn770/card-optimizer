@@ -36,7 +36,7 @@
       {% endfor %}
     </nav>
     <div class="tools">
-      <a class="tool" id="language" href="{{ url_en if lang == 'ar' else url_ar }}" hreflang="{{ say('en', 'ar') }}" lang="{{ say('en', 'ar') }}" aria-label="{{ say('Switch to English', 'التبديل إلى العربية') }}">{{ say("EN", "ع") }}</a>
+      <a class="tool" id="language" href="{{ url_en if lang == 'ar' else url_ar }}" hreflang="{{ say('en', 'ar') }}" lang="{{ say('en', 'ar') }}" aria-label="{{ say('EN, switch to English', 'التبديل إلى العربية') }}">{{ say("EN", "ع") }}</a>
       <button class="tool" id="theme" type="button" aria-label="{{ say('بدّل بين الفاتح والداكن', 'Switch between light and dark') }}">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4 7 7M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>

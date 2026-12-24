@@ -1,4 +1,5 @@
-{# js/converter.js does the sums. #}
+{# js/converter.js does the sums. The page can set "heading" to h2 or h3. #}
+{% set heading = heading | default("h3") %}
 <div class="convert">
   <div>
     <div class="convert-row">
@@ -9,7 +10,7 @@
     <p class="worth-note" id="points-note">&nbsp;</p>
   </div>
   <div>
-    <h3>{{ say("ألف نقطة تساوي", "A thousand points make") }}</h3>
+    <{{ heading }}>{{ say("ألف نقطة تساوي", "A thousand points make") }}</{{ heading }}>
     <ul class="bars" id="points-bars"></ul>
     <p class="estimate-key">{{ say("تقديرنا، لأن البنك ما ينشر سعر النقطة.", "Our estimate, because the bank does not publish a value.") }}</p>
     <p class="aside">{{ say("هذا سعر النقطة بس. البنك اللي نقطته غالية يعطيك نقاط أقل على كل ريال، فالمقارنة الصح في صفحة قارن.", "This is only the price of a point. Banks with expensive points give fewer of them for each riyal, so compare cards on the Compare page.") }}</p>
