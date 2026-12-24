@@ -108,7 +108,7 @@ function drawRoutes() {
     ${sar(sum(Object.values(month)))} ${say("بالشهر.", "a month.")} <a href="${link("/compare")}">${say("عدّله", "Change it")}</a>`);
   draw($("routes"), year.lines.map((line) => html`<li>${kindIcon(line.category)}
     <div><b>${catalog.kind[line.category]}</b><span class="fine">${line.card
-      ? html`${line.card.name[at]}، ${pct(line.rate)}` : say("ما فيه بطاقة عندك ترجّع شي هنا", "None of your cards pays here")}</span></div>
+      ? listed([line.card.name[at], pct(line.rate)]) : say("ما فيه بطاقة عندك ترجّع شي هنا", "None of your cards pays here")}</span></div>
     ${line.card ? picture(line.card, bankOf(line.card)) : html`<span></span>`}
     <strong>${sar(line.year)}</strong></li>`));
 }

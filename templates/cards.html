@@ -52,7 +52,7 @@
       <li class="tile" data-find="{{ card.name | join(' ') }}">
         <a href="{{ card_path(card) }}">{{ small_picture(card, bank.name[at]) }}<b>{{ card.name[at] }}</b></a>
         <p><span>{{ pays(card) }}</span> <span>{{ costs(card) }}</span></p>
-        <button class="own" type="button" data-own="{{ card.id }}" aria-pressed="false" aria-label="{{ say('عندي بطاقة ', 'Mine: ') }}{{ card.name[at] }}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="plus" d="M10 4v12M4 10h12"/><path class="check" d="m4.5 10.5 3.7 3.8 7.3-8"/></svg>{{ say("عندي", "Mine") }}</button>
+        <button class="own" type="button" data-own="{{ card.id }}" aria-pressed="false" aria-label="{{ say('عندي: ', 'Mine: ') }}{{ card.name[at] }}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="plus" d="M10 4v12M4 10h12"/><path class="check" d="m4.5 10.5 3.7 3.8 7.3-8"/></svg>{{ say("عندي", "Mine") }}</button>
       </li>
       {% endfor %}
     </ul>

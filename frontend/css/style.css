@@ -267,6 +267,11 @@ h2 {
   font-weight: 800;
   text-wrap: balance;
 }
+/* No single word on a line of its own at the end. */
+p,
+li {
+  text-wrap: pretty;
+}
 h2 {
   font-size: clamp(1.65rem, 3.2vw, 2.6rem);
 }
@@ -530,9 +535,6 @@ h2 {
   .tool {
     min-width: 40px;
     padding: 0 8px;
-  }
-  body {
-    padding-bottom: calc(66px + env(safe-area-inset-bottom));
   }
   .tabbar {
     position: fixed;
@@ -1573,6 +1575,13 @@ input[type="range"]:active::-webkit-slider-thumb {
   background: var(--ground-end);
   color: var(--ink-2);
 }
+/* Room for the bar at the bottom of a phone. It is part of the footer, so that
+   what shows under the page when it is pulled up has the footer's colour. */
+@media (max-width: 819px) {
+  .foot {
+    padding-bottom: calc(102px + env(safe-area-inset-bottom));
+  }
+}
 .band.alt + .foot {
   border-top: 1px solid var(--line);
 }
@@ -2339,6 +2348,9 @@ input[type="range"]:active::-webkit-slider-thumb {
 }
 .because {
   grid-column: 2/-1;
+}
+.because div > .quiet:first-child {
+  margin-inline-start: -14px; /* its words start where the lines above do */
 }
 .guess {
   margin-top: 18px;

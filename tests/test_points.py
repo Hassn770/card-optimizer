@@ -73,6 +73,14 @@ def test_points_are_counted_and_worth_riyals():
     assert "300 points" in result.reason_en
 
 
+def test_points_are_written_the_way_each_language_counts():
+    card = points_card([RuleInfo(category=None, rate_percent=D("1"), points_per_sar=D("1"))])
+    assert buy(card, 2).reason.startswith("نقطتين،")
+    assert buy(card, 5).reason.startswith("5 نقاط،")
+    assert buy(card, 1500).reason.startswith("1,500 نقطة،")
+    assert buy(card, 1).reason_en.startswith("1 point,")
+
+
 def test_our_own_estimate_says_so_and_the_banks_number_does_not():
     rules = [RuleInfo(category=None, rate_percent=D("1"), points_per_sar=D("1"))]
     assert "تقديرنا" in buy(points_card(rules, is_estimate=True), 100).reason
@@ -114,7 +122,7 @@ def test_excluded_purchase_earns_no_points():
     station = MerchantInfo(id=3, category="fuel", mcc="5541", classification_source="official")
     result = buy(card, 100, station)
     assert result.points_earned == D("0")
-    assert "مستثناة" in result.reason
+    assert "مستثني" in result.reason
 
 
 def test_cashback_card_earns_no_points():

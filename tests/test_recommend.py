@@ -147,7 +147,7 @@ def test_card_with_partial_cap_left(restaurant, dining_card):
     results = run(restaurant, 1000, [dining_card], spent={1: {"dining": D("1400")}})
 
     assert results[0].amount_returned_sar == D("30.00")
-    assert "30.00" in results[0].reason
+    assert "30 ريال" in results[0].reason
 
 
 def test_card_already_at_monthly_cap(restaurant, dining_card):
@@ -233,7 +233,7 @@ def test_excluded_mcc_returns_zero(restaurant):
     results = run(restaurant, 500, [card])
 
     assert results[0].amount_returned_sar == D("0.00")
-    assert "مستثناة" in results[0].reason
+    assert "مستثني" in results[0].reason
 
 
 def test_excluded_category_returns_zero(restaurant):
@@ -633,4 +633,4 @@ def test_card_without_rewards_says_so(restaurant):
     [result] = run(restaurant, 100, [card])
     assert result.amount_returned_sar == D("0")
     assert result.points_earned is None
-    assert "لا تعطي" in result.reason
+    assert "ما فيها كاش باك" in result.reason

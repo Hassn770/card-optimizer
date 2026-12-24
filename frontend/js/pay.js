@@ -35,7 +35,7 @@ function drawShops() {
   list.hidden = found.length === 0;
   input.setAttribute("aria-expanded", String(found.length > 0));
   draw(list, found.map((one, i) => html`<li role="option" id="shop-${i}" aria-selected="${String(i === active)}" data-place="${i}">
-    <b>${[one.name_ar, one.name_en][at]}</b> <span>${[one.name_ar, one.name_en][1 - at]}</span></li>`));
+    <b>${[one.name_ar, one.name_en][at]}</b> <span lang="${say("en", "ar")}">${[one.name_ar, one.name_en][1 - at]}</span></li>`));
   if (active >= 0) input.setAttribute("aria-activedescendant", "shop-" + active);
   else input.removeAttribute("aria-activedescendant");
 }
@@ -240,7 +240,7 @@ function drawPaid(spot, result, purchase, data) {
       bought_on: today(),
     });
     draw(spot, html`<span class="mine-yes">${checkSign} ${say("سجّلناها", "Recorded")}</span>
-      <a class="quiet" href="${link("/my-cards#history")}">${say("شوف سجلك", "See your history")}</a>
+      <a class="quiet" href="${link("/my-cards#history")}">${say("شوف سجلك", "Your history")}</a>
       <button class="quiet" type="button">${say("تراجع", "Undo")}</button>`);
     const undo = spot.querySelector("button");
     undo.focus({ preventScroll: true });

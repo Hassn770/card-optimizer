@@ -13,7 +13,7 @@ from datetime import date
 from decimal import ROUND_DOWN, ROUND_UP, Decimal
 from typing import Mapping, Optional, Sequence
 
-from backend.wording import say
+from backend.wording import MILES, POINTS, count, number, say
 
 HALALA = Decimal("0.01")
 ZERO = Decimal("0")
@@ -247,7 +247,8 @@ def _evaluate_card(
     def reason(language: str) -> str:
         text = _build_reason(best, cashback_plan, charged, points, language)
         if foreign_fee > ZERO:
-            text = say(language, "foreign_fee", text=text, fee=foreign_fee)
+            key = "foreign_fee" if best.total > ZERO else "foreign_fee_only"
+            text = say(language, key, text=text, fee=number(foreign_fee))
         return text
 
     def conditions(language: str) -> tuple:
@@ -286,23 +287,16 @@ def _conditions(
     """Conditions the user should know: tiers and a minimum monthly spend."""
     notes = []
     if plan.rule is not None and plan.rule.tiers:
-        notes.append(say(language, "tiers", total=_format_money(plan.month_total)))
+        notes.append(say(language, "tiers", total=number(_round_down(plan.month_total))))
     minimum = card.min_monthly_spend_sar
     if minimum is not None and minimum > ZERO:
         left = minimum - sum((Decimal(v) for v in spent.values()), ZERO) - amount
         notes.append(
-            say(language, "minimum_reached", minimum=_format_money(minimum))
+            say(language, "minimum_reached", minimum=number(minimum))
             if left <= ZERO
-            else say(language, "minimum_left", minimum=_format_money(minimum),
-                     left=_format_money(left))
+            else say(language, "minimum_left", minimum=number(minimum), left=number(left))
         )
     return tuple(notes)
-
-
-def _format_money(value: Decimal) -> str:
-    """Decimal("1000.00") -> "1000", Decimal("12.50") -> "12.50"."""
-    value = _round_down(Decimal(value))
-    return str(value.to_integral_value()) if value == value.to_integral_value() else str(value)
 
 
 @dataclass
@@ -555,11 +549,6 @@ def _round_down(value: Decimal) -> Decimal:
 # --------------------------------------------------------------------------
 
 
-def _format_percent(value: Decimal) -> str:
-    """Decimal("5.00") -> "5", Decimal("2.50") -> "2.5", Decimal("0.170068") -> "0.17"."""
-    return format(_round_down(value).normalize(), "f")
-
-
 def _build_reason(
     outcome: _Outcome,
     plan: _CashbackPlan,
@@ -576,8 +565,8 @@ def _build_reason(
         else "offer_and_cashback" if outcome.cashback > ZERO
         else "offer_only"
     )
-    return say(language, key, rate=_format_percent(offer.discount_percent),
-               discount=outcome.discount, cashback=outcome.cashback)
+    return say(language, key, rate=number(offer.discount_percent),
+               discount=number(outcome.discount), cashback=number(outcome.cashback))
 
 
 def _reward_reason(
@@ -593,7 +582,7 @@ def _reward_reason(
     if plan.rate <= ZERO:
         return say(language, "below_first_tier")
 
-    rate = _format_percent(plan.rate)
+    rate = number(_round_down(plan.rate))
     if plan.program is not None:
         text = _points_text(plan.program, points or ZERO, rate, language)
     elif plan.rule.merchants:
@@ -605,17 +594,20 @@ def _reward_reason(
 
     per_purchase = plan.rule.per_transaction_cap_sar
     if per_purchase is not None and amount * plan.rate / HUNDRED > per_purchase:
-        text = say(language, "per_purchase_cap", text=text, cap=_format_money(per_purchase))
+        text = say(language, "per_purchase_cap", text=text, cap=number(per_purchase))
     cap_left = plan.cap_left
     if cap_left is not None and cap_left <= ZERO:
         return say(language, "cap_used_up", text=text)
     if cap_left is not None and plan.uncapped_cashback_for(amount) > cap_left:
-        return say(language, "cap_left", text=text, left=_round_down(cap_left))
+        return say(language, "cap_left", text=text, left=number(_round_down(cap_left)))
     return text
 
 
 def _points_text(program: ProgramInfo, points: Decimal, rate: str, language: str) -> str:
-    key = {"mile": "miles", "riyal": "wallet"}.get(program.unit, "points")
-    name = program.name_ar if language == "ar" else program.name_en
-    text = say(language, key, points=_format_money(points), rate=rate, program=name)
+    if program.unit == "riyal":
+        name = program.name_ar if language == "ar" else program.name_en
+        text = say(language, "wallet", points=number(points), rate=rate, program=name)
+    else:
+        counted = count(language, points, MILES if program.unit == "mile" else POINTS)
+        text = say(language, "points", points=counted, rate=rate)
     return say(language, "our_estimate", text=text) if program.is_estimate else text

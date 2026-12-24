@@ -205,7 +205,7 @@ def test_minimum_monthly_spend_is_stated_with_what_is_left(client):
     # The dining card needs 1000 SAR a month; 300 recorded + 100 now = 400.
     conditions = body["results"][0]["conditions"]
     assert len(conditions) == 1
-    assert "1000" in conditions[0] and "600" in conditions[0]
+    assert "1,000" in conditions[0] and "600" in conditions[0]
 
 
 def test_minimum_monthly_spend_reached_says_so(client):
@@ -215,7 +215,7 @@ def test_minimum_monthly_spend_reached_says_so(client):
               "spent_this_month": {"1": {"other": "900"}}},
     ).json()
 
-    assert "يحقق الشرط" in body["results"][0]["conditions"][0]
+    assert "يكفي" in body["results"][0]["conditions"][0]
 
 
 def test_card_without_conditions_has_an_empty_list(client):

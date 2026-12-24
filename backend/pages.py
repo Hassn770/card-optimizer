@@ -15,7 +15,6 @@ import re
 import time
 from dataclasses import dataclass
 from datetime import date
-from decimal import Decimal
 from functools import lru_cache
 from hashlib import sha256
 from typing import Any, Callable, Optional
@@ -34,9 +33,9 @@ from backend.database import PROJECT_ROOT
 from backend.deps import get_session, get_today
 from backend.models import Offer
 from backend.names import BANK_LOGOS, BANKS, BANKS_ALSO, CARD_TYPES, KINDS, MONTHS
+from backend.wording import LANGUAGES, MILES, POINTS, count, number
 
 FRONTEND = PROJECT_ROOT / "frontend"
-LANGUAGES = ("ar", "en")
 
 # Where the site lives, for the addresses search engines see. Render sets the
 # second one by itself; SITE_URL is for a domain of our own.
@@ -121,13 +120,6 @@ def _script(name: str) -> Markup:
 # Words and numbers
 # ---------------------------------------------------------------------------
 
-def number(value: Any, digits: int = 2) -> str:
-    """1725.50 -> "1,725.5" """
-    text = f"{abs(Decimal(str(value))):,.{digits}f}"
-    text = text.rstrip("0").rstrip(".") if "." in text else text
-    return ("\u2212" if value < 0 else "") + text
-
-
 def riyals(lang: str, value: Any, digits: int = 2) -> Markup:
     """The central bank's rule: the sign stands to the left of the number. A
     screen reader does not know the sign yet, so it gets the word."""
@@ -138,21 +130,6 @@ def riyals(lang: str, value: Any, digits: int = 2) -> Markup:
 
 def percent(value: Any) -> Markup:
     return Markup('<bdi dir="ltr">{}%</bdi>').format(number(value))
-
-
-POINTS = (("نقطة", "نقطتين", "نقاط", "نقطة"), ("point", "points"))
-MILES = (("ميل", "ميلين", "أميال", "ميل"), ("mile", "miles"))
-
-
-def count(lang: str, n: Any, words: tuple) -> str:
-    """A number with the thing counted. Arabic counts one, two, 3 to 10 and
-    above each in its own way. Also in frontend/js/words.js."""
-    (one, two, few, many), (single, plural) = words
-    if lang == "en":
-        return f"{number(n, 4)} {single if n == 1 else plural}"
-    if n in (1, 2):
-        return one if n == 1 else two
-    return f"{number(n, 4)} {few if n == int(n) and 3 <= n % 100 <= 10 else many}"
 
 
 def for_one_riyal(lang: str, program: dict) -> str:
