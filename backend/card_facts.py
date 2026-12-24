@@ -95,24 +95,26 @@ def _to_halala(value: Optional[Decimal]) -> Optional[Decimal]:
 
 
 def _rates(card: Card) -> list[dict[str, Any]]:
-    """One row for each rate. Kinds with the same rate share a row, unless each
-    of them has a limit of its own."""
+    """One row for each rate and limit. Kinds that get the same share a row;
+    each says whether they share the limit too, or have one each."""
     rows: dict[tuple, dict[str, Any]] = {}
+    groups: dict[str, set[tuple]] = {}  # the rows that share one limit
     for rule in sorted(card.cashback_rules, key=_highest, reverse=True):
         shops = [SHOPS.get(name, (name, name)) for name in json.loads(rule.merchants_json or "[]")]
         kind = rule.category.code if rule.category else None
         tiers = [[Decimal(value) for value in tier] for tier in json.loads(rule.tiers_json or "[]")]
-        has_cap = rule.monthly_cap_sar is not None or any(len(tier) > 2 for tier in tiers)
-        alone = kind if (shops or kind is None or (has_cap and not rule.cap_group)) else "with others"
+        alone = rule.id if (shops or kind is None) else None
         key = (rule.rate_percent, rule.points_per_sar, rule.monthly_cap_sar, rule.cap_group,
                rule.per_transaction_cap_sar, rule.min_transaction_sar, rule.tiers_json, alone)
+        groups.setdefault(rule.cap_group or "", set()).add(key)
         row = rows.setdefault(key, {
             "kinds": [],
             "shops": shops,
             "rate": rule.rate_percent.quantize(Decimal("0.01"), rounding=ROUND_DOWN),
             "points": rule.points_per_sar,
-            "cap": _to_halala(rule.monthly_cap_sar),
-            "is_shared": bool(rule.cap_group),
+            "cap": None if any(len(tier) > 2 for tier in tiers) else _to_halala(rule.monthly_cap_sar),
+            "has_cap": rule.monthly_cap_sar is not None or any(len(tier) > 2 for tier in tiers),
+            "group": rule.cap_group,
             "purchase_cap": _to_halala(rule.per_transaction_cap_sar),
             "min_purchase": rule.min_transaction_sar,
             "tiers": tiers,
@@ -120,6 +122,12 @@ def _rates(card: Card) -> list[dict[str, Any]]:
         })
         if kind:
             row["kinds"].append(kind)
+    for row in rows.values():
+        # "each": one limit for each kind in the row. "row": one for all of
+        # them. "rows": one for this row and others together.
+        row["limit_for"] = (
+            "each" if not row["group"] else "row" if len(groups[row["group"]]) == 1 else "rows"
+        )
     # The rate for everything else reads best at the end.
     return sorted(rows.values(), key=lambda row: not (row["kinds"] or row["shops"]))
 
@@ -142,7 +150,8 @@ def card_facts(session: Session, card_id: int, today: date) -> CardFacts:
         )
     ).one()
     notes = sorted(card.notes, key=lambda note: (note.sort_order, note.id))
-    fee_order = ("annual", "foreign_transaction", "cash_advance", "late_payment", "card_replacement")
+    fee_order = ("annual", "monthly", "issue", "foreign_transaction", "extra_currency",
+                 "cash_advance", "late_payment", "card_replacement")
     fees = sorted(
         card.fees,
         key=lambda fee: fee_order.index(fee.fee_type) if fee.fee_type in fee_order else 99,

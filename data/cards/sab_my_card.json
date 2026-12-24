@@ -18,7 +18,14 @@
   "cashback_rules": [],
   "fees": [
     {
-      "fee_type": "other",
+      "fee_type": "annual",
+      "amount": 0,
+      "unit": "SAR",
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/low-limit-credit-cards/sab-my-card-credit-card/",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "fee_type": "issue",
       "amount": 57.5,
       "unit": "SAR",
       "source_url": "https://www.sab.com/content/dam/sabpws/quick-links/personal/schedule-of-bank-charges.pdf",

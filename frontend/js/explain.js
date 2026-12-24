@@ -3,7 +3,7 @@
 */
 
 import { kindIcon } from "./icons.js";
-import { at, html, listed, number, pct, sar, say } from "./words.js";
+import { at, count, html, listed, pct, sar, say } from "./words.js";
 
 /* ---------- a card's year ---------- */
 
@@ -26,9 +26,10 @@ export const CARD_TYPES = {
 
 /* 0.004 riyals a point: "250 points". */
 export function forOneRiyal(program) {
-  const count = 1 / program.value;
-  const text = number(count, count < 20 ? 1 : 0);
-  return program.unit === "mile" ? say(`${text} ميل`, `${text} miles`) : say(`${text} نقطة`, `${text} points`);
+  const exact = 1 / program.value, some = exact < 20 ? Math.round(exact * 10) / 10 : Math.round(exact);
+  return program.unit === "mile"
+    ? count(some, ["ميل", "ميلين", "أميال", "ميل"], ["mile", "miles"])
+    : count(some, ["نقطة", "نقطتين", "نقاط", "نقطة"], ["point", "points"]);
 }
 
 export const notCash = (program) => ({

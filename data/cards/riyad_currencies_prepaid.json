@@ -39,7 +39,7 @@
       "verified_at": "2026-12-14"
     },
     {
-      "fee_type": "other",
+      "fee_type": "extra_currency",
       "amount": 28.75,
       "unit": "SAR",
       "source_url": "https://www.riyadbank.com/documents/20121/5193390/Prepaid+TCs+03062024.pdf",

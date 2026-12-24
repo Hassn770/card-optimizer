@@ -1,2 +1,171 @@
 {% extends "base.html" %}
+{% set bank = banks[card.bank][at] %}
+{% set name = facts.names[at] %}
+{% set program = (catalog.data.programs | selectattr("code", "equalto", card.program) | first) if card.program is defined else none %}
+{% block page %}card{% endblock %}
+{% block title %}{{ name }}{{ say("، ", ", ") }}{{ bank }} | BestCard{% endblock %}
+{% block description %}{{ say("كم ترجّع %s من %s، وكم رسومها، ووش ما ترجّع عليه.", "What %s from %s pays back, what it costs, and what it pays nothing on.") % (name, bank) }}{% endblock %}
+{% block head %}
+  {{ script("card.js") }}
+{% endblock %}
 {% block main_class %}page{% endblock %}
+
+{# The limits of one rate, after its name. #}
+{% macro limits_of(row) %}
+{% if row.points and program and program.unit != "riyal" %}<span>{{ points(row.points, program.unit) }} {{ say("لكل ريال", "for each riyal") }}</span>{% endif %}
+{% if row.has_cap %}
+<span>{% if row.cap is not none %}{{ say("أقصى شي", "At most") }} {{ sar(row.cap) }} {{ say("بالشهر", "a month") }}{{ " " }}{% endif %}
+  {% if row.limit_for == "rows" %}{{ say("مع باقي الفئات", "together with the other kinds") if row.cap is not none else say("السقف مشترك مع باقي الفئات", "The limit is shared with the other kinds") }}
+  {% elif row.kinds | length > 1 and row.limit_for == "row" %}{{ say("لها كلها مع بعض", "for all of them together") if row.cap is not none else say("السقف لها كلها مع بعض", "The limit is for all of them together") }}
+  {% elif row.kinds | length > 1 %}{{ say("لكل وحدة", "for each of them") if row.cap is not none else say("السقف لكل وحدة لحالها", "Each of them has its own limit") }}{% endif %}</span>
+{% endif %}
+{% if row.purchase_cap is not none %}<span>{{ say("أقصى شي", "At most") }} {{ sar(row.purchase_cap) }} {{ say("للعملية", "a purchase") }}</span>{% endif %}
+{% if row.min_purchase is not none %}<span>{{ say("للعمليات من", "Only on purchases of") }} {{ sar(row.min_purchase) }} {{ say("وفوق بس", "or more") }}</span>{% endif %}
+{% endmacro %}
+
+{# A rate that depends on the month: [from, rate, limit]. #}
+{% macro steps(row) %}
+{% set has_caps = row.tiers | selectattr(2, "defined") | list %}
+<table class="steps">
+  <tr><th scope="col">{{ say("صرفك بها بالشهر", "Spent on it in a month") }}</th><th scope="col">{{ say("ترجّع", "Pays") }}</th>{% if has_caps %}<th scope="col">{{ say("أقصى شي", "At most") }}</th>{% endif %}</tr>
+  {% for tier in row.tiers %}
+  <tr><td>{% if not tier[0] and not loop.last %}{{ say("أقل من", "Below") }} {{ sar(row.tiers[1][0]) }}{% else %}{{ say("من", "From") }} {{ sar(tier[0]) }}{% endif %}</td><td>{% if tier[1] %}{{ pct(tier[1]) }}{% else %}{{ say("ولا شي", "nothing") }}{% endif %}</td>{% if has_caps %}<td>{% if tier[2] is defined %}{{ sar(tier[2]) }}{% endif %}</td>{% endif %}</tr>
+  {% endfor %}
+</table>
+{% endmacro %}
+
+{% macro source(from) %}
+<a href="{{ from.url }}" target="_blank" rel="noopener">{{ say("المصدر:", "Source:") }} <bdi>{{ from.site }}</bdi></a>
+{%- endmacro %}
+
+{# Under a list: where its figures come from. #}
+{% macro sources(section) %}
+{% if section.source %}
+<p class="from">{{ source(section.source) }}{{ say("، تأكدنا منه", ", checked on") }} {{ day(section.source.checked_on) }}</p>
+{% endif %}
+{% endmacro %}
+
+{% macro own_source(row) %}
+{% if row.source %} <small class="from">{{ source(row.source) }}</small>{% endif %}
+{% endmacro %}
+
+{% macro note(text) %}
+{% if text[at] %}<li>{{ text[at] }}</li>{% else %}<li lang="ar" dir="rtl">{{ text[0] }}</li>{% endif %}
+{% endmacro %}
+
+{% macro notes(title, texts) %}
+{% if texts %}
+<section>
+  <h2>{{ title }}</h2>
+  <ul class="notes">{% for text in texts[:4] %}{{ note(text) }}{% endfor %}</ul>
+  {% if texts | length > 4 %}
+  <details class="rest"><summary>{{ say("الباقي", "The rest") }} ({{ texts | length - 4 }})</summary><ul class="notes">{% for text in texts[4:] %}{{ note(text) }}{% endfor %}</ul></details>
+  {% endif %}
+</section>
+{% endif %}
+{% endmacro %}
+
+{% set fee_names = {
+  "annual": say("الرسوم السنوية", "Yearly fee"),
+  "monthly": say("رسم شهري", "Monthly fee"),
+  "issue": say("إصدار البطاقة، مرة وحدة", "Issuing the card, once"),
+  "extra_currency": say("إضافة عملة", "Adding a currency"),
+  "foreign_transaction": say("الشراء من برا السعودية", "Buying from abroad"),
+  "cash_advance": say("سحب كاش", "Taking out cash"),
+  "late_payment": say("التأخر عن السداد", "Paying late"),
+  "card_replacement": say("بدل فاقد", "Replacing the card"),
+} %}
+{% set limit_names = {
+  "total_cap": say("أقصى شي ترجّعه البطاقة كلها بالشهر", "The most the whole card pays in a month"),
+  "min_monthly_spend": say("لازم تصرف بها بالشهر على الأقل", "You must spend at least this on it in a month"),
+  "min_salary": say("أقل راتب", "Lowest salary"),
+  "min_credit_limit": say("أقل حد ائتماني", "Lowest credit limit"),
+  "max_credit_limit": say("أعلى حد ائتماني", "Highest credit limit"),
+} %}
+
+{% block main %}
+<div class="wrap card-page" data-card="{{ card.id }}">
+  <div class="card-side">
+    <span class="picture{% if card.upright is defined %} stands{% endif %}">{% if card.image is defined %}<img src="/img/cards/{{ card.image }}" alt="" width="640" height="404">{% else %}<span class="plain"><b>{{ bank }}</b><span>{{ card.name[at] }}</span></span>{% endif %}</span>
+    <h1>{{ name }}</h1>
+    <p class="whose"><img src="/img/banks/{{ bank_logos[card.bank] }}" alt="" data-bank="{{ card.bank }}"> <a href="{{ link('/cards') }}?bank={{ card.bank }}">{{ bank }}</a> <span>{{ say(*card_types[card.type]) }}</span></p>
+    <div class="year-box" id="year"></div>
+    <p class="after"><span class="mine-button" data-mine="{{ card.id }}"></span></p>
+    {% if facts.bank_page %}
+    <p><a class="quiet" href="{{ facts.bank_page }}" target="_blank" rel="noopener">{{ say("صفحتها في موقع البنك", "Its page on the bank's site") }}</a></p>
+    {% endif %}
+  </div>
+
+  <div class="facts">
+    {% if facts.needs_check %}
+    <p class="warning">{{ say("آخر مرة تأكدنا من هذي الأرقام كانت", "We last checked these figures on") }} {{ day(facts.checked_on) }}. {{ say("ممكن تغيّرت، فتأكد من البنك.", "They may have changed, so check with the bank.") }}</p>
+    {% endif %}
+
+    <section>
+      <h2>{{ say("كم ترجّع", "What it pays back") }}</h2>
+      {% if facts.rates.rows %}
+      <ul class="uses">
+        {% for row in facts.rates.rows %}
+        {% set same_steps = row.tiers and not loop.first and row.tiers == loop.previtem.tiers %}
+        {% set is_rest = not (row.kinds or row.shops) %}
+        <li><span class="kind-place" data-kind-icon="{{ 'other' if is_rest else (row.kinds + ['online_shopping'])[0] }}"></span>
+          <span class="rate">{% if row.tiers %}<small>{{ say("حتى", "up to") }}</small> {{ pct(row.tiers | map(attribute=1) | max) }}{% else %}{{ pct(row.rate) }}{% endif %}</span>
+          <div><b>{% if is_rest %}{{ say("كل مشترياتك", "Everything you buy") if facts.rates.rows | length == 1 else say(*kinds.other) }}{% else %}{% for shop in row.shops %}{{ shop[at] }}{% if not loop.last or (row.kinds and not row.shops) %}{{ say("، ", ", ") }}{% endif %}{% endfor %}{% if not row.shops %}{% for kind in row.kinds %}{{ say(*kinds[kind]) }}{% if not loop.last %}{{ say("، ", ", ") }}{% endif %}{% endfor %}{% endif %}{% endif %}</b>
+            <span class="room">{{ limits_of(row) }}</span>{{ own_source(row) }}
+            {% if same_steps %}<span class="room">{{ say("بنفس الجدول اللي فوق", "By the same table as above") }}</span>{% endif %}</div>
+          {% if row.tiers and not same_steps %}{{ steps(row) }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% if program and program.unit == "riyal" %}
+      <p class="fine">{{ say("ترجّعها رصيد بالريال تستخدمه في المسافر بس، مو كاش.", "It pays in credit that you can spend in Almosafer only, not in cash.") }}</p>
+      {% elif program %}
+      <p class="fine">{{ say("هذي نقاط مو كاش. حوّلناها لنسبة على حساب إن كل", "These are points, not cash. We turned them into a percentage by counting") }} {{ for_one_riyal(program) }} {{ say("بريال", "as one riyal") }}{% if program.basis == "estimate" %}{{ say("، وهذا تقديرنا لأن البنك ما ينشر سعر النقطة", ", our estimate, because the bank does not publish a value") }}{% endif %}. <a href="{{ link('/points') }}">{{ say("كيف نحسب النقاط", "How we count points") }}</a></p>
+      {% endif %}
+      {{ sources(facts.rates) }}
+      {% else %}
+      <p>{{ say("ولا شي: لا كاش ولا نقاط.", "Nothing: no cash and no points.") }}</p>
+      {% endif %}
+    </section>
+
+    <section>
+      <h2>{{ say("كم تكلفك", "What it costs") }}</h2>
+      <dl class="rows">
+        {% if card.fee is not defined %}<div><dt>{{ fee_names.annual }}</dt><dd>{{ say("البنك ما نشرها", "not published") }}</dd></div>{% endif %}
+        {% for fee in facts.fees.rows %}
+        <div><dt>{{ fee_names.get(fee.type, say("رسوم ثانية", "Other fee")) }}{{ own_source(fee) }}</dt><dd>{% if fee.type == "annual" and not fee.amount %}{{ say("بدون", "none") }}{% elif fee.unit == "percent" %}{{ pct(fee.amount) }}{% else %}{{ sar(fee.amount) }}{% endif %}</dd></div>
+        {% endfor %}
+        {% if card.abroad_fee is not defined %}<div><dt>{{ fee_names.foreign_transaction }}</dt><dd>{{ say("البنك ما نشرها", "not published") }}</dd></div>{% endif %}
+      </dl>
+      <p class="fine">{{ say("المبالغ بالريال شاملة الضريبة. النسب مثل ما نشرها البنك، وكثير من البنوك تزيد عليها 15% ضريبة على الرسم نفسه.", "Amounts in riyals include VAT. Percentages are as the bank published them, and many banks add 15% VAT to that fee.") }}</p>
+      {{ sources(facts.fees) }}
+    </section>
+
+    {% if facts.limits.rows %}
+    <section>
+      <h2>{{ say("شروطها", "Its conditions") }}</h2>
+      <dl class="rows">
+        {% for limit in facts.limits.rows %}
+        <div><dt>{{ limit_names.get(limit.type, say("شرط ثاني", "Another condition")) }}{{ own_source(limit) }}{% for tier in limit.tiers | default([]) %}<small>{{ say("ويصير", "It becomes") }} {{ sar(tier[1]) }} {{ say("إذا صرفت بها", "if you spend") }} {{ sar(tier[0]) }} {{ say("بالشهر", "on it in a month") }}</small>{% endfor %}</dt><dd>{{ sar(limit.amount) }}</dd></div>
+        {% endfor %}
+      </dl>
+      {{ sources(facts.limits) }}
+    </section>
+    {% endif %}
+
+    {% if facts.excluded.rows %}
+    <section>
+      <h2>{{ say("ما ترجّع شي على", "It pays nothing on") }}</h2>
+      <ul class="notes">
+        {% for row in facts.excluded.rows %}
+        {% if row.text[at] %}<li>{{ row.text[at] }}{{ own_source(row) }}</li>{% else %}<li lang="ar" dir="rtl">{{ row.text[0] }}{{ own_source(row) }}</li>{% endif %}
+        {% endfor %}
+      </ul>
+      {{ sources(facts.excluded) }}
+    </section>
+    {% endif %}
+
+    {{ notes(say("وش حلو فيها", "What is good about it"), facts.pros) }}
+    {{ notes(say("انتبه", "Watch out"), facts.cons) }}
+  </div>
+</div>
+{% endblock %}

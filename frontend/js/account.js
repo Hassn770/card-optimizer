@@ -7,24 +7,18 @@ import { ApiError, said } from "./data.js";
 import { notify } from "./notice.js";
 import { signInForm } from "./sign-in.js";
 import { deleteAccount, my, onChange, refresh, signOut, today } from "./store.js";
-import { draw, html, link, number, say } from "./words.js";
+import { count, draw, html, link, say } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
 const place = $("account");
-
-/* Arabic counts 1, 2, 3 to 10 and above each in its own way. */
-function count(n, [one, two, few, many], [single, plural]) {
-  return say(n === 0 ? `ما عندك ${many} بعد` : n === 1 ? one : n === 2 ? two : `${number(n)} ${n % 100 >= 3 && n % 100 <= 10 ? few : many}`,
-    `${n === 0 ? "no" : number(n)} ${n === 1 ? single : plural}`);
-}
 
 function drawAccount(account) {
   const contact = account.email ?? account.phone;
   draw(place, html`<h2>${say("حسابك", "Your account")}</h2>
     <p><bdi dir="ltr" class="contact">${contact}</bdi></p>
     <ul class="kept">
-      <li><a href="${link("/my-cards")}">${count(my.cards.length, ["بطاقة وحدة", "بطاقتين", "بطاقات", "بطاقة"], ["card", "cards"])}</a></li>
-      <li><a href="${link("/my-cards#history")}">${count(my.purchases.length, ["عملية وحدة", "عمليتين", "عمليات", "عملية"], ["purchase", "purchases"])}</a></li>
+      <li><a href="${link("/my-cards")}">${my.cards.length ? count(my.cards.length, ["بطاقة وحدة", "بطاقتين", "بطاقات", "بطاقة"], ["card", "cards"]) : say("أضف بطاقاتك", "Add your cards")}</a></li>
+      <li><a href="${link("/my-cards#history")}">${my.purchases.length ? count(my.purchases.length, ["عملية وحدة", "عمليتين", "عمليات", "عملية"], ["purchase", "purchases"]) : say("السجل فاضي", "No purchases yet")}</a></li>
     </ul>
     <p class="after"><button class="button" type="button" data-do="out">${say("اطلع من الحساب", "Sign out")}</button>
       <button class="quiet" type="button" data-do="everywhere">${say("اطلع من كل الأجهزة", "Sign out everywhere")}</button></p>

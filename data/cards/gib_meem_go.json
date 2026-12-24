@@ -39,7 +39,7 @@
       "verified_at": "2026-12-15"
     },
     {
-      "fee_type": "other",
+      "fee_type": "issue",
       "amount": 57.5,
       "unit": "SAR",
       "source_url": "https://meem.com.sa/fees-and-charges/",

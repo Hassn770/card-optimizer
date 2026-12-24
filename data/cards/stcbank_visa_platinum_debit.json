@@ -81,7 +81,7 @@
       "verified_at": "2026-12-04"
     },
     {
-      "fee_type": "other",
+      "fee_type": "monthly",
       "amount": 23.0,
       "unit": "SAR",
       "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",

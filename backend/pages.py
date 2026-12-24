@@ -33,7 +33,7 @@ from backend.catalog import Catalog, get_catalog
 from backend.database import PROJECT_ROOT
 from backend.deps import get_session, get_today
 from backend.models import Offer
-from backend.names import BANK_LOGOS, BANKS, CARD_TYPES, KINDS
+from backend.names import BANK_LOGOS, BANKS, BANKS_ALSO, CARD_TYPES, KINDS
 
 FRONTEND = PROJECT_ROOT / "frontend"
 LANGUAGES = ("ar", "en")
@@ -148,6 +148,28 @@ def percent(value: Any) -> Markup:
     return Markup('<bdi dir="ltr">{}%</bdi>').format(number(value))
 
 
+POINTS = (("نقطة", "نقطتين", "نقاط", "نقطة"), ("point", "points"))
+MILES = (("ميل", "ميلين", "أميال", "ميل"), ("mile", "miles"))
+
+
+def count(lang: str, n: Any, words: tuple) -> str:
+    """A number with the thing counted. Arabic counts one, two, 3 to 10 and
+    above each in its own way. Also in frontend/js/words.js."""
+    (one, two, few, many), (single, plural) = words
+    if lang == "en":
+        return f"{number(n, 4)} {single if n == 1 else plural}"
+    if n in (1, 2):
+        return one if n == 1 else two
+    return f"{number(n, 4)} {few if n == int(n) and 3 <= n % 100 <= 10 else many}"
+
+
+def for_one_riyal(lang: str, program: dict) -> str:
+    """0.004 riyals a point: "250 points"."""
+    exact = 1 / program["value"]
+    return count(lang, round(exact, 1) if exact < 20 else round(exact),
+                 MILES if program["unit"] == "mile" else POINTS)
+
+
 def long_date(lang: str, day: date) -> str:
     return f"{day.day} {_MONTHS[lang][day.month - 1]} {day.year}"
 
@@ -200,6 +222,8 @@ def render(
         sar=lambda value, digits=2: riyals(lang, value, digits),
         num=number,
         pct=percent,
+        points=lambda n, unit="point": count(lang, n, MILES if unit == "mile" else POINTS),
+        for_one_riyal=lambda program: for_one_riyal(lang, program),
         day=lambda value: long_date(lang, value),
         catalog=catalog,
         kinds=KINDS,
@@ -291,10 +315,33 @@ def account(request: Request, catalog: Catalog = Depends(get_catalog)):
     return render(request, "account.html", "/account", catalog)
 
 
+def base_rule(card: dict) -> Optional[dict]:
+    """The rule for everything that has no rule of its own."""
+    return next((r for r in card.get("rules", []) if "category" not in r and "shops" not in r), None)
+
+
+def same_value_pair(catalog: Catalog) -> Optional[tuple[dict, dict]]:
+    """Two cards that show why the number of points says nothing: the first
+    gives several times the points of the second for each riyal, and both pay
+    back about the same. Only programmes whose bank says what a point is worth."""
+    stated = {program["code"] for program in catalog.data["programs"] if program["basis"] == "bank"}
+    cards = [
+        (rule["points"], rule["rate"], card) for card in catalog.data["cards"]
+        if card.get("program") in stated and "image" in card
+        and (rule := base_rule(card)) and rule.get("points", 0) >= 1
+    ]
+    pairs = [
+        (many[0] / few[0], many[2], few[2]) for many in cards for few in cards
+        if many[2]["bank"] != few[2]["bank"] and many[0] > 2 * few[0]
+        and abs(few[1] / many[1] - 1) < 0.05
+    ]
+    return max(pairs, key=lambda pair: pair[0])[1:] if pairs else None
+
+
 @page("/points")
 def points(request: Request, catalog: Catalog = Depends(get_catalog)):
-    programs = sorted(catalog.data["programs"], key=lambda p: -p["value"])
-    return render(request, "points.html", "/points", catalog, programs=programs)
+    return render(request, "points.html", "/points", catalog,
+                  pair=same_value_pair(catalog), base_rule=base_rule)
 
 
 @page("/about")
@@ -302,9 +349,12 @@ def about(request: Request, catalog: Catalog = Depends(get_catalog)):
     return render(request, "about.html", "/about", catalog)
 
 
+PRIVACY_CHANGED_ON = date(2026, 12, 24)  # change it with templates/privacy.html
+
+
 @page("/privacy")
 def privacy(request: Request):
-    return render(request, "privacy.html", "/privacy")
+    return render(request, "privacy.html", "/privacy", changed_on=PRIVACY_CHANGED_ON)
 
 
 @page("/offers")
@@ -336,13 +386,14 @@ def best_rate(card: dict) -> tuple[float, Optional[dict]]:
 
 @page("/cards")
 def cards(request: Request, catalog: Catalog = Depends(get_catalog)):
-    at = LANGUAGES.index(language_of(request))
+    order = {code: place for place, code in enumerate(BANKS)}
     groups = [
         (bank, [card for card in catalog.data["cards"] if card["bank"] == bank["code"]])
-        for bank in sorted(catalog.data["banks"], key=lambda bank: bank["name"][at].lower())
+        for bank in sorted(catalog.data["banks"], key=lambda bank: order.get(bank["code"], len(order)))
     ]
     return render(request, "cards.html", "/cards", catalog,
-                  groups=[group for group in groups if group[1]], best_rate=best_rate)
+                  groups=[group for group in groups if group[1]],
+                  banks_also=BANKS_ALSO, best_rate=best_rate)
 
 
 @page("/card/{address_part}")

@@ -59,6 +59,18 @@ export const sarChange = (value, digits = 0) => sar(value, digits, withPlus); //
 
 const riyal = () => say("ريال", "riyals");
 export const spokenSar = (value) => number(value) + " " + riyal(); // for labels only heard
+
+/* A number with the thing counted. Arabic counts one, two, 3 to 10 and above
+   each in its own way:
+   count(3, ["بطاقة وحدة", "بطاقتين", "بطاقات", "بطاقة"], ["card", "cards"]) */
+export function count(n, [one, two, few, many], [single, plural]) {
+  if (at) return `${number(n, 2)} ${n === 1 ? single : plural}`;
+  if (n === 1) return one;
+  if (n === 2) return two;
+  const isFew = Number.isInteger(n) && n % 100 >= 3 && n % 100 <= 10;
+  return `${number(n, 2)} ${isFew ? few : many}`;
+}
+
 export const pct = (rate) => html`<bdi dir="ltr">${number(rate, 2)}%</bdi>`;
 
 /* What a person typed, as a number: with Arabic digits, with "1,250" or with

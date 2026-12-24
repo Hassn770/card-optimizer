@@ -46,7 +46,7 @@
       "verified_at": "2026-12-14"
     },
     {
-      "fee_type": "other",
+      "fee_type": "extra_currency",
       "amount": 28.75,
       "unit": "SAR",
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Travel-Plus-arb.pdf",

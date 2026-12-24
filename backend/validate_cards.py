@@ -35,6 +35,9 @@ FEE_TYPES = {
     "cash_advance",
     "late_payment",
     "card_replacement",
+    "issue",  # once, when the card is made
+    "monthly",
+    "extra_currency",  # for each currency added to a prepaid card
     "other",
 }
 LIMIT_TYPES = {

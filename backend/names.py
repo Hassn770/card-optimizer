@@ -7,21 +7,40 @@ name people use, so every page takes it from here.
 
 import re
 
+# In the order the list of all cards shows them: roughly the biggest first, so
+# that most people find theirs at once.
 BANKS = {
-    "ALBILAD": ("بنك البلاد", "Bank Albilad"),
-    "ALINMA": ("الإنماء", "Alinma"),
-    "ALJAZIRA": ("بنك الجزيرة", "Bank Aljazira"),
-    "ANB": ("البنك العربي", "anb"),
-    "BSF": ("البنك الفرنسي", "BSF"),
-    "D360": ("D360", "D360"),
-    "GIB": ("ميم", "meem"),
     "RAJHI": ("الراجحي", "Al Rajhi Bank"),
+    "SNB": ("الأهلي", "SNB"),
     "RIYAD": ("بنك الرياض", "Riyad Bank"),
     "SAB": ("البنك الأول", "SAB"),
+    "ALINMA": ("الإنماء", "Alinma"),
+    "BSF": ("البنك الفرنسي", "BSF"),
+    "ANB": ("البنك العربي", "anb"),
+    "ALBILAD": ("بنك البلاد", "Bank Albilad"),
+    "ALJAZIRA": ("بنك الجزيرة", "Bank Aljazira"),
     "SAIB": ("بنك الاستثمار", "SAIB"),
-    "SNB": ("الأهلي", "SNB"),
+    "GIB": ("ميم", "meem"),
     "STCBANK": ("STC Bank", "STC Bank"),
+    "D360": ("D360", "D360"),
     "VISION": ("فيجن بنك", "Vision Bank"),
+}
+
+# What else people type when they look for a bank.
+BANKS_ALSO = {
+    "RAJHI": "مصرف الراجحي alrajhi",
+    "SNB": "البنك الأهلي السعودي التجاري سامبا ncb samba",
+    "RIYAD": "الرياض",
+    "SAB": "ساب السعودي الأول البريطاني sabb",
+    "ALINMA": "مصرف الإنماء",
+    "BSF": "السعودي الفرنسي fransi",
+    "ANB": "العربي الوطني arab national",
+    "ALBILAD": "البلاد",
+    "ALJAZIRA": "الجزيرة baj",
+    "SAIB": "السعودي للاستثمار saudi investment sib",
+    "GIB": "الخليج الدولي gib gulf",
+    "STCBANK": "اس تي سي stc pay",
+    "D360": "دي 360",
 }
 
 # Their logos, in frontend/img/banks (sources in docs/bank_logos.md).

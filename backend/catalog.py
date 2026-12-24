@@ -150,6 +150,7 @@ def build_catalog(session: Session) -> dict:
                 "basis": program.basis,
                 "note": [program.note_ar, program.note_en],
                 "source": program.source_url,
+                "checked_on": program.verified_at,
             }
             for program in session.scalars(select(PointProgram).order_by(PointProgram.id))
         ],

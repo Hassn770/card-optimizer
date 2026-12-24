@@ -25,7 +25,7 @@
       "verified_at": "2026-12-14"
     },
     {
-      "fee_type": "other",
+      "fee_type": "issue",
       "amount": 115.0,
       "unit": "SAR",
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/low-limit-cards/my-space-card",

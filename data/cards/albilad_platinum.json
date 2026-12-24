@@ -57,7 +57,7 @@
       "verified_at": "2026-12-14"
     },
     {
-      "fee_type": "other",
+      "fee_type": "issue",
       "amount": 460,
       "unit": "SAR",
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/credit/Pages/platinum.aspx",

@@ -25,7 +25,7 @@
       "verified_at": "2026-12-15"
     },
     {
-      "fee_type": "other",
+      "fee_type": "issue",
       "amount": 34.5,
       "unit": "SAR",
       "source_url": "https://d360.com/en/personal/cards/masareef-card/terms-and-conditions",
