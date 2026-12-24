@@ -4,15 +4,20 @@ pytest loads conftest.py automatically, so every test file in this folder can
 ask for the "client" fixture without importing it.
 """
 
+import json
+import shutil
+import subprocess
 from datetime import date
 from decimal import Decimal as D
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from backend.database import PROJECT_ROOT
+from backend.load_cards import save_card
 from backend.main import app, correction_limiter, get_session, get_today
 from backend.models import (
     Bank,
@@ -27,7 +32,10 @@ from backend.models import (
     MccCode,
     Merchant,
     Offer,
+    PointProgram,
 )
+from backend.points import save_programs
+from backend.validate_cards import find_card_files, load_reference_data, read_programs
 
 TODAY = date(2026, 11, 15)
 SOURCE = dict(source_url="https://example.com", verified_at=TODAY)
@@ -119,6 +127,78 @@ def client():
     app.dependency_overrides[get_today] = lambda: TODAY
     correction_limiter.reset()  # each test starts with a clean rate limit
     app.state.catalog = None  # and with the cards of its own database
+    app.state.offers = (None, False)  # and has not looked for offers yet
     yield TestClient(app)
     app.dependency_overrides.clear()
     engine.dispose()  # close the in-memory database
+
+
+@pytest.fixture(scope="session")
+def real_database():
+    """Every card in data/cards, in a database of its own. Only for reading."""
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
+    Base.metadata.create_all(engine)
+    codes, mccs, _ = load_reference_data()
+    with Session(engine) as session:
+        session.add_all(Category(code=c, name_ar=c, name_en=c) for c in sorted(codes))
+        session.flush()
+        ids = {c.code: c.id for c in session.scalars(select(Category))}
+        session.add_all(
+            MccCode(mcc=mcc, description=mcc, category_id=ids["other"]) for mcc in mccs
+        )
+        save_programs(session, read_programs())
+        programs = {p.code: p for p in session.scalars(select(PointProgram))}
+        for path in find_card_files([]):
+            save_card(session, json.loads(path.read_text(encoding="utf-8")), ids, programs)
+        session.commit()
+    yield engine
+    engine.dispose()
+
+
+@pytest.fixture
+def site(real_database):
+    """The site with the real cards, as people see it."""
+
+    def session():
+        with Session(real_database) as session:
+            yield session
+
+    app.dependency_overrides[get_session] = session
+    app.dependency_overrides[get_today] = lambda: date(2026, 12, 24)
+    app.state.catalog = None
+    app.state.offers = (None, False)
+    yield TestClient(app, follow_redirects=False)
+    app.dependency_overrides.clear()
+
+
+@pytest.fixture(scope="session")
+def run_script():
+    """Run one of the site's own scripts: run_script("words.js", code, data).
+
+    The code sees what the script exports as "script", and the data as "data".
+    Without Node on the computer the test is skipped.
+    """
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node is not installed")
+
+    def run(name, code, data=None, lang="ar"):
+        program = f"""
+            let text = "";
+            for await (const part of process.stdin) text += part;
+            const data = JSON.parse(text);
+            globalThis.document = {{ documentElement: {{ lang: {json.dumps(lang)} }} }};
+            const script = await import({json.dumps((PROJECT_ROOT / "frontend/js" / name).as_uri())});
+            const answer = (() => {{ {code} }})();
+            console.log(JSON.stringify(answer));
+        """
+        done = subprocess.run(
+            [node, "--input-type=module", "-e", program], input=json.dumps(data, default=str),
+            capture_output=True, text=True, timeout=60, check=False,
+        )
+        assert done.returncode == 0, done.stderr
+        return json.loads(done.stdout)
+
+    return run

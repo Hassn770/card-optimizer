@@ -13,8 +13,9 @@ import pytest
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
+from backend.card_facts import card_facts
 from backend.load_cards import save_card
-from backend.main import annual_fee_sar, shown_rate, to_card_info, to_rule_out
+from backend.main import to_card_info
 from backend.models import Base, Card, Category, MccCode, PointProgram
 from backend.points import cap_in_sar, rate_percent, save_programs
 from backend.recommend import CardInfo, MerchantInfo, ProgramInfo, RuleInfo, recommend
@@ -58,12 +59,6 @@ def test_rate_is_points_times_value():
 def test_a_cap_in_points_becomes_riyals():
     assert cap_in_sar(D("100"), D("0.00170068")) == D("0.170068")
     assert cap_in_sar(None, D("0.01")) is None
-
-
-def test_rates_are_shown_with_two_decimals_never_rounded_up():
-    assert str(shown_rate(D("0.170068"))) == "0.17"
-    assert str(shown_rate(D("0.8799"))) == "0.87"
-    assert str(shown_rate(D("10"))) == "10"  # not "1E+1"
 
 
 # --------------------------------------------------------------- the engine
@@ -232,23 +227,16 @@ def test_a_new_point_value_reaches_the_card_on_the_next_load(session):
     assert base.rate_percent == D("0.6")
 
 
-def test_caps_come_back_as_the_bank_wrote_them(session):
+def test_the_card_page_shows_two_decimals_never_rounded_up(session):
+    """0.510204% and 0.170068 riyals: the page must not promise more."""
     card = load(session, "alinma_charge_infinite")
-    fuel = next(r for r in card.cashback_rules if r.category and r.category.code == "fuel")
-    shown = to_rule_out(fuel, card.point_program)
-    assert shown.per_transaction_cap_points == 100
-    assert str(shown.per_transaction_cap_sar) == "0.17"
-    assert str(shown.rate_percent) == "0.51"
+    rows = card_facts(session, card.id, TODAY).rates.rows
+    [fuel] = [row for row in rows if "fuel" in row["kinds"]]
+    assert (str(fuel["rate"]), str(fuel["purchase_cap"])) == ("0.51", "0.17")
+    assert fuel["points"] == D("3")
 
 
 def test_the_engine_gets_the_programme(session):
     card = load(session, "rajhi_fursan_infinite")
     info = to_card_info(card, {c.id: c.code for c in session.scalars(select(Category))})
     assert info.program.unit == "mile" and info.program.is_estimate
-
-
-# --------------------------------------------------------------- unknown fees
-
-
-def test_a_fee_we_do_not_know_is_not_a_free_card(session):
-    assert annual_fee_sar(Card(fees=[])) is None

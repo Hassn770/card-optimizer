@@ -3,7 +3,7 @@
 Comparing 152 cards while a slider moves has to be instant, so the pages do it
 in the browser (frontend/js/engine.js). This is what they need for it: the
 rates, caps, fees and names, without the sources and notes, which only a
-card's own page shows (GET /api/cards/{id}).
+card's own page shows (see card_facts.py).
 
 A value that is missing means "none" or "not known"; what each one means is
 written next to it below. Names are [Arabic, English].

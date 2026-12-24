@@ -15,7 +15,7 @@ from sqlalchemy import select
 
 from backend import account_api, accounts, code_senders
 from backend.accounts import AccountError, parse_contact
-from backend.deps import get_now, get_session, get_today
+from backend.deps import get_now, get_session
 from backend.main import app
 from backend.models import Card, LoginCode, Purchase, User, UserCard, UserSession
 
@@ -472,9 +472,17 @@ def test_a_purchase_is_recorded_once_and_can_be_removed(web, services):
     assert web.put(path, json=purchase()).status_code == 204  # sent again after a lost answer
     [saved] = web.get("/api/me").json()["purchases"]
     assert path.endswith(saved.pop("id"))
-    assert saved == purchase()
+    # The history shows the shop's name without looking the shop up again.
+    assert saved == {**purchase(), "shop": ["مطعم تجريبي", "Demo Diner"]}
     assert web.delete(path).status_code == 204
     assert web.get("/api/me").json()["purchases"] == []
+
+
+def test_a_purchase_at_a_shop_we_do_not_list_has_no_shop(web, services):
+    sign_in(web, services)
+    web.put(f"/api/me/purchases/{uuid.uuid4()}", json=purchase(merchant_id=None))
+    [saved] = web.get("/api/me").json()["purchases"]
+    assert (saved["shop"], saved["category_code"]) == (None, "dining")
 
 
 def test_the_history_is_newest_first(web, services):

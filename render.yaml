@@ -29,6 +29,15 @@ services:
       # the live site: check the logs after deploying (docs/deployment.md).
       - key: CLIENT_IP_HEADER
         value: true-client-ip
+      # Only for a domain of our own: Render's own address is known by itself.
+      - key: SITE_URL
+        sync: false
+      # Whom to write to about one's data, on the privacy page.
+      - key: CONTACT_EMAIL
+        sync: false
+      # Turns on /admin.html, where offers are approved.
+      - key: ADMIN_PASSWORD
+        sync: false
       # Signing in by email (Brevo) and by mobile (Tawked). Without its key,
       # that way of signing in is off. See .env.example.
       - key: BREVO_API_KEY

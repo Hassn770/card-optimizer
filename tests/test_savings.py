@@ -1,4 +1,4 @@
-"""Tests for the savings calculator: the pure functions, then the endpoint."""
+"""Tests for the savings calculator: a month of spending, then one purchase."""
 
 from decimal import Decimal as D
 
@@ -129,44 +129,7 @@ def test_leaving_out_one_card_can_lift_another_over_its_minimum():
     assert result.optimized_sar == D("54.00")  # 6% of 800 + 1% of 600
 
 
-# ------------------------------------------------------------------ endpoint
-
-
-def test_savings_endpoint_returns_the_breakdown(client):
-    response = client.post(
-        "/api/savings",
-        json={"card_ids": [1, 2], "monthly_spending": {"dining": "1000", "other": "500"}},
-    )
-
-    assert response.status_code == 200
-    body = response.json()
-    assert body["optimized_sar"] == "60.00"
-    assert body["baseline_sar"] == "42.50"
-    assert body["saving_sar"] == "17.50"
-    assert body["yearly_saving_sar"] == "210.00"
-    assert body["by_category"][0]["category_name_ar"] == "مطاعم"
-    assert body["by_category"][0]["best_card_name_ar"] == "بطاقة المطاعم"
-    assert {t["card_id"]: t["returned_sar"] for t in body["single_card_totals"]} == {
-        1: "55.00",
-        2: "30.00",
-    }
-
-
-@pytest.mark.parametrize(
-    "payload, status, expected_word",
-    [
-        ({"card_ids": [1], "monthly_spending": {"pizza": "5"}}, 422, "فئة غير معروفة"),
-        ({"card_ids": [1], "monthly_spending": {"dining": "-5"}}, 422, "سالباً"),
-        ({"card_ids": [1], "monthly_spending": {}}, 422, "الصرف الشهري"),
-        ({"card_ids": [], "monthly_spending": {"dining": "5"}}, 422, "البطاقات"),
-        ({"card_ids": [77], "monthly_spending": {"dining": "5"}}, 404, "77"),
-    ],
-)
-def test_savings_endpoint_rejects_bad_input_in_arabic(client, payload, status, expected_word):
-    response = client.post("/api/savings", json=payload)
-
-    assert response.status_code == status
-    assert expected_word in response.json()["detail"]
+# ------------------------------------------------------------- one purchase
 
 
 def test_recommendation_reports_saving_per_purchase(client):

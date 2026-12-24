@@ -8,7 +8,7 @@ All money is Decimal. Amounts shown to the user are rounded DOWN to the
 halala, so the app never promises more than the bank pays.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date
 from decimal import ROUND_DOWN, ROUND_UP, Decimal
 from typing import Mapping, Optional, Sequence

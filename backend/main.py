@@ -17,7 +17,7 @@ import os
 from contextlib import asynccontextmanager
 from dataclasses import replace
 from datetime import date, datetime, timezone
-from decimal import ROUND_DOWN, Decimal
+from decimal import Decimal
 from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
@@ -56,7 +56,7 @@ from backend.recommend import (
     recommend,
 )
 from backend.rate_limit import RateLimiter
-from backend.savings import monthly_saving, purchase_saving
+from backend.savings import purchase_saving
 from backend.schemas import (
     OfferIn,
     OfferOut,
@@ -66,27 +66,14 @@ from backend.schemas import (
     ExtractRequest,
     UsageIn,
     UsageOut,
-    BankOut,
-    CardDetailOut,
-    CardOut,
-    CompareResponse,
-    CompareResult,
-    CardExclusionOut,
-    CashbackRuleOut,
-    CategoryOut,
-    CategorySavingOut,
     CorrectionRequest,
     CorrectionResponse,
     ErrorOut,
     MerchantOut,
     MerchantSearchResult,
-    PointProgramOut,
     RecommendationOut,
     RecommendationRequest,
     RecommendationResponse,
-    SavingsRequest,
-    SavingsResponse,
-    SingleCardTotalOut,
 )
 from backend.offer_agent import AgentUnavailable, extract_offers
 from backend.search import search_merchants
@@ -338,21 +325,6 @@ def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
     )
 
 
-def annual_fee_sar(card: Card) -> Optional[Decimal]:
-    """The card's annual fee in SAR. None when the bank does not state one:
-    not knowing a fee is not the same as having none."""
-    fees = [f.amount for f in card.fees if f.fee_type == "annual" and f.unit == "SAR"]
-    return sum(fees, Decimal("0")) if fees else None
-
-
-def shown_rate(rate: Decimal) -> Decimal:
-    """A rate as people read it: at most two decimals, rounded down.
-    The calculations keep every digit; only what is displayed is shortened."""
-    short = Decimal(rate).quantize(Decimal("0.01"), rounding=ROUND_DOWN)
-    # normalize() alone turns 10 into "1E+1"; format "f" keeps plain digits.
-    return Decimal(format(short.normalize(), "f"))
-
-
 def to_offer_info(offer: Offer) -> OfferInfo:
     return OfferInfo(
         id=offer.id,
@@ -400,34 +372,6 @@ def catalog(
     return Response(catalog.content, media_type="application/json", headers=headers)
 
 
-@app.get("/api/banks", response_model=list[BankOut], summary="Banks and their cards")
-def list_banks(session: Session = Depends(get_session)):
-    """Every bank with its cards, for the home page carousel and "My cards"."""
-    banks = session.scalars(
-        select(Bank)
-        .options(
-            selectinload(Bank.cards).selectinload(Card.cashback_rules),
-            selectinload(Bank.cards).selectinload(Card.fees),
-            selectinload(Bank.cards).selectinload(Card.point_program),
-        )
-        .order_by(Bank.name_en)
-    ).all()
-    category_names = {c.id: c.name_ar for c in session.scalars(select(Category)).all()}
-    result = []
-    for bank in banks:
-        cards = sorted(bank.cards, key=lambda card: card.name_en)
-        result.append(
-            BankOut(
-                id=bank.id,
-                code=bank.code,
-                name_ar=bank.name_ar,
-                name_en=bank.name_en,
-                cards=[to_card_out(card, category_names) for card in cards],
-            )
-        )
-    return result
-
-
 # Events counted by /api/usage and by the endpoints themselves.
 PAGE_EVENTS = {
     "home", "compare", "pay", "my-cards", "cards", "card", "points", "offers",
@@ -448,222 +392,6 @@ def count_usage(session: Session, event: str, today: date) -> None:
         session.commit()
     except Exception:  # a counter must never break the page
         session.rollback()
-
-
-def to_card_out(card: Card, category_names: dict[int, str]) -> CardOut:
-    """A card for lists, with its headline numbers: annual fee and best rate."""
-    best_rate = Decimal("0")
-    best_rule: Optional[CashbackRule] = None
-    for rule in card.cashback_rules:
-        tiers = json.loads(rule.tiers_json) if rule.tiers_json else []
-        # A tier is [min spend, rate] or [min spend, rate, cap].
-        rate = max([Decimal(rule.rate_percent)] + [Decimal(str(tier[1])) for tier in tiers])
-        if rate > best_rate:
-            best_rate, best_rule = rate, rule
-    best_category: Optional[str] = None
-    if best_rule is not None:
-        merchants = json.loads(best_rule.merchants_json) if best_rule.merchants_json else []
-        if merchants:  # a rule for named shops only, such as Noon
-            best_category = " و".join(merchants)
-        elif best_rule.category_id:
-            best_category = category_names.get(best_rule.category_id)
-    return CardOut(
-        id=card.id,
-        name_ar=card.name_ar,
-        name_en=card.name_en,
-        card_type=card.card_type,
-        reward_type=card.reward_type,
-        image=card.image,
-        source_url=card.source_url,
-        verified_at=card.verified_at,
-        annual_fee_sar=annual_fee_sar(card),
-        best_rate_percent=shown_rate(best_rate),
-        best_rate_category_ar=best_category,
-        best_points_per_sar=(
-            Decimal(format(best_rule.points_per_sar.normalize(), "f"))
-            if best_rule is not None and best_rule.points_per_sar is not None
-            else None
-        ),
-        program_code=card.point_program.code if card.point_program else None,
-    )
-
-
-@app.get(
-    "/api/compare",
-    response_model=CompareResponse,
-    summary="Rank every card for a monthly spend in one category",
-    responses={404: {"model": ErrorOut}},
-)
-def compare_cards(
-    category: str = Query(min_length=1, max_length=40, description="Category code, e.g. travel."),
-    monthly_sar: Decimal = Query(default=Decimal("2000"), gt=0, le=1000000),
-    session: Session = Depends(get_session),
-    today: date = Depends(get_today),
-):
-    """Which card in the whole database pays back the most for this spending?
-
-    Ranked by the yearly net: what the card returns over twelve months of this
-    spending, minus its annual fee. Offers are left out on purpose: they belong
-    to one merchant and a few weeks, not to a monthly budget.
-    """
-    categories = session.scalars(select(Category)).all()
-    category_codes = {c.id: c.code for c in categories}
-    chosen = next((c for c in categories if c.code == category), None)
-    if chosen is None:
-        raise HTTPException(status_code=404, detail="الفئة غير موجودة")
-
-    all_ids = list(session.scalars(select(Card.id)).all())
-    cards = load_cards_or_404(session, all_ids) if all_ids else []
-    merchant = MerchantInfo(id=0, category=chosen.code, mcc=None,
-                            classification_source="official")
-    infos = [to_card_info(card, category_codes) for card in cards]
-    results = recommend(
-        merchant=merchant,
-        amount_sar=monthly_sar,
-        cards=infos,
-        offers=[],
-        spent_this_month={},
-        today=today,
-        tier_basis_sar=monthly_sar,
-    ) if infos else []
-
-    cards_by_id = {card.id: card for card in cards}
-    rows = []
-    for result in results:
-        card = cards_by_id[result.card_id]
-        fee = annual_fee_sar(card)
-        rows.append(
-            CompareResult(
-                card_id=card.id,
-                card_name_ar=card.name_ar,
-                bank_name_ar=card.bank.name_ar,
-                bank_code=card.bank.code,
-                card_type=card.card_type,
-                reward_type=card.reward_type,
-                monthly_return_sar=result.amount_returned_sar,
-                annual_fee_sar=fee,
-                yearly_net_sar=result.amount_returned_sar * 12 - (fee or 0),
-                reason=result.reason,
-                conditions=list(result.conditions),
-            )
-        )
-    # A card whose fee we do not know cannot be called the best: it goes last.
-    rows.sort(key=lambda row: (row.annual_fee_sar is None, -row.yearly_net_sar,
-                               row.annual_fee_sar or 0, row.card_id))
-    return CompareResponse(
-        category_code=chosen.code,
-        category_name_ar=chosen.name_ar,
-        monthly_spend_sar=monthly_sar,
-        results=rows,
-    )
-
-
-def to_rule_out(rule: CashbackRule, program: Optional[PointProgram]) -> CashbackRuleOut:
-    def in_points(cap: Optional[Decimal]) -> Optional[Decimal]:
-        """The cap as the bank wrote it: points were turned into riyals on loading."""
-        return None if cap is None or program is None else round(cap / program.value_sar)
-
-    def in_sar(cap: Optional[Decimal]) -> Optional[Decimal]:
-        return None if cap is None else cap.quantize(Decimal("0.01"), rounding=ROUND_DOWN)
-
-    return CashbackRuleOut(
-        category_code=rule.category.code if rule.category else None,
-        category_name_ar=rule.category.name_ar if rule.category else None,
-        rate_percent=shown_rate(rule.rate_percent),
-        points_per_sar=rule.points_per_sar,
-        monthly_cap_sar=in_sar(rule.monthly_cap_sar),
-        monthly_cap_points=in_points(rule.monthly_cap_sar),
-        per_transaction_cap_sar=in_sar(rule.per_transaction_cap_sar),
-        per_transaction_cap_points=in_points(rule.per_transaction_cap_sar),
-        min_transaction_sar=rule.min_transaction_sar,
-        cap_group=rule.cap_group,
-        tiers=[[Decimal(v) for v in tier] for tier in json.loads(rule.tiers_json or "[]")],
-        merchants=json.loads(rule.merchants_json or "[]"),
-        source_url=rule.source_url,
-        verified_at=rule.verified_at,
-    )
-
-
-@app.get(
-    "/api/cards/{card_id}",
-    response_model=CardDetailOut,
-    summary="Everything we know about one card, with sources",
-    responses={404: {"model": ErrorOut, "description": "No such card."}},
-)
-def card_details(
-    card_id: int, session: Session = Depends(get_session), today: date = Depends(get_today)
-):
-    """Rates, caps, fees, limits and exclusions of one card.
-
-    Each fact comes with its own source link and the date we last checked it.
-    """
-    card = session.scalar(
-        select(Card)
-        .where(Card.id == card_id)
-        .options(
-            selectinload(Card.bank),
-            selectinload(Card.cashback_rules).selectinload(CashbackRule.category),
-            selectinload(Card.fees),
-            selectinload(Card.spending_limits),
-            selectinload(Card.exclusions),
-            selectinload(Card.notes),
-            selectinload(Card.point_program),
-        )
-    )
-    if card is None:
-        raise HTTPException(status_code=404, detail="البطاقة غير موجودة")
-
-    category_names = {
-        category.id: category.name_ar for category in session.scalars(select(Category))
-    }
-    # Base rate (no category) first, then the highest rates.
-    rules = sorted(
-        card.cashback_rules,
-        key=lambda rule: (rule.category_id is not None, -rule.rate_percent),
-    )
-    notes = sorted(card.notes, key=lambda note: (note.sort_order, note.id))
-
-    return CardDetailOut(
-        id=card.id,
-        oldest_verified_at=oldest_verified(card),
-        needs_verification=is_stale(card, today),
-        name_ar=card.name_ar,
-        name_en=card.name_en,
-        card_type=card.card_type,
-        image=card.image,
-        reward_type=card.reward_type,
-        program=card.point_program,
-        bank_name_ar=card.bank.name_ar,
-        bank_code=card.bank.code,
-        total_monthly_cap_sar=card.total_monthly_cap_sar,
-        total_cap_tiers=[[Decimal(v) for v in t] for t in json.loads(card.total_cap_tiers_json or "[]")],
-        source_url=card.source_url,
-        verified_at=card.verified_at,
-        cashback_rules=[to_rule_out(rule, card.point_program) for rule in rules],
-        fees=card.fees,
-        spending_limits=card.spending_limits,
-        exclusions=[
-            CardExclusionOut(
-                description_ar=exclusion.description_ar,
-                mcc=exclusion.mcc,
-                category_name_ar=category_names.get(exclusion.category_id),
-                source_url=exclusion.source_url,
-                verified_at=exclusion.verified_at,
-            )
-            for exclusion in card.exclusions
-        ],
-        pros=[note.text_ar for note in notes if note.kind == "pro"],
-        cons=[note.text_ar for note in notes if note.kind == "con"],
-    )
-
-
-@app.get(
-    "/api/point-programs",
-    response_model=list[PointProgramOut],
-    summary="What a point of each rewards programme is worth",
-)
-def list_point_programs(session: Session = Depends(get_session)):
-    return session.scalars(select(PointProgram).order_by(PointProgram.id)).all()
 
 
 @app.get(
@@ -784,12 +512,6 @@ def create_recommendation(
     )
 
 
-@app.get("/api/categories", response_model=list[CategoryOut], summary="All categories")
-def list_categories(session: Session = Depends(get_session)):
-    """For the "correct this category" list and the savings form."""
-    return session.scalars(select(Category).order_by(Category.id)).all()
-
-
 @app.post(
     "/api/merchants/{merchant_id}/corrections",
     response_model=CorrectionResponse,
@@ -835,61 +557,6 @@ def create_correction(
     )
 
 
-@app.post(
-    "/api/savings",
-    response_model=SavingsResponse,
-    summary="Monthly saving from always using the best card",
-    responses={404: {"model": ErrorOut}, 422: {"model": ErrorOut}},
-)
-def calculate_savings(body: SavingsRequest, session: Session = Depends(get_session)):
-    """Cashback only. Time-limited offers are not counted, because a monthly
-    budget per category does not say which merchant or which week."""
-    categories = session.scalars(select(Category)).all()
-    category_codes = {category.id: category.code for category in categories}
-    category_names = {category.code: category.name_ar for category in categories}
-
-    for code, amount in body.monthly_spending.items():
-        if code not in category_names:
-            raise HTTPException(status_code=422, detail=f"فئة غير معروفة: {code}")
-        if amount < 0:
-            raise HTTPException(status_code=422, detail="الصرف الشهري لا يمكن أن يكون سالباً")
-
-    cards = load_cards_or_404(session, body.card_ids)
-    card_names = {card.id: card.name_ar for card in cards}
-    annual_fees = {card.id: annual_fee_sar(card) for card in cards}
-
-    result = monthly_saving(
-        [to_card_info(card, category_codes) for card in cards], body.monthly_spending
-    )
-    return SavingsResponse(
-        optimized_sar=result.optimized_sar,
-        baseline_sar=result.baseline_sar,
-        saving_sar=result.saving_sar,
-        yearly_saving_sar=result.yearly_saving_sar,
-        by_category=[
-            CategorySavingOut(
-                category_code=item.category,
-                category_name_ar=category_names[item.category],
-                spending_sar=item.spending_sar,
-                best_card_id=item.best_card_id,
-                best_card_name_ar=card_names.get(item.best_card_id),
-                returned_sar=item.returned_sar,
-            )
-            for item in result.by_category
-        ],
-        single_card_totals=[
-            SingleCardTotalOut(
-                card_id=card_id,
-                card_name_ar=card_names[card_id],
-                returned_sar=total,
-                annual_fee_sar=annual_fees[card_id],
-                yearly_net_sar=total * 12 - (annual_fees[card_id] or 0),
-            )
-            for card_id, total in result.single_card_totals.items()
-        ],
-    )
-
-
 # ---------------------------------------------------------------------------
 # Offers
 #
@@ -930,23 +597,6 @@ def _offer_query():
     return select(Offer).options(
         selectinload(Offer.cards), selectinload(Offer.bank), selectinload(Offer.merchant)
     )
-
-
-@app.get("/api/offers", response_model=list[OfferOut], summary="Approved offers running today")
-def list_offers(
-    card_ids: str = Query(default="", max_length=2000, description="Comma-separated card ids; empty = all."),
-    session: Session = Depends(get_session),
-    today: date = Depends(get_today),
-):
-    wanted = {int(part) for part in card_ids.split(",") if part.strip().isdigit()}
-    offers = session.scalars(
-        _offer_query().where(
-            Offer.status == "approved", Offer.end_date >= today, Offer.start_date <= today
-        ).order_by(Offer.end_date)
-    ).all()
-    if wanted:
-        offers = [o for o in offers if any(card.id in wanted for card in o.cards)]
-    return [offer_out(offer) for offer in offers]
 
 
 def require_admin(request: Request) -> None:

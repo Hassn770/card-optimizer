@@ -9,6 +9,7 @@ pytest-cov==7.1.0      # test coverage report (Day 7)
 # Phase 2 (Days 8-14): API
 fastapi==0.163.1       # the web framework (Day 8)
 uvicorn==0.54.0        # the server that runs the FastAPI app (Day 8)
+jinja2==3.1.6          # writes the pages from templates/
 httpx2==2.16.0         # sends the sign-in codes; FastAPI's TestClient needs it too
 
 # Phase 3 (Days 15-21): offer agent

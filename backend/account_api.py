@@ -13,7 +13,6 @@ request away in case it does.
 """
 
 from datetime import date, datetime, timedelta
-from typing import Optional
 from urllib.parse import urlsplit
 from uuid import UUID
 

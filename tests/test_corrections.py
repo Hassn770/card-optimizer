@@ -177,13 +177,6 @@ def test_eleventh_correction_in_an_hour_is_rate_limited(client):
     assert "حاول مرة أخرى" in response.json()["detail"]
 
 
-def test_categories_endpoint_lists_all_categories(client):
-    response = client.get("/api/categories")
-
-    assert response.status_code == 200
-    assert [c["code"] for c in response.json()] == ["dining", "fuel", "other"]
-
-
 # ----------------------------------------------------------- the rate limiter
 
 
