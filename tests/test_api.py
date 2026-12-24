@@ -343,17 +343,51 @@ def test_card_without_conditions_has_an_empty_list(client):
 def test_savings_show_each_card_yearly_net_after_its_annual_fee(client):
     body = client.post(
         "/api/savings",
-        json={"card_ids": [1, 2], "monthly_spending": {"dining": "400"}},
+        json={"card_ids": [1, 2], "monthly_spending": {"dining": "1200"}},
     ).json()
 
     totals = {row["card_id"]: row for row in body["single_card_totals"]}
-    # Dining card: 5% of 400 = 20 a month, 240 a year, minus a 300 fee.
-    assert totals[1]["returned_sar"] == "20.00"
+    # Dining card: 5% of 1200 = 60 a month, 720 a year, minus a 300 fee.
+    assert totals[1]["returned_sar"] == "60.00"
     assert totals[1]["annual_fee_sar"] == "300.00"
-    assert totals[1]["yearly_net_sar"] == "-60.00"
-    # Flat card: 2% of 400 = 8 a month, no fee.
+    assert totals[1]["yearly_net_sar"] == "420.00"
+    # Flat card: 2% of 1200 = 24 a month, no fee.
     assert totals[2]["annual_fee_sar"] == "0.00"
-    assert totals[2]["yearly_net_sar"] == "96.00"
+    assert totals[2]["yearly_net_sar"] == "288.00"
+
+
+def test_savings_give_nothing_below_the_minimum_monthly_spend(client):
+    body = client.post(
+        "/api/savings",
+        json={"card_ids": [1], "monthly_spending": {"dining": "400"}},
+    ).json()
+
+    # The dining card pays only from 1000 SAR a month, and its fee stays.
+    [row] = body["single_card_totals"]
+    assert (row["returned_sar"], row["yearly_net_sar"]) == ("0.00", "-300.00")
+
+
+# --------------------------------------------------------------- the catalog
+
+
+def test_catalog_has_what_the_browser_needs_to_compare(client):
+    body = client.get("/api/catalog").json()
+
+    dining, flat = body["cards"]
+    assert dining == {
+        "id": 1, "bank": "DEMO", "name": ["بطاقة المطاعم", "Dining Card"], "type": "credit",
+        "reward": "cashback", "fee": 300.0, "min_month": 1000.0,
+        "rules": [{"category": "dining", "rate": 5.0, "cap": 100.0}, {"rate": 1.0}],
+    }
+    assert flat["fee"] == 0.0  # free, and not "unknown"
+    assert body["categories"][0] == {"code": "dining", "name": ["مطاعم", "Dining"]}
+    assert body["checked_on"] == "2026-11-15"
+
+
+def test_an_unchanged_catalog_is_not_sent_again(client):
+    first = client.get("/api/catalog")
+    again = client.get("/api/catalog", headers={"If-None-Match": first.headers["etag"]})
+    assert (again.status_code, again.content) == (304, b"")
 
 
 # ------------------------------------------------------------- client IP

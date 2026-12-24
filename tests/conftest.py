@@ -118,6 +118,7 @@ def client():
     app.dependency_overrides[get_session] = override_session
     app.dependency_overrides[get_today] = lambda: TODAY
     correction_limiter.reset()  # each test starts with a clean rate limit
+    app.state.catalog = None  # and with the cards of its own database
     yield TestClient(app)
     app.dependency_overrides.clear()
     engine.dispose()  # close the in-memory database

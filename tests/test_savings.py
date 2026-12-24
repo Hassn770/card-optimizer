@@ -5,7 +5,7 @@ from decimal import Decimal as D
 import pytest
 
 from backend.recommend import CardInfo, RuleInfo
-from backend.savings import monthly_saving
+from backend.savings import monthly_saving, one_card_month
 
 
 @pytest.fixture
@@ -87,6 +87,46 @@ def test_monthly_saving_total_cap_is_shared_across_categories(flat_card):
 
     # 50 + 50 would be 100; the card's total cap stops it at 60.
     assert result.optimized_sar == D("60.00")
+
+
+# ------------------------------------------------- a minimum spend a month
+
+
+def five_percent(card_id, minimum, category=None):
+    """5% on one category (or on everything), only from a minimum a month."""
+    return CardInfo(
+        id=card_id, name=f"Card {card_id}", rules=[RuleInfo(category, D("5"))],
+        min_monthly_spend_sar=D(minimum),
+    )
+
+
+@pytest.mark.parametrize("spent, returned", [("999", "0"), ("1000", "50.00")])
+def test_one_card_pays_only_from_its_minimum(spent, returned):
+    assert one_card_month(five_percent(1, "1000"), {"dining": D(spent)}) == D(returned)
+
+
+def test_the_split_leaves_out_a_card_that_misses_its_minimum(flat_card):
+    # 5% beats 2%, but only 600 SAR would go on it and it asks for 1000.
+    picky = five_percent(1, "1000", "dining")
+
+    result = monthly_saving([picky, flat_card], {"dining": D("600"), "fuel": D("500")})
+
+    assert [c.best_card_id for c in result.by_category] == [2, 2]
+    assert result.optimized_sar == D("22.00")
+
+
+def test_leaving_out_one_card_can_lift_another_over_its_minimum():
+    # Dining goes to card 1 and fuel to card 2, and both miss 1000. Without the
+    # one that returns less, the other gets the whole month and reaches it.
+    dining = CardInfo(id=1, name="1", min_monthly_spend_sar=D("1000"),
+                      rules=[RuleInfo("dining", D("6")), RuleInfo(None, D("1"))])
+    fuel = CardInfo(id=2, name="2", min_monthly_spend_sar=D("1000"),
+                    rules=[RuleInfo("fuel", D("6")), RuleInfo(None, D("1"))])
+
+    result = monthly_saving([dining, fuel], {"dining": D("800"), "fuel": D("600")})
+
+    assert [c.best_card_id for c in result.by_category] == [1, 1]
+    assert result.optimized_sar == D("54.00")  # 6% of 800 + 1% of 600
 
 
 # ------------------------------------------------------------------ endpoint

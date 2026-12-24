@@ -10,6 +10,7 @@ the plain objects the engine expects, calls the Day 5 search and the Day 6
 recommendation function, and shapes the answer. No business rule lives here.
 """
 
+import hashlib
 import hmac
 import json
 import logging
@@ -19,7 +20,7 @@ from datetime import date, datetime, timezone
 from decimal import ROUND_DOWN, Decimal
 from typing import Optional
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -28,6 +29,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload
 
 from backend import accounts, account_api
+from backend.catalog import catalog_bytes
 from backend.corrections import record_correction
 from backend.database import PROJECT_ROOT, SessionLocal
 from backend.deps import client_ip, get_session, get_today
@@ -348,6 +350,25 @@ def health(session: Session = Depends(get_session)):
     """The hosting platform calls this to decide whether the app is alive."""
     session.execute(text("SELECT 1"))
     return {"status": "ok"}
+
+
+@app.get("/api/catalog", summary="Every card, for comparing them in the browser")
+def catalog(request: Request, session: Session = Depends(get_session)):
+    """See backend/catalog.py for what is in it. The cards change only with a
+    deployment, which starts a new process, so it is built once and kept."""
+    content = getattr(app.state, "catalog", None)
+    if content is None:
+        content = app.state.catalog = catalog_bytes(session)
+    tag = f'"{hashlib.sha256(content).hexdigest()[:20]}"'
+    headers = {
+        "ETag": tag,
+        # Five minutes without asking, then the old copy while a new one is on
+        # its way: moving between pages never waits for it.
+        "Cache-Control": "public, max-age=300, stale-while-revalidate=86400",
+    }
+    if tag in request.headers.get("if-none-match", ""):
+        return Response(status_code=304, headers=headers)
+    return Response(content, media_type="application/json", headers=headers)
 
 
 @app.get("/api/banks", response_model=list[BankOut], summary="Banks and their cards")
