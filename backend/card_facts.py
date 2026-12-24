@@ -5,6 +5,7 @@ templates/card.html.
 """
 
 import json
+import re
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date
@@ -17,7 +18,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from backend.database import PROJECT_ROOT
 from backend.models import Card, CashbackRule
-from backend.names import SHOPS
+from backend.names import MONTHS, SHOPS
 
 STALE_AFTER_DAYS = 60  # same window as the card validator
 
@@ -43,6 +44,20 @@ def is_stale(card: Card, today: date) -> bool:
 
 def in_both(text_ar: str) -> list[Optional[str]]:
     return [text_ar, _ENGLISH.get(text_ar)]
+
+
+_UNTIL = re.compile(r"(?:حتى|إلى) (\d{1,2})(?:[-/](\d{1,2})[-/]| ([\u0621-\u064a]+) )(\d{4})")
+
+
+def has_ended(text_ar: str, today: date) -> bool:
+    """Whether a note is about an offer that is over: "... حتى 31 ديسمبر 2026".
+    Nobody has to come back and delete it on the day after."""
+    ends = [
+        date(int(year), int(number) if number else MONTHS["ar"].index(name) + 1, int(day))
+        for day, number, name, year in _UNTIL.findall(text_ar)
+        if number or name in MONTHS["ar"]
+    ]
+    return bool(ends) and max(ends) < today
 
 
 @dataclass(frozen=True)
@@ -149,7 +164,10 @@ def card_facts(session: Session, card_id: int, today: date) -> CardFacts:
             selectinload(Card.notes),
         )
     ).one()
-    notes = sorted(card.notes, key=lambda note: (note.sort_order, note.id))
+    notes = [
+        note for note in sorted(card.notes, key=lambda note: (note.sort_order, note.id))
+        if not has_ended(note.text_ar, today)
+    ]
     fee_order = ("annual", "monthly", "issue", "foreign_transaction", "extra_currency",
                  "cash_advance", "late_payment", "card_replacement")
     fees = sorted(

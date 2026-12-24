@@ -33,7 +33,7 @@ from backend.catalog import Catalog, get_catalog
 from backend.database import PROJECT_ROOT
 from backend.deps import get_session, get_today
 from backend.models import Offer
-from backend.names import BANK_LOGOS, BANKS, BANKS_ALSO, CARD_TYPES, KINDS
+from backend.names import BANK_LOGOS, BANKS, BANKS_ALSO, CARD_TYPES, KINDS, MONTHS
 
 FRONTEND = PROJECT_ROOT / "frontend"
 LANGUAGES = ("ar", "en")
@@ -121,14 +121,6 @@ def _script(name: str) -> Markup:
 # Words and numbers
 # ---------------------------------------------------------------------------
 
-_MONTHS = {
-    "ar": ("يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس",
-           "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"),
-    "en": ("January", "February", "March", "April", "May", "June", "July", "August",
-           "September", "October", "November", "December"),
-}
-
-
 def number(value: Any, digits: int = 2) -> str:
     """1725.50 -> "1,725.5" """
     text = f"{abs(Decimal(str(value))):,.{digits}f}"
@@ -171,7 +163,7 @@ def for_one_riyal(lang: str, program: dict) -> str:
 
 
 def long_date(lang: str, day: date) -> str:
-    return f"{day.day} {_MONTHS[lang][day.month - 1]} {day.year}"
+    return f"{day.day} {MONTHS[lang][day.month - 1]} {day.year}"
 
 
 def slug(name_en: str) -> str:

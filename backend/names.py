@@ -91,6 +91,13 @@ CARD_TYPES = {
     "mada": ("بطاقة مدى", "mada card"),
 }
 
+MONTHS = {
+    "ar": ("يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس",
+           "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"),
+    "en": ("January", "February", "March", "April", "May", "June", "July", "August",
+           "September", "October", "November", "December"),
+}
+
 
 def short_card_names(cards: list[tuple[str, str, str]]) -> list[list[str]]:
     """[(bank, Arabic, English)] -> [[Arabic, English]], without the words that
