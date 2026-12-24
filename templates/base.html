@@ -1,0 +1,70 @@
+{# Every page: the head, the header, the footer and the tab bar on phones.
+   say("عربي", "English") writes the page's own language; see backend/pages.py. #}
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d3e1e2">
+  <title>{% block title %}BestCard{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ say('شوف أي بطاقة سعودية ترجّع لك أكثر على صرفك، وأي بطاقة تستخدم في كل متجر.', 'See which Saudi card pays you back most for what you spend, and which one to use in each shop.') }}{% endblock %}">
+  <link rel="canonical" href="{{ site_url }}{{ url_ar if lang == 'ar' else url_en }}">
+  <link rel="alternate" hreflang="ar" href="{{ site_url }}{{ url_ar }}">
+  <link rel="alternate" hreflang="en" href="{{ site_url }}{{ url_en }}">
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <script src="/js/boot.js"></script>
+  <link rel="preload" href="/fonts/rubik-{{ 'arabic' if lang == 'ar' else 'latin' }}.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  {% block head %}{% endblock %}
+  <script type="module" src="/js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">{{ say("انتقل للمحتوى", "Skip to the content") }}</a>
+  <header class="top">
+    <a class="brand" href="{{ link('/') }}">
+      <svg viewBox="0 0 34 28" aria-hidden="true"><path class="i-steel" d="M3 9.5 25 3.2a3 3 0 0 1 3.8 2.4l.7 4.4H3z"/><rect class="i-navy" x="1" y="8" width="32" height="19" rx="5"/><circle class="i-gold" cx="17" cy="19.5" r="4"/></svg>
+      <span>BestCard</span>
+    </a>
+    <nav class="nav" aria-label="{{ say('صفحات الموقع', 'Pages') }}">
+      {% for item in nav if item.path != "/" %}
+      <a href="{{ link(item.path) }}" {% if item.path == path %}aria-current="page"{% endif %}>{{ say(*item.name) }}</a>
+      {% endfor %}
+    </nav>
+    <div class="tools">
+      <a class="tool" id="language" href="{{ url_en if lang == 'ar' else url_ar }}" hreflang="{{ 'en' if lang == 'ar' else 'ar' }}" lang="{{ 'en' if lang == 'ar' else 'ar' }}" aria-label="{{ say('Switch to English', 'التبديل إلى العربية') }}">{{ say("EN", "ع") }}</a>
+      <button class="tool" id="theme" type="button" aria-label="{{ say('بدّل بين الفاتح والداكن', 'Switch between light and dark') }}">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4 7 7M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="login" id="login" href="{{ link('/account') }}"><span class="when-out">{{ say("دخول", "Sign in") }}</span><span class="when-in">{{ say("حسابي", "Account") }}</span></a>
+    </div>
+  </header>
+
+  <main id="main" {% block main_attributes %}{% endblock %}>
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <nav aria-label="{{ say('روابط أخرى', 'More links') }}">
+        <a href="{{ link('/cards') }}">{{ say("كل البطاقات", "All cards") }}</a>
+        <a href="{{ link('/points') }}">{{ say("كم تسوى نقاطك", "What points are worth") }}</a>
+        <a href="{{ link('/offers') }}">{{ say("العروض", "Offers") }}</a>
+        <a href="{{ link('/about') }}">{{ say("كيف نحسب", "How we work it out") }}</a>
+        <a href="{{ link('/privacy') }}">{{ say("الخصوصية", "Privacy") }}</a>
+      </nav>
+      <p>{{ say("BestCard مستقل وما يتبع أي بنك. الأرقام من مواقع البنوك وممكن تتغير، فتأكد من البنك قبل ما تقدم على أي بطاقة.", "BestCard is independent of every bank. The figures come from the banks' own pages and can change, so check with the bank before you apply for a card.") }}</p>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="{{ say('صفحات الموقع', 'Pages') }}">
+    {% for item in nav if item.icon %}
+    <a href="{{ link(item.path) }}" {% if item.path == path %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ item.icon }}"/></svg><span>{{ say(*item.name) }}</span>
+    </a>
+    {% endfor %}
+  </nav>
+
+  <dialog class="sheet" id="sign-in" aria-labelledby="sign-in-title"></dialog>
+</body>
+</html>

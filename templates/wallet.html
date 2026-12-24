@@ -1,0 +1,13 @@
+{# The wallet. js/wallet.js deals the cards into it; what is written on its
+   pocket belongs to the page (js/home.js, js/my-cards.js). #}
+<div class="wallet" id="wallet" data-state="closed">
+  <div class="shell" aria-hidden="true"></div>
+  <div class="flap" aria-hidden="true"><div class="flap-out"><span>BestCard</span></div><div class="flap-in"></div></div>
+  <div class="fan-of-cards" id="fan" role="group" aria-label="{{ say('البطاقات', 'The cards') }}"></div>
+  <div class="pocket">
+    <div class="face" id="face-front">{% block pocket %}{% endblock %}</div>
+    <div class="face" id="face-card" aria-live="polite" inert></div>
+  </div>
+  <div class="floor" id="floor"></div>
+  <button class="snap" id="snap" type="button" aria-label="{{ say('افتح المحفظة', 'Open the wallet') }}"></button>
+</div>

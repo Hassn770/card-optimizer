@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ say("BestCard | أي بطاقة ترجّع لك أكثر؟", "BestCard | Which card pays you back most?") }}{% endblock %}
+{% block head %}<script type="module" src="/js/home.js"></script>{% endblock %}
+{% block main %}
+<section class="stage" aria-labelledby="title">
+  <h1 id="title">{{ say("أي بطاقة ترجّع لك أكثر؟", "Which card pays you back most?") }}</h1>
+  <p class="lede">{{ say("قل وش تصرف عليه وكم، وتطلع لك من المحفظة أعلى البطاقات من " ~ card_count ~ " بطاقة سعودية.", "Say what you spend on and how much. The wallet brings up the best of " ~ card_count ~ " Saudi cards.") }}</p>
+  {% include "wallet.html" %}
+</section>
+
+<section class="band alt" id="mine" aria-labelledby="mine-title">
+  <div class="wrap">
+    <h2 id="mine-title">{{ say("عندك بطاقة؟ شوف وين تستخدمها", "Got a card? See where to use it") }}</h2>
+    <div class="pick">
+      <span class="select"><select id="mine-bank" aria-label="{{ say('البنك', 'Bank') }}"></select></span>
+      <span class="select"><select id="mine-card" aria-label="{{ say('البطاقة', 'Card') }}"></select></span>
+    </div>
+    <div class="mine" id="mine-result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="points" aria-labelledby="points-title">
+  <div class="wrap">
+    <h2 id="points-title">{{ say("كم تسوى نقاطك؟", "What are your points worth?") }}</h2>
+    {% include "points-converter.html" %}
+    <p class="after"><a class="quiet" href="{{ link('/points') }}">{{ say("كل برامج النقاط ومصادر أسعارها", "Every points programme, and where its value comes from") }}</a></p>
+  </div>
+</section>
+{% endblock %}
