@@ -29,3 +29,11 @@ services:
       # the live site: check the logs after deploying (docs/deployment.md).
       - key: CLIENT_IP_HEADER
         value: true-client-ip
+      # Signing in by email (Brevo) and by mobile (Tawked). Without its key,
+      # that way of signing in is off. See .env.example.
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: TAWKED_API_KEY
+        sync: false

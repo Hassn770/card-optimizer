@@ -379,17 +379,17 @@ def test_rate_limit_ignores_a_spoofed_x_forwarded_for(client):
 def test_client_ip_header_is_used_only_when_configured(monkeypatch):
     from starlette.requests import Request
 
-    import backend.main as main
+    import backend.deps as deps
 
     scope = {
         "type": "http",
         "headers": [(b"true-client-ip", b"203.0.113.7"), (b"x-forwarded-for", b"1.2.3.4")],
         "client": ("10.1.1.1", 5000),
     }
-    monkeypatch.setattr(main, "CLIENT_IP_HEADER", "")
-    assert main.client_ip(Request(scope)) == "10.1.1.1"
-    monkeypatch.setattr(main, "CLIENT_IP_HEADER", "true-client-ip")
-    assert main.client_ip(Request(scope)) == "203.0.113.7"
+    monkeypatch.setattr(deps, "CLIENT_IP_HEADER", "")
+    assert deps.client_ip(Request(scope)) == "10.1.1.1"
+    monkeypatch.setattr(deps, "CLIENT_IP_HEADER", "true-client-ip")
+    assert deps.client_ip(Request(scope)) == "203.0.113.7"
 
 
 # ------------------------------------------------------------ real card files

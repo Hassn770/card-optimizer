@@ -10,7 +10,8 @@ precision is lost on the way to the browser.
 
 from datetime import date
 from decimal import Decimal
-from typing import Literal, Optional
+from typing import Annotated, Literal, Optional
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -458,3 +459,97 @@ class ExtractedOfferOut(BaseModel):
     unclear: list[UnclearFieldOut]
     suggested_merchant_id: Optional[int]
     suggested_card_ids: list[int]
+
+
+# --------------------------------------------------------------- accounts
+
+
+Riyals = Annotated[Decimal, Field(ge=0, le=1_000_000, decimal_places=2)]
+CategoryCode = Annotated[str, Field(min_length=1, max_length=30)]
+MonthlySpending = Annotated[
+    dict[CategoryCode, Riyals],
+    Field(max_length=50, description="Category code -> SAR in a usual month."),
+]
+CardIds = Annotated[list[int], Field(max_length=50, description="Cards the person owns.")]
+
+
+class AccountErrorOut(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    code: str = Field(description="What went wrong, as a name.", examples=["wrong_code"])
+    detail: str = Field(description="The same in Arabic.")
+
+
+class SignInOptionsOut(BaseModel):
+    email: bool
+    phone: bool
+
+
+class CodeRequest(BaseModel):
+    contact: str = Field(
+        min_length=1,
+        max_length=300,
+        description="An email or a Saudi mobile number, in any common way of writing it.",
+        examples=["0551234567"],
+    )
+    language: Literal["ar", "en"] = "ar"
+
+
+class CodeSentOut(BaseModel):
+    challenge: str = Field(description="Send it back with the code. Belongs to this browser.")
+    kind: str = Field(examples=["phone"])
+    sent_to: str = Field(examples=["+966551234567"])
+    expires_in_seconds: int
+    resend_in_seconds: int
+
+
+class SignInRequest(BaseModel):
+    challenge: str = Field(min_length=16, max_length=100)
+    code: str = Field(min_length=1, max_length=20)
+
+
+class PurchaseIn(BaseModel):
+    bought_on: date
+    card_id: Optional[int] = None
+    merchant_id: Optional[int] = Field(default=None, description="null for a shop we do not list.")
+    category_code: CategoryCode
+    is_international: bool = False
+    amount_sar: Decimal = Field(gt=0, le=1_000_000, decimal_places=2)
+    returned_sar: Decimal = Field(
+        ge=-1_000_000,
+        le=1_000_000,
+        decimal_places=2,
+        description="What it paid back; below zero when a foreign fee took more.",
+    )
+
+
+class DevicePurchaseIn(PurchaseIn):
+    id: UUID
+
+
+class PurchaseOut(DevicePurchaseIn):
+    model_config = ConfigDict(from_attributes=True)
+
+
+class CardsIn(BaseModel):
+    card_ids: CardIds
+
+
+class MixIn(BaseModel):
+    monthly_spending: MonthlySpending
+
+
+class DeviceIn(BaseModel):
+    """What a browser had saved before its owner signed in."""
+
+    card_ids: CardIds = []
+    monthly_spending: MonthlySpending = {}
+    purchases: list[DevicePurchaseIn] = Field(default=[], max_length=5000)
+
+
+class AccountOut(BaseModel):
+    email: Optional[str]
+    phone: Optional[str]
+    card_ids: list[int]
+    monthly_spending: dict[str, Decimal]
+    purchases: list[PurchaseOut] = Field(description="Newest first.")

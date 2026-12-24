@@ -22,6 +22,7 @@ from sqlalchemy import (
     Numeric,
     String,
     Text,
+    TypeDecorator,
     UniqueConstraint,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
@@ -44,6 +45,19 @@ class SourcedMixin:
 
 def _utc_now() -> datetime:
     return datetime.now(timezone.utc)
+
+
+class UtcDateTime(TypeDecorator):
+    """A moment in UTC. SQLite forgets the time zone, so it is put back on
+    reading; without it, comparing the value with "now" would fail."""
+
+    impl = DateTime(timezone=True)
+    cache_ok = True
+
+    def process_result_value(self, value, dialect):
+        if value is not None and value.tzinfo is None:
+            return value.replace(tzinfo=timezone.utc)
+        return value
 
 
 # Shared column types
@@ -393,3 +407,107 @@ class UsageCount(Base):
     day: Mapped[date] = mapped_column(Date)
     event: Mapped[str] = mapped_column(String(40))
     count: Mapped[int] = mapped_column(Integer, default=0)
+
+
+# ---------------------------------------------------------------------------
+# Accounts (backend/accounts.py). The only tables with personal data: an email
+# or a mobile number, the cards a person says they own, and the purchases they
+# recorded. No password, no card number, no name. Deleting the user row deletes
+# the rest with it, in the database itself.
+# ---------------------------------------------------------------------------
+
+
+class User(Base):
+    __tablename__ = "users"
+    __table_args__ = (
+        CheckConstraint("email IS NOT NULL OR phone IS NOT NULL", name="ck_users_has_contact"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[Optional[str]] = mapped_column(String(254), unique=True)
+    phone: Mapped[Optional[str]] = mapped_column(String(16), unique=True)  # "+9665XXXXXXXX"
+    # Their usual month as JSON text, {category code: riyals}. NULL = not given.
+    mix_json: Mapped[Optional[str]] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=_utc_now)
+
+
+class LoginCode(Base):
+    """One code sent to an email or a phone. Rows are deleted after a day."""
+
+    __tablename__ = "login_codes"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    # The browser that asked holds the challenge; the code goes to the person.
+    # Signing in takes both. Only their fingerprints are kept here.
+    challenge_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    kind: Mapped[str] = mapped_column(String(5))  # "email" or "phone"
+    contact: Mapped[str] = mapped_column(String(254), index=True)
+    # Contact + clock minute. Unique, so a hundred requests sent at the same
+    # instant still send one message.
+    slot: Mapped[str] = mapped_column(String(280), unique=True)
+    code_hash: Mapped[Optional[str]] = mapped_column(String(64))
+    # Set instead of code_hash when the SMS service makes and checks the code.
+    provider_id: Mapped[Optional[str]] = mapped_column(String(100))
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    expires_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    used_at: Mapped[Optional[datetime]] = mapped_column(UtcDateTime)
+
+
+class UserSession(Base):
+    """One signed-in browser. The cookie holds the token; this row holds only
+    its fingerprint, so a leaked database signs nobody in."""
+
+    __tablename__ = "user_sessions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    expires_at: Mapped[datetime] = mapped_column(UtcDateTime)
+
+
+class UserCard(Base):
+    """A card product the user says they own. Never a card number."""
+
+    __tablename__ = "user_cards"
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    # CASCADE: a card whose file is removed from data/cards leaves the site,
+    # and somebody owning it must not stop that.
+    card_id: Mapped[int] = mapped_column(
+        ForeignKey("cards.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    sort_order: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class Purchase(Base):
+    """A purchase the user recorded. Together they are the user's history."""
+
+    __tablename__ = "purchases"
+    __table_args__ = (
+        CheckConstraint("amount_sar > 0", name="ck_purchases_amount_positive"),
+    )
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    # Made by the browser, so sending the same purchase twice records it once.
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    bought_on: Mapped[date] = mapped_column(Date)
+    # NULL when the card or the shop has since left the site: the purchase
+    # still happened, so the row stays.
+    card_id: Mapped[Optional[int]] = mapped_column(
+        ForeignKey("cards.id", ondelete="SET NULL"), index=True
+    )
+    merchant_id: Mapped[Optional[int]] = mapped_column(
+        ForeignKey("merchants.id", ondelete="SET NULL"), index=True
+    )
+    category_code: Mapped[str] = mapped_column(String(30))
+    is_international: Mapped[bool] = mapped_column(Boolean, default=False)
+    amount_sar: Mapped[Decimal] = mapped_column(Money)
+    # What it paid back. Below zero when a foreign fee took more than that.
+    returned_sar: Mapped[Decimal] = mapped_column(Money)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=_utc_now)

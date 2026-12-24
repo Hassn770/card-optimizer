@@ -12,20 +12,25 @@ recommendation function, and shapes the answer. No business rule lives here.
 
 import hmac
 import json
+import logging
 import os
-from datetime import date
+from contextlib import asynccontextmanager
+from datetime import date, datetime, timezone
 from decimal import ROUND_DOWN, Decimal
-from typing import Iterator, Optional
+from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select, text
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload
 
+from backend import accounts, account_api
 from backend.corrections import record_correction
 from backend.database import PROJECT_ROOT, SessionLocal
+from backend.deps import client_ip, get_session, get_today
 from backend.models import (
     Bank,
     Card,
@@ -81,51 +86,34 @@ from backend.offer_agent import AgentUnavailable, extract_offers
 from backend.search import search_merchants
 from rapidfuzz import fuzz
 
+log = logging.getLogger("uvicorn.error")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """On every start, throw away yesterday's sign-in codes. The free server
+    starts several times a day, so nothing else has to remember to do it."""
+    try:
+        with SessionLocal() as session:
+            accounts.forget_old(session, datetime.now(timezone.utc))
+    except SQLAlchemyError:  # the site still works; the health check will tell
+        log.exception("could not delete old sign-in codes")
+    yield
+
+
 app = FastAPI(
     title="Card Optimizer API",
     description="Which of the cards you own should you use at this merchant?",
     version="0.1.0",
+    lifespan=lifespan,
 )
-
-
-# ---------------------------------------------------------------------------
-# Dependencies: things an endpoint needs, handed to it by FastAPI.
-# Tests replace them (a test database, a fixed date) without touching the code.
-# ---------------------------------------------------------------------------
-
-
-def get_session() -> Iterator[Session]:
-    """One database session per request, always closed afterwards."""
-    session = SessionLocal()
-    try:
-        yield session
-    finally:
-        session.close()
-
-
-def get_today() -> date:
-    return date.today()
+app.include_router(account_api.router)
+app.add_exception_handler(accounts.AccountError, account_api.account_error)
 
 
 # At most 10 corrections per IP address per hour. See rate_limit.py for what
 # this does and does not protect against.
 correction_limiter = RateLimiter(max_events=10, window_seconds=3600)
-
-
-# The header that holds the visitor's real IP, set by a proxy we trust. Empty
-# means "use the address of the direct connection". X-Forwarded-For is never
-# read: Render's proxy appends to it instead of replacing it, so its first
-# entry is whatever the visitor typed. On Render set CLIENT_IP_HEADER to
-# True-Client-IP (added by Cloudflare, which sits in front of Render).
-CLIENT_IP_HEADER = os.environ.get("CLIENT_IP_HEADER", "").strip().lower()
-
-
-def client_ip(request: Request) -> str:
-    if CLIENT_IP_HEADER:
-        value = request.headers.get(CLIENT_IP_HEADER, "").strip()
-        if value:
-            return value
-    return request.client.host if request.client else "unknown"
 
 
 def load_cards_or_404(session: Session, card_ids: list[int]) -> list[Card]:
