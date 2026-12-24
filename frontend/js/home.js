@@ -3,8 +3,9 @@
   to use a card the visitor has, and what points are worth.
 */
 
+import { pickFrom } from "./card-picker.js";
 import { startConverter } from "./converter.js";
-import { loadCatalog } from "./data.js";
+import { loadCatalog, sayNoCards } from "./data.js";
 import { CARD_TYPES, forOneRiyal, inWhole, minimumNote, notCash, useNotes, usesList, usesOf } from "./explain.js";
 import { face } from "./face.js";
 import { mineButton } from "./mine-button.js";
@@ -99,21 +100,7 @@ function startWallet(catalog) {
 /* ---------- "Got a card?" ---------- */
 
 function startMine(catalog) {
-  const banks = $("mine-bank"), cards = $("mine-card");
-  const ofBank = (bank) => catalog.cards.filter((card) => card.bank === bank);
-  const first = catalog.byId.get(my.cards[0]);
-
-  function paintCards() {
-    const list = ofBank(banks.value);
-    draw(cards, list.map((card) => html`<option value="${card.id}">${card.name[at]}</option>`));
-    cards.value = (list.find((card) => card.id === first?.id) ??
-      list.find((card) => card.type === "credit" && card.reward === "cashback") ??
-      list.find((card) => card.type === "credit" && card.reward !== "none") ?? list[0]).id;
-    paint();
-  }
-
-  function paint() {
-    const card = catalog.byId.get(Number(cards.value));
+  pickFrom(catalog, $("mine-bank"), $("mine-card"), (card) => {
     const photo = html`<figure>${face(card, catalog.bank[card.bank], { lazy: true })}</figure>`;
     if (card.reward === "none") {
       draw($("mine-result"), html`${photo}<p class="uses"><b>${say("هذي البطاقة ما ترجّع كاش ولا نقاط. مناسبة للدفع بس.", "This card pays no cashback and no points. It is only for paying.")}</b></p>`);
@@ -126,15 +113,7 @@ function startMine(catalog) {
       ${notes.length > 0 && html`<div class="not-for">${notes.map((note) => html`<p>${note}</p>`)}</div>`}
       <div class="after">${mineButton(card)}
         <a class="quiet" href="${cardLink(card)}">${say("كل تفاصيلها", "All its details")}</a></div></div>`);
-  }
-
-  const sorted = catalog.banks.map((bank) => bank.code)
-    .sort((a, b) => catalog.bank[a].localeCompare(catalog.bank[b], document.documentElement.lang));
-  draw(banks, sorted.map((code) => html`<option value="${code}">${catalog.bank[code]}</option>`));
-  banks.value = first?.bank ?? "RAJHI";
-  banks.addEventListener("change", paintCards);
-  cards.addEventListener("change", paint);
-  paintCards();
+  }, { first: catalog.byId.get(my.cards[0]) });
 }
 
 /* ---------- start ---------- */
@@ -145,9 +124,7 @@ function start() {
     startMine(catalog);
     startConverter(catalog);
   }).catch(() => {
-    draw($("face-front"), html`<div class="controls trouble"><p class="ask">${say("ما قدرنا نحمّل البطاقات. تأكد من النت.", "We could not load the cards. Check your connection.")}</p>
-      <button class="button" type="button" id="again">${say("جرّب مرة ثانية", "Try again")}</button></div>`);
-    $("again").addEventListener("click", () => location.reload());
+    sayNoCards($("face-front"));
     wallet.open();
   });
 }

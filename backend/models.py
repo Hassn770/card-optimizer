@@ -511,3 +511,9 @@ class Purchase(Base):
     # What it paid back. Below zero when a foreign fee took more than that.
     returned_sar: Mapped[Decimal] = mapped_column(Money)
     created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=_utc_now)
+
+    merchant: Mapped[Optional["Merchant"]] = relationship()
+
+    @property
+    def shop(self) -> Optional[tuple[str, str]]:
+        return (self.merchant.name_ar, self.merchant.name_en) if self.merchant else None

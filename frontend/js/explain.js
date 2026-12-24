@@ -34,7 +34,7 @@ export function forOneRiyal(program) {
 export const notCash = (program) => ({
   point: say("نقاط مو كاش", "points, not cash"),
   mile: say("أميال مو كاش", "miles, not cash"),
-  riyal: say("رصيد تستخدمه في المسافر بس", "credit you can spend in Almosafer only"),
+  riyal: say("رصيد للمسافر بس", "Almosafer credit, not cash"),
 })[program.unit];
 
 /* How the points of this card were turned into riyals. */

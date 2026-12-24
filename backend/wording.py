@@ -24,7 +24,7 @@ _SENTENCES = {
         "{points} miles, worth about {rate}% of the amount",
     ),
     "wallet": (
-        "{points} ريال رصيد عند {program}، يعني {rate}% من المبلغ",
+        "{points} ريال من {program}، يعني {rate}% من المبلغ",
         "{points} riyals of {program} credit, {rate}% of the amount",
     ),
     "our_estimate": (

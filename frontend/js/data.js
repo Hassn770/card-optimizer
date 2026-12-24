@@ -3,7 +3,7 @@
 */
 
 import { createEngine } from "./engine.js";
-import { at, say } from "./words.js";
+import { at, draw, html, say } from "./words.js";
 
 let catalog = null;
 
@@ -34,6 +34,13 @@ function prepare(data) {
     kind: named(data.categories),
     program: Object.fromEntries(data.programs.map((program) => [program.code, program])),
   };
+}
+
+/* What stands in the place that needed the cards, when they did not come. */
+export function sayNoCards(node) {
+  draw(node, html`<div class="lost"><p>${say("ما قدرنا نحمّل البطاقات. تأكد من النت.", "We could not load the cards. Check your connection.")}</p>
+    <button class="button" type="button">${say("جرّب مرة ثانية", "Try again")}</button></div>`);
+  node.querySelector("button").addEventListener("click", () => location.reload());
 }
 
 /* ---------- the API ---------- */

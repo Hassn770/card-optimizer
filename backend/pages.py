@@ -265,9 +265,15 @@ def home(request: Request, catalog: Catalog = Depends(get_catalog)):
     return response
 
 
+def bank_choices(request: Request) -> list[tuple[str, str]]:
+    """(code, name) of every bank, in the order of the page's alphabet."""
+    at = LANGUAGES.index(language_of(request))
+    return sorted(((code, names[at]) for code, names in BANKS.items()), key=lambda bank: bank[1].lower())
+
+
 @page("/compare")
 def compare(request: Request, catalog: Catalog = Depends(get_catalog)):
-    return render(request, "compare.html", "/compare", catalog)
+    return render(request, "compare.html", "/compare", catalog, bank_choices=bank_choices(request))
 
 
 @page("/pay")

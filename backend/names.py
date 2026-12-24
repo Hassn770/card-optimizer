@@ -92,7 +92,10 @@ def short_card_names(cards: list[tuple[str, str, str]]) -> list[list[str]]:
 def _short_ar(name: str) -> str:
     name = re.sub(r"(للاسترداد|الاسترداد) النقدي", "كاش باك", name)
     name = re.sub(r" ?(الائتمانية|الإسلامية)", "", name)
-    return re.sub(" +", " ", name).strip()
+    name = re.sub(" +", " ", name).strip()
+    # "بطاقة فيزا سيجنتشر" -> "فيزا سيجنتشر", but "بطاقة لايت" stays: one word
+    # alone does not read as the name of a card.
+    return re.sub(r"^بطاقة (?=\S+ \S)", "", name)
 
 
 def _short_en(name: str) -> str:

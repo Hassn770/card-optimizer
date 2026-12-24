@@ -15,6 +15,7 @@ import json
 import logging
 import os
 from contextlib import asynccontextmanager
+from dataclasses import replace
 from datetime import date, datetime, timezone
 from decimal import ROUND_DOWN, Decimal
 from typing import Optional
@@ -258,21 +259,25 @@ def to_merchant_info(merchant: Merchant) -> MerchantInfo:
     )
 
 
-def engine_merchant(merchant: Optional[Merchant], is_international: bool):
+def engine_merchant(
+    merchant: Optional[Merchant], category_code: Optional[str], is_international: bool
+) -> Optional[MerchantInfo]:
     """The merchant as the engine sees it for this purchase.
 
     A foreign purchase earns each card's international rate whatever the
     shop sells, so its category becomes "international". Its MCC is kept, so
     an excluded MCC (cash, government) stays excluded abroad too.
     """
-    if not is_international:
-        return to_merchant_info(merchant) if merchant else None
     if merchant is None:
-        return MerchantInfo(id=0, category="international", mcc=None,
-                            classification_source="official")
+        # Not in our list: the person may say what it sells.
+        category = "international" if is_international else category_code
+        if category is None:
+            return None
+        return MerchantInfo(id=0, category=category, mcc=None, classification_source="official")
     info = to_merchant_info(merchant)
-    return MerchantInfo(id=info.id, category="international", mcc=info.mcc,
-                        classification_source="official", name=info.name)
+    if not is_international:
+        return info
+    return replace(info, category="international", classification_source="official")
 
 
 def to_rule_info(rule: CashbackRule, category_codes: dict[int, str]) -> RuleInfo:
@@ -378,13 +383,17 @@ def health(session: Session = Depends(get_session)):
 
 
 @app.get("/api/catalog", summary="Every card, for comparing them in the browser")
-def catalog(request: Request, catalog: Catalog = Depends(get_catalog)):
+def catalog(
+    request: Request,
+    v: str = Query(default="", max_length=40, description="The version a page was made with."),
+    catalog: Catalog = Depends(get_catalog),
+):
     """See backend/catalog.py for what is in it."""
     headers = {
         "ETag": f'"{catalog.tag}"',
-        # Five minutes without asking, then the old copy while a new one is on
-        # its way: moving between pages never waits for it.
-        "Cache-Control": "public, max-age=300, stale-while-revalidate=86400",
+        # The pages ask for the version they were made with. That one never
+        # changes, so a browser keeps it and never asks again.
+        "Cache-Control": "public, max-age=31536000, immutable" if v == catalog.tag else "no-cache",
     }
     if headers["ETag"] in request.headers.get("if-none-match", ""):
         return Response(status_code=304, headers=headers)
@@ -703,8 +712,11 @@ def create_recommendation(
 
     cards = load_cards_or_404(session, body.card_ids)
 
-    # --- spending already made this month ---
     known_codes = set(category_codes.values())
+    if body.category_code is not None and body.category_code not in known_codes:
+        raise HTTPException(status_code=422, detail=f"فئة غير معروفة: {body.category_code}")
+
+    # --- spending already made this month ---
     for card_id, by_category in body.spent_this_month.items():
         for code, amount in by_category.items():
             if code not in known_codes:
@@ -724,8 +736,9 @@ def create_recommendation(
         ).all()
 
     # --- the engine ---
+    known_merchant = engine_merchant(merchant, body.category_code, body.is_international)
     results = recommend(
-        merchant=engine_merchant(merchant, body.is_international),
+        merchant=known_merchant,
         amount_sar=body.amount_sar,
         cards=[to_card_info(card, category_codes) for card in cards],
         offers=[to_offer_info(offer) for offer in offers],
@@ -740,8 +753,8 @@ def create_recommendation(
         amount_sar=body.amount_sar,
         saving_vs_other_cards_sar=purchase_saving(results),
         # Abroad the category does not matter, so a guessed one is no risk.
-        is_estimated=not body.is_international
-        and (merchant is None or merchant.classification_source == "estimated"),
+        is_estimated=known_merchant is None
+        or known_merchant.classification_source == "estimated",
         is_international=body.is_international,
         results=[
             RecommendationOut(

@@ -36,7 +36,7 @@ from typing import Iterable, Optional
 
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from backend import code_senders
 from backend.models import Card, LoginCode, Merchant, Purchase, User, UserCard, UserSession
@@ -360,6 +360,7 @@ def purchases_of(session: Session, user: User) -> list[Purchase]:
         session.scalars(
             select(Purchase)
             .where(Purchase.user_id == user.id)
+            .options(selectinload(Purchase.merchant))
             .order_by(Purchase.bought_on.desc(), Purchase.created_at.desc(), Purchase.id)
         )
     )

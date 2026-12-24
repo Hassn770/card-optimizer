@@ -209,6 +209,12 @@ class RecommendationRequest(BaseModel):
         description="Id from the merchant search. null if the merchant is not listed.",
         examples=[1],
     )
+    category_code: Optional[str] = Field(
+        default=None,
+        max_length=30,
+        description="What the shop sells, when it is not listed. Ignored with a merchant_id.",
+        examples=["dining"],
+    )
     amount_sar: Decimal = Field(
         gt=0,
         le=Decimal("1000000"),
@@ -529,6 +535,8 @@ class DevicePurchaseIn(PurchaseIn):
 
 class PurchaseOut(DevicePurchaseIn):
     model_config = ConfigDict(from_attributes=True)
+
+    shop: Optional[tuple[str, str]] = Field(description="The shop's name in Arabic and in English.")
 
 
 class CardsIn(BaseModel):
