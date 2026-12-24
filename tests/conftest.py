@@ -84,6 +84,7 @@ def client():
             card_type="mada", **SOURCE,
         )
         flat_card.cashback_rules = [CashbackRule(category=None, rate_percent=D("2"), **SOURCE)]
+        flat_card.fees = [CardFee(fee_type="annual", amount=D("0"), unit="SAR", **SOURCE)]
 
         restaurant = Merchant(
             id=1, name_ar="مطعم تجريبي", name_en="Demo Diner",

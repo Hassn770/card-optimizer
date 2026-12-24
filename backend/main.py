@@ -14,7 +14,7 @@ import hmac
 import json
 import os
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_DOWN, Decimal
 from typing import Iterator, Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
@@ -26,8 +26,24 @@ from sqlalchemy.orm import Session, selectinload
 
 from backend.corrections import record_correction
 from backend.database import PROJECT_ROOT, SessionLocal
-from backend.models import Bank, Card, CashbackRule, Category, Merchant, Offer, UsageCount
-from backend.recommend import CardInfo, MerchantInfo, OfferInfo, RuleInfo, recommend
+from backend.models import (
+    Bank,
+    Card,
+    CashbackRule,
+    Category,
+    Merchant,
+    Offer,
+    PointProgram,
+    UsageCount,
+)
+from backend.recommend import (
+    CardInfo,
+    MerchantInfo,
+    OfferInfo,
+    ProgramInfo,
+    RuleInfo,
+    recommend,
+)
 from backend.rate_limit import RateLimiter
 from backend.savings import monthly_saving, purchase_saving
 from backend.schemas import (
@@ -53,6 +69,7 @@ from backend.schemas import (
     ErrorOut,
     MerchantOut,
     MerchantSearchResult,
+    PointProgramOut,
     RecommendationOut,
     RecommendationRequest,
     RecommendationResponse,
@@ -123,6 +140,7 @@ def load_cards_or_404(session: Session, card_ids: list[int]) -> list[Card]:
             selectinload(Card.spending_limits),
             selectinload(Card.fees),
             selectinload(Card.bank),
+            selectinload(Card.point_program),
         )
     ).all()
     missing = sorted(set(wanted_ids) - {card.id for card in cards})
@@ -258,6 +276,16 @@ def to_rule_info(rule: CashbackRule, category_codes: dict[int, str]) -> RuleInfo
     )
 
 
+def to_program_info(program: PointProgram) -> ProgramInfo:
+    return ProgramInfo(
+        name_ar=program.name_ar,
+        name_en=program.name_en,
+        unit=program.unit,
+        value_sar=program.value_sar,
+        is_estimate=program.basis == "estimate",
+    )
+
+
 def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
     return CardInfo(
         id=card.id,
@@ -273,6 +301,7 @@ def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
             category_codes[e.category_id] for e in card.exclusions if e.category_id
         ),
         reward_type=card.reward_type or "cashback",
+        program=to_program_info(card.point_program) if card.point_program else None,
         foreign_fee_percent=sum(
             (fee.amount for fee in card.fees
              if fee.fee_type == "foreign_transaction" and fee.unit == "percent"),
@@ -289,12 +318,19 @@ def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
     )
 
 
-def annual_fee_sar(card: Card) -> Decimal:
-    """The card's annual fee in SAR, 0 when none is on file."""
-    return sum(
-        (fee.amount for fee in card.fees if fee.fee_type == "annual" and fee.unit == "SAR"),
-        Decimal("0"),
-    )
+def annual_fee_sar(card: Card) -> Optional[Decimal]:
+    """The card's annual fee in SAR. None when the bank does not state one:
+    not knowing a fee is not the same as having none."""
+    fees = [f.amount for f in card.fees if f.fee_type == "annual" and f.unit == "SAR"]
+    return sum(fees, Decimal("0")) if fees else None
+
+
+def shown_rate(rate: Decimal) -> Decimal:
+    """A rate as people read it: at most two decimals, rounded down.
+    The calculations keep every digit; only what is displayed is shortened."""
+    short = Decimal(rate).quantize(Decimal("0.01"), rounding=ROUND_DOWN)
+    # normalize() alone turns 10 into "1E+1"; format "f" keeps plain digits.
+    return Decimal(format(short.normalize(), "f"))
 
 
 def to_offer_info(offer: Offer) -> OfferInfo:
@@ -334,6 +370,7 @@ def list_banks(session: Session = Depends(get_session)):
         .options(
             selectinload(Bank.cards).selectinload(Card.cashback_rules),
             selectinload(Bank.cards).selectinload(Card.fees),
+            selectinload(Bank.cards).selectinload(Card.point_program),
         )
         .order_by(Bank.name_en)
     ).all()
@@ -395,28 +432,20 @@ def is_stale(card: Card, today: date) -> bool:
 def to_card_out(card: Card, category_names: dict[int, str]) -> CardOut:
     """A card for lists, with its headline numbers: annual fee and best rate."""
     best_rate = Decimal("0")
-    best_category: Optional[str] = None
-    best_points: Optional[Decimal] = None
+    best_rule: Optional[CashbackRule] = None
     for rule in card.cashback_rules:
-        if rule.points_per_sar is not None:
-            points = Decimal(rule.points_per_sar)
-            if best_points is None or points > best_points:
-                best_points = points
-                if best_rate == 0:
-                    best_category = (
-                        category_names.get(rule.category_id) if rule.category_id else None
-                    )
         tiers = json.loads(rule.tiers_json) if rule.tiers_json else []
         # A tier is [min spend, rate] or [min spend, rate, cap].
-        rates = [Decimal(rule.rate_percent)] + [Decimal(str(tier[1])) for tier in tiers]
-        rate = max(rates)
+        rate = max([Decimal(rule.rate_percent)] + [Decimal(str(tier[1])) for tier in tiers])
         if rate > best_rate:
-            best_rate = rate
-            merchants = json.loads(rule.merchants_json) if rule.merchants_json else []
-            if merchants:  # a rule for named shops only, such as Noon
-                best_category = " و".join(merchants)
-            else:
-                best_category = category_names.get(rule.category_id) if rule.category_id else None
+            best_rate, best_rule = rate, rule
+    best_category: Optional[str] = None
+    if best_rule is not None:
+        merchants = json.loads(best_rule.merchants_json) if best_rule.merchants_json else []
+        if merchants:  # a rule for named shops only, such as Noon
+            best_category = " و".join(merchants)
+        elif best_rule.category_id:
+            best_category = category_names.get(best_rule.category_id)
     return CardOut(
         id=card.id,
         name_ar=card.name_ar,
@@ -427,12 +456,14 @@ def to_card_out(card: Card, category_names: dict[int, str]) -> CardOut:
         source_url=card.source_url,
         verified_at=card.verified_at,
         annual_fee_sar=annual_fee_sar(card),
-        # normalize() alone turns 10 into "1E+1"; format "f" keeps plain digits.
-        best_rate_percent=Decimal(format(best_rate.normalize(), "f")),
+        best_rate_percent=shown_rate(best_rate),
         best_rate_category_ar=best_category,
         best_points_per_sar=(
-            Decimal(format(best_points.normalize(), "f")) if best_points is not None else None
+            Decimal(format(best_rule.points_per_sar.normalize(), "f"))
+            if best_rule is not None and best_rule.points_per_sar is not None
+            else None
         ),
+        program_code=card.point_program.code if card.point_program else None,
     )
 
 
@@ -490,17 +521,45 @@ def compare_cards(
                 reward_type=card.reward_type,
                 monthly_return_sar=result.amount_returned_sar,
                 annual_fee_sar=fee,
-                yearly_net_sar=result.amount_returned_sar * 12 - fee,
+                yearly_net_sar=result.amount_returned_sar * 12 - (fee or 0),
                 reason=result.reason,
                 conditions=list(result.conditions),
             )
         )
-    rows.sort(key=lambda row: (-row.yearly_net_sar, row.annual_fee_sar, row.card_id))
+    # A card whose fee we do not know cannot be called the best: it goes last.
+    rows.sort(key=lambda row: (row.annual_fee_sar is None, -row.yearly_net_sar,
+                               row.annual_fee_sar or 0, row.card_id))
     return CompareResponse(
         category_code=chosen.code,
         category_name_ar=chosen.name_ar,
         monthly_spend_sar=monthly_sar,
         results=rows,
+    )
+
+
+def to_rule_out(rule: CashbackRule, program: Optional[PointProgram]) -> CashbackRuleOut:
+    def in_points(cap: Optional[Decimal]) -> Optional[Decimal]:
+        """The cap as the bank wrote it: points were turned into riyals on loading."""
+        return None if cap is None or program is None else round(cap / program.value_sar)
+
+    def in_sar(cap: Optional[Decimal]) -> Optional[Decimal]:
+        return None if cap is None else cap.quantize(Decimal("0.01"), rounding=ROUND_DOWN)
+
+    return CashbackRuleOut(
+        category_code=rule.category.code if rule.category else None,
+        category_name_ar=rule.category.name_ar if rule.category else None,
+        rate_percent=shown_rate(rule.rate_percent),
+        points_per_sar=rule.points_per_sar,
+        monthly_cap_sar=in_sar(rule.monthly_cap_sar),
+        monthly_cap_points=in_points(rule.monthly_cap_sar),
+        per_transaction_cap_sar=in_sar(rule.per_transaction_cap_sar),
+        per_transaction_cap_points=in_points(rule.per_transaction_cap_sar),
+        min_transaction_sar=rule.min_transaction_sar,
+        cap_group=rule.cap_group,
+        tiers=[[Decimal(v) for v in tier] for tier in json.loads(rule.tiers_json or "[]")],
+        merchants=json.loads(rule.merchants_json or "[]"),
+        source_url=rule.source_url,
+        verified_at=rule.verified_at,
     )
 
 
@@ -527,6 +586,7 @@ def card_details(
             selectinload(Card.spending_limits),
             selectinload(Card.exclusions),
             selectinload(Card.notes),
+            selectinload(Card.point_program),
         )
     )
     if card is None:
@@ -551,29 +611,14 @@ def card_details(
         card_type=card.card_type,
         image=card.image,
         reward_type=card.reward_type,
+        program=card.point_program,
         bank_name_ar=card.bank.name_ar,
         bank_code=card.bank.code,
         total_monthly_cap_sar=card.total_monthly_cap_sar,
         total_cap_tiers=[[Decimal(v) for v in t] for t in json.loads(card.total_cap_tiers_json or "[]")],
         source_url=card.source_url,
         verified_at=card.verified_at,
-        cashback_rules=[
-            CashbackRuleOut(
-                category_code=rule.category.code if rule.category else None,
-                category_name_ar=rule.category.name_ar if rule.category else None,
-                rate_percent=rule.rate_percent,
-                monthly_cap_sar=rule.monthly_cap_sar,
-                per_transaction_cap_sar=rule.per_transaction_cap_sar,
-                min_transaction_sar=rule.min_transaction_sar,
-                cap_group=rule.cap_group,
-                tiers=[[Decimal(v) for v in tier] for tier in json.loads(rule.tiers_json or "[]")],
-                merchants=json.loads(rule.merchants_json or "[]"),
-                points_per_sar=rule.points_per_sar,
-                source_url=rule.source_url,
-                verified_at=rule.verified_at,
-            )
-            for rule in rules
-        ],
+        cashback_rules=[to_rule_out(rule, card.point_program) for rule in rules],
         fees=card.fees,
         spending_limits=card.spending_limits,
         exclusions=[
@@ -589,6 +634,15 @@ def card_details(
         pros=[note.text_ar for note in notes if note.kind == "pro"],
         cons=[note.text_ar for note in notes if note.kind == "con"],
     )
+
+
+@app.get(
+    "/api/point-programs",
+    response_model=list[PointProgramOut],
+    summary="What a point of each rewards programme is worth",
+)
+def list_point_programs(session: Session = Depends(get_session)):
+    return session.scalars(select(PointProgram).order_by(PointProgram.id)).all()
 
 
 @app.get(
@@ -689,13 +743,16 @@ def create_recommendation(
                 cashback_sar=result.cashback_sar,
                 discount_sar=result.discount_sar,
                 reason=result.reason,
+                reason_en=result.reason_en,
                 applied_rule=result.applied_rule,
                 applied_offer_id=result.applied_offer_id,
                 offer_title=offer_titles.get(result.applied_offer_id),
                 offer_end_date=result.offer_end_date,
                 promo_code=result.promo_code,
                 conditions=list(result.conditions),
+                conditions_en=list(result.conditions_en),
                 points_earned=result.points_earned,
+                program=cards_by_id[result.card_id].point_program,
             )
             for result in results
         ],
@@ -801,7 +858,7 @@ def calculate_savings(body: SavingsRequest, session: Session = Depends(get_sessi
                 card_name_ar=card_names[card_id],
                 returned_sar=total,
                 annual_fee_sar=annual_fees[card_id],
-                yearly_net_sar=total * 12 - annual_fees[card_id],
+                yearly_net_sar=total * 12 - (annual_fees[card_id] or 0),
             )
             for card_id, total in result.single_card_totals.items()
         ],

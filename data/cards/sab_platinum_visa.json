@@ -11,8 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": 0.07,
-    "point_value_source_url": "https://www.sab.com/ar/personal/icsab-plus/",
+    "program": "icsab",
     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/icsab-credit-cards/sab-platinum-visa-credit-card/",
     "verified_at": "2026-11-29",
     "image": "sab_platinum_visa.webp"
@@ -20,64 +19,55 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0.52,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.075,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "international",
-      "rate_percent": 0.7,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.1,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "dining",
-      "rate_percent": 0.05,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.0075,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "food_delivery",
-      "rate_percent": 0.05,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.0075,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "groceries",
-      "rate_percent": 0.05,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.0075,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "fashion",
-      "rate_percent": 0.05,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.0075,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "ride_hailing",
-      "rate_percent": 0.05,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.0075,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "public_transport",
-      "rate_percent": 0.05,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.0075,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     },
     {
       "category": "education",
-      "rate_percent": 0.05,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.0075,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
     }

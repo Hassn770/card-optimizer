@@ -11,7 +11,7 @@
     "card_type": "prepaid",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "mokafaa",
     "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Prepaid-Cards/Tasawaq-Card",
     "verified_at": "2026-12-14",
     "image": "rajhi_tasawaq.webp"
@@ -19,17 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 1,
-      "monthly_cap_sar": null,
       "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Prepaid-Cards/Tasawaq-Card",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 2,
-      "monthly_cap_sar": null,
       "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Prepaid-Cards/Tasawaq-Card",
       "verified_at": "2026-12-14"
     }
@@ -71,7 +67,6 @@
     "لا يشترط تحويل الراتب"
   ],
   "cons": [
-    "المصرف لا ينشر قيمة النقطة بالريال، فلا يمكن حساب نسبة استرداد فعلية",
     "نقطة لكل ريال محلياً ونقطتان دولياً. الأسئلة الشائعة تقول نقطتان لكل ريال، وشروط مارس 2026 تؤكد نقطة محلياً",
     "الرسم السنوي 115 ريال قبل الضريبة. الصفحة تقول البطاقة الأولى مجانية، والملف لا يذكر ذلك؛ المخزن هنا الرسم",
     "السحب النقدي 3% بحد أقصى 75 ريال",

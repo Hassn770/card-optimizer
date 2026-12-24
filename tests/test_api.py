@@ -233,7 +233,7 @@ def test_card_details_list_the_base_rate_first(client):
     rules = client.get("/api/cards/1").json()["cashback_rules"]
     assert [rule["category_code"] for rule in rules] == [None, "dining"]
     assert rules[1]["category_name_ar"] == "مطاعم"
-    assert rules[1]["rate_percent"] == "5.00"
+    assert rules[1]["rate_percent"] == "5"
     assert rules[1]["monthly_cap_sar"] == "100.00"
 
 
@@ -352,7 +352,7 @@ def test_savings_show_each_card_yearly_net_after_its_annual_fee(client):
     assert totals[1]["annual_fee_sar"] == "300.00"
     assert totals[1]["yearly_net_sar"] == "-60.00"
     # Flat card: 2% of 400 = 8 a month, no fee.
-    assert totals[2]["annual_fee_sar"] == "0"
+    assert totals[2]["annual_fee_sar"] == "0.00"
     assert totals[2]["yearly_net_sar"] == "96.00"
 
 
@@ -406,11 +406,11 @@ def test_every_card_file_in_data_cards_is_valid():
 
     from backend.validate_cards import find_card_files, load_reference_data, validate_file
 
-    known_categories, known_mccs = load_reference_data()
+    reference = load_reference_data()
     paths = find_card_files([])
     assert paths, "data/cards has no card files"
     for path in paths:
-        _, errors = validate_file(path, date(2026, 12, 16), known_categories, known_mccs)
+        _, errors = validate_file(path, date(2026, 12, 24), *reference)
         assert errors == [], f"{path}: {errors}"
 
 
@@ -441,45 +441,6 @@ def test_card_data_expiry_warning(tmp_path):
     assert "expires in 8 days" in message
     [message] = expiry_warnings([card], date(2027, 2, 1))
     assert "EXPIRED" in message
-
-
-def _points_card_file(point_value, rule):
-    src = {"source_url": "https://example.com/terms", "verified_at": "2026-12-15"}
-    return {
-        "bank": {"code": "X", "name_ar": "س", "name_en": "X", "website_url": "https://x.sa"},
-        "card": {"name_ar": "ب", "name_en": "B", "card_type": "credit",
-                 "total_monthly_cap_sar": None, "reward_type": "points",
-                 "point_value_sar": point_value, **src},
-        "cashback_rules": [{"category": None, "monthly_cap_sar": None, **rule, **src}],
-        "fees": [], "spending_limits": [], "exclusions": [], "pros": [], "cons": [],
-    }
-
-
-def test_points_card_without_a_value_needs_points_per_riyal():
-    from datetime import date
-
-    from backend.validate_cards import load_reference_data, validate_card
-
-    categories, mccs = load_reference_data()
-    today = date(2026, 12, 15)
-    ok = _points_card_file(None, {"rate_percent": 0, "points_per_sar": 1.5})
-    assert validate_card(ok, today, categories, mccs) == []
-    missing = _points_card_file(None, {"rate_percent": 0})
-    assert any("points_per_sar" in e for e in validate_card(missing, today, categories, mccs))
-    guessed = _points_card_file(None, {"rate_percent": 1, "points_per_sar": 1})
-    assert any("rate_percent" in e for e in validate_card(guessed, today, categories, mccs))
-
-
-def test_card_without_rewards_must_have_no_rules():
-    from datetime import date
-
-    from backend.validate_cards import load_reference_data, validate_card
-
-    categories, mccs = load_reference_data()
-    data = _points_card_file(None, {"rate_percent": 0, "points_per_sar": 1})
-    data["card"]["reward_type"] = "none"
-    errors = validate_card(data, date(2026, 12, 15), categories, mccs)
-    assert any("none" in e for e in errors)
 
 
 def test_card_image_reaches_the_api_and_the_file_exists(client):

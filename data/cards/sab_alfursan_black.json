@@ -11,7 +11,7 @@
     "card_type": "credit",
     "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "alfursan",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
     "image": "sab_alfursan_black.webp"
@@ -19,16 +19,12 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.3333,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.5,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
@@ -88,7 +84,6 @@
     "لا يلزم حساب لدى الأول"
   ],
   "cons": [
-    "البنك لا ينشر قيمة ميل الفرسان بالريال",
     "رسوم سنوية 1,950 ريال قبل الضريبة (950 للبطاقات المصدرة قبل 1 سبتمبر 2025)",
     "معدل الكسب الحالي ساري حتى 31 ديسمبر 2026، وقد يتغير بعده",
     "رسوم العمليات الدولية 2% تنطبق حتى على الدفع بالريال لتاجر أجنبي (الشروط العامة للبنك، البند 13)",

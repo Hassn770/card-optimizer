@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "mokafaa",
     "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Credit-Cards/Platinum-Credit-Card",
     "verified_at": "2026-12-14",
     "image": "rajhi_platinum_credit.webp"
@@ -19,17 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 1,
-      "monthly_cap_sar": null,
       "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Credit-Cards/Platinum-Credit-Card",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 4,
-      "monthly_cap_sar": null,
       "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Credit-Cards/Platinum-Credit-Card",
       "verified_at": "2026-12-14"
     }
@@ -75,7 +71,6 @@
     "شحن المحفظة الإلكترونية بالبطاقة مجاني"
   ],
   "cons": [
-    "المصرف لا ينشر قيمة النقطة بالريال، فلا يمكن حساب نسبة استرداد فعلية",
     "الرسم السنوي 490 ريال قبل الضريبة حسب ملف الشروط. الصفحة تعرض إعفاءً من رسوم الإصدار والسنوية من 1 أكتوبر حتى 31 ديسمبر 2026 فقط، والمخزن هنا الرسم المعتاد",
     "رسوم العمليات الدولية 2% تنطبق أيضاً على الدفع بالريال لتاجر خارج المملكة (مثل Apple وAmazon الخارجية)",
     "السحب النقدي 3% للعمليات الأقل من 2,500 ريال وبحد أقصى 75 ريال لما فوقها، ومجاني أول 100 يوم من الإصدار، وبحد 30% من الحد الائتماني",

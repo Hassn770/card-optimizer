@@ -11,8 +11,7 @@
     "card_type": "prepaid",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": 0.008,
-    "point_value_source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/lak-rewards",
+    "program": "lak",
     "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/alahli-prepaid-card",
     "verified_at": "2026-11-29",
     "image": "snb_prepaid_platinum.webp"
@@ -20,15 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0.53,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.6667,
       "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/alahli-prepaid-card",
       "verified_at": "2026-11-29"
     },
     {
       "category": "international",
-      "rate_percent": 1.06,
-      "monthly_cap_sar": null,
+      "points_per_sar": 1.3333,
       "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/alahli-prepaid-card",
       "verified_at": "2026-11-29"
     }

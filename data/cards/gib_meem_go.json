@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "ajeeb",
     "source_url": "https://meem.com.sa/meem-go-platinum/",
     "verified_at": "2026-12-15",
     "image": "gib_meem_go.webp"
@@ -19,17 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 0.5,
-      "monthly_cap_sar": null,
       "source_url": "https://meem.com.sa/meem-go-platinum/",
       "verified_at": "2026-12-15"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 1.25,
-      "monthly_cap_sar": null,
       "source_url": "https://meem.com.sa/meem-go-platinum/",
       "verified_at": "2026-12-15"
     }
@@ -81,7 +77,7 @@
     "من عمر 18 بلا حد أقصى للعمر"
   ],
   "cons": [
-    "البنك لا ينشر قيمة نقطة عجيب بالريال، والشروط تنص على أن النقاط بلا قيمة نقدية والاستبدال من الكتالوج",
+    "النقاط لا تتحول إلى نقد، والاستبدال من كتالوج عجيب فقط",
     "بطاقة ائتمانية بحد 1 ريال تُشحن من التطبيق، فهي عملياً كبطاقة مسبقة الدفع",
     "رسوم إصدار 50 ريال قبل الضريبة (مخزنة كرسوم أخرى) والإضافية 15 ريال",
     "السحب النقدي 3% بحد أقصى 75 ريال",

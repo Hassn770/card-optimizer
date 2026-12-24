@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "ajwaa",
     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-infinite",
     "verified_at": "2026-12-14",
     "image": "aljazira_visa_infinite.svg"
@@ -19,17 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 1.25,
-      "monthly_cap_sar": null,
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-infinite",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 1.75,
-      "monthly_cap_sar": null,
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/visa-infinite",
       "verified_at": "2026-12-14"
     }
@@ -89,7 +85,6 @@
     "النقاط صالحة سنة واحدة وتُلغى عند إلغاء البطاقة",
     "قائمة الاستثناءات الرسمية تذكر نقاط أجواء صراحة، وانطباقها على مكافآتي غير موضح",
     "النقاط تُلغى عند التأخر في السداد أكثر من 89 يوماً",
-    "البنك لا ينشر قيمة النقطة بالريال، فلا يمكن حساب نسبة الاسترداد الفعلية",
     "إعادة إصدار البطاقة مجانية حسب ملف الإفصاح (نوفمبر 2026)، وصفحة البطاقة تعرض 15 ريال",
     "APR 39.50%"
   ]

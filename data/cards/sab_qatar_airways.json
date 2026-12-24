@@ -11,7 +11,7 @@
     "card_type": "credit",
     "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "avios",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
     "image": "sab_qatar_airways.webp"
@@ -19,24 +19,18 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.2,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.3333,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "travel",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 2,
       "merchants": [
         "Qatar Airways"
@@ -46,48 +40,36 @@
     },
     {
       "category": "dining",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "groceries",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fashion",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "ride_hailing",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "public_transport",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
     },
     {
       "category": "education",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.08,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
@@ -122,7 +104,6 @@
     "البطاقات الإضافية مجانية"
   ],
   "cons": [
-    "البنك لا ينشر قيمة الأفيوس بالريال",
     "رسوم سنوية 950 ريال قبل الضريبة تُطبق فوراً ولا تُعفى",
     "محلياً أفيوس لكل 5 ريال فقط، والفئات المخفضة أفيوس لكل 12.5 ريال",
     "الدولي المخزن (أفيوس لكل 3 ريال) خارج الخليج؛ في دول الخليج عدا السعودية 2 لكل 3 ريال، وفي أوروبا EEA أفيوس لكل 5 ريال",

@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "alfursan",
     "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/alfursan-credit-card-platinum",
     "verified_at": "2026-12-14",
     "image": "snb_alfursan_platinum.webp"
@@ -19,16 +19,12 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.3333,
       "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/TC/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.3333,
       "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/TC/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
       "verified_at": "2026-12-14"
@@ -71,7 +67,6 @@
     "أول 3 بطاقات إضافية بلا رسوم سنوية"
   ],
   "cons": [
-    "البنك لا ينشر قيمة ميل الفرسان بالريال، فالتطبيق لا يحسب لها قيمة نقدية",
     "الرسوم السنوية 350 ريال قبل الضريبة (402.5 ريال مع ضريبة 15%)",
     "رسوم السحب النقدي 3% بحد أقصى 75 ريال",
     "رسوم العمليات الدولية 2% تنطبق حتى لو دفعت بالريال لتاجر خارج المملكة",

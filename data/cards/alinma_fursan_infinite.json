@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "alfursan",
     "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card",
     "verified_at": "2026-12-15",
     "image": "alinma_fursan_infinite.webp"
@@ -19,17 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 0.3333,
-      "monthly_cap_sar": null,
       "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card",
       "verified_at": "2026-12-15"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 0.6667,
-      "monthly_cap_sar": null,
       "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card",
       "verified_at": "2026-12-15"
     }
@@ -57,7 +53,6 @@
     "45,000 ميل ترحيبية"
   ],
   "cons": [
-    "المصرف لا ينشر قيمة الميل بالريال، فلا يمكن حساب نسبة استرداد فعلية",
     "رسم إصدار 2,000 ريال إضافة إلى الرسم السنوي 1,000 ريال حسب قائمة الأسعار، والقائمة لا تذكر هل تشمل الضريبة؛ المخزن بعد إضافة 15%",
     "المعدلات المخزنة يعلنها المصرف ابتداءً من 1 يناير 2027، والمعدل قبل ذلك غير موضح في المصدر الرسمي",
     "البطاقة الإضافية 75 ريال قبل الضريبة",

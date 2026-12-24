@@ -17,6 +17,25 @@ from pydantic import BaseModel, ConfigDict, Field
 # ---------------------------------------------------------------- banks/cards
 
 
+class PointProgramOut(BaseModel):
+    """A rewards programme and what one of its points is worth."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    code: str = Field(examples=["mokafaa"])
+    name_ar: str
+    name_en: str
+    unit: str = Field(description='"point", "mile", or "riyal" for credit in a shop\'s wallet.')
+    value_sar: Decimal = Field(description="What one of them is worth in riyals.")
+    basis: str = Field(
+        description='Who says so: "bank", "partner" (a shop that takes the points) or "estimate" (us).'
+    )
+    note_ar: str
+    note_en: str
+    source_url: str
+    verified_at: date
+
+
 class CardOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)  # can be built from a Card row
 
@@ -30,17 +49,21 @@ class CardOut(BaseModel):
     image: Optional[str] = Field(default=None, description="File in /img/cards, or null.")
     source_url: str
     verified_at: date
-    annual_fee_sar: Decimal = Field(default=Decimal("0"), description="0 when the card is free.")
+    annual_fee_sar: Optional[Decimal] = Field(
+        default=None, description="0 when the card is free, null when the bank does not say."
+    )
     best_rate_percent: Decimal = Field(
         default=Decimal("0"),
-        description="Highest cashback rate (or cash value of points) in any category or tier.",
+        description="Highest cashback rate (or value of the points) in any category or tier.",
     )
     best_rate_category_ar: Optional[str] = Field(
         default=None, description="Where the best rate applies; null for the base rate."
     )
     best_points_per_sar: Optional[Decimal] = Field(
-        default=None,
-        description="Most points per riyal, for points cards whose point value is not published.",
+        default=None, description="Points per riyal behind the best rate, on points cards."
+    )
+    program_code: Optional[str] = Field(
+        default=None, description="See /api/point-programs. null when the card gives no points."
     )
 
 
@@ -62,8 +85,10 @@ class CompareResult(BaseModel):
     card_type: str
     reward_type: Optional[str]
     monthly_return_sar: Decimal = Field(description="Cashback (or points value) on the monthly spend, after foreign fees.")
-    annual_fee_sar: Decimal
-    yearly_net_sar: Decimal = Field(description="12 x monthly return - annual fee.")
+    annual_fee_sar: Optional[Decimal] = Field(description="null when the bank does not say.")
+    yearly_net_sar: Decimal = Field(
+        description="12 x monthly return - annual fee. An unknown fee is not subtracted."
+    )
     reason: str
     conditions: list[str]
 
@@ -84,9 +109,12 @@ class CompareResponse(BaseModel):
 class CashbackRuleOut(BaseModel):
     category_code: Optional[str] = Field(description="null for the card's base rate.")
     category_name_ar: Optional[str]
-    rate_percent: Decimal
+    rate_percent: Decimal = Field(description="On points cards: what the points are worth.")
+    points_per_sar: Optional[Decimal] = Field(default=None, description="On points cards only.")
     monthly_cap_sar: Optional[Decimal]
+    monthly_cap_points: Optional[Decimal] = None
     per_transaction_cap_sar: Optional[Decimal] = None
+    per_transaction_cap_points: Optional[Decimal] = None
     min_transaction_sar: Optional[Decimal] = None
     cap_group: Optional[str] = None
     tiers: list[list[Decimal]] = Field(
@@ -95,10 +123,6 @@ class CashbackRuleOut(BaseModel):
     )
     merchants: list[str] = Field(
         default_factory=list, description="Set when the rule is for named merchants only."
-    )
-    points_per_sar: Optional[Decimal] = Field(
-        default=None,
-        description="Points per riyal when the bank does not publish a point's value.",
     )
     source_url: str
     verified_at: date
@@ -140,6 +164,7 @@ class CardDetailOut(BaseModel):
     card_type: str
     image: Optional[str] = Field(default=None, description="File in /img/cards, or null.")
     reward_type: Optional[str] = None
+    program: Optional[PointProgramOut] = Field(default=None, description="Points cards only.")
     bank_name_ar: str
     bank_code: str
     total_monthly_cap_sar: Optional[Decimal]
@@ -223,6 +248,7 @@ class RecommendationOut(BaseModel):
     cashback_sar: Decimal
     discount_sar: Decimal
     reason: str
+    reason_en: str
     applied_rule: Optional[str]
     applied_offer_id: Optional[int]
     offer_title: Optional[str]
@@ -232,10 +258,11 @@ class RecommendationOut(BaseModel):
         default_factory=list,
         description="Conditions for the cashback to be paid, such as a minimum monthly spend.",
     )
+    conditions_en: list[str] = Field(default_factory=list)
     points_earned: Optional[Decimal] = Field(
-        default=None,
-        description="Points earned when the bank does not publish a point's value in riyals.",
+        default=None, description="Points, miles or wallet riyals earned, on points cards."
     )
+    program: Optional[PointProgramOut] = Field(default=None, description="Points cards only.")
 
 
 class RecommendationResponse(BaseModel):
@@ -315,9 +342,12 @@ class SingleCardTotalOut(BaseModel):
     card_id: int
     card_name_ar: str
     returned_sar: Decimal
-    annual_fee_sar: Decimal = Field(description="0 when the card has no annual fee on file.")
+    annual_fee_sar: Optional[Decimal] = Field(description="null when the bank does not say.")
     yearly_net_sar: Decimal = Field(
-        description="12 x returned_sar minus the annual fee: is this card worth its fee?"
+        description=(
+            "12 x returned_sar minus the annual fee: is this card worth its fee? "
+            "An unknown fee is not subtracted."
+        )
     )
 
 

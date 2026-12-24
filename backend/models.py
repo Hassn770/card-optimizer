@@ -49,6 +49,10 @@ def _utc_now() -> datetime:
 # Shared column types
 Money = Numeric(10, 2)  # up to 99,999,999.99 SAR
 Percent = Numeric(5, 2)  # 0.00 to 100.00
+# Points are worth fractions of a halala, so what they come to (a rate of
+# 0.170068%, a cap of 0.170068 SAR) needs more digits than a bank ever prints.
+Rate = Numeric(9, 6)
+Cap = Numeric(14, 6)
 
 
 class Bank(Base):
@@ -84,6 +88,33 @@ class MccCode(Base):
     category: Mapped["Category"] = relationship()
 
 
+class PointProgram(SourcedMixin, Base):
+    """A rewards programme and what one of its points is worth in riyals.
+
+    Loaded from data/point_programs.json (see backend/points.py).
+    """
+
+    __tablename__ = "point_programs"
+    __table_args__ = (
+        CheckConstraint("value_sar > 0", name="ck_point_programs_value_positive"),
+        CheckConstraint("unit IN ('point', 'mile', 'riyal')", name="ck_point_programs_unit"),
+        CheckConstraint(
+            "basis IN ('bank', 'partner', 'estimate')", name="ck_point_programs_basis"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    code: Mapped[str] = mapped_column(String(20), unique=True)
+    name_ar: Mapped[str] = mapped_column(String(100))
+    name_en: Mapped[str] = mapped_column(String(100))
+    unit: Mapped[str] = mapped_column(String(10))  # "point", "mile" or "riyal"
+    value_sar: Mapped[Decimal] = mapped_column(Numeric(12, 8))
+    # Who says so: "bank", "partner" or "estimate" (ours).
+    basis: Mapped[str] = mapped_column(String(10))
+    note_ar: Mapped[str] = mapped_column(String(300))
+    note_en: Mapped[str] = mapped_column(String(300))
+
+
 class Card(SourcedMixin, Base):
     __tablename__ = "cards"
     __table_args__ = (
@@ -106,15 +137,18 @@ class Card(SourcedMixin, Base):
     # [[min monthly spend, cap], ...] as JSON text: a total cap that rises with
     # the month's spending. Null = total_monthly_cap_sar always.
     total_cap_tiers_json: Mapped[Optional[str]] = mapped_column(Text)
-    # "points" when the card earns points: its rates are then the points'
-    # cash value (points per SAR x the bank's published cash redemption
-    # value), so they compare with cashback cards. NULL = cashback.
+    # "points" when the card earns points: its rates are then what the points
+    # are worth (points per SAR x the programme's value of a point), so they
+    # compare with cashback cards. NULL = cashback.
     reward_type: Mapped[Optional[str]] = mapped_column(String(10))
+    # The programme a points card belongs to. NULL for every other card.
+    point_program_id: Mapped[Optional[int]] = mapped_column(ForeignKey("point_programs.id"))
     # File name in frontend/img/cards, the bank's own picture of the card.
     # NULL = no official picture; the page draws a plain card instead.
     image: Mapped[Optional[str]] = mapped_column(String(80))
 
     bank: Mapped["Bank"] = relationship(back_populates="cards")
+    point_program: Mapped[Optional["PointProgram"]] = relationship()
     cashback_rules: Mapped[list["CashbackRule"]] = relationship(
         back_populates="card", cascade="all, delete-orphan"
     )
@@ -157,11 +191,11 @@ class CashbackRule(SourcedMixin, Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     card_id: Mapped[int] = mapped_column(ForeignKey("cards.id"))
     category_id: Mapped[Optional[int]] = mapped_column(ForeignKey("categories.id"))
-    rate_percent: Mapped[Decimal] = mapped_column(Percent)
+    rate_percent: Mapped[Decimal] = mapped_column(Rate)
     # Cap for this category alone. NULL = no cap on this rule.
-    monthly_cap_sar: Mapped[Optional[Decimal]] = mapped_column(Money)
+    monthly_cap_sar: Mapped[Optional[Decimal]] = mapped_column(Cap)
     # Most cashback one purchase can earn (e.g. 0.25 SAR at fuel stations).
-    per_transaction_cap_sar: Mapped[Optional[Decimal]] = mapped_column(Money)
+    per_transaction_cap_sar: Mapped[Optional[Decimal]] = mapped_column(Cap)
     # Purchases below this amount do not get this rule's rate.
     min_transaction_sar: Mapped[Optional[Decimal]] = mapped_column(Money)
     # Rules with the same group name share one monthly cap.
@@ -171,7 +205,8 @@ class CashbackRule(SourcedMixin, Base):
     tiers_json: Mapped[Optional[str]] = mapped_column(Text)
     # JSON list of English merchant names. Set = the rule applies only to them.
     merchants_json: Mapped[Optional[str]] = mapped_column(Text)
-    # Points per riyal, set only when the bank does not publish a point's value.
+    # Points per riyal as the bank states them, on points cards only.
+    # rate_percent is worked out from it when the card is loaded.
     points_per_sar: Mapped[Optional[Decimal]] = mapped_column(Numeric(10, 4))
 
     card: Mapped["Card"] = relationship(back_populates="cashback_rules")

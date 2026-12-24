@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "harrods",
     "source_url": "https://www.alinma.com/Retail/Cards/harrods-credit-card",
     "verified_at": "2026-12-15",
     "image": "alinma_harrods_infinite.webp"
@@ -19,17 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 0.1667,
-      "monthly_cap_sar": null,
       "source_url": "https://www.alinma.com/Retail/Cards/harrods-credit-card",
       "verified_at": "2026-12-15"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 0.3333,
-      "monthly_cap_sar": null,
       "source_url": "https://www.alinma.com/Retail/Cards/harrods-credit-card",
       "verified_at": "2026-12-15"
     }
@@ -64,7 +60,7 @@
     "تأمين سفر وحماية مشتريات وضمان حتى 24 شهراً"
   ],
   "cons": [
-    "نقاط هارودز وليست نقاط أكثر، والمصرف لا ينشر قيمتها بالريال",
+    "نقاط هارودز وليست نقاط أكثر",
     "رسم الإصدار 1,500 ريال والرسم السنوي 1,500 ريال؛ المخزن بعد إضافة 15% حسب اتفاق المشروع",
     "البطاقة الإضافية إصدار 600 وسنوي 600 ريال",
     "السحب النقدي 3% بحد أقصى 75 ريال",

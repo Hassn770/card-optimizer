@@ -11,8 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": 0.008,
-    "point_value_source_url": "https://www.alahli.com/en/pages/personal-banking/credit-cards/lak-rewards",
+    "program": "lak",
     "source_url": "https://www.alahli.com/en/pages/personal-banking/credit-cards/global-multi-currency-credit-card",
     "verified_at": "2026-12-04",
     "image": "snb_global_multicurrency.webp"
@@ -20,15 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0.8,
-      "monthly_cap_sar": null,
+      "points_per_sar": 1,
       "source_url": "https://www.alahli.com/en/pages/personal-banking/credit-cards/global-multi-currency-credit-card",
       "verified_at": "2026-12-04"
     },
     {
       "category": "international",
-      "rate_percent": 0.27,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.3333,
       "source_url": "https://www.alahli.com/en/pages/personal-banking/credit-cards/global-multi-currency-credit-card",
       "verified_at": "2026-12-04"
     }

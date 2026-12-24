@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "ajwaa",
     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-platinum",
     "verified_at": "2026-12-14",
     "image": "aljazira_ajwaa_platinum.svg"
@@ -19,17 +19,13 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 1.5,
-      "monthly_cap_sar": null,
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-platinum",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 2.25,
-      "monthly_cap_sar": null,
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-platinum",
       "verified_at": "2026-12-14"
     }
@@ -174,7 +170,6 @@
     "النقاط صالحة سنة واحدة وتُلغى عند إلغاء البطاقة",
     "0.5 نقطة فقط لكل ريال على فئات تجار محلية مختارة لا تسميها الصفحة",
     "التسجيل في موقع أجواء شرط لكسب النقاط، والنقاط تُلغى عند التأخر أكثر من 59 يوماً",
-    "البنك لا ينشر قيمة النقطة بالريال، فلا يمكن حساب نسبة الاسترداد الفعلية",
     "APR 42.99%",
     "تأمين السفر غير مذكور"
   ]

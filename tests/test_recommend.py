@@ -628,58 +628,6 @@ def test_foreign_fee_is_not_charged_at_home(dining_card):
     assert run(restaurant, 100, [card])[0].amount_returned_sar == D("1.00")
 
 
-def test_points_card_says_points_not_cashback():
-    card = CardInfo(id=3, name="Points", reward_type="points",
-                    rules=[RuleInfo(category=None, rate_percent=D("1.02"))])
-    restaurant = MerchantInfo(id=1, category="dining", mcc="5812", classification_source="confirmed")
-    [result] = run(restaurant, 100, [card])
-    assert result.amount_returned_sar == D("1.02")
-    assert result.reason.startswith("نقاط تعادل نقداً")
-
-
-# --------------------------------------------------------------------------
-# Points with no published value, and cards with no rewards
-# --------------------------------------------------------------------------
-
-
-def _unvalued_points_card():
-    """2 points per riyal on dining, 1 elsewhere; the bank gives no riyal value."""
-    return CardInfo(
-        id=7,
-        name="Points Card",
-        reward_type="points",
-        rules=[
-            RuleInfo(category="dining", rate_percent=D("0"), points_per_sar=D("2")),
-            RuleInfo(category=None, rate_percent=D("0"), points_per_sar=D("1")),
-        ],
-    )
-
-
-def test_unvalued_points_report_points_not_riyals(restaurant):
-    [result] = run(restaurant, 150, [_unvalued_points_card()])
-    assert result.amount_returned_sar == D("0")
-    assert result.points_earned == D("300")
-    assert "300" in result.reason and "لا ينشر" in result.reason
-
-
-def test_unvalued_points_rank_below_a_card_that_pays_riyals(restaurant, flat_card):
-    results = run(restaurant, 100, [_unvalued_points_card(), flat_card])
-    assert [r.card_id for r in results] == [2, 7]
-
-
-def test_excluded_purchase_earns_no_points():
-    card = CardInfo(
-        id=8,
-        name="Points Card",
-        reward_type="points",
-        rules=[RuleInfo(category=None, rate_percent=D("0"), points_per_sar=D("1"))],
-        excluded_categories=frozenset({"fuel"}),
-    )
-    station = MerchantInfo(id=3, category="fuel", mcc="5541", classification_source="official")
-    [result] = run(station, 100, [card])
-    assert result.points_earned == D("0")
-
-
 def test_card_without_rewards_says_so(restaurant):
     card = CardInfo(id=9, name="Plain Card", reward_type="none")
     [result] = run(restaurant, 100, [card])

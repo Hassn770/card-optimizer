@@ -11,7 +11,7 @@
     "card_type": "prepaid",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "hassad",
     "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/virtual-card",
     "verified_at": "2026-12-14",
     "image": "riyad_visa_virtual_prepaid.webp"
@@ -19,8 +19,6 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.2,
       "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
       "verified_at": "2026-12-14"
@@ -50,7 +48,6 @@
     "شحن حتى 37,500 ريال"
   ],
   "cons": [
-    "البنك لا ينشر قيمة نقطة حصاد بالريال، فالتطبيق لا يحسب لها قيمة نقدية",
     "معدل الكسب الدولي غير موضح في المصدر الرسمي",
     "رسوم العمليات بغير الريال 2.75%",
     "رسوم طلب مستند عملية 100 ريال",

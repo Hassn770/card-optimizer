@@ -11,7 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "albilad",
     "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/tamkeenplus/Pages/Tamkeen-plus-classic-credit-card.aspx",
     "verified_at": "2026-12-14",
     "image": "albilad_tamkeen_plus_classic.webp"
@@ -19,41 +19,31 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
       "points_per_sar": 2.5,
-      "monthly_cap_sar": null,
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/tamkeenplus/Pages/Tamkeen-plus-classic-credit-card.aspx",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
       "points_per_sar": 3.5,
-      "monthly_cap_sar": null,
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/tamkeenplus/Pages/Tamkeen-plus-classic-credit-card.aspx",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fuel",
-      "rate_percent": 0,
       "points_per_sar": 1,
-      "monthly_cap_sar": null,
       "source_url": "https://www.bankalbilad.com.sa/downloads/personal/202607%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A8%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "telecom",
-      "rate_percent": 0,
       "points_per_sar": 1,
-      "monthly_cap_sar": null,
       "source_url": "https://www.bankalbilad.com.sa/downloads/personal/202607%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A8%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "public_transport",
-      "rate_percent": 0,
       "points_per_sar": 1,
-      "monthly_cap_sar": null,
       "source_url": "https://www.bankalbilad.com.sa/downloads/personal/202607%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A8%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85.pdf",
       "verified_at": "2026-12-14"
     }
@@ -102,7 +92,6 @@
     "بطاقة مرابحة: الحد الأدنى للسداد 5% (الموقع: 5% أو 200 ريال أيهما أعلى)، والملف لا يذكر 200",
     "لا نقاط على: رسوم البطاقة، السحب والتحويل النقدي، المدفوعات الحكومية والتبرعات والضرائب والغرامات وسداد عبر قنوات البلاد، شحن المحافظ الرقمية",
     "الوقود والاتصالات والمواصلات تكسب نقطة واحدة حسب شروط يوليو 2026، وبند آخر في نفس الملف يستثني المدفوعات الحكومية والتبرعات",
-    "البنك لا ينشر قيمة النقطة بالريال (الشروط: قيمة النقاط تختلف حسب خيار الاسترداد)، فلا يمكن حساب نسبة الاسترداد الفعلية",
     "النقاط في نقاط البيع بدول الاتحاد الأوروبي 2.5 نقطة لكل ريال (لا الدولي)",
     "فئة النقطة الواحدة تشمل أيضاً التأمين ومعارض وتأجير السيارات والمرافق",
     "النقاط صالحة 12 شهراً والتسجيل في مكافآت البلاد إلزامي",

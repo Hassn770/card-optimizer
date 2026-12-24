@@ -10,8 +10,7 @@
     "name_en": "Almosafer Visa Infinite",
     "card_type": "credit",
     "reward_type": "points",
-    "point_value_sar": 1,
-    "point_value_source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-infinite",
+    "program": "almosafer",
     "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-infinite",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
@@ -20,36 +19,33 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 1.0,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.01,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-infinite",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 2.0,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.02,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-infinite",
       "verified_at": "2026-12-14"
     },
     {
       "category": "dining",
-      "rate_percent": 5.0,
-      "monthly_cap_sar": 250,
+      "points_per_sar": 0.05,
+      "monthly_cap_points": 250,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-infinite",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fashion",
-      "rate_percent": 5.0,
-      "monthly_cap_sar": 250,
+      "points_per_sar": 0.05,
+      "monthly_cap_points": 250,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-infinite",
       "verified_at": "2026-12-14"
     },
     {
       "category": "travel",
-      "rate_percent": 10.0,
-      "monthly_cap_sar": null,
+      "points_per_sar": 0.1,
       "merchants": [
         "Almosafer"
       ],

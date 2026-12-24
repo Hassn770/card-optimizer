@@ -11,7 +11,7 @@
     "card_type": "credit",
     "source_url": "https://bsf.sa/arabic/personal/cards/credit/features-added/visa-signature-tawafoq",
     "reward_type": "points",
-    "point_value_sar": null,
+    "program": "jana",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
     "image": "bsf_visa_signature_tawafoq.webp"
@@ -19,56 +19,42 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
-      "points_per_sar": 1.0,
+      "points_per_sar": 1,
       "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "international",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
-      "points_per_sar": 2.0,
+      "points_per_sar": 2,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/features-added/visa-signature-tawafoq",
       "verified_at": "2026-12-14"
     },
     {
       "category": "fuel",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.4,
       "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "education",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.4,
       "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "telecom",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.4,
       "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "public_transport",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.4,
       "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
       "verified_at": "2026-12-14"
     },
     {
       "category": "ride_hailing",
-      "rate_percent": 0,
-      "monthly_cap_sar": null,
       "points_per_sar": 0.4,
       "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
       "verified_at": "2026-12-14"
@@ -119,7 +105,6 @@
     "خصم 20% على الاستقبال في المطارات عبر YQ"
   ],
   "cons": [
-    "البنك لا ينشر قيمة نقطة جنى بالريال",
     "40 نقطة فقط لكل 100 ريال داخل المملكة على الوقود والسيارات والتعليم والحكومية والتأمين والعقار والاتصالات والمرافق والنقل",
     "لا نقاط فوق الحد الائتماني، وقائمة الاستثناءات غير منشورة في صفحة البطاقة",
     "السحب النقدي 3% للعمليات أقل من 2,500 ريال وبحد أقصى 75 ريال",

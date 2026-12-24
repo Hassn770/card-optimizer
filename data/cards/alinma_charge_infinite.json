@@ -11,8 +11,7 @@
     "card_type": "credit",
     "total_monthly_cap_sar": null,
     "reward_type": "points",
-    "point_value_sar": 0.00170068,
-    "point_value_source_url": "https://www.alinma.com/retail/akthr-merchants",
+    "program": "akthr",
     "source_url": "https://www.alinma.com/Retail/Cards/Charge-Card",
     "verified_at": "2026-12-04",
     "image": "alinma_charge_infinite.webp"
@@ -20,45 +19,39 @@
   "cashback_rules": [
     {
       "category": null,
-      "rate_percent": 0.51,
-      "monthly_cap_sar": null,
+      "points_per_sar": 3,
       "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
       "verified_at": "2026-12-04"
     },
     {
       "category": "international",
-      "rate_percent": 0.68,
-      "monthly_cap_sar": null,
+      "points_per_sar": 4,
       "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
       "verified_at": "2026-12-04"
     },
     {
       "category": "ride_hailing",
-      "rate_percent": 0.17,
-      "monthly_cap_sar": null,
+      "points_per_sar": 1,
       "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
       "verified_at": "2026-12-04"
     },
     {
       "category": "public_transport",
-      "rate_percent": 0.17,
-      "monthly_cap_sar": null,
+      "points_per_sar": 1,
       "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
       "verified_at": "2026-12-04"
     },
     {
       "category": "fuel",
-      "rate_percent": 0.51,
-      "monthly_cap_sar": null,
-      "per_transaction_cap_sar": 0.17,
+      "points_per_sar": 3,
+      "per_transaction_cap_points": 100,
       "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
       "verified_at": "2026-12-04"
     },
     {
       "category": "telecom",
-      "rate_percent": 0.51,
-      "monthly_cap_sar": null,
-      "per_transaction_cap_sar": 0.17,
+      "points_per_sar": 3,
+      "per_transaction_cap_points": 100,
       "source_url": "https://www.alinma.com/-/media/Themes/AlinmaNew/Portal/AlinmaNew/Scripts/akthr-points-cal-30july26v2.js",
       "verified_at": "2026-12-04"
     }
