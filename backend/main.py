@@ -10,7 +10,6 @@ the plain objects the engine expects, calls the Day 5 search and the Day 6
 recommendation function, and shapes the answer. No business rule lives here.
 """
 
-import hashlib
 import hmac
 import json
 import logging
@@ -21,18 +20,22 @@ from decimal import ROUND_DOWN, Decimal
 from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi.exception_handlers import http_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from backend import accounts, account_api
-from backend.catalog import catalog_bytes
+from backend import account_api, accounts, pages
+from backend.card_facts import is_stale, oldest_verified
+from backend.catalog import Catalog, get_catalog
 from backend.corrections import record_correction
 from backend.database import PROJECT_ROOT, SessionLocal
 from backend.deps import client_ip, get_session, get_today
+from backend.headers import SecurityHeaders
 from backend.models import (
     Bank,
     Card,
@@ -110,7 +113,29 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.include_router(account_api.router)
+app.include_router(pages.router)
 app.add_exception_handler(accounts.AccountError, account_api.account_error)
+app.add_middleware(SecurityHeaders)
+
+
+def is_for_a_person(request: Request) -> bool:
+    """Someone opening an address, as opposed to a script asking the API."""
+    return not request.url.path.startswith("/api/") and "text/html" in request.headers.get("accept", "")
+
+
+@app.exception_handler(StarletteHTTPException)
+async def no_such_page(request: Request, error: StarletteHTTPException):
+    if error.status_code == 404 and is_for_a_person(request):
+        return pages.not_found(request)
+    return await http_exception_handler(request, error)
+
+
+@app.exception_handler(SQLAlchemyError)
+async def database_does_not_answer(request: Request, error: SQLAlchemyError):
+    log.error("database error on %s", request.url.path, exc_info=error)
+    if is_for_a_person(request):
+        return pages.not_working(request)
+    return JSONResponse(status_code=503, content={"detail": "الخدمة متوقفة لحظات. حاول بعد قليل."})
 
 
 # At most 10 corrections per IP address per hour. See rate_limit.py for what
@@ -353,22 +378,17 @@ def health(session: Session = Depends(get_session)):
 
 
 @app.get("/api/catalog", summary="Every card, for comparing them in the browser")
-def catalog(request: Request, session: Session = Depends(get_session)):
-    """See backend/catalog.py for what is in it. The cards change only with a
-    deployment, which starts a new process, so it is built once and kept."""
-    content = getattr(app.state, "catalog", None)
-    if content is None:
-        content = app.state.catalog = catalog_bytes(session)
-    tag = f'"{hashlib.sha256(content).hexdigest()[:20]}"'
+def catalog(request: Request, catalog: Catalog = Depends(get_catalog)):
+    """See backend/catalog.py for what is in it."""
     headers = {
-        "ETag": tag,
+        "ETag": f'"{catalog.tag}"',
         # Five minutes without asking, then the old copy while a new one is on
         # its way: moving between pages never waits for it.
         "Cache-Control": "public, max-age=300, stale-while-revalidate=86400",
     }
-    if tag in request.headers.get("if-none-match", ""):
+    if headers["ETag"] in request.headers.get("if-none-match", ""):
         return Response(status_code=304, headers=headers)
-    return Response(content, media_type="application/json", headers=headers)
+    return Response(catalog.content, media_type="application/json", headers=headers)
 
 
 @app.get("/api/banks", response_model=list[BankOut], summary="Banks and their cards")
@@ -401,8 +421,8 @@ def list_banks(session: Session = Depends(get_session)):
 
 # Events counted by /api/usage and by the endpoints themselves.
 PAGE_EVENTS = {
-    "home", "banks", "bank", "card", "cards", "wallet", "offers",
-    "compare", "recommend", "savings", "about",
+    "home", "compare", "pay", "my-cards", "cards", "card", "points", "offers",
+    "account", "about", "privacy",
 }
 
 
@@ -419,23 +439,6 @@ def count_usage(session: Session, event: str, today: date) -> None:
         session.commit()
     except Exception:  # a counter must never break the page
         session.rollback()
-
-
-STALE_AFTER_DAYS = 60  # same window as the card validator
-
-
-def oldest_verified(card: Card) -> date:
-    """The oldest "last verified" date among the card and all its facts."""
-    dates = [card.verified_at] + [
-        item.verified_at
-        for items in (card.cashback_rules, card.fees, card.spending_limits, card.exclusions)
-        for item in items
-    ]
-    return min(dates)
-
-
-def is_stale(card: Card, today: date) -> bool:
-    return (today - oldest_verified(card)).days > STALE_AFTER_DAYS
 
 
 def to_card_out(card: Card, category_names: dict[int, str]) -> CardOut:
@@ -875,16 +878,6 @@ def calculate_savings(body: SavingsRequest, session: Session = Depends(get_sessi
 
 
 # ---------------------------------------------------------------------------
-# The frontend: plain files served by the same app.
-# Mounted last, so every /api/... route above is matched first. Serving the
-# pages and the API from one address means the browser needs no CORS setup.
-# ---------------------------------------------------------------------------
-
-FRONTEND_DIR = PROJECT_ROOT / "frontend"
-
-
-# html=True makes "/" serve frontend/index.html, the home page with the card showcase.
-# ---------------------------------------------------------------------------
 # Offers
 #
 # Offers reach the site only through the admin page: a person pastes the
@@ -1096,16 +1089,44 @@ def admin_set_offer_status(
     return offer_out(offer)
 
 
+# ---------------------------------------------------------------------------
+# Everything else: scripts, styles, pictures and fonts, from frontend/.
+# Mounted last, so every route above is matched first. One address for the
+# pages and the API means the browser needs no CORS setup.
+# ---------------------------------------------------------------------------
+
+FRONTEND_DIR = PROJECT_ROOT / "frontend"
+
+
+class VersionedFiles(StaticFiles):
+    """/v/4f1c09.../js/site.js is frontend/js/site.js. The address changes
+    whenever a file does (see pages.py), so a browser may keep it for good."""
+
+    def get_path(self, scope):
+        version, _, path = super().get_path(scope).partition(os.sep)
+        scope["is_current"] = version == pages.files_version()
+        return path
+
+    def file_response(self, full_path, stat_result, scope, status_code=200):
+        response = super().file_response(full_path, stat_result, scope, status_code)
+        # A page opened before the last deployment asks for its old version. It
+        # gets the file as it is now, but must not keep it at that address.
+        response.headers["Cache-Control"] = (
+            "public, max-age=31536000, immutable" if scope["is_current"] else "no-cache"
+        )
+        return response
+
+
 class FrontendFiles(StaticFiles):
-    """Pages, styles and scripts are checked with the server on every visit
-    (a short 304 when unchanged), so nobody mixes an old page with new styles.
-    Pictures and fonts rarely change and may be reused for a day."""
+    """Pictures and fonts rarely change and may be reused for a day. Anything
+    else is checked with the server on every visit (a short 304 if unchanged)."""
 
     def file_response(self, full_path, *args, **kwargs):
         response = super().file_response(full_path, *args, **kwargs)
-        is_asset = str(full_path).endswith((".webp", ".svg", ".png", ".woff2"))
+        is_asset = str(full_path).endswith((".webp", ".svg", ".png", ".jpg", ".woff2"))
         response.headers["Cache-Control"] = "public, max-age=86400" if is_asset else "no-cache"
         return response
 
 
-app.mount("/", FrontendFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+app.mount("/v", VersionedFiles(directory=FRONTEND_DIR))
+app.mount("/", FrontendFiles(directory=FRONTEND_DIR), name="frontend")

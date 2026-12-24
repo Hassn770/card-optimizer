@@ -9,15 +9,24 @@ A value that is missing means "none" or "not known"; what each one means is
 written next to it below. Names are [Arabic, English].
 """
 
+import hashlib
 import json
+from dataclasses import dataclass
 from decimal import Decimal
+from pathlib import Path
 from typing import Any, Optional
 
+from fastapi import Depends, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
+from backend.database import PROJECT_ROOT
+from backend.deps import get_session
 from backend.models import Bank, Card, CardFee, CashbackRule, Category, PointProgram
+from backend.names import BANKS, KINDS, SHOPS, short_card_names
 from backend.recommend import CATEGORY_FALLBACK
+
+PICTURES = PROJECT_ROOT / "frontend" / "img" / "cards"
 
 
 def _number(value: Optional[Decimal]) -> Optional[float]:
@@ -43,7 +52,8 @@ def _rule(rule: CashbackRule) -> dict:
         min_purchase=_number(rule.min_transaction_sar),
         group=rule.cap_group,  # rules of one group share one cap
         tiers=_tiers(rule.tiers_json),  # [from this much a month, rate, cap if it has its own]
-        shops=json.loads(rule.merchants_json or "[]"),  # only in these shops
+        shops=[SHOPS.get(name, (name, name))  # only in these shops
+               for name in json.loads(rule.merchants_json or "[]")],
     )
 
 
@@ -52,7 +62,28 @@ def _fee(fees: list[CardFee], fee_type: str, unit: str) -> Optional[float]:
     return _number(sum(amounts, Decimal("0"))) if amounts else None
 
 
-def _card(card: Card, category_codes: dict[int, str]) -> dict:
+def is_upright(picture: Path) -> bool:
+    """Whether a card's picture is taller than it is wide: a few cards are
+    printed that way, and the wallet has to lay them on their side."""
+    try:
+        with picture.open("rb") as file:
+            head = file.read(30)
+    except OSError:
+        return False
+    kind = head[12:16]  # the three ways a WebP file writes its size
+    if kind == b"VP8X":
+        width, height = (int.from_bytes(head[at:at + 3], "little") for at in (24, 27))
+    elif kind == b"VP8L":
+        bits = int.from_bytes(head[21:25], "little")
+        width, height = bits & 0x3FFF, bits >> 14 & 0x3FFF
+    elif kind == b"VP8 ":
+        width, height = (int.from_bytes(head[at:at + 2], "little") & 0x3FFF for at in (26, 28))
+    else:  # an SVG: all of them are wide
+        return False
+    return height > width
+
+
+def _card(card: Card, name: list[str], category_codes: dict[int, str]) -> dict:
     minimums = [
         limit.amount_sar for limit in card.spending_limits
         if limit.limit_type == "min_monthly_spend"
@@ -60,11 +91,12 @@ def _card(card: Card, category_codes: dict[int, str]) -> dict:
     return _short(
         id=card.id,
         bank=card.bank.code,
-        name=[card.name_ar, card.name_en],
+        name=name,
         type=card.card_type,
         reward=card.reward_type or "cashback",
         program=card.point_program.code if card.point_program else None,
         image=card.image,
+        upright=(card.image is not None and is_upright(PICTURES / card.image)) or None,
         fee=_fee(card.fees, "annual", "SAR"),  # a year; missing: the bank does not say
         abroad_fee=_fee(card.fees, "foreign_transaction", "percent"),  # missing: not known
         min_month=_number(max(minimums, default=None)),  # pays nothing below this
@@ -92,15 +124,18 @@ def build_catalog(session: Session) -> dict:
             selectinload(Card.cashback_rules).selectinload(CashbackRule.category),
         )
     ).all()
+    names = short_card_names([(card.bank.code, card.name_ar, card.name_en) for card in cards])
+    order = {code: place for place, code in enumerate(KINDS)}
+    categories = sorted(categories, key=lambda c: order.get(c.code, len(order)))
     return {
         "banks": [
-            {"code": bank.code, "name": [bank.name_ar, bank.name_en]}
+            {"code": bank.code, "name": BANKS.get(bank.code, (bank.name_ar, bank.name_en))}
             for bank in session.scalars(select(Bank).order_by(Bank.name_en))
         ],
         "categories": [
             _short(
                 code=category.code,
-                name=[category.name_ar, category.name_en],
+                name=KINDS.get(category.code, (category.name_ar, category.name_en)),
                 # A card with no rule for this category uses its rule for that one.
                 wider=CATEGORY_FALLBACK.get(category.code),
             )
@@ -118,13 +153,26 @@ def build_catalog(session: Session) -> dict:
             }
             for program in session.scalars(select(PointProgram).order_by(PointProgram.id))
         ],
-        "cards": [_card(card, category_codes) for card in cards],
+        "cards": [_card(card, name, category_codes) for card, name in zip(cards, names)],
         "checked_on": max((card.verified_at for card in cards), default=None),
     }
 
 
-def catalog_bytes(session: Session) -> bytes:
-    text = json.dumps(
-        build_catalog(session), ensure_ascii=False, separators=(",", ":"), default=str
-    )
-    return text.encode("utf-8")
+@dataclass(frozen=True)
+class Catalog:
+    data: dict
+    content: bytes  # the same, written as JSON
+    tag: str  # changes when the content does
+
+
+def get_catalog(request: Request, session: Session = Depends(get_session)) -> Catalog:
+    """The cards change only with a deployment, which starts a new process, so
+    the catalog is built once and kept."""
+    state = request.app.state
+    if getattr(state, "catalog", None) is None:
+        data = build_catalog(session)
+        content = json.dumps(
+            data, ensure_ascii=False, separators=(",", ":"), default=str
+        ).encode("utf-8")
+        state.catalog = Catalog(data, content, hashlib.sha256(content).hexdigest()[:20])
+    return state.catalog
