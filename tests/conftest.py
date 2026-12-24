@@ -190,7 +190,9 @@ def run_script():
             let text = "";
             for await (const part of process.stdin) text += part;
             const data = JSON.parse(text);
-            globalThis.document = {{ documentElement: {{ lang: {json.dumps(lang)}, dataset: {{}} }} }};
+            globalThis.document = {{ documentElement: {{ lang: {json.dumps(lang)}, dataset: {{}},
+                attributes: new Set(),
+                toggleAttribute(name, isOn) {{ this.attributes[isOn ? "add" : "delete"](name); }} }} }};
             const kept = new Map(Object.entries({json.dumps(stored or {})}));
             Object.defineProperty(globalThis, "localStorage", {{ value: {{
                 getItem: (key) => kept.get(key) ?? null,

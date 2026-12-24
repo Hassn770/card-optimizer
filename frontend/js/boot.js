@@ -1,6 +1,7 @@
 /*
   Runs before the page is painted, so nobody sees a light page flash first when
-  they chose dark, or "Sign in" when they are signed in.
+  they chose dark, "Sign in" when they are signed in, or an empty wallet when
+  they have cards.
 */
 (function () {
   const root = document.documentElement;
@@ -8,6 +9,7 @@
   try {
     saved = localStorage.getItem("bc.theme");
     if (localStorage.getItem("bc.signedIn")) root.dataset.signedIn = "";
+    if (/\d/.test(localStorage.getItem("cardOptimizer.myCards.v1"))) root.dataset.hasCards = "";
   } catch (error) {
     // storage is blocked: follow the device
   }

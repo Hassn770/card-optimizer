@@ -310,6 +310,26 @@ def test_numbers_and_dates():
     assert "\u20c1</i>12" in pages.riyals("ar", 12)  # the sign is left of the number
 
 
+@pytest.mark.parametrize("path", ["/", "/points", "/en/points"])
+def test_the_points_converter_arrives_with_an_example_worked_out(site, path):
+    html = site.get(path).text
+    bars = re.findall(r'<li data-program="(\w+)"[^>]*style="--w:([\d.]+)"', html)
+    assert len(bars) == 11 and bars[0] == ("icsab", "1.000")
+    assert [float(width) for _, width in bars] == sorted((float(width) for _, width in bars), reverse=True)
+    assert re.search(r'<option value="mokafaa" selected>', html)
+    assert re.search(r'id="points-worth"[^>]*><bdi[^>]*><i[^>]*>.</i>200<', html)  # 50,000 at 250 for a riyal
+
+
+def test_a_page_is_told_whether_there_are_cards(run_script):
+    """Its first words depend on it: see .if-cards in style.css."""
+    assert run_script("store.js", """
+        const has = () => document.documentElement.attributes.has("data-has-cards"), seen = [];
+        script.setCard(7, true); seen.push(has());
+        script.setCard(7, false); seen.push(has());
+        return seen;
+    """) == [True, False]
+
+
 def test_the_points_page_shows_that_more_points_can_be_worth_the_same(site):
     """The example is picked from the cards, so it has to stay a good one."""
     from backend.main import app

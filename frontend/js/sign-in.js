@@ -64,6 +64,7 @@ export function signInForm(node, done) {
     try {
       await work();
     } catch (error) {
+      if (error.code === "code_closed") pending.set(null);
       trouble(said(error));
       node.querySelector("input")?.focus();
     } finally {

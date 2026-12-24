@@ -406,6 +406,13 @@ h2 {
   font-weight: 700;
 }
 
+/* What a page says to someone with cards and to someone without. boot.js and
+   store.js set the attribute. */
+:root:not([data-has-cards]) .if-cards,
+:root[data-has-cards] .if-no-cards {
+  display: none;
+}
+
 /* ---------- header ---------- */
 .top {
   position: relative;
@@ -1687,6 +1694,9 @@ input[type="range"]:active::-webkit-slider-thumb {
 .lines {
   margin-top: 6px;
 }
+.lines:empty {
+  min-height: 300px; /* the six lines of the month we assume */
+}
 .line {
   display: grid;
   grid-template-columns: 34px 5.1em minmax(0, 1fr) 4.6em;
@@ -1773,6 +1783,14 @@ input[type="range"]:active::-webkit-slider-thumb {
   margin-top: 14px;
   padding-top: 16px;
   border-top: 2px dashed var(--line);
+}
+.winner:empty {
+  min-height: 115px;
+}
+@media (max-width: 819px) {
+  .winner:empty {
+    min-height: 103px;
+  }
 }
 .winner .picture {
   width: 92px;
@@ -3319,6 +3337,22 @@ p.from {
 }
 
 /* ---------- my cards ---------- */
+/* Until the script has drawn it, the pocket is as tall as it will be, so that
+   nothing under it moves. The same for the receipt on the compare page. */
+#pocket:empty {
+  min-height: 93px;
+}
+[data-has-cards] #pocket:empty {
+  min-height: clamp(96px, 7.8vw, 113px);
+}
+@media (max-width: 819px) {
+  #pocket:empty {
+    min-height: 249px;
+  }
+  [data-has-cards] #pocket:empty {
+    min-height: 190px;
+  }
+}
 #pocket .pick {
   margin-top: 12px;
 }

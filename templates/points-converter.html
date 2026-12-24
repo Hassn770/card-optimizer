@@ -1,17 +1,31 @@
-{# js/converter.js does the sums. The page can set "heading" to h2 or h3. #}
+{# Fifty thousand points of one bank, as the page arrives. js/converter.js does
+   the sums from there. The page can set "heading" to h2 or h3. #}
 {% set heading = heading | default("h3") %}
+{% set programs = catalog.data.programs | rejectattr("unit", "equalto", "riyal") | list %}
+{% set first = programs | selectattr("code", "equalto", "mokafaa") | first %}
+{# The banks' own; the airlines' and the hotels' are in the list to choose from. #}
+{% set bars = programs | selectattr("code", "in", ["icsab", "jana", "hassad", "ajeeb", "lak", "anb", "ajwaa", "mokafaa", "albilad", "woow", "akthr"]) | sort(attribute="value", reverse=true) %}
 <div class="convert">
   <div>
     <div class="convert-row">
       <input class="field number" id="points-count" inputmode="numeric" autocomplete="off" value="50,000" aria-label="{{ say('عدد النقاط', 'Number of points') }}">
-      <span class="select"><select id="points-program" aria-label="{{ say('برنامج النقاط', 'Points programme') }}"></select></span>
+      <span class="select"><select id="points-program" autocomplete="off" aria-label="{{ say('برنامج النقاط', 'Points programme') }}">
+        {% for program in programs %}
+        <option value="{{ program.code }}" {{ "selected" if program == first }}>{{ program.name[at] }}</option>
+        {% endfor %}
+      </select></span>
     </div>
-    <p class="worth" id="points-worth" aria-live="polite">&nbsp;</p>
-    <p class="worth-note" id="points-note">&nbsp;</p>
+    <p class="worth" id="points-worth" aria-live="polite">{{ sar(50000 * first.value, 0) }}</p>
+    <p class="worth-note" id="points-note">{{ first.note[at] }}.</p>
   </div>
   <div>
     <{{ heading }}>{{ say("ألف نقطة تساوي", "A thousand points make") }}</{{ heading }}>
-    <ul class="bars" id="points-bars"></ul>
+    <ul class="bars" id="points-bars">
+      {% for bar in bars %}
+      <li data-program="{{ bar.code }}" {{ 'class="estimate"' | safe if bar.basis == "estimate" }} {{ 'aria-current="true"' | safe if bar == first }} style="--w:{{ '%.3f' % (bar.value / bars[0].value) }}">
+        <span class="who">{{ bar.name[at] }}</span><span class="bar">{{ sar(bar.value * 1000, 1) }}</span></li>
+      {% endfor %}
+    </ul>
     <p class="estimate-key">{{ say("تقديرنا، لأن البنك ما ينشر سعر النقطة.", "Our estimate, because the bank does not publish a value.") }}</p>
     <p class="aside">{{ say("هذا سعر النقطة بس. البنك اللي نقطته غالية يعطيك نقاط أقل على كل ريال، فالمقارنة الصح في صفحة قارن.", "This is only the price of a point. Banks with expensive points give fewer of them for each riyal, so compare cards on the Compare page.") }}</p>
   </div>

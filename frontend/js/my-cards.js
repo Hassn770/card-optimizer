@@ -72,7 +72,7 @@ function drawPocket() {
         <p>${say("إذا دفعت بكل بطاقة في مكانها.", "If you use each card where it is best.")}</p></div>
       <dl class="sum">
         <div><dt>${say("ترجّع لك", "Paid back")}</dt><dd>${sar(year.back)}</dd></div>
-        <div><dt>${say("رسومها", "Yearly fees")}</dt><dd>${sar(year.fees)}</dd></div>
+        <div><dt>${say("رسومها", "Fees")}</dt><dd>${sar(year.fees)}</dd></div>
         <div><dt>${say("صرفك بالشهر", "Monthly spend")}</dt><dd>${sar(sum(Object.values(month)))}</dd></div>
       </dl></div>
       <p class="hint">${say("فوق كل بطاقة: وش تجيب لك بالسنة.", "Above each card: what it brings in a year.")}</p>`);
@@ -289,12 +289,8 @@ function drawAll() {
     month = my.month ?? USUAL_MONTH;
     year = workOut(cards);
     if (!cards.length) isAdding = true;
-    $("lede").textContent = cards.length
-      ? say("اضغط أي بطاقة وشوف وين تستخدمها.", "Tap a card to see where to use it.")
-      : say("محفظتك فاضية. حط بطاقاتك فيها، ونقول لك وين تستخدم كل وحدة.", "Your wallet is empty. Put your cards in it, and we tell you where to use each one.");
     wallet.show(year.shares.map(entryOf));
     drawPocket();
-    $("with-cards").hidden = !cards.length;
     if (cards.length) { drawRoutes(); drawOwned(); }
   }
   drawHistory();

@@ -13,7 +13,7 @@
 import { ask } from "./data.js";
 
 const KEYS = {
-  cards: "cardOptimizer.myCards.v1", // the name from the first version of the site
+  cards: "cardOptimizer.myCards.v1", // the name from the first version; also read by boot.js
   month: "bc.month",
   purchases: "bc.purchases",
   signedIn: "bc.signedIn", // 1, also read by boot.js
@@ -79,7 +79,10 @@ let signedIn = flag("signedIn");
 
 const listeners = new Set();
 export const onChange = (listener) => listeners.add(listener);
-const tell = () => listeners.forEach((listener) => listener());
+function tell() {
+  document.documentElement.toggleAttribute("data-has-cards", state.cards.length > 0); // see .if-cards in style.css
+  listeners.forEach((listener) => listener());
+}
 
 function keep(changes) {
   for (const [what, value] of Object.entries(changes)) {

@@ -10,13 +10,14 @@
 {% block main %}
 <section class="stage" aria-labelledby="title">
   <h1 id="title">{{ say("بطاقاتي", "My cards") }}</h1>
-  <p class="lede" id="lede">&nbsp;</p>
+  <p class="lede if-cards">{{ say("اضغط أي بطاقة وشوف وين تستخدمها.", "Tap a card to see where to use it.") }}</p>
+  <p class="lede if-no-cards">{{ say("محفظتك فاضية. حط بطاقاتك فيها، ونقول لك وين تستخدم كل وحدة.", "Your wallet is empty. Put your cards in it, and we tell you where to use each one.") }}</p>
   {% call wallet(say("بطاقاتك", "Your cards")) %}
   <div id="pocket"></div>
   {% endcall %}
 </section>
 
-<div id="with-cards" hidden>
+<div class="if-cards">
   <section class="band alt">
     <div class="wrap halves">
       <div>
