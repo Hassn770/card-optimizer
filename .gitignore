@@ -30,6 +30,7 @@ htmlcov/
 # --- Editors and OS ---
 .vscode/
 .idea/
-.claude/
+.claude/*
+!.claude/skills/
 Thumbs.db
 .DS_Store
