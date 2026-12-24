@@ -302,6 +302,17 @@ def test_a_huge_request_is_turned_away(client, states_its_size):
     assert response.status_code == 413
 
 
+@pytest.mark.parametrize("number", [2**31, 2**63, 0, -1])
+def test_a_number_no_row_can_have_is_turned_away(client, number):
+    """PostgreSQL answers one above 32 bits with an error of its own, which the
+    tests on SQLite would not see."""
+    ask = {"merchant_id": 1, "amount_sar": "100", "card_ids": [1]}
+    for wrong in ({"merchant_id": number}, {"card_ids": [number]}, {"spent_this_month": {str(number): {}}}):
+        assert client.post("/api/recommendations", json={**ask, **wrong}).status_code == 422
+    vote = {"category_code": "dining", "device_id": "a-browser-of-its-own"}
+    assert client.post(f"/api/merchants/{number}/corrections", json=vote).status_code == 422
+
+
 # ------------------------------------------------------------ real card files
 
 

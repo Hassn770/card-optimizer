@@ -15,6 +15,10 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
+# The number of a row. PostgreSQL keeps it in 32 bits, and a larger one is an
+# error there. frontend/js/store.js keeps to the same limit.
+Id = Annotated[int, Field(ge=1, le=2_147_483_647)]
+
 # -------------------------------------------------------------------- points
 
 
@@ -58,7 +62,7 @@ class MerchantSearchResult(MerchantOut):
 
 
 class RecommendationRequest(BaseModel):
-    merchant_id: Optional[int] = Field(
+    merchant_id: Optional[Id] = Field(
         default=None,
         description="Id from the merchant search. null if the merchant is not listed.",
         examples=[1],
@@ -75,7 +79,7 @@ class RecommendationRequest(BaseModel):
         description="Purchase amount in SAR.",
         examples=["250"],
     )
-    card_ids: list[int] = Field(
+    card_ids: list[Id] = Field(
         min_length=1,
         max_length=50,
         description="Ids of the cards the user owns.",
@@ -88,7 +92,7 @@ class RecommendationRequest(BaseModel):
             "their international rate instead of the merchant's category."
         ),
     )
-    spent_this_month: dict[int, dict[str, Decimal]] = Field(
+    spent_this_month: dict[Id, dict[str, Decimal]] = Field(
         default_factory=dict,
         description=(
             "Optional. Card id -> category code -> SAR already spent this month. "
@@ -201,9 +205,9 @@ class OfferOut(BaseModel):
 
 
 class OfferIn(BaseModel):
-    bank_id: int
-    merchant_id: int
-    card_ids: list[int] = Field(min_length=1, max_length=50)
+    bank_id: Id
+    merchant_id: Id
+    card_ids: list[Id] = Field(min_length=1, max_length=50)
     title_ar: str = Field(min_length=3, max_length=200)
     discount_percent: Decimal = Field(gt=0, le=100)
     max_discount_sar: Optional[Decimal] = Field(default=None, ge=0)
@@ -286,7 +290,7 @@ MonthlySpending = Annotated[
     dict[CategoryCode, Riyals],
     Field(max_length=50, description="Category code -> SAR in a usual month."),
 ]
-CardIds = Annotated[list[int], Field(max_length=50, description="Cards the person owns.")]
+CardIds = Annotated[list[Id], Field(max_length=50, description="Cards the person owns.")]
 
 
 class AccountErrorOut(BaseModel):
@@ -326,8 +330,8 @@ class SignInRequest(BaseModel):
 
 class PurchaseIn(BaseModel):
     bought_on: date
-    card_id: Optional[int] = None
-    merchant_id: Optional[int] = Field(default=None, description="null for a shop we do not list.")
+    card_id: Optional[Id] = None
+    merchant_id: Optional[Id] = Field(default=None, description="null for a shop we do not list.")
     category_code: CategoryCode
     is_international: bool = False
     amount_sar: Decimal = Field(gt=0, le=1_000_000, decimal_places=2)

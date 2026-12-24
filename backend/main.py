@@ -60,6 +60,7 @@ from backend.rate_limit import RateLimiter
 from backend.savings import purchase_saving
 from backend.schemas import (
     AdminBankOut,
+    Id,
     OfferIn,
     OfferOut,
     OfferStatusIn,
@@ -522,7 +523,7 @@ def create_recommendation(
     responses={404: {"model": ErrorOut}, 422: {"model": ErrorOut}, 429: {"model": ErrorOut}},
 )
 def create_correction(
-    merchant_id: int,
+    merchant_id: Id,
     body: CorrectionRequest,
     request: Request,
     session: Session = Depends(get_session),
@@ -752,7 +753,7 @@ def admin_create_offer(
 
 @app.post("/api/admin/offers/{offer_id}/status", response_model=OfferOut, summary="Approve or reject an offer")
 def admin_set_offer_status(
-    offer_id: int, body: OfferStatusIn, request: Request, session: Session = Depends(get_session)
+    offer_id: Id, body: OfferStatusIn, request: Request, session: Session = Depends(get_session)
 ):
     require_admin(request)
     offer = session.get(Offer, offer_id)

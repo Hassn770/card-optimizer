@@ -583,11 +583,11 @@ def test_nothing_in_a_browser_can_keep_the_rest_out_of_the_account(web, services
     damaged: the good entries arrive, and the others do not spoil them."""
     good = purchase(id=str(uuid.uuid4()), amount_sar=120.5, returned_sar=6.02)
     stored = {
-        "cardOptimizer.myCards.v1": [2, "1", 1, 1, -4, None, *range(100, 180)],
+        "cardOptimizer.myCards.v1": [2, "1", 1, 1, -4, None, 2**31, *range(100, 180)],
         "bc.month": {"dining": 900.12345, "fuel": -5, "other": "a lot", "travel": 10**9},
         "bc.purchases": [
             good, None, {**good, "id": "1"}, {**good, "amount_sar": 0}, {**good, "amount_sar": 10**7},
-            {**good, "bought_on": "yesterday"}, {**good, "category_code": None},
+            {**good, "bought_on": "yesterday"}, {**good, "category_code": None}, {**good, "card_id": 2**31},
         ],
     }
     sent = run_script("store.js", """
