@@ -4,6 +4,7 @@ No test sends a real message: FakeServices answers in place of Brevo (email)
 and Tawked (SMS), so the code that talks to them is tested as well.
 """
 
+import json
 import re
 import uuid
 from datetime import date, datetime, timedelta, timezone
@@ -567,6 +568,38 @@ def test_an_empty_account_takes_the_month_of_the_browser(web, services):
     device = {"monthly_spending": {"fuel": "100", "rockets": "5"}}
     account = web.post("/api/me/device", json=device).json()
     assert account["monthly_spending"] == {"fuel": "100"}
+
+
+def test_nothing_in_a_browser_can_keep_the_rest_out_of_the_account(web, services, run_script):
+    """What the page sends after signing in, from a storage that was edited or
+    damaged: the good entries arrive, and the others do not spoil them."""
+    good = purchase(id=str(uuid.uuid4()), amount_sar=120.5, returned_sar=6.02)
+    stored = {
+        "cardOptimizer.myCards.v1": [2, "1", 1, 1, -4, None, *range(100, 180)],
+        "bc.month": {"dining": 900.12345, "fuel": -5, "other": "a lot", "travel": 10**9},
+        "bc.purchases": [
+            good, None, {**good, "id": "1"}, {**good, "amount_sar": 0}, {**good, "amount_sar": 10**7},
+            {**good, "bought_on": "yesterday"}, {**good, "category_code": None},
+        ],
+    }
+    sent = run_script("store.js", """
+        let sent;
+        globalThis.fetch = async (path, { method, body }) => {
+            if (path === "/api/me/device") sent = JSON.parse(body);
+            return { ok: true, status: 200, json: async () => (
+                { card_ids: [], monthly_spending: {}, purchases: [] }) };
+        };
+        await script.signIn("a-long-challenge", "123456");
+        return sent;
+    """, stored={key: json.dumps(value) for key, value in stored.items()})
+
+    sign_in(web, services)
+    answer = web.post("/api/me/device", json=sent)
+    assert answer.status_code == 200, answer.text
+    account = answer.json()
+    assert account["card_ids"] == [2, 1]
+    assert account["monthly_spending"] == {"dining": "900.12"}
+    assert [purchase["id"] for purchase in account["purchases"]] == [good["id"]]
 
 
 # --------------------------------------------------------------- the way out

@@ -15,7 +15,7 @@ import pytest
 import backend.pages as pages
 from backend.catalog import PICTURES
 from backend.database import PROJECT_ROOT
-from backend.main import PAGE_EVENTS
+from backend.main import PAGE_EVENTS, app
 from backend.names import BANK_LOGOS, BANKS, KINDS, SHOPS, short_card_names
 
 PATHS = ["/", "/compare", "/pay", "/my-cards", "/account", "/cards", "/points", "/about",
@@ -51,6 +51,18 @@ def test_a_page_opens_in_arabic_and_in_english(site, path):
         assert name in PAGE_EVENTS  # else its visits are not counted
     # Links stay in the language of the page.
     assert not re.findall(r'<a (?![^>]*hreflang)[^>]*href="/(?!en/)[^"]*"', english.text)
+
+
+def test_the_scripts_ask_only_for_what_the_server_has():
+    known = {re.sub(r"\{\w+\}", "x", path) for path in app.openapi()["paths"]}
+    asked = set()
+    for script in FRONTEND.glob("js/*.js"):
+        text = re.sub(r"\$\{[^}]*\}", "x", script.read_text(encoding="utf-8"))
+        asked |= set(re.findall(r'["`](/api/[^"`?]+)', text))
+        if script.name == "admin.js":  # its ask() puts /api/ in front
+            asked |= {"/api/" + path for path in re.findall(r'ask\(["`]([^"`?]+)', text)}
+    assert len(asked) > 15
+    assert {path + "x" if path.endswith("/") else path for path in asked} <= known
 
 
 def test_an_english_page_has_no_arabic_left_in_it(site):

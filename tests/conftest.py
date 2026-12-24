@@ -178,20 +178,28 @@ def run_script():
     """Run one of the site's own scripts: run_script("words.js", code, data).
 
     The code sees what the script exports as "script", and the data as "data".
+    "stored" is what the browser had in its localStorage before.
     Without Node on the computer the test is skipped.
     """
     node = shutil.which("node")
     if node is None:
         pytest.skip("Node is not installed")
 
-    def run(name, code, data=None, lang="ar"):
+    def run(name, code, data=None, lang="ar", stored=None):
         program = f"""
             let text = "";
             for await (const part of process.stdin) text += part;
             const data = JSON.parse(text);
-            globalThis.document = {{ documentElement: {{ lang: {json.dumps(lang)} }} }};
+            globalThis.document = {{ documentElement: {{ lang: {json.dumps(lang)}, dataset: {{}} }} }};
+            const kept = new Map(Object.entries({json.dumps(stored or {})}));
+            Object.defineProperty(globalThis, "localStorage", {{ value: {{
+                getItem: (key) => kept.get(key) ?? null,
+                setItem: (key, value) => kept.set(key, String(value)),
+                removeItem: (key) => kept.delete(key),
+            }} }});
+            globalThis.addEventListener = () => {{}};
             const script = await import({json.dumps((PROJECT_ROOT / "frontend/js" / name).as_uri())});
-            const answer = (() => {{ {code} }})();
+            const answer = await (async () => {{ {code} }})();
             console.log(JSON.stringify(answer));
         """
         done = subprocess.run(

@@ -27,20 +27,24 @@ export const USUAL_MONTH = {
 
 /* ---------- the browser's copy ---------- */
 
-const isAmount = (value) => Number.isFinite(value) && value >= 0;
+const isAmount = (value) => Number.isFinite(value) && value >= 0 && value <= 1000000;
+const isPurchase = (p) => p && /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(p.id) &&
+  /^\d{4}-\d\d-\d\d$/.test(p.bought_on) && typeof p.category_code === "string" &&
+  isAmount(p.amount_sar) && p.amount_sar > 0 && isAmount(Math.abs(p.returned_sar));
 
-/* Each one turns whatever was stored into something the pages can trust. */
+/* Everything that is kept goes through one of these, so the pages can trust it
+   and the account takes it. The limits are the ones in backend/schemas.py: one
+   entry the server refuses would keep all the others out of the account. */
 const CLEAN = {
   cards: (value) => (Array.isArray(value)
-    ? [...new Set(value.filter((id) => Number.isInteger(id) && id > 0))] : []),
+    ? [...new Set(value.filter((id) => Number.isInteger(id) && id > 0))].slice(0, 50) : []),
   month: (value) => {
     if (!value || typeof value !== "object" || Array.isArray(value)) return null;
     const known = Object.entries(value).filter(([, amount]) => isAmount(amount));
-    return known.length ? Object.fromEntries(known) : null;
+    return known.length
+      ? Object.fromEntries(known.map(([kind, amount]) => [kind, Math.round(amount * 100) / 100])) : null;
   },
-  purchases: (value) => (Array.isArray(value)
-    ? value.filter((p) => p && typeof p.id === "string" && /^\d{4}-\d\d-\d\d$/.test(p.bought_on) &&
-        isAmount(p.amount_sar) && Number.isFinite(p.returned_sar)) : []),
+  purchases: (value) => (Array.isArray(value) ? value.filter(isPurchase).slice(0, 5000) : []),
 };
 
 function read(what) {
@@ -78,8 +82,10 @@ export const onChange = (listener) => listeners.add(listener);
 const tell = () => listeners.forEach((listener) => listener());
 
 function keep(changes) {
-  state = { ...state, ...changes };
-  Object.entries(changes).forEach(([what, value]) => write(what, value));
+  for (const [what, value] of Object.entries(changes)) {
+    state = { ...state, [what]: CLEAN[what](value) };
+    write(what, state[what]);
+  }
   tell();
 }
 
@@ -145,12 +151,12 @@ function send(request) {
 }
 
 export function setCard(cardId, isMine) {
-  keep({ cards: isMine ? [...new Set([...state.cards, cardId])] : state.cards.filter((id) => id !== cardId) });
+  keep({ cards: isMine ? [...state.cards, cardId] : state.cards.filter((id) => id !== cardId) });
   send(() => ask("PUT", "/api/me/cards", { card_ids: state.cards }));
 }
 
 export function saveMonth(month) {
-  keep({ month: CLEAN.month(month) });
+  keep({ month });
   send(() => ask("PUT", "/api/me/monthly-spending", { monthly_spending: state.month ?? {} }));
 }
 

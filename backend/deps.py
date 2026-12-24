@@ -37,7 +37,9 @@ def get_now() -> datetime:
 # means "use the address of the direct connection". X-Forwarded-For is never
 # read: Render's proxy appends to it instead of replacing it, so its first
 # entry is whatever the visitor typed. On Render set CLIENT_IP_HEADER to
-# True-Client-IP (added by Cloudflare, which sits in front of Render).
+# CF-Connecting-IP: Cloudflare, which sits in front of Render, writes it itself
+# and turns away a request that brings one (tried on the live site, December
+# 2026). A request that brings its own True-Client-IP is let through.
 CLIENT_IP_HEADER = os.environ.get("CLIENT_IP_HEADER", "").strip().lower()
 
 

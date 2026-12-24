@@ -277,13 +277,29 @@ def test_client_ip_header_is_used_only_when_configured(monkeypatch):
 
     scope = {
         "type": "http",
-        "headers": [(b"true-client-ip", b"203.0.113.7"), (b"x-forwarded-for", b"1.2.3.4")],
+        "headers": [(b"cf-connecting-ip", b"203.0.113.7"), (b"x-forwarded-for", b"1.2.3.4")],
         "client": ("10.1.1.1", 5000),
     }
     monkeypatch.setattr(deps, "CLIENT_IP_HEADER", "")
     assert deps.client_ip(Request(scope)) == "10.1.1.1"
-    monkeypatch.setattr(deps, "CLIENT_IP_HEADER", "true-client-ip")
+    monkeypatch.setattr(deps, "CLIENT_IP_HEADER", "cf-connecting-ip")
     assert deps.client_ip(Request(scope)) == "203.0.113.7"
+
+
+# ---------------------------------------------------- a request too large
+
+
+@pytest.mark.parametrize("states_its_size", [True, False])
+def test_a_huge_request_is_turned_away(client, states_its_size):
+    from backend.body_limit import MAX_BYTES
+
+    huge = b'{"page": "' + b"x" * MAX_BYTES + b'"}'
+    response = client.post(
+        "/api/usage",
+        content=huge if states_its_size else iter([huge[:MAX_BYTES], huge[MAX_BYTES:]]),
+        headers={"Content-Type": "application/json"},
+    )
+    assert response.status_code == 413
 
 
 # ------------------------------------------------------------ real card files

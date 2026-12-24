@@ -31,6 +31,7 @@ from sqlalchemy.orm import Session, selectinload
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from backend import account_api, accounts, pages
+from backend.body_limit import BodyLimit
 from backend.card_facts import is_stale, oldest_verified
 from backend.catalog import Catalog, get_catalog
 from backend.corrections import record_correction
@@ -58,6 +59,7 @@ from backend.recommend import (
 from backend.rate_limit import RateLimiter
 from backend.savings import purchase_saving
 from backend.schemas import (
+    AdminBankOut,
     OfferIn,
     OfferOut,
     OfferStatusIn,
@@ -103,6 +105,7 @@ app = FastAPI(
 app.include_router(account_api.router)
 app.include_router(pages.router)
 app.add_exception_handler(accounts.AccountError, account_api.account_error)
+app.add_middleware(BodyLimit)
 app.add_middleware(SecurityHeaders)
 
 
@@ -616,6 +619,15 @@ def admin_list_offers(request: Request, session: Session = Depends(get_session))
     require_admin(request)
     offers = session.scalars(_offer_query().order_by(Offer.id.desc())).all()
     return [offer_out(offer) for offer in offers]
+
+
+@app.get("/api/admin/banks", response_model=list[AdminBankOut], summary="Whose offer, for which cards?")
+def admin_list_banks(request: Request, session: Session = Depends(get_session)):
+    """What the form for a new offer chooses from."""
+    require_admin(request)
+    return session.scalars(
+        select(Bank).where(Bank.cards.any()).options(selectinload(Bank.cards)).order_by(Bank.name_ar)
+    ).all()
 
 
 @app.post("/api/usage", status_code=204, summary="Count one page view (no personal data)")

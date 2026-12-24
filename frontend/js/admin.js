@@ -150,7 +150,7 @@ async function enter() {
   sessionStorage.setItem(KEY, password);
   $("login").hidden = true;
   $("inside").hidden = false;
-  banks = (await ask("banks")).filter((bank) => bank.cards.length > 0);
+  banks = await ask("admin/banks");
   draw($("bank"), options(banks.map((bank) => ({ id: bank.id, name: bank.name_ar }))));
   drawCards();
   await Promise.all([drawStale(), drawUsage()]);

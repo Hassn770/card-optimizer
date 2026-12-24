@@ -45,6 +45,32 @@ def test_admin_rejects_a_wrong_password(client, admin):
     assert response.status_code == 401
 
 
+def test_nothing_of_the_admin_opens_without_the_password(client, admin):
+    bodies = {
+        "/api/admin/offers": NEW_OFFER,
+        "/api/admin/offers/extract": {"bank_id": 1, "text": "خصم 20% في المطعم"},
+        "/api/admin/offers/{offer_id}/status": {"status": "approved"},
+    }
+    main.admin_failure_limiter.reset()
+    asked = 0
+    for path, methods in main.app.openapi()["paths"].items():
+        for method in methods if path.startswith("/api/admin/") else ():
+            answer = client.request(
+                method, path.replace("{offer_id}", "1"), json=bodies[path] if method == "post" else None
+            )
+            assert answer.status_code == 401, (method, path)
+            asked += 1
+    main.admin_failure_limiter.reset()
+    assert asked == 7
+
+
+def test_the_offer_form_chooses_from_the_banks_and_their_cards(client, admin):
+    assert client.get("/api/admin/banks", headers=admin).json() == [{
+        "id": 1, "name_ar": "بنك تجريبي",
+        "cards": [{"id": 1, "name_ar": "بطاقة المطاعم"}, {"id": 2, "name_ar": "بطاقة ثابتة"}],
+    }]
+
+
 def test_new_offer_waits_for_approval_then_goes_public(client, admin):
     created = client.post("/api/admin/offers", json=NEW_OFFER, headers=admin)
     assert created.status_code == 201

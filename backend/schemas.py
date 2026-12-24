@@ -222,6 +222,15 @@ class OfferStatusIn(BaseModel):
     status: Literal["approved", "rejected", "pending_review"]
 
 
+class AdminCardOut(BaseModel):
+    id: int
+    name_ar: str
+
+
+class AdminBankOut(AdminCardOut):
+    cards: list[AdminCardOut]
+
+
 class StaleCardOut(BaseModel):
     id: int
     name_ar: str
