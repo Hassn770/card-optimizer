@@ -2959,6 +2959,13 @@ input[type="range"]:active::-webkit-slider-thumb {
   border-radius: 50%;
   background: var(--field);
 }
+.tips {
+  gap: 18px;
+}
+.tips .from {
+  display: block;
+  margin-top: 4px;
+}
 .rest summary {
   display: inline-flex;
   align-items: center;

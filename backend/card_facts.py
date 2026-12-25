@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session, selectinload
 from backend.database import PROJECT_ROOT
 from backend.models import Card, CashbackRule
 from backend.names import MONTHS, SHOPS
+from backend.tips import Tip, tips_for
 
 STALE_AFTER_DAYS = 60  # same window as the card validator
 
@@ -100,6 +101,8 @@ class CardFacts:
     excluded: Section
     pros: list[list[Optional[str]]]
     cons: list[list[Optional[str]]]
+    tips: list[Tip]
+    general_tips: list[Tip]  # for any card of this type
     names: list[str]  # the official ones
     bank_page: Optional[str]  # the card's page on the bank's site, if it is a page
     checked_on: date
@@ -220,6 +223,7 @@ def card_facts(session: Session, card_id: int, today: date) -> CardFacts:
             "source": _source(card),
         })
     above_limit = json.loads(card.credit_limit_rule_json or "null")
+    tips, general_tips = tips_for(card.bank.code, card.name_en, card.card_type, today)
     return CardFacts(
         rates=Section(_rates(card, today)),
         fees=Section([
@@ -239,6 +243,8 @@ def card_facts(session: Session, card_id: int, today: date) -> CardFacts:
         ]),
         pros=[in_both(note.text_ar) for note in notes if note.kind == "pro"],
         cons=[in_both(note.text_ar) for note in notes if note.kind == "con"],
+        tips=tips,
+        general_tips=general_tips,
         names=[card.name_ar, card.name_en],
         bank_page=None if urlsplit(card.source_url).path.lower().endswith(".pdf") else card.source_url,
         checked_on=oldest_verified(card),

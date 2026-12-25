@@ -298,8 +298,9 @@ def monthly_saving(
             sum(single_card_totals.values(), ZERO) / len(single_card_totals)
         )
 
-    # Never negative: with one card, or when one card is best everywhere,
-    # optimized equals the baseline.
+    # Never negative. With one card, or when one card is best everywhere,
+    # optimized equals the baseline, unless its best kind alone reaches the
+    # credit limit: then keeping the rest off that card returns more.
     saving = max(ZERO, optimized - baseline)
     return MonthlySaving(
         optimized_sar=optimized,
