@@ -77,6 +77,8 @@
   --i-steel: #54798a;
   --i-light: #a7c3c5;
   --i-pale: #fffdf8;
+  --i-cut: #fffdf8;
+  --i-coin: #e9bd5e;
   --track: #cdb68f;
   --device: #365a6d;
   --device-end: #274557;
@@ -142,6 +144,8 @@
   --i-steel: #7fa6b5;
   --i-light: #4d7184;
   --i-pale: #f3e8d7;
+  --i-cut: #172a37;
+  --i-coin: #7d5f2b;
   --track: #456879;
   --device: #2c4c5f;
   --device-end: #203a4a;
@@ -1035,9 +1039,82 @@ h2 {
   height: 46px;
 }
 .kind-icon {
+  --on: 0; /* 1 when chosen: each drawing then does what it is for */
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
+}
+:is(.answer:has(:checked), .kind[aria-pressed="true"], .key[aria-pressed="true"]) .kind-icon {
+  --on: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.answer, .kind, .key, .lives a):hover .kind-icon {
+    --on: 1;
+  }
+}
+.kind-icon [class^="k-"] {
+  transition: transform 0.5s var(--spring), opacity 0.2s var(--out);
+}
+.k-coin {
+  transform-origin: 42px 42px;
+  transform: scale(calc(0.88 + var(--on) * 0.16));
+}
+/* the shopping comes up out of the basket */
+.k-goods {
+  transform: translateY(calc(22px - var(--on) * 30px));
+}
+/* the fork and the knife cross */
+.k-fork {
+  transform-origin: 26px 38px;
+  transform: translateX(calc(var(--on) * 10px)) rotate(calc(var(--on) * -34deg));
+}
+.k-knife {
+  transform-origin: 48px 38px;
+  transform: translateX(calc(var(--on) * -12px)) rotate(calc(var(--on) * 34deg));
+}
+/* the plane takes off */
+.k-plane {
+  transform-origin: 36px 36px;
+  transform: translate(calc(var(--on) * 5px), calc(var(--on) * -6px)) rotate(calc(var(--on) * -9deg));
+}
+.k-wind {
+  opacity: var(--on);
+  transform: translateX(calc((1 - var(--on)) * 12px));
+}
+/* the box opens */
+.k-flap-left {
+  transform-origin: 12px 29px;
+  transform: rotate(calc(var(--on) * -112deg));
+}
+.k-flap-right {
+  transform-origin: 60px 29px;
+  transform: rotate(calc(var(--on) * 112deg));
+}
+.k-inside {
+  transform: translateY(calc((1 - var(--on)) * 26px));
+}
+/* the tank fills */
+.k-level {
+  transform-origin: 28px 29px;
+  transform: scaleY(calc(0.25 + var(--on) * 0.75));
+}
+.k-drop {
+  transform-origin: 28.5px 46px;
+  transform: scale(calc(0.78 + var(--on) * 0.4));
+}
+/* the four shapes change places */
+.k-to-right {
+  transform: translateX(calc(var(--on) * 30px));
+}
+.k-to-bottom {
+  transform: translateY(calc(var(--on) * 30px));
+}
+.k-to-left {
+  transform: translateX(calc(var(--on) * -30px));
+}
+.k-to-top {
+  transform: translateY(calc(var(--on) * -30px));
 }
 .kind-place {
   transition: transform 0.35s var(--spring);
