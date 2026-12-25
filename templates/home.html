@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% from "wallet.html" import wallet with context %}
 {% from "offer.html" import card_offer_link, coupon_link with context %}
 {% from "questions.html" import questions with context %}
 {% block page %}home{% endblock %}
@@ -9,25 +8,70 @@
 {% endblock %}
 
 {% block main %}
-<section class="stage" aria-labelledby="title">
-  <h1 id="title">{{ say("اكتشف أفضل بطاقة حسب صرفك", "Find the best card for your spending") }}</h1>
-  <p class="lede">{{ say("اختر نوع الصرف والمبلغ، وتظهر لك أفضل البطاقات من %d بطاقة سعودية.", "Choose what you spend on and how much, and see the best of %d Saudi cards.") % (catalog.data.cards | length) }}</p>
-  {% call wallet(say("أفضل البطاقات", "The best cards")) %}
-  <div class="controls">
-    <p class="ask" id="ask-kind">{{ say("على ماذا تصرف؟", "What do you spend on?") }}</p>
-    <div class="kinds" id="kinds" role="group" aria-labelledby="ask-kind">
-      {% for kind in ("groceries", "dining", "fuel", "online_shopping", "travel") %}
-      <button class="kind" type="button" data-kind="{{ kind }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span class="kind-place" data-kind-icon="{{ kind }}"></span><span>{{ say(*kinds[kind]) }}</span></button>
-      {% endfor %}
+<section class="story" id="story" aria-labelledby="title">
+  <div class="story-stage" id="story-stage">
+    <div class="posts" id="posts" aria-hidden="true"></div>
+    <div class="wallet-half" id="wallet-back" aria-hidden="true"><span class="half"><span class="w-back"></span><span class="w-cover-in"></span></span></div>
+    <ul class="story-cards" id="story-cards" aria-label="{{ say('أفضل بطاقة من كل بنك', 'The best card of every bank') }}"></ul>
+    <button class="wallet-half" id="wallet-front" type="button" aria-label="{{ say('افتح المحفظة', 'Open the wallet') }}">
+      <span class="half"><span class="w-front"></span><span class="w-cover-out"><b>BestCard</b></span><span class="snap"></span></span>
+    </button>
+
+    <div class="scene">
+      <h1 id="title">{{ say("اكتشف أفضل بطاقة حسب صرفك", "Find the best card for your spending") }}</h1>
+      <p class="lede">{{ say("اضغط المحفظة أو انزل، ونريك كيف.", "Tap the wallet or scroll, and we show you how.") }}</p>
+      <p id="no-cards"></p>
+      <div class="spot-home" data-spot="home"></div>
     </div>
-    <label class="ask amount" for="range">{{ say("كم في الشهر؟", "How much a month?") }}</label>
-    <div class="money"><input type="range" id="range" min="500" max="10000" step="500" value="2000"><output id="amount" for="range">{{ sar(2000) }}</output></div>
+    <div class="scene">
+      <h2>{{ say("قارنّا %d بطاقة. أيها لك؟" % card_count, "We compared %d cards. Which one is yours?" % card_count) }}</h2>
+      <p class="lede">{{ say("كل بطاقة هنا من بنك، والأفضل بينها يتغير حسب صرفك.", "Each one here is from a different bank. Which is best depends on your spending.") }}</p>
+    </div>
+    <div class="scene scene-rank">
+      <h2>{{ say("قل لنا على ماذا تصرف", "Tell us what you spend on") }}</h2>
+      <p class="lede">{{ say("كلما بقي لك أكثر في السنة، ارتفعت البطاقة. اضغط أي بطاقة لترى حسابها.", "The more a card leaves you in a year, the higher it stands. Tap one to see its sums.") }}</p>
+      <div class="spot-bars" data-spot="bars"></div>
+      <div class="pocket desk"><div class="face"><div class="controls">
+        <p class="ask" id="ask-kind">{{ say("على ماذا تصرف؟", "What do you spend on?") }}</p>
+        <div class="kinds" id="kinds" role="group" aria-labelledby="ask-kind">
+          {% for kind in ("groceries", "dining", "fuel", "online_shopping", "travel") %}
+          <button class="kind" type="button" data-kind="{{ kind }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span class="kind-place" data-kind-icon="{{ kind }}"></span><span>{{ say(*kinds[kind]) }}</span></button>
+          {% endfor %}
+        </div>
+        <label class="ask amount" for="range">{{ say("كم في الشهر؟", "How much a month?") }}</label>
+        <div class="money"><input type="range" id="range" min="500" max="10000" step="500" value="2000"><output id="amount" for="range">{{ sar(2000) }}</output></div>
+      </div></div></div>
+    </div>
+    <div class="scene scene-sums">
+      <h2>{{ say("نحسب ما يرجع لك، ثم نطرح الرسوم", "We add up what comes back, then take off the fee") }}</h2>
+      <div class="sums-row"><div class="spot-card" data-spot="card"></div><div class="sums" id="sums"></div></div>
+    </div>
+    <div class="scene scene-till">
+      <h2>{{ say("لا تفوز بطاقة واحدة في كل مكان", "No single card wins everywhere") }}</h2>
+      <p class="lede">{{ say("لذلك نقول لك عند الدفع أي بطاقة تُخرج.", "So when you pay, we tell you which one to take out.") }}</p>
+      <ol class="steps" id="steps"></ol>
+      <p class="step-says" id="step-says"></p>
+      <div class="spot-till" data-spot="till"></div>
+    </div>
+    <div class="scene scene-end">
+      <h2>{{ say("رتّب محفظتك على صرفك", "Set up your wallet for your spending") }}</h2>
+      <p class="lede" id="end-says"></p>
+      <p class="end-buttons"><a class="button" id="to-compare" href="{{ link('/compare') }}">{{ say("قارن على كل صرفك", "Compare on all my spending") }}</a>
+        <a class="quiet" href="{{ link('/my-cards') }}">{{ say("عندي بطاقات، أضفها", "I have cards, add them") }}</a></p>
+      <div class="spot-end" data-spot="end"></div>
+    </div>
+
+    <nav class="seam" id="seam" aria-label="{{ say('مشاهد الشرح', 'Steps of the tour') }}">
+      {% for name in (("المحفظة", "The wallet"), ("البطاقات", "The cards"), ("صرفك", "Your spending"), ("الحساب", "The sums"), ("عند الدفع", "When you pay"), ("محفظتك", "Your wallet")) %}
+      <button type="button"><span>{{ say(*name) }}</span></button>
+      {% endfor %}
+      <i aria-hidden="true"></i>
+    </nav>
+    <a class="skip-story" href="#after-story">{{ say("تخطَّ الشرح", "Skip the tour") }}</a>
   </div>
-  <p class="hint">{{ say("المبلغ هو ما يبقى لك في السنة بعد الرسوم.", "The amount is what you keep in a year after the fee.") }}<span> {{ say("اضغط على البطاقة لترى الحساب.", "Tap a card to see the sums.") }}</span></p>
-  {% endcall %}
 </section>
 
-<section class="band alt" aria-labelledby="get-title">
+<section class="band alt" id="after-story" aria-labelledby="get-title">
   <div class="wrap">
     <h2 id="get-title">{{ say("احصل على بطاقة ائتمانية", "Get a credit card") }}</h2>
     <p class="under">{{ say("على ماذا تصرف أكثر؟ اختر، ونقترح عليك البطاقة الائتمانية التي تناسب نمط حياتك.", "What do you spend most on? Choose, and we suggest the credit cards that fit your lifestyle.") }}</p>

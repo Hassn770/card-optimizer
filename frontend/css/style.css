@@ -75,8 +75,6 @@
   --shadow: 29, 51, 69;
   --i-navy: #1d3345;
   --i-steel: #54798a;
-  --i-light: #a7c3c5;
-  --i-pale: #fffdf8;
   --track: #cdb68f;
   --device: #365a6d;
   --device-end: #274557;
@@ -140,8 +138,6 @@
   --shadow: 0, 0, 0;
   --i-navy: #c9dadb;
   --i-steel: #7fa6b5;
-  --i-light: #4d7184;
-  --i-pale: #f3e8d7;
   --track: #456879;
   --device: #2c4c5f;
   --device-end: #203a4a;
@@ -1039,8 +1035,104 @@ h2 {
   width: 100%;
   height: 100%;
 }
-.kind-place {
-  transition: transform 0.35s var(--spring);
+/* The logos of the sections. A logo is whole at rest, and answers in its own way
+   when it is chosen or pointed at: --on goes from 0 to 1. */
+.kind-icon {
+  --on: 0;
+}
+:is(.answer:has(:checked), .kind[aria-pressed="true"]) .kind-icon {
+  --on: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.answer, .kind, .lives a):hover .kind-icon {
+    --on: 1;
+  }
+}
+.drawn {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.drawn .dot {
+  fill: var(--gold);
+  stroke: none;
+}
+.drawn :is(g, rect, .needle, .route-done, .tape) {
+  transition:
+    transform 0.5s var(--out),
+    y 0.5s var(--out),
+    height 0.5s var(--out),
+    opacity 0.2s,
+    stroke-dashoffset 0.8s var(--io);
+}
+/* the basket fills */
+.drawn .loaf {
+  transform: translateY(calc(22px * (1 - var(--on))));
+}
+.drawn .bottle {
+  transform: translateY(calc(22px * (1 - var(--on))));
+  transition-delay: 0.09s;
+}
+/* the burger gets a second layer */
+.drawn .bun {
+  transform: translateY(calc(12px * (1 - var(--on))));
+}
+.drawn .patty {
+  y: calc(54px - 8px * var(--on));
+  height: calc(8px * var(--on));
+  opacity: var(--on);
+}
+/* the route is drawn */
+.drawn .route-all {
+  opacity: 0.45;
+  stroke-width: 1.8;
+  stroke-dasharray: 0.1 4;
+}
+.drawn .route-done {
+  opacity: var(--on);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--on));
+}
+/* the box arrives: a map pin grows out of its gold dot */
+.drawn .tape {
+  opacity: calc(1 - var(--on));
+}
+.drawn .pin {
+  opacity: calc(var(--on) * 3);
+  transform: scale(var(--on));
+  transform-origin: 36px 36px;
+}
+.drawn .eye {
+  transform: translateY(calc(-19.5px * var(--on)));
+}
+.drawn :is(.pin, .eye) {
+  transition:
+    transform 0.5s var(--spring),
+    opacity 0.15s;
+}
+/* the tank fills, and its needle turns */
+.drawn .tank {
+  fill: color-mix(in srgb, var(--gold) 45%, transparent);
+  stroke: var(--gold);
+  transform: translateY(calc(34px * (1 - var(--on))));
+}
+.drawn .needle {
+  transform: rotate(calc(-60deg + 120deg * var(--on)));
+  transform-origin: 28px 23px;
+}
+/* the cards come out of the wallet */
+.drawn .card-1 {
+  transform: translateY(calc(4px * (1 - var(--on))));
+}
+.drawn .card-2 {
+  y: calc(13px - 4.5px * var(--on));
+  height: calc(4.5px * var(--on));
+}
+.drawn .card-3 {
+  y: calc(13px - 9px * var(--on));
+  height: calc(4.5px * var(--on));
 }
 .kind:active {
   transform: scale(0.96);
@@ -1048,9 +1140,6 @@ h2 {
 .kind[aria-pressed="true"] {
   background: color-mix(in srgb, var(--ink) 11%, transparent);
   font-weight: 750;
-}
-.kind[aria-pressed="true"] .kind-place {
-  transform: translateY(-3px) scale(1.08);
 }
 @media (hover: hover) and (pointer: fine) {
   .kind:not([aria-pressed="true"]):hover {
@@ -1413,11 +1502,6 @@ input[type="range"]:active::-webkit-slider-thumb {
 }
 .lives a:active {
   transform: scale(0.97);
-}
-@media (hover: hover) and (pointer: fine) {
-  .lives a:hover .kind-place {
-    transform: translateY(-4px) scale(1.06);
-  }
 }
 .offer-links {
   display: grid;
@@ -1833,7 +1917,7 @@ a.coupon {
 .line:lang(en) {
   --name: 5.65em;
 }
-.line svg {
+.line > svg {
   width: 32px;
   height: 32px;
 }
@@ -2168,7 +2252,7 @@ a.coupon {
     grid-template-columns: 30px var(--name) minmax(0, 1fr) 4em;
     gap: 8px;
   }
-  .line svg {
+  .line > svg {
     width: 28px;
     height: 28px;
   }
@@ -2304,6 +2388,10 @@ a.coupon {
   line-height: 1.25;
   text-align: center;
   cursor: pointer;
+}
+.answer .kind-place {
+  width: 56px;
+  height: 56px;
 }
 .answer input {
   position: absolute;
@@ -4597,6 +4685,589 @@ dialog[open] {
       opacity: 1;
       transform: translateY(100%);
     }
+  }
+}
+
+/* ---------- the story of the cards (home) ---------- */
+/* A tall section with a stage that stays in place. story.js moves what is on it
+   and says how far a scene is shown (--shown). */
+.story {
+  position: relative;
+  height: 890svh;
+  margin-top: -72px;
+}
+.story-stage {
+  --wallet: clamp(280px, min(42vw, 60svh), 540px);
+  --floor: 0px;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 520px;
+  padding-bottom: var(--floor);
+  overflow: clip;
+  user-select: none;
+  -webkit-user-select: none;
+  background:
+    radial-gradient(ellipse 60% 62% at 50% 46%, var(--halo), transparent 70%),
+    radial-gradient(circle at 1px 1px, var(--dots) 1.3px, transparent 1.7px) 0 0/14px 14px,
+    linear-gradient(var(--ground), var(--ground-end));
+}
+.scene {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 var(--floor);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(28px, 7svh, 72px) 20px 0;
+  pointer-events: none;
+}
+.scene:has(h1) {
+  padding-top: 72px;
+}
+.scene > :not([data-spot], .sums-row) {
+  opacity: var(--shown, 0);
+  transform: translateY(calc((1 - var(--shown, 0)) * var(--from, 1) * 36px));
+}
+.scene.here :is(a, button, input, .desk, .sums) {
+  pointer-events: auto;
+}
+.story-stage:not(.ready) .scene:has(h1) > * {
+  opacity: 1;
+  transform: none;
+}
+.scene h1,
+.scene h2 {
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.3;
+}
+.scene h1 {
+  font-size: clamp(1.95rem, min(5vw, 8.2svh), 4.1rem);
+  margin-top: clamp(2px, 1.2svh, 14px);
+}
+.scene h2 {
+  font-size: clamp(1.6rem, min(3.7vw, 6.4svh), 3.1rem);
+}
+.scene [data-spot] {
+  flex: none;
+  visibility: hidden;
+}
+.scene .spot-home {
+  width: var(--wallet);
+  height: calc(var(--wallet) * 0.62);
+  margin-block: auto;
+}
+
+/* The wallet is in two halves, and its cards are between them. */
+.wallet-half {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+#wallet-front {
+  z-index: 3;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.story-stage:not(.waiting) #wallet-front {
+  pointer-events: none;
+}
+.story-stage:not(.ready) .wallet-half {
+  visibility: hidden;
+}
+.half {
+  position: absolute;
+  display: block;
+  width: var(--wallet);
+  height: calc(var(--wallet) * 0.62);
+  left: calc(var(--wallet) / -2);
+  top: calc(var(--wallet) * -0.31);
+}
+.half > span {
+  position: absolute;
+  display: block;
+}
+.w-back {
+  inset: 0;
+  border-radius: 26px 26px 48px 48px;
+  background: linear-gradient(var(--lining-end), var(--leather-edge) 60%);
+  box-shadow:
+    0 9px 0 var(--leather-edge),
+    0 34px 30px -16px rgba(var(--shadow), 0.55);
+}
+.w-front {
+  inset: 9% 0 0;
+  border-radius: 16px 16px 48px 48px;
+  background: linear-gradient(var(--leather), var(--leather-end));
+  outline: 2px dashed var(--stitch);
+  outline-offset: -14px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 -4px 12px -3px rgba(var(--shadow), 0.4);
+}
+.w-cover-out {
+  display: grid;
+  place-items: center;
+  padding-bottom: 9%;
+  background: linear-gradient(var(--leather), var(--leather-end));
+  outline: 2px dashed var(--stitch);
+  outline-offset: -14px;
+  box-shadow:
+    0 7px 0 var(--leather-edge),
+    0 20px 22px -10px rgba(var(--shadow), 0.4);
+}
+.w-cover-out b {
+  direction: ltr;
+  font-weight: 850;
+  font-size: calc(var(--wallet) * 0.1);
+  line-height: 1;
+  color: color-mix(in srgb, var(--stitch) 62%, var(--leather-end));
+  text-shadow:
+    0 1.5px 0 rgba(255, 255, 255, 0.45),
+    0 -1px 0 var(--crease);
+}
+[data-theme="dark"] .w-cover-out b {
+  text-shadow:
+    0 1.5px 0 rgba(255, 255, 255, 0.1),
+    0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+.w-cover-in {
+  background:
+    radial-gradient(circle at 1px 1px, var(--lining-dots) 1.2px, transparent 1.6px) 0 0/12px 12px,
+    linear-gradient(var(--lining), var(--lining-end));
+  box-shadow:
+    inset 0 0 0 9px var(--leather),
+    inset 0 0 0 10px var(--leather-edge);
+}
+.half > .w-cover-out,
+.half > .w-cover-in {
+  inset: 0 0 auto;
+  height: 66%;
+  border-radius: 26px 26px 34% 34% / 26px 26px 62% 62%;
+  transform-origin: 50% 0;
+}
+.half > .w-cover-out {
+  display: grid;
+  transform: scaleY(var(--shut, 1));
+}
+.half > .w-cover-in {
+  transform: scaleY(calc(var(--open, 0) * -1));
+}
+.half > .snap {
+  top: calc(66% - 34px);
+  bottom: auto;
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+}
+/* It asks to be tapped. */
+.waiting .half > .snap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  animation: tap-me 1.9s var(--out) 1.4s infinite both;
+}
+@keyframes tap-me {
+  from {
+    opacity: 0.9;
+    transform: none;
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+.story-cards {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  isolation: isolate;
+  pointer-events: none;
+}
+.story-cards li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+.story-cards button {
+  position: absolute;
+  top: calc(-160px / 1.585);
+  left: -160px;
+  width: 320px;
+  height: calc(320px / 1.585);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--lining-end);
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 12px 24px -8px rgba(10, 24, 34, 0.55);
+}
+.story-cards img,
+.story-cards .plain {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.story-cards .plain {
+  display: flex;
+}
+.story-cards img.upright {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(320px / 1.585);
+  height: 320px;
+  max-width: none;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.over {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  white-space: nowrap;
+  font-weight: 800;
+  font-size: clamp(0.875rem, 1.4vw, 1.125rem);
+  line-height: 1.3;
+}
+.best .over {
+  padding: 2px 11px 3px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #1d3345;
+  font-size: clamp(1rem, 1.7vw, 1.375rem);
+}
+
+/* Ranked: a leather post under every card. */
+.posts {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: 0;
+}
+.posts i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(var(--leather), var(--leather-end));
+  box-shadow: inset 0 0 0 1px var(--leather-edge);
+}
+.posts .best {
+  background: var(--gold);
+  box-shadow: none;
+}
+.scene .spot-bars {
+  flex: 1;
+  width: min(1040px, 100%);
+  min-height: 0;
+  margin-top: 6px;
+}
+.desk {
+  width: min(1080px, 100% + 12px);
+  flex: none;
+  z-index: 0;
+  border-radius: 14px 14px 0 0;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 -10px 26px -14px rgba(var(--shadow), 0.4);
+}
+.desk .face {
+  min-height: 0;
+  padding: clamp(14px, 2.6svh, 24px) clamp(22px, 4vw, 48px);
+}
+
+/* The sums of one card. */
+.sums-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(30px, 6vw, 90px);
+  width: min(1000px, 100%);
+}
+.scene .spot-card {
+  width: min(100%, 440px);
+  aspect-ratio: 1.585;
+  justify-self: center;
+}
+.sums {
+  opacity: var(--shown, 0);
+  transform: translateY(calc((1 - var(--shown, 0)) * var(--from, 1) * 36px));
+}
+.sums h3 {
+  font-size: 1.6rem;
+}
+.sums :is(.by, .how) {
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.sums .how {
+  margin-top: 8px;
+}
+.bill {
+  margin: 20px 0 16px;
+}
+.bill div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 11px 0;
+  opacity: 0.25;
+  transition: opacity 0.25s;
+}
+.bill .on {
+  opacity: 1;
+}
+.bill dd {
+  margin: 0;
+  font-weight: 750;
+  font-size: 1.375rem;
+}
+.bill .net {
+  margin-top: 4px;
+  padding-top: 15px;
+  border-top: 2px dashed var(--stitch);
+}
+.bill .net dt {
+  font-weight: 750;
+}
+.bill .net dd {
+  font-weight: 850;
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  line-height: 1.1;
+}
+
+/* One purchase after the other. */
+.steps {
+  display: flex;
+  gap: clamp(8px, 2vw, 26px);
+  margin: clamp(8px, 2svh, 20px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 104px;
+  padding: 8px 10px 10px;
+  border-radius: 16px;
+  font-weight: 600;
+  opacity: 0.45;
+  transition:
+    opacity 0.3s,
+    background-color 0.3s;
+}
+.steps .now {
+  opacity: 1;
+  background: var(--key);
+  box-shadow: inset 0 -3px 0 var(--gold);
+}
+.steps .now .kind-icon {
+  --on: 1;
+}
+.step-says {
+  margin-top: clamp(6px, 1.4svh, 14px);
+  text-align: center;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.step-says b {
+  font-weight: 800;
+}
+.step-says span {
+  color: var(--ink-2);
+}
+.step-says .gives {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+}
+.scene .spot-till,
+.scene .spot-end {
+  width: var(--wallet);
+  height: calc(var(--wallet) * 0.62);
+}
+.scene .spot-till {
+  margin-top: auto;
+  margin-bottom: calc(var(--wallet) * -0.31);
+}
+.end-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 24px;
+  margin-top: 18px;
+}
+#end-says {
+  max-width: 52ch;
+}
+#end-says b {
+  color: var(--ink);
+  font-weight: 850;
+}
+.scene .spot-end {
+  margin-block: auto;
+}
+
+/* How far the story is: a stitched seam, and the gold snap on it. */
+.seam {
+  --long: min(46svh, 340px);
+  position: absolute;
+  z-index: 5;
+  inset-inline-start: 22px;
+  top: calc(50% - var(--long) / 2);
+  height: var(--long);
+  width: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.seam::before {
+  content: "";
+  position: absolute;
+  inset: 12px auto;
+  inset-inline-start: 11px;
+  border-inline-start: 2px dashed var(--stitch);
+}
+.seam button {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(circle, var(--stitch) 4px, transparent 4.6px);
+  cursor: pointer;
+}
+.seam span {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 32px;
+  translate: 0 -50%;
+  white-space: nowrap;
+  font-weight: 650;
+  font-size: 0.9375rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.seam :is(button:hover, button:focus-visible, [aria-current]) span {
+  opacity: 1;
+}
+.seam i {
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, var(--gold-hi), var(--gold) 45%, var(--gold-lo));
+  box-shadow: 0 2px 5px rgba(var(--shadow), 0.4);
+  transform: translateY(calc(var(--far, 0) * (var(--long) - 24px)));
+  pointer-events: none;
+}
+.skip-story {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(var(--floor) + 14px);
+  inset-inline-end: 22px;
+  padding: 10px;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  transition: opacity 0.2s;
+}
+.story-stage:not([data-scene="0"]) .skip-story {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 1240px) {
+  .seam span {
+    display: none;
+  }
+}
+@media (max-width: 819px) {
+  .story {
+    margin-top: -60px;
+  }
+  .story-stage {
+    --wallet: min(80vw, 46svh, 350px);
+    --floor: calc(62px + env(safe-area-inset-bottom)); /* the bar at the bottom */
+  }
+  .scene {
+    padding: 28px 16px 0;
+  }
+  .scene:has(h1) {
+    padding-top: 64px;
+  }
+  .scene h2 {
+    padding-inline: 14px;
+  }
+  .desk .face {
+    padding: 14px 24px 18px;
+  }
+  .desk #ask-kind {
+    display: none; /* the title asks it */
+  }
+  .sums-row {
+    flex: none;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 20px;
+  }
+  .scene .spot-card {
+    width: min(66vw, 34svh);
+  }
+  .sums {
+    padding-inline: 8px;
+  }
+  .sums h3 {
+    font-size: 1.25rem;
+  }
+  .sums .how {
+    font-size: 0.9375rem;
+    margin-top: 4px;
+  }
+  .bill {
+    margin: 8px 0;
+  }
+  .bill div {
+    padding: 6px 0;
+  }
+  .steps li {
+    min-width: 92px;
+  }
+  .seam {
+    display: none; /* no room beside the cards */
+  }
+  .skip-story {
+    inset-inline: 0;
+    text-align: center;
+    bottom: calc(var(--floor) + 4px);
   }
 }
 
