@@ -8,7 +8,7 @@ import { loadCatalog, sayNoCards } from "./data.js";
 import { choiceNote, inWhole, minimumNote, pointsNote } from "./explain.js";
 import { picture } from "./face.js";
 import { kindIcon } from "./icons.js";
-import { paintSlider } from "./slider.js";
+import { fillLogos, paintSlider } from "./slider.js";
 import { my, USUAL_MONTH } from "./store.js";
 import { at, cardLink, draw, html, link, listed, longDate, pct, sar, say } from "./words.js";
 
@@ -160,6 +160,7 @@ function show(catalog) {
 function paintAmount() {
   const amount = STEPS[slider.value];
   paintSlider(slider, amount);
+  fillLogos(form, slider);
   draw($("amount"), sar(amount));
 }
 

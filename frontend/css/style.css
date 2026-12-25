@@ -78,7 +78,6 @@
   --i-light: #a7c3c5;
   --i-pale: #fffdf8;
   --i-cut: #fffdf8;
-  --i-coin: #e9bd5e;
   --track: #cdb68f;
   --device: #365a6d;
   --device-end: #274557;
@@ -144,8 +143,7 @@
   --i-steel: #7fa6b5;
   --i-light: #4d7184;
   --i-pale: #f3e8d7;
-  --i-cut: #172a37;
-  --i-coin: #7d5f2b;
+  --i-cut: #1a3140;
   --track: #456879;
   --device: #2c4c5f;
   --device-end: #203a4a;
@@ -1039,150 +1037,54 @@ h2 {
   height: 46px;
 }
 .kind-icon {
-  --on: 0; /* 1 when chosen: each drawing then does what it is for */
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
-:is(.answer:has(:checked), .kind[aria-pressed="true"], .key[aria-pressed="true"]) .kind-icon {
-  --on: 1;
+/* The logos of the sections: --level goes from 0 to 1 with the amount on the
+   page's slider, and a part of the logo is there once the amount reaches it.
+   The ones not chosen wait partly filled, and fill when pointed at. */
+.kind-icon {
+  --level: 1;
+}
+:is(.answer, .kind, .lives) .kind-icon {
+  --level: 0.65;
+}
+:is(.answer:has(:checked), .kind[aria-pressed="true"]) .kind-icon {
+  --level: var(--amount, 0.65);
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(.answer, .kind, .key, .lives a):hover .kind-icon {
-    --on: 1;
+  :is(.answer:not(:has(:checked)), .kind[aria-pressed="false"], .lives a):hover .kind-icon {
+    --level: 1;
   }
 }
-.kind-icon [class^="k-"] {
-  transition: transform 0.5s var(--spring), opacity 0.2s var(--out);
+.part {
+  --there: clamp(0, (var(--level) - var(--from)) * 1000, 1);
+  opacity: var(--there);
+  transform: scale(calc(0.82 + 0.18 * var(--there)));
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.28s var(--out),
+    opacity 0.16s;
 }
-.k-coin {
-  transform-origin: 42px 42px;
-  transform: scale(calc(0.88 + var(--on) * 0.16));
+.part.up {
+  transform: translateY(calc(60% - 60% * var(--there)));
 }
-/* the shopping comes up out of the basket */
-.k-goods {
-  transform: translateY(calc(22px - var(--on) * 30px));
+.p1 { --from: -1; }
+.p2 { --from: 0.12; }
+.p3 { --from: 0.28; }
+.p4 { --from: 0.44; }
+.p5 { --from: 0.62; }
+.p6 { --from: 0.8; }
+.needle {
+  transform: rotate(calc(-78deg + 156deg * var(--level)));
+  transform-origin: 28px 31px;
+  transition: transform 0.45s var(--out);
 }
-/* the fork and the knife cross */
-.k-fork {
-  transform-origin: 26px 38px;
-  transform: translateX(calc(var(--on) * 10px)) rotate(calc(var(--on) * -34deg));
-}
-.k-knife {
-  transform-origin: 48px 38px;
-  transform: translateX(calc(var(--on) * -12px)) rotate(calc(var(--on) * 34deg));
-}
-/* the plane takes off */
-.k-plane {
-  transform-origin: 36px 36px;
-  transform: translate(calc(var(--on) * 5px), calc(var(--on) * -6px)) rotate(calc(var(--on) * -9deg));
-}
-.k-wind {
-  opacity: var(--on);
-  transform: translateX(calc((1 - var(--on)) * 12px));
-}
-/* the box opens */
-.k-flap-left {
-  transform-origin: 12px 29px;
-  transform: rotate(calc(var(--on) * -112deg));
-}
-.k-flap-right {
-  transform-origin: 60px 29px;
-  transform: rotate(calc(var(--on) * 112deg));
-}
-.k-inside {
-  transform: translateY(calc((1 - var(--on)) * 26px));
-}
-/* the tank fills */
-.k-level {
-  transform-origin: 28px 29px;
-  transform: scaleY(calc(0.25 + var(--on) * 0.75));
-}
-.k-drop {
-  transform-origin: 28.5px 46px;
-  transform: scale(calc(0.78 + var(--on) * 0.4));
-}
-/* the four shapes change places */
-.k-to-right {
-  transform: translateX(calc(var(--on) * 30px));
-}
-.k-to-bottom {
-  transform: translateY(calc(var(--on) * 30px));
-}
-.k-to-left {
-  transform: translateX(calc(var(--on) * -30px));
-}
-.k-to-top {
-  transform: translateY(calc(var(--on) * -30px));
-}
-/* the rest, one small move each */
-.k-drive {
-  transform: translateX(calc(var(--on) * 4px));
-}
-.k-lid {
-  transform-origin: 53px 21px;
-  transform: rotate(calc(var(--on) * 16deg));
-}
-.k-beat {
-  transform-origin: 36px 46px;
-  transform: scale(calc(0.88 + var(--on) * 0.24));
-}
-.k-swing {
-  transform-origin: 36px 12px;
-  transform: rotate(calc(var(--on) * -8deg));
-}
-.k-bar {
-  transform-origin: 36px 48px;
-  transform: scaleY(calc(0.4 + var(--on) * 0.6));
-}
-.k-cap {
-  transform-origin: 36px 28px;
-  transform: translateY(calc(var(--on) * -7px)) rotate(calc(var(--on) * -6deg));
-}
-.k-globe {
-  transform-origin: 34px 36px;
-  transform: scaleX(calc(1 - var(--on) * 0.55));
-}
-.k-screen,
-.k-door {
-  transform-origin: 28px 43px;
-}
-.k-screen {
-  transform: scaleY(var(--on));
-}
-.k-door {
-  transform: scaleX(calc(1 - var(--on) * 0.6));
-}
-.k-ticket-back {
-  transform-origin: 36px 37px;
-  transform: rotate(calc(var(--on) * 16deg));
-}
-.k-ticket {
-  transform-origin: 36px 37px;
-  transform: rotate(calc(var(--on) * -10deg));
-}
-.k-turn {
-  transform-origin: 45px 25px;
-  transform: rotate(calc(var(--on) * -22deg));
-}
-.k-press {
-  transform-origin: 49px 34px;
-  transform: scale(calc(1 + var(--on) * 0.25));
-}
-.k-doors rect {
-  transition: transform 0.5s var(--spring);
-}
-.k-doors rect:first-child {
-  transform-origin: 19px 0;
-  transform: scaleX(calc(1 - var(--on) * 0.65));
-}
-.k-doors rect:last-child {
-  transform-origin: 53px 0;
-  transform: scaleX(calc(1 - var(--on) * 0.65));
-}
-.kind-place {
-  transition: transform 0.35s var(--spring);
+.shade {
+  transform: translateY(calc(-6px - 50px * var(--level)));
+  transition: transform 0.45s var(--out);
 }
 .kind:active {
   transform: scale(0.96);
@@ -1190,9 +1092,6 @@ h2 {
 .kind[aria-pressed="true"] {
   background: color-mix(in srgb, var(--ink) 11%, transparent);
   font-weight: 750;
-}
-.kind[aria-pressed="true"] .kind-place {
-  transform: translateY(-3px) scale(1.08);
 }
 @media (hover: hover) and (pointer: fine) {
   .kind:not([aria-pressed="true"]):hover {
@@ -1555,11 +1454,6 @@ input[type="range"]:active::-webkit-slider-thumb {
 }
 .lives a:active {
   transform: scale(0.97);
-}
-@media (hover: hover) and (pointer: fine) {
-  .lives a:hover .kind-place {
-    transform: translateY(-4px) scale(1.06);
-  }
 }
 .offer-links {
   display: grid;
@@ -2446,6 +2340,10 @@ a.coupon {
   line-height: 1.25;
   text-align: center;
   cursor: pointer;
+}
+.answer .kind-place {
+  width: 56px;
+  height: 56px;
 }
 .answer input {
   position: absolute;
