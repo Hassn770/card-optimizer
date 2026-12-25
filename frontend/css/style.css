@@ -1059,7 +1059,7 @@ h2 {
   fill: var(--gold);
   stroke: none;
 }
-.drawn :is(g, rect, .needle, .route-done, .tape, .flap-left, .flap-right) {
+.drawn :is(g, rect, .needle, .route-done, .tape) {
   transition:
     transform 0.5s var(--out),
     y 0.5s var(--out),
@@ -1095,24 +1095,36 @@ h2 {
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - var(--on));
 }
-/* the box opens: one flap to the left and one to the right */
-.drawn .tape {
+/* the box opens along its tape, one flap to the left and one to the right:
+   --x and --y are how far a flap's free edge still is from where it ends */
+.drawn :is(.tape, .side) {
   opacity: calc(1 - var(--on));
 }
+.drawn .side {
+  transition: opacity 0.1s 0.2s; /* until the left flap hangs over it */
+}
 .drawn :is(.flap-left, .flap-right) {
-  --shut: calc(1 - var(--on));
-  opacity: var(--on);
+  --fold: var(--on);
+  --lift: calc(var(--fold) * (1 - var(--fold)));
+  opacity: calc(var(--fold) * 6);
+  transition: --fold 0.6s var(--out);
 }
 .drawn .flap-left {
-  transform: matrix(calc(1 - 0.7 * var(--shut)), calc(-0.35 * var(--shut)), calc(-0.39 * var(--shut)), calc(1 - 0.2 * var(--shut)), 0, 0);
-  transform-origin: 15px 33px;
+  --x: calc(20.5 * (1 - var(--fold)));
+  --y: calc(-12.5 * (1 - var(--fold)) - 44 * var(--lift));
+  transform: matrix(calc(1 - 0.0462 * var(--x)), calc(-0.0462 * var(--y)), calc(0.104 * var(--x)), calc(1 + 0.104 * var(--y)), 0, 0);
+  transform-origin: 9px 35px;
 }
 .drawn .flap-right {
-  transform: matrix(calc(1 - 0.7 * var(--shut)), calc(0.35 * var(--shut)), calc(0.39 * var(--shut)), calc(1 - 0.2 * var(--shut)), 0, 0);
-  transform-origin: 57px 33px;
+  --x: calc(-20 * (1 - var(--fold)));
+  --y: calc(14 * (1 - var(--fold)) - 24 * var(--lift));
+  transform: matrix(calc(1 + 0.0408 * var(--x)), calc(0.0408 * var(--y)), calc(-0.0918 * var(--x)), calc(1 - 0.0918 * var(--y)), 0, 0);
+  transform-origin: 63px 35px;
 }
-.drawn .gift {
-  transform: translateY(calc(17px * (1 - var(--on))));
+@property --fold {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
 }
 /* the tank fills, and its needle turns */
 .drawn .tank {
