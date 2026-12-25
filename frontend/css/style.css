@@ -77,7 +77,6 @@
   --i-steel: #54798a;
   --i-light: #a7c3c5;
   --i-pale: #fffdf8;
-  --i-cut: #fffdf8;
   --track: #cdb68f;
   --device: #365a6d;
   --device-end: #274557;
@@ -143,7 +142,6 @@
   --i-steel: #7fa6b5;
   --i-light: #4d7184;
   --i-pale: #f3e8d7;
-  --i-cut: #1a3140;
   --track: #456879;
   --device: #2c4c5f;
   --device-end: #203a4a;
@@ -1042,10 +1040,11 @@ h2 {
   height: 100%;
 }
 /* The logos of the sections: --level goes from 0.5 to 1 with the amount on the
-   page's slider, and a part of the logo is there once the amount reaches it.
-   The ones not chosen wait partly filled, and fill when pointed at. */
+   page's slider, and --more from 0 to 1. The ones not chosen wait partly full,
+   and fill when pointed at. */
 .kind-icon {
   --level: 1;
+  --more: calc(var(--level) * 2 - 1);
 }
 :is(.answer, .kind, .lives) .kind-icon {
   --level: 0.8;
@@ -1058,33 +1057,83 @@ h2 {
     --level: 1;
   }
 }
-.part {
-  --there: clamp(0, (var(--level) - var(--from)) * 1000, 1);
-  opacity: var(--there);
-  transform: scale(calc(0.82 + 0.18 * var(--there)));
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+.drawn {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.drawn .dot {
+  fill: var(--gold);
+  stroke: none;
+}
+.drawn :is(g, rect, .needle, .route-done) {
   transition:
-    transform 0.28s var(--out),
-    opacity 0.16s;
+    transform 0.45s var(--out),
+    y 0.45s var(--out),
+    height 0.45s var(--out),
+    stroke-dashoffset 0.6s var(--out);
 }
-.part.up {
-  transform: translateY(calc(60% - 60% * var(--there)));
+/* the basket fills */
+.drawn .loaf {
+  transform: translateY(calc(8px * (1 - var(--more))));
 }
-.p1 { --from: -1; }
-.p2 { --from: 0.2; }
-.p3 { --from: 0.4; }
-.p4 { --from: 0.6; }
-.p5 { --from: 0.75; }
-.p6 { --from: 0.9; }
-.needle {
-  transform: rotate(calc(-78deg + 156deg * var(--level)));
-  transform-origin: 28px 31px;
-  transition: transform 0.45s var(--out);
+.drawn .bottle {
+  transform: translateY(calc(20px * (1 - var(--more))));
 }
-.shade {
-  transform: translateY(calc(-6px - 50px * var(--level)));
-  transition: transform 0.45s var(--out);
+.drawn .orange {
+  transform: translateY(calc(5px * (1 - var(--more))));
+}
+/* the burger grows a second layer */
+.drawn .bun {
+  transform: translateY(calc(12px * (1 - var(--more))));
+}
+.drawn .patty {
+  y: calc(54px - 8px * var(--more));
+  height: calc(8px * var(--more));
+}
+/* the trip gets longer */
+.drawn .route-all {
+  opacity: 0.35;
+  stroke-width: 1.8;
+  stroke-dasharray: 0.1 4;
+}
+.drawn .route-done {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--level));
+}
+/* the box opens */
+.drawn .lid {
+  transform: translateY(calc(9px * (1 - var(--more))));
+}
+.drawn .gift {
+  transform: translateY(calc(5px * (1 - var(--more))));
+}
+/* the tank fills, and its needle turns */
+.drawn .tank {
+  fill: color-mix(in srgb, var(--gold) 45%, transparent);
+  stroke: var(--gold);
+  transform: translateY(calc(15px * (1 - var(--more))));
+}
+.drawn .needle {
+  transform: rotate(calc(62deg * var(--more)));
+  transform-origin: 28px 23px;
+}
+/* the cards come out of the wallet */
+.drawn .card-1 {
+  transform: translateY(calc(4px * (1 - var(--more))));
+}
+.drawn .card-2 {
+  --out-now: clamp(0, (var(--more) - 0.25) * 1000, 1);
+  y: calc(13px - 4.5px * var(--out-now));
+  height: calc(4.5px * var(--out-now));
+}
+.drawn .card-3 {
+  --out-now: clamp(0, (var(--more) - 0.65) * 1000, 1);
+  y: calc(8.5px - 4.5px * var(--out-now));
+  height: calc(4.5px * var(--out-now));
+  opacity: var(--out-now);
 }
 .kind:active {
   transform: scale(0.96);
@@ -1869,7 +1918,7 @@ a.coupon {
 .line:lang(en) {
   --name: 5.65em;
 }
-.line svg {
+.line > svg {
   width: 32px;
   height: 32px;
 }
@@ -2204,7 +2253,7 @@ a.coupon {
     grid-template-columns: 30px var(--name) minmax(0, 1fr) 4em;
     gap: 8px;
   }
-  .line svg {
+  .line > svg {
     width: 28px;
     height: 28px;
   }
