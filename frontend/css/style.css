@@ -75,8 +75,6 @@
   --shadow: 29, 51, 69;
   --i-navy: #1d3345;
   --i-steel: #54798a;
-  --i-light: #a7c3c5;
-  --i-pale: #fffdf8;
   --track: #cdb68f;
   --device: #365a6d;
   --device-end: #274557;
@@ -140,8 +138,6 @@
   --shadow: 0, 0, 0;
   --i-navy: #c9dadb;
   --i-steel: #7fa6b5;
-  --i-light: #4d7184;
-  --i-pale: #f3e8d7;
   --track: #456879;
   --device: #2c4c5f;
   --device-end: #203a4a;
@@ -1063,7 +1059,7 @@ h2 {
   fill: var(--gold);
   stroke: none;
 }
-.drawn :is(g, rect, .needle, .route-done) {
+.drawn :is(g, rect, .needle, .route-done, .tape, .flap-left, .flap-right) {
   transition:
     transform 0.5s var(--out),
     y 0.5s var(--out),
@@ -1099,12 +1095,24 @@ h2 {
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - var(--on));
 }
-/* the box opens */
-.drawn .lid {
-  transform: translateY(calc(17px * (1 - var(--on))));
+/* the box opens to its sides: each flap unfolds from the edge it hangs on */
+.drawn .tape {
+  opacity: calc(1 - var(--on));
+}
+.drawn :is(.flap-left, .flap-right) {
+  --shut: calc(1 - var(--on));
+  opacity: var(--on);
+}
+.drawn .flap-left {
+  transform: matrix(calc(1 - 0.23 * var(--shut)), calc(-0.3 * var(--shut)), calc(-0.52 * var(--shut)), calc(1 - 0.67 * var(--shut)), 0, 0);
+  transform-origin: 9px 35px;
+}
+.drawn .flap-right {
+  transform: matrix(calc(1 - 0.23 * var(--shut)), calc(0.3 * var(--shut)), calc(0.52 * var(--shut)), calc(1 - 0.67 * var(--shut)), 0, 0);
+  transform-origin: 63px 35px;
 }
 .drawn .gift {
-  transform: translateY(calc(8.5px * (1 - var(--on))));
+  transform: translateY(calc(4px * (1 - var(--on))));
 }
 /* the tank fills, and its needle turns */
 .drawn .tank {
