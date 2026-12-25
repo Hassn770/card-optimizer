@@ -15,7 +15,7 @@ import pytest
 import backend.pages as pages
 from backend.catalog import PICTURES
 from backend.database import PROJECT_ROOT
-from backend.main import PAGE_EVENTS, app
+from backend.main import PAGE_EVENTS, app, get_today
 from backend.names import BANK_LOGOS, BANKS, KINDS, SHOPS, short_card_names
 
 PATHS = ["/", "/compare", "/pay", "/my-cards", "/account", "/cards", "/points", "/about",
@@ -86,9 +86,7 @@ def test_every_card_has_a_page_in_both_languages(site):
                 assert ("البنك ما نشرها" if address == path else "not published") in page.text
 
 
-def test_a_card_page_gives_each_figure_with_its_source_and_date(client, monkeypatch):
-    monkeypatch.setitem(pages.BANKS, "DEMO", ("بنك تجريبي", "Demo Bank"))
-    monkeypatch.setitem(pages.BANK_LOGOS, "DEMO", "demo.svg")
+def test_a_card_page_gives_each_figure_with_its_source_and_date(client):
     page = client.get("/card/1-dining").text
 
     text = words(page)
@@ -103,11 +101,7 @@ def test_a_card_page_gives_each_figure_with_its_source_and_date(client, monkeypa
     assert "1 نوفمبر 2026" in text and "15 نوفمبر 2026" in text
 
 
-def test_old_figures_on_a_card_page_say_so(client, monkeypatch):
-    from backend.main import app, get_today
-
-    monkeypatch.setitem(pages.BANKS, "DEMO", ("بنك تجريبي", "Demo Bank"))
-    monkeypatch.setitem(pages.BANK_LOGOS, "DEMO", "demo.svg")
+def test_old_figures_on_a_card_page_say_so(client):
     warning = "آخر مرة تأكدنا من هذي الأرقام"
     assert warning not in client.get("/card/1-dining").text
     app.dependency_overrides[get_today] = lambda: date(2027, 2, 1)
@@ -262,7 +256,8 @@ def test_the_offers_page_shows_only_what_runs_today(client):
 
 
 def test_without_offers_the_page_says_so_and_nothing_links_to_it(site):
-    assert "ما فيه عروض شغالة الحين" in site.get("/offers").text
+    app.dependency_overrides[get_today] = lambda: date(2030, 1, 1)  # all of them have ended
+    assert "لا توجد عروض الآن" in site.get("/offers").text
     assert 'href="/offers"' not in site.get("/about").text
 
 

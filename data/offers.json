@@ -35,8 +35,8 @@
     ]
    ],
    "watch": [
-    "إذا ألغيت البطاقة قبل موعد رسوم السنة الثانية، تسمح شروط البنك له بأخذ رسوم سنة كاملة.",
-    "If you cancel before the second year's fee is due, the bank's terms let it charge you a full year's fee."
+    "إذا ألغيت البطاقة قبل موعد رسوم السنة الثانية، فقد يأخذ منك البنك رسوم سنة كاملة حسب شروطه.",
+    "If you cancel before the second year's fee is due, the bank may charge you a full year's fee under its terms."
    ],
    "start": "2026-10-01",
    "end": "2026-12-31",
@@ -99,7 +99,7 @@
     "Alinma Traveler Card"
    ],
    "deal": [
-    "بدون رسوم إصدار أو رسوم شراء دولي",
+    "بدون رسوم إصدار ولا رسوم على الشراء الدولي",
     "No issuing fee and no fee on foreign purchases"
    ],
    "text": [
@@ -147,7 +147,7 @@
     "Level Up Low Limit Digital Credit Card"
    ],
    "deal": [
-    "بدون رسوم شراء دولي",
+    "بدون رسوم على الشراء الدولي",
     "No fee on foreign purchases"
    ],
    "text": [
@@ -659,7 +659,7 @@
   {
    "shop": [
     "إيرث كافيه",
-    "Urth Caffé"
+    "Urth Caffe"
    ],
    "kind": "food",
    "offers": [
@@ -1045,7 +1045,7 @@
   {
    "shop": [
     "رايز كافيه",
-    "Rise Café"
+    "Rise Cafe"
    ],
    "kind": "food",
    "offers": [
@@ -2774,7 +2774,7 @@
   {
    "shop": [
     "موفنبيك برج هاجر، مكة",
-    "Mövenpick Hajar Tower, Makkah"
+    "Movenpick Hajar Tower, Makkah"
    ],
    "kind": "travel",
    "offers": [

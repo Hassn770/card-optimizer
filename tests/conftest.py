@@ -34,6 +34,7 @@ from backend.models import (
     Offer,
     PointProgram,
 )
+from backend.names import BANK_LOGOS, BANKS
 from backend.points import save_programs
 from backend.validate_cards import find_card_files, load_reference_data, read_programs
 
@@ -42,7 +43,10 @@ SOURCE = dict(source_url="https://example.com", verified_at=TODAY)
 
 
 @pytest.fixture
-def client():
+def client(monkeypatch):
+    # Every real bank has these two in backend/names.py; the pages need them.
+    monkeypatch.setitem(BANKS, "DEMO", ("بنك تجريبي", "Demo Bank"))
+    monkeypatch.setitem(BANK_LOGOS, "DEMO", "demo.svg")
     # StaticPool keeps one connection, so every session sees the same
     # in-memory database.
     engine = create_engine(
@@ -127,7 +131,7 @@ def client():
     app.dependency_overrides[get_today] = lambda: TODAY
     correction_limiter.reset()  # each test starts with a clean rate limit
     app.state.catalog = None  # and with the cards of its own database
-    app.state.offers = (None, False)  # and has not looked for offers yet
+    app.state.offers = (None, None)  # and has not looked for offers yet
     yield TestClient(app)
     app.dependency_overrides.clear()
     engine.dispose()  # close the in-memory database
@@ -168,7 +172,7 @@ def site(real_database):
     app.dependency_overrides[get_session] = session
     app.dependency_overrides[get_today] = lambda: date(2026, 12, 24)
     app.state.catalog = None
-    app.state.offers = (None, False)
+    app.state.offers = (None, None)
     yield TestClient(app, follow_redirects=False)
     app.dependency_overrides.clear()
 

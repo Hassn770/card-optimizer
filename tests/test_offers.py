@@ -1,10 +1,17 @@
-"""Offers: only approved offers are public, and the admin needs the password."""
+"""Offers: the ones in data/offers.json are complete and leave when they end,
+only approved ones from the admin page are public, and the admin needs the
+password."""
 
-from datetime import date
+import re
+from dataclasses import replace
+from datetime import date, timedelta
 
 import pytest
 
 import backend.main as main
+import backend.offers as offers
+from backend.names import BANKS
+from backend.pages import ends_soon
 
 PASSWORD = "test-admin-password"
 
@@ -19,7 +26,7 @@ NEW_OFFER = {
     "bank_id": 1,
     "merchant_id": 1,
     "card_ids": [1],
-    "title_ar": "خصم 15% في المطعم",
+    "title_ar": "خصم للعملاء الجدد في المطعم",
     "discount_percent": "15",
     "start_date": "2026-11-10",
     "end_date": "2026-11-20",
@@ -141,3 +148,94 @@ def test_extract_suggests_merchant_and_cards_and_saves_nothing(client, admin, mo
     assert offer["suggested_card_ids"] == [1]
     assert offer["start_date"] is None and offer["unclear"][0]["field"] == "start_date"
     assert len(client.get("/api/admin/offers", headers=admin).json()) == before
+
+
+# ------------------------------------------------------- data/offers.json
+
+TODAY = date(2026, 12, 24)  # the day of the "site" fixture
+
+
+def all_offers():
+    file = offers.read_file()
+    return [*file["cards"], *(offer for shop in file["shops"] for offer in shop.offers)]
+
+
+def test_every_offer_in_the_file_is_complete():
+    file = offers.read_file()
+    assert len(all_offers()) > 100
+    assert set(file["lists"]) <= set(BANKS)
+    for shop in file["shops"]:
+        assert shop.offers and shop.topic in offers.TOPICS, shop.name
+    for offer in all_offers():
+        assert offer.bank in BANKS, offer
+        assert offer.source_url.startswith("https://"), offer
+        assert offer.start is None or offer.start <= offer.end, offer
+        assert offer.verified_at <= offer.end, offer
+
+
+def test_every_sentence_in_the_offers_file_is_in_both_languages():
+    file = offers.read_file()
+    pairs = [shop.name for shop in file["shops"]]
+    for offer in all_offers():
+        pairs += [offer.deal, *(offer.text if isinstance(offer, offers.CardOffer) else [offer.text, offer.cards])]
+        if getattr(offer, "watch", None):
+            pairs.append(offer.watch)
+    for arabic, english in pairs:
+        assert arabic.strip() and english.strip()
+        assert not re.search(r"[\u0600-\u06ff]", english), english
+        assert not re.search("[\u2013\u2014]", arabic + english), arabic
+
+
+def test_a_shop_has_one_coupon_and_every_coupon_its_own_address(site):
+    ids = [shop.id for shop in offers.read_file()["shops"]]
+    assert len(ids) == len(set(ids)) and all(ids)
+    # Nor may a shop take the address of something else on the page.
+    on_page = re.findall(r'\bid="([^"]+)"', site.get("/offers").text)
+    assert len(on_page) == len(set(on_page))
+
+
+def test_every_card_an_offer_names_is_one_of_ours(site):
+    text = site.get("/offers").text
+    ids = main.app.state.catalog.ids
+    for offer in offers.read_file()["cards"]:
+        for name in offer.cards:
+            assert f'href="/card/{ids[offer.bank, name]}-' in text, name
+
+
+def on(day):
+    main.app.dependency_overrides[main.get_today] = lambda: day
+
+
+def test_an_offer_leaves_the_day_after_it_ends(site):
+    last_day = max(offer.end for offer in all_offers())
+    on(last_day)
+    assert "ينتهي اليوم" in site.get("/offers").text
+    on(last_day + timedelta(days=1))
+    assert "لا توجد عروض الآن" in site.get("/offers").text
+
+
+def test_an_offer_waits_for_its_first_day():
+    offer = replace(offers.read_file()["cards"][0], start=TODAY, end=TODAY)
+    assert offers.is_running(offer, TODAY)
+    assert not offers.is_running(offer, TODAY - timedelta(days=1))
+    assert not offers.is_running(offer, TODAY + timedelta(days=1))
+
+
+def test_an_approved_offer_joins_the_coupon_of_its_shop(client, monkeypatch):
+    from_file = replace(offers.read_file()["shops"][0].offers[0],
+                        start=None, end=date(2026, 11, 30), code="FROMFILE")
+    shop = offers.Shop(("مطعم تجريبي", "Demo Diner"), "food", (from_file,))
+    monkeypatch.setattr(offers, "read_file", lambda: {"cards": (), "shops": (shop,), "lists": {}})
+    text = client.get("/offers").text
+    assert text.count("<details") == 1
+    assert "FROMFILE" in text and "FAKE10" in text
+
+
+@pytest.mark.parametrize("days, arabic, english", [
+    (0, "ينتهي اليوم", "Ends today"), (1, "ينتهي غداً", "Ends tomorrow"),
+    (2, "ينتهي بعد يومين", "Ends in 2 days"), (7, "ينتهي بعد 7 أيام", "Ends in 7 days"),
+    (8, None, None),
+])
+def test_the_last_week_of_an_offer_shows(days, arabic, english):
+    end = TODAY + timedelta(days=days)
+    assert (ends_soon("ar", end, TODAY), ends_soon("en", end, TODAY)) == (arabic, english)

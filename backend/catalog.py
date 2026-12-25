@@ -164,6 +164,9 @@ class Catalog:
     data: dict
     content: bytes  # the same, written as JSON
     tag: str  # changes when the content does
+    # Only for the pages the server writes:
+    ids: dict[tuple[str, str], int]  # (bank code, full English name) -> id
+    bank_pages: dict[int, str]  # id -> the card's page on the bank's own site
 
 
 def get_catalog(request: Request, session: Session = Depends(get_session)) -> Catalog:
@@ -175,5 +178,14 @@ def get_catalog(request: Request, session: Session = Depends(get_session)) -> Ca
         content = json.dumps(
             data, ensure_ascii=False, separators=(",", ":"), default=str
         ).encode("utf-8")
-        state.catalog = Catalog(data, content, hashlib.sha256(content).hexdigest()[:20])
+        rows = session.execute(
+            select(Card.id, Bank.code, Card.name_en, Card.source_url).join(Card.bank)
+        ).all()
+        state.catalog = Catalog(
+            data,
+            content,
+            hashlib.sha256(content).hexdigest()[:20],
+            ids={(row.code, row.name_en): row.id for row in rows},
+            bank_pages={row.id: row.source_url for row in rows if ".pdf" not in row.source_url.lower()},
+        )
     return state.catalog

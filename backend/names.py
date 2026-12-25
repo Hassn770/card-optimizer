@@ -99,6 +99,12 @@ MONTHS = {
 }
 
 
+def slug(name_en: str) -> str:
+    """A name inside an address: "Costa Coffee" -> "costa-coffee". Also in
+    frontend/js/words.js, which writes the same addresses."""
+    return re.sub(r"[^a-z0-9]+", "-", name_en.lower()).strip("-")
+
+
 def short_card_names(cards: list[tuple[str, str, str]]) -> list[list[str]]:
     """[(bank, Arabic, English)] -> [[Arabic, English]], without the words that
     every card has. Two cards of one bank that would end up with the same name

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "picture.html" import small_picture with context %}
 {% block page %}cards{% endblock %}
 {% block title %}{{ say("كل البطاقات السعودية | BestCard", "Every Saudi card | BestCard") }}{% endblock %}
 {% block description %}{{ say("%d بطاقة من %d بنك سعودي: كم ترجّع كل وحدة وكم رسومها.", "%d cards from %d Saudi banks: what each one pays back and what it costs.") % (catalog.data.cards | length, groups | length) }}{% endblock %}
@@ -20,10 +21,6 @@
 {% elif not card.fee %}{{ say("بدون رسوم سنوية", "No yearly fee") }}
 {% else %}{{ sar(card.fee) }} {{ say("بالسنة", "a year") }}
 {% endif %}
-{% endmacro %}
-
-{% macro small_picture(card, bank) %}
-<span class="picture">{% if card.image is defined %}<img src="/img/cards/{{ '' if card.image.endswith('.svg') else 'small/' }}{{ card.image }}" alt="" width="320" height="202" loading="lazy" decoding="async" {% if card.upright is defined %}class="upright"{% endif %}>{% else %}<span class="plain"><b>{{ bank }}</b><span>{{ card.name[at] }}</span></span>{% endif %}</span>
 {% endmacro %}
 
 {% block main %}
@@ -50,7 +47,7 @@
     <ul class="tiles">
       {% for card in cards %}
       <li class="tile" data-find="{{ card.name | join(' ') }}">
-        <a href="{{ card_path(card) }}">{{ small_picture(card, bank.name[at]) }}<b>{{ card.name[at] }}</b></a>
+        <a href="{{ card_path(card) }}">{{ small_picture(card) }}<b>{{ card.name[at] }}</b></a>
         <p><span>{{ pays(card) }}</span> <span>{{ costs(card) }}</span></p>
         <button class="own" type="button" data-own="{{ card.id }}" aria-pressed="false" aria-label="{{ say('عندي: ', 'Mine: ') }}{{ card.name[at] }}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="plus" d="M10 4v12M4 10h12"/><path class="check" d="m4.5 10.5 3.7 3.8 7.3-8"/></svg>{{ say("عندي", "Mine") }}</button>
       </li>

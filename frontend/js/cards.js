@@ -3,6 +3,7 @@
   have. The cards themselves are already in the page (templates/cards.html).
 */
 
+import { searchable, wanted } from "./search.js";
 import { my, onChange, setCard } from "./store.js";
 import { count, say } from "./words.js";
 
@@ -11,39 +12,18 @@ const input = $("find"), keys = [...$("banks").children];
 
 /* ---------- finding ---------- */
 
-const plain = (text) => text.toLowerCase()
-  .replace(/[\u064b-\u0652\u0640]/g, "") // vowel marks and stretching
-  .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
-  .replace(/[٠-٩]/g, (digit) => digit.charCodeAt(0) - 0x660);
-
-/* The banks themselves write "إنفينيت", "إنفينت" and "انفنيت", and people write
-   "سيجنتشر" with a ج, a ق or a غ. Without the vowels, and with those three as
-   one letter, they are the same. */
-const bones = (text) => text.replace(/[اويaeiouy]/g, "").replace(/[غق]/g, "ج");
-
 const groups = [...document.querySelectorAll(".group")].map((node) => ({
   node,
-  tiles: [...node.querySelectorAll(".tile")].map((tile) => {
-    const text = plain(`${node.dataset.find} ${tile.dataset.find}`);
-    return { tile, text, bones: bones(text) };
-  }),
+  tiles: [...node.querySelectorAll(".tile")].map((tile) => (
+    { tile, ...searchable(`${node.dataset.find} ${tile.dataset.find}`) })),
 }));
 const all = groups.flatMap((group) => group.tiles);
-
-/* A test for each tile: as they wrote it, or if that finds nothing, by its bones. */
-function wanted() {
-  const words = plain(input.value).split(/\s+/).filter(Boolean);
-  const asWritten = ({ text }) => words.every((word) => text.includes(word));
-  if (all.some(asWritten)) return asWritten;
-  const bare = words.map(bones).filter((word) => word.length > 1);
-  return (one) => bare.length > 0 && bare.every((word) => one.bones.includes(word));
-}
 
 let bank = new URLSearchParams(location.search).get("bank") ?? "";
 if (!keys.some((key) => key.dataset.bank === bank)) bank = "";
 
 function show() {
-  const isWanted = wanted();
+  const isWanted = wanted(input.value, all);
   let found = 0;
   for (const { node, tiles } of groups) {
     let inGroup = 0;

@@ -1,0 +1,67 @@
+{# An offer, as the offers page and the home page show it. #}
+{% from "picture.html" import bank_logo, small_picture with context %}
+
+{% macro ending(offer, today) %}
+{% set soon = ends_soon(offer.end, today) %}
+{% if soon %} <small class="soon">{{ soon }}</small>{% endif %}
+{% endmacro %}
+
+{% macro source(offer) %}
+<a href="{{ offer.source_url }}" target="_blank" rel="noopener">{{ say("صفحة العرض في موقع البنك", "The offer on the bank's site") }}</a>
+{%- endmacro %}
+
+{# What a bank gives with the card itself. #}
+{% macro card_offer(offer, cards, today, whole=true) %}
+<li class="card-offer" data-find="{{ banks[offer.bank] | join(' ') }}{% for card in cards %} {{ card.name | join(' ') }}{% endfor %}" data-bank="{{ offer.bank }}">
+  <p class="whose">{{ bank_logo(offer.bank) }}<span>{{ banks[offer.bank][at] }}</span>{{ ending(offer, today) }}</p>
+  <h3>{{ with_percents(offer.deal[at]) }}</h3>
+  <ul class="offer-cards">
+    {% for card in cards %}
+    <li><a href="{{ card_path(card) }}">{{ small_picture(card) }}<span>{{ card.name[at] }}</span></a></li>
+    {% endfor %}
+  </ul>
+  {% if whole %}
+  <ul class="notes">{% for line in offer.text %}<li>{{ with_percents(line[at]) }}</li>{% endfor %}</ul>
+  {% if offer.watch %}<p class="warning">{{ with_percents(offer.watch[at]) }}</p>{% endif %}
+  <p class="from">{{ say("ينتهي في", "Ends on") }} {{ day(offer.end) }}. {{ source(offer) }}</p>
+  {% endif %}
+</li>
+{% endmacro %}
+
+{# The face of a coupon: the shop, and what the cards of each bank get there. #}
+{% macro coupon_face(shop, today) %}
+<span class="shop">{{ shop.name[at] }}</span>
+<span class="deals">
+  {% for offer in shop.offers %}
+  <span class="deal" data-bank="{{ offer.bank }}">{{ bank_logo(offer.bank) }}<span><b>{{ with_percents(offer.deal[at]) }}</b>{{ ending(offer, today) }}</span></span>
+  {% endfor %}
+</span>
+{% endmacro %}
+
+{# The whole coupon. It opens in its place and shows the terms. #}
+{% macro coupon(shop, today) %}
+<li data-find="{{ shop.name | join(' ') }}">
+  <details class="coupon" id="{{ shop.id }}">
+    <summary>{{ coupon_face(shop, today) }}</summary>
+    <div class="terms">
+      {% for offer in shop.offers %}
+      <div data-bank="{{ offer.bank }}">
+        {% if shop.offers | length > 1 %}<p class="whose">{{ bank_logo(offer.bank) }}<b>{{ with_percents(offer.deal[at]) }}</b></p>{% endif %}
+        <p>{{ with_percents(offer.text[at]) }}</p>
+        {% if offer.code %}
+        <p class="code">{{ say("الكود", "Code") }} <button type="button" data-code="{{ offer.code }}" aria-label="{{ say('انسخ الكود', 'Copy the code') }} {{ offer.code }}"><bdi>{{ offer.code }}</bdi><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V4.5A1.5 1.5 0 0 1 8.5 3h7A1.5 1.5 0 0 1 17 4.5v7a1.5 1.5 0 0 1-1.5 1.5H13M4.5 7h7A1.5 1.5 0 0 1 13 8.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 15.5v-7A1.5 1.5 0 0 1 4.5 7z"/></svg></button></p>
+        {% endif %}
+        <dl>
+          <div><dt>{{ say("البطاقات", "Cards") }}</dt><dd>{{ with_percents(offer.cards[at]) }}</dd></div>
+          {% if offer.wallets is not none %}
+          <div><dt><bdi>Apple Pay</bdi></dt><dd>{{ say("يعمل", "Works") if offer.wallets else say("لا يعمل، ادفع بالبطاقة نفسها", "Does not work, pay with the card itself") }}</dd></div>
+          {% endif %}
+          <div><dt>{{ say("ينتهي في", "Ends on") }}</dt><dd>{{ day(offer.end) }}</dd></div>
+        </dl>
+        <p class="from">{{ source(offer) }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </details>
+</li>
+{% endmacro %}

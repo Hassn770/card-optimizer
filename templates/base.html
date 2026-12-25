@@ -31,8 +31,8 @@
       <span>BestCard</span>
     </a>
     <nav class="nav" aria-label="{{ say('صفحات الموقع', 'Pages') }}">
-      {% for item in nav if item.path != "/" %}
-      <a href="{{ link(item.path) }}" {% if item.path == path %}aria-current="page"{% endif %}>{{ say(*item.name) }}</a>
+      {% for item in nav if item.path != "/" and (item.path != "/offers" or has_offers) %}
+      <a href="{{ link(item.path) }}" {% if item.extra %}class="extra"{% endif %} {% if item.path == path %}aria-current="page"{% endif %}>{{ say(*item.name) }}</a>
       {% endfor %}
     </nav>
     <div class="tools">
@@ -67,7 +67,7 @@
   </footer>
 
   <nav class="tabbar" aria-label="{{ say('صفحات الموقع', 'Pages') }}">
-    {% for item in nav if item.icon %}
+    {% for item in nav if item.icon and (item.path != "/offers" or has_offers) %}
     <a href="{{ link(item.path) }}" {% if item.path == path %}aria-current="page"{% endif %}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ item.icon }}"/></svg><span>{{ say(*item.name) }}</span>
     </a>

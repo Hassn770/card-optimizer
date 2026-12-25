@@ -1,0 +1,8 @@
+{# The small picture of a card. js/face.js draws the same in the browser. #}
+{% macro small_picture(card) %}
+<span class="picture">{% if card.image is defined %}<img src="/img/cards/{{ '' if card.image.endswith('.svg') else 'small/' }}{{ card.image }}" alt="" width="320" height="202" loading="lazy" decoding="async" {% if card.upright is defined %}class="upright"{% endif %}>{% else %}<span class="plain"><b>{{ banks[card.bank][at] }}</b><span>{{ card.name[at] }}</span></span>{% endif %}</span>
+{%- endmacro %}
+
+{% macro bank_logo(code) %}
+<img class="logo" src="/img/banks/{{ bank_logos[code] }}" alt="{{ banks[code][at] }}" data-logo="{{ code }}" loading="lazy" decoding="async">
+{%- endmacro %}

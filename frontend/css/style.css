@@ -419,7 +419,7 @@ h2 {
   z-index: 5;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: clamp(8px, 5vw - 32px, 28px);
   width: min(var(--wide), 100% - 40px);
   margin-inline: auto;
   height: 72px;
@@ -447,7 +447,8 @@ h2 {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 clamp(8px, 1.2vw, 14px); /* the English names just fit at 820px */
+  padding: 0 clamp(6px, 2.4vw - 13px, 14px); /* the names just fit at 820px */
+  white-space: nowrap;
   text-decoration: none;
   font-weight: 500;
   border-radius: 12px;
@@ -457,6 +458,11 @@ h2 {
   font-weight: 750;
   box-shadow: inset 0 -3px 0 var(--gold);
   border-radius: 12px 12px 0 0;
+}
+@media (max-width: 1099px) {
+  .nav .extra {
+    display: none; /* the footer has them too */
+  }
 }
 .tools {
   display: flex;
@@ -563,7 +569,8 @@ h2 {
     bottom: 0;
     z-index: 20;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
     padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
     background: var(--surface);
     border-top: 1px solid var(--line);
@@ -2823,15 +2830,18 @@ input[type="range"]:active::-webkit-slider-thumb {
   gap: 4px 10px;
   margin-top: 8px;
 }
-.whose img {
+.whose img,
+.logo {
+  flex: none;
   width: 40px;
   height: 28px;
   padding: 3px;
   object-fit: contain;
   border-radius: 7px;
-  background: #fff;
+  background: #fff; /* the logos are drawn for white */
 }
-.whose [data-bank="ALINMA"] {
+.whose [data-bank="ALINMA"],
+.logo[data-logo="ALINMA"] {
   background: #002134;
 }
 .whose a {
@@ -3265,22 +3275,324 @@ p.from {
   border-radius: 22px;
   background: var(--surface);
 }
-.offers li {
-  max-width: 46rem;
-  margin-top: 18px;
-  padding: 22px 26px 24px;
-  border-radius: 22px;
-  background: var(--surface);
-}
-.offers h2 {
-  font-size: 1.3125rem;
-}
-.offers a {
-  text-underline-offset: 4px;
-}
 @media (max-width: 819px) {
   .prose .mark {
     padding: 20px 18px 22px;
+  }
+}
+
+/* ---------- offers ---------- */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  background: var(--soft);
+  font-weight: 600;
+  text-decoration: none;
+}
+.part,
+.topic,
+.coupon {
+  scroll-margin-top: 16px;
+}
+.soon {
+  color: var(--bad);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.card-offers {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+/* What it says, and next to it the cards it is for. */
+.card-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(316px);
+  grid-template-rows: repeat(5, auto) 1fr; /* the last one takes what the pictures leave */
+  gap: 0 48px;
+  padding: 18px 24px 20px;
+  border-radius: 22px;
+  background: var(--surface);
+}
+.card-offer > * {
+  grid-column: 1;
+}
+.card-offer .whose {
+  margin-top: 0;
+}
+.card-offer .soon::before {
+  content: "\b7";
+  margin-inline-end: 10px;
+}
+.card-offer h3 {
+  margin-top: 10px;
+  font-size: 1.375rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.card-offer .offer-cards {
+  grid-column: 2;
+  grid-row: 1/7;
+}
+.offer-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-content: start;
+}
+.offer-cards a {
+  display: block;
+  width: 96px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.offer-cards li:only-child a {
+  width: 168px;
+}
+.offer-cards .picture {
+  width: 100%;
+  margin-bottom: 6px;
+}
+.card-offer .notes {
+  margin-top: 12px;
+}
+.card-offer .warning {
+  margin: 14px 0 0;
+}
+.card-offer .from {
+  margin-top: 14px;
+}
+.topic {
+  margin-top: 40px;
+}
+.topic h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.3125rem;
+  font-weight: 750;
+}
+/* A discount is a paper coupon: the shop on one side of the tear line, and on
+   the other what the cards of each bank get there. */
+.coupons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  align-items: start;
+  margin-top: 16px;
+}
+.coupon {
+  --deals: 56%;
+  --tear: var(--deals); /* from the left edge */
+  --hole: 8px;
+  display: block;
+}
+[dir="ltr"] .coupon {
+  --tear: calc(100% - var(--deals));
+}
+.coupon summary,
+a.coupon {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--deals);
+  align-items: center;
+  min-height: 76px;
+  border-radius: 14px;
+  background: var(--surface);
+  text-decoration: none;
+  cursor: pointer;
+  --holes:
+    radial-gradient(circle at var(--tear) 0, #0000 var(--hole), #000 calc(var(--hole) + 0.5px)),
+    radial-gradient(circle at var(--tear) 100%, #0000 var(--hole), #000 calc(var(--hole) + 0.5px));
+  -webkit-mask: var(--holes);
+  -webkit-mask-composite: source-in;
+  mask: var(--holes);
+  mask-composite: intersect;
+}
+.coupon summary {
+  list-style: none;
+}
+.coupon summary::-webkit-details-marker {
+  display: none;
+}
+.coupon summary:focus-visible,
+a.coupon:focus-visible {
+  outline-offset: -5px; /* the holes would cut a line drawn outside */
+  border-radius: 14px;
+}
+.coupon .shop {
+  padding: 12px 18px;
+  font-size: 1.125rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.coupon .deals {
+  align-self: stretch;
+  display: grid;
+  gap: 8px;
+  align-content: center;
+  margin-block: 14px;
+  padding-inline: 16px 42px;
+  border-inline-start: 2px dashed var(--line);
+}
+.coupon .logo {
+  width: 54px;
+  height: 32px;
+  padding: 2px;
+}
+.coupon .deal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.35;
+}
+.coupon .deal b {
+  font-weight: 700;
+}
+.coupon .soon {
+  display: block;
+  font-size: 0.875rem;
+}
+.coupon summary::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 20px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border: solid var(--ink-2);
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.2s var(--out);
+}
+.coupon[open] summary::after {
+  transform: translateY(-20%) rotate(225deg);
+}
+.coupon[open] summary {
+  border-radius: 14px 14px 0 0;
+}
+.terms {
+  padding: 0 18px 16px;
+  border-radius: 0 0 14px 14px;
+  background: var(--surface);
+}
+.terms > div {
+  padding-top: 14px;
+  border-top: 2px dashed var(--line);
+}
+.terms > div + div {
+  margin-top: 16px;
+}
+.terms .whose {
+  margin: 0 0 8px;
+}
+.terms dl {
+  margin-top: 12px;
+}
+.terms dl div {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  gap: 12px;
+}
+.terms dt {
+  color: var(--ink-2);
+}
+.terms .from {
+  margin-top: 8px;
+}
+.code {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.code button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px dashed var(--field);
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: transform 0.14s var(--out);
+}
+.code button:active {
+  transform: scale(0.97);
+}
+.code svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+.bank-lists {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 16px;
+}
+.bank-lists a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 16px 0 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+[dir="rtl"] .bank-lists a {
+  padding: 0 12px 0 16px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .jump a:hover {
+    background: var(--line);
+  }
+  .bank-lists a:hover span,
+  .offer-cards a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+@media (max-width: 819px) {
+  .coupons {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .coupon {
+    --deals: 60%;
+  }
+  .card-offer {
+    display: block;
+    padding: 16px 18px 18px;
+  }
+  .card-offer .offer-cards {
+    margin-top: 14px;
+  }
+  .coupon .shop {
+    padding-inline: 16px 12px;
+  }
+  .coupon .deals {
+    padding-inline: 12px 36px;
+  }
+  .coupon summary::after {
+    inset-inline-end: 16px;
   }
 }
 
