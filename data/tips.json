@@ -1,28 +1,14 @@
 {
- "people": {
-  "mg_cvv": "محمد القضيب",
-  "credit_cards_sa": "البطاقات الائتمانية",
-  "alrashed1000": "عبدالله الراشد",
-  "malki49": "عبدالله العفيفي",
-  "Diary24H": "عبدالعزيز",
-  "Jaw_02": "جواد",
-  "aziz_credit": "عزيز",
-  "FintechTraveler": "رحّال الفنتك"
- },
  "tips": [
   {
    "cards": [
     "bsf_lifestyle"
    ],
    "text": [
-    "يصدر كشف الحساب يوم 3 من كل شهر. إذا أردت ترتيباً جديداً للفئات، فاختره في التطبيق قبل هذا اليوم. وانتبه: العملية التي لم يسجلها التاجر قبل الكشف تُحسب على الترتيب الجديد.",
-    "The statement comes out on the 3rd of every month. If you want a new order for the kinds, choose it in the app before that day. A purchase that the shop has not posted by then is counted in the new order."
+    "يصدر كشف الحساب عادة يوم 3 من كل شهر. إذا أردت ترتيباً جديداً للفئات، فاختره في التطبيق قبل هذا اليوم. وانتبه: العملية التي لم يسجلها التاجر قبل الكشف قد تُحسب على الترتيب الجديد.",
+    "The statement usually comes out on the 3rd of every month. If you want a new order for the kinds, choose it in the app before that day. A purchase that the shop has not posted by then may be counted in the new order."
    ],
    "post": "https://x.com/Diary24H/status/2085727089437577545",
-   "check": [
-    "صفحة البنك تقول إن التغيير مرة واحدة في الشهر",
-    "The bank's page says you can change it once a month"
-   ],
    "check_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
    "checked_on": "2026-12-25"
   },
@@ -35,10 +21,6 @@
     "To reach the most each kind can pay, 250 riyals a month, you have to spend 2,500 riyals on it at 10%, 8,333 at 3%, or 12,500 at 2%. Your credit limit has to be high enough, because spending above it earns nothing."
    ],
    "post": "https://x.com/Diary24H/status/2085727089437577545",
-   "check": [
-    "النسب والحد الأقصى في صفحة البنك",
-    "The rates and the limit are on the bank's page"
-   ],
    "check_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
    "checked_on": "2026-12-25"
   },
@@ -58,8 +40,8 @@
     "bsf_lifestyle"
    ],
    "text": [
-    "يمكن أن تحصل عليها بدون راتب في البنك: يحجز البنك 3,250 ريال في حساب داخلي ويعطيك حداً ائتمانياً 2,500 ريال. وعند إلغاء البطاقة يعود لك المبلغ كاملاً إذا لم يكن عليك شيء.",
-    "You can get it without a salary at the bank: the bank holds 3,250 riyals in an account and gives you a credit limit of 2,500. When you cancel the card you get all of it back, if you owe nothing."
+    "قد تحصل عليها بدون راتب في البنك: يحجز البنك 3,250 ريال في حساب داخلي ويعطيك حداً ائتمانياً 2,500 ريال، وعند إلغاء البطاقة يعود لك المبلغ كاملاً إذا لم يكن عليك شيء. لم نجد هذا في موقع البنك، فاسأله أولاً.",
+    "You may get it without a salary at the bank: the bank holds 3,250 riyals in an account and gives you a credit limit of 2,500. When you cancel the card you get all of it back, if you owe nothing. We did not find this on the bank's website, so ask the bank first."
    ],
    "post": "https://x.com/Diary24H/status/2085727089437577545",
    "checked_on": "2026-12-25"
@@ -69,8 +51,8 @@
     "sab_alfursan_black"
    ],
    "text": [
-    "تطبيق ماستركارد يعرض 12 زيارة للصالات في السنة، لك ولضيوفك معاً. إذا دخل معك ضيف في كل مرة، تكفيك 6 مرات. وتُفتح الزيارات لمدة 3 أشهر بعد عملية بعملة أجنبية قيمتها دولار واحد.",
-    "Mastercard's app shows 12 lounge visits a year, for you and your guests together. If a guest comes in with you every time, they last 6 times. The visits open for 3 months after a purchase worth 1 dollar in a foreign currency."
+    "تطبيق ماستركارد يعرض 12 زيارة للصالات في السنة، لك ولضيوفك معاً، وموقع البنك لا يذكر عدداً. إذا دخل معك ضيف في كل مرة، تكفيك 6 مرات. وتُفتح الزيارات لمدة 3 أشهر بعد عملية بعملة أجنبية قيمتها دولار واحد.",
+    "Mastercard's app shows 12 lounge visits a year, for you and your guests together. The bank's website gives no number. If a guest comes in with you every time, they last 6 times. The visits open for 3 months after a purchase worth 1 dollar in a foreign currency."
    ],
    "post": "https://x.com/aziz_credit/status/2123806484089741617",
    "checked_on": "2026-12-25"
@@ -80,8 +62,8 @@
     "sab_alfursan_black"
    ],
    "text": [
-    "البطاقة تعطيك 50% أميال مستوى إضافية على رحلات الخطوط السعودية، وهي الأميال التي تقربك من عضوية الفرسان الفضية.",
-    "The card gives you 50% extra tier miles on Saudia flights. Tier miles are the ones that bring you closer to AlFursan Silver."
+    "تعطيك البطاقة 50% أميال مستوى إضافية على رحلات الخطوط السعودية، وهي الأميال التي تقربك من عضوية الفرسان الفضية. لم نجد هذا في موقع البنك، فاسأله قبل أن تعتمد عليه.",
+    "The card gives you 50% extra tier miles on Saudia flights. Tier miles are the ones that bring you closer to AlFursan Silver. We did not find this on the bank's website, so ask the bank before you count on it."
    ],
    "post": "https://x.com/mg_cvv/status/2130366395686821938",
    "checked_on": "2026-12-25"
@@ -91,8 +73,8 @@
     "rajhi_fursan_infinite"
    ],
    "text": [
-    "لتحصل على عضوية الفرسان الفضية بهذه البطاقة: اكسب 70,000 ميل من مشترياتك وأتمم 3 رحلات ذهاب وعودة، خلال 12 شهراً من أول ميل. هذا لحاملي البطاقة الجدد فقط.",
-    "To get AlFursan Silver with this card, earn 70,000 miles from your purchases and take 3 return trips, within 12 months of your first mile. This is for new cardholders only."
+    "لتحصل على عضوية الفرسان الفضية بهذه البطاقة: اكسب 70,000 ميل من مشترياتك وأتمم 3 رحلات ذهاب وعودة، خلال 12 شهراً من أول ميل. هذا لحاملي البطاقة الجدد فقط. لم نجد هذا في موقع البنك، فاسأله قبل أن تعتمد عليه.",
+    "To get AlFursan Silver with this card, earn 70,000 miles from your purchases and take 3 return trips, within 12 months of your first mile. This is for new cardholders only. We did not find this on the bank's website, so ask the bank before you count on it."
    ],
    "post": "https://x.com/mg_cvv/status/2130366395686821938",
    "checked_on": "2026-12-25"
@@ -103,8 +85,8 @@
     "anb_alfursan_signature"
    ],
    "text": [
-    "أميال المستوى الإضافية (80%) تُعطى مرة واحدة فقط، وعلى الرحلات التي تحجزها في أول 6 أشهر من تفعيل الميزة.",
-    "The 80% extra tier miles are given only once, on flights you book in the first 6 months after the benefit is turned on."
+    "أميال المستوى الإضافية (80%) تُعطى مرة واحدة فقط، وعلى الرحلات التي تحجزها في أول 6 أشهر من تفعيل الميزة. لم نجد هذا الشرط في موقع البنك، فاسأله قبل أن تحجز.",
+    "The 80% extra tier miles are given only once, on flights you book in the first 6 months after the benefit is turned on. We did not find this condition on the bank's website, so ask the bank before you book."
    ],
    "post": "https://x.com/mg_cvv/status/2130366395686821938",
    "checked_on": "2026-12-25"
@@ -126,8 +108,8 @@
     "albilad_travelpass_infinite"
    ],
    "text": [
-    "استرداد رسوم السنة الأولى لا يشمل ضريبة القيمة المضافة، فتدفع 150 ريال حتى لو حققت الشرط.",
-    "The refund of the first year's fee does not cover the VAT, so you pay 150 riyals even if you meet the condition."
+    "حسب تجارب العملاء، استرداد رسوم السنة الأولى لا يشمل ضريبة القيمة المضافة، فتدفع 150 ريال حتى لو حققت الشرط.",
+    "Customers say that the refund of the first year's fee does not cover the VAT, so you pay 150 riyals even if you meet the condition."
    ],
    "post": "https://x.com/malki49/status/2122706955542340023",
    "until": "2026-12-31",
@@ -141,8 +123,8 @@
     "albilad_tamkeen_plus_signature"
    ],
    "text": [
-    "فاتورة كهرباء بمبلغ 5,211 ريال أعطت 5,211 نقطة، وقيمتها حوالي 17 ريال فقط. إذا كانت لديك بطاقة تعطي أكثر على الفواتير، فاستخدمها بدلاً من هذه.",
-    "An electricity bill of 5,211 riyals gave 5,211 points, worth only about 17 riyals. If you have a card that pays more on bills, use that one instead."
+    "عميل دفع فاتورة كهرباء بمبلغ 5,211 ريال فحصل على 5,211 نقطة، وقيمتها حوالي 17 ريال فقط. إذا كانت لديك بطاقة تعطي أكثر على الفواتير، فاستخدمها بدلاً من هذه.",
+    "A customer paid an electricity bill of 5,211 riyals and got 5,211 points, worth only about 17 riyals. If you have a card that pays more on bills, use that one instead."
    ],
    "post": "https://x.com/Jaw_02/status/2129311642055737732",
    "checked_on": "2026-12-25"
@@ -160,8 +142,8 @@
     "rajhi_tasawaq"
    ],
    "text": [
-    "القسائم في تطبيق الراجحي أفضل استخدام للنقاط: 540,000 نقطة تساوي 2,160 ريال قسائم، أو 1,963 ريال في محطات البنزين، أو 1,080 ريال فقط إذا حولتها إلى كاش.",
-    "Vouchers in Al Rajhi's app are the best use of the points: 540,000 points make 2,160 riyals in vouchers, 1,963 riyals at petrol stations, or only 1,080 riyals in cash."
+    "القسائم في تطبيق الراجحي أفضل استخدام للنقاط. في ديسمبر 2026 كانت 540,000 نقطة تساوي 2,160 ريال قسائم، أو 1,963 ريال في محطات البنزين، أو 1,080 ريال فقط إذا حولتها إلى كاش.",
+    "Vouchers in Al Rajhi's app are the best use of the points. In December 2026, 540,000 points made 2,160 riyals in vouchers, 1,963 riyals at petrol stations, or only 1,080 riyals in cash."
    ],
    "post": "https://x.com/Jaw_02/status/2131675327466266640",
    "checked_on": "2026-12-25"
@@ -173,8 +155,8 @@
     "rajhi_selective_credit"
    ],
    "text": [
-    "إذا كنت تجمع أميال الفرسان، فهذه البطاقة لا تناسبك: مشتريات بـ3,500 ريال داخل السعودية تعادل 441 ميلاً بعد تحويل النقاط، أي ميل لكل 8 ريالات تقريباً.",
-    "If you collect AlFursan miles, this card does not suit you: 3,500 riyals of purchases in Saudi Arabia come to 441 miles once the points are converted, about 1 mile for every 8 riyals."
+    "إذا كنت تجمع أميال الفرسان، فهذه البطاقة لا تناسبك: بسعر تحويل النقاط في ديسمبر 2026، مشتريات بـ3,500 ريال داخل السعودية تعادل 441 ميلاً، أي ميل لكل 8 ريالات تقريباً.",
+    "If you collect AlFursan miles, this card does not suit you: at the rate for converting points in December 2026, 3,500 riyals of purchases in Saudi Arabia come to 441 miles, about 1 mile for every 8 riyals."
    ],
    "post": "https://x.com/Jaw_02/status/2135723968212484206",
    "checked_on": "2026-12-25"
@@ -188,8 +170,8 @@
     "alinma_travel_akthr_signature"
    ],
    "text": [
-    "منذ صيف 2026، المشتريات داخل السعودية لا تكسب نقاطاً بعد أن تصل إلى حدك الائتماني في الشهر. اسأل المصرف إذا كنت تصرف أكثر من حدك.",
-    "Since the summer of 2026, purchases in Saudi Arabia earn no points once they reach your credit limit in a month. Ask the bank if you spend more than your limit."
+    "يقول عملاء إن المشتريات داخل السعودية، منذ صيف 2026، لا تكسب نقاطاً بعد أن تصل إلى حدك الائتماني في الشهر. لم نتأكد من هذا من المصرف، فاسأله إذا كنت تصرف أكثر من حدك.",
+    "Customers say that since the summer of 2026 purchases in Saudi Arabia earn no points once they reach your credit limit in a month. We have not confirmed this with the bank, so ask if you spend more than your limit."
    ],
    "post": "https://x.com/malki49/status/2057178750127636820",
    "checked_on": "2026-12-25"
@@ -208,14 +190,10 @@
     "snb_wisam_platinum"
    ],
    "text": [
-    "يصدر كشف الحساب يوم 10 من كل شهر، وآخر موعد للسداد يوم 5 من الشهر التالي. ادفع المبلغ المستحق لكشف الحساب كاملاً. إذا دفعت الحد الأدنى فقط، يأخذ البنك أرباحاً على الباقي.",
-    "The statement comes out on the 10th of every month and is due by the 5th of the next one. Pay the full statement amount. If you pay only the minimum, the bank charges profit on the rest."
+    "يصدر كشف الحساب عادة يوم 10 من كل شهر، وآخر موعد للسداد يوم 5 من الشهر التالي. ادفع المبلغ المستحق لكشف الحساب كاملاً. إذا دفعت الحد الأدنى فقط، يأخذ البنك أرباحاً على الباقي.",
+    "The statement usually comes out on the 10th of every month and is due by the 5th of the next one. Pay the full statement amount. If you pay only the minimum, the bank charges profit on the rest."
    ],
    "post": "https://x.com/mg_cvv/status/2131682315730325638",
-   "check": [
-    "شروط البنك تعطيك 25 يوماً على الأقل بعد صدور الكشف",
-    "The bank's terms give you at least 25 days after the statement"
-   ],
    "check_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
    "checked_on": "2026-12-25"
   },
@@ -237,10 +215,6 @@
     "Paying in instalments with Apple Pay has no profit, but it does not split the amount evenly. In the bank's own example, a purchase of 3,000 riyals over 3 months, you pay 150 riyals a month and then owe 2,550 in the fourth month."
    ],
    "post": "https://x.com/mg_cvv/status/2135426587692617982",
-   "check": [
-    "المثال في صفحة البنك",
-    "The example is on the bank's page"
-   ],
    "check_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/split-your-payments-with-apple-pay",
    "checked_on": "2026-12-25"
   },
@@ -308,8 +282,8 @@
     "saib_visa_signature"
    ],
    "text": [
-    "الدفع بالريال في موقع أجنبي قد يحقق شرط الصالات. حجز فندق بالريال في Booking فتح الزيارات، وحجز مثله في Trip لم يفتحها لأن بوابة الدفع فيه محلية. العلامة هي رسوم العمليات الدولية: إذا أخذها البنك، فالعملية محسوبة.",
-    "Paying in riyals on a foreign site can meet the condition for the lounges. A hotel booked in riyals on Booking opened the visits. One like it on Trip did not, because Trip takes the payment locally. The sign is the foreign transaction fee: if the bank charged it, the purchase counts."
+    "الدفع بالريال في موقع أجنبي قد يحقق شرط الصالات. عميل حجز فندقاً بالريال في Booking ففُتحت له الزيارات، وحجز في Trip فلم تُفتح، لأن بوابة الدفع فيه محلية. العلامة هي رسوم العمليات الدولية: إذا أخذها البنك، فالعملية محسوبة غالباً.",
+    "Paying in riyals on a foreign site can meet the condition for the lounges. A customer booked a hotel in riyals on Booking and the visits opened. A booking on Trip did not open them, because Trip takes the payment locally. The sign is the foreign transaction fee: if the bank charged it, the purchase most likely counts."
    ],
    "post": "https://x.com/alrashed1000/status/2024281639530922485",
    "checked_on": "2026-12-25"
@@ -349,10 +323,6 @@
     "Free internet abroad once a year: an eSIM with 25 GB or more, good for 365 days. It is in the Visa Airport Companion app. Ask for it when you travel, not before, because the days start counting at once."
    ],
    "post": "https://x.com/credit_cards_sa/status/2133259080294633530",
-   "check": [
-    "موجودة أيضاً في شروط GigSky",
-    "Also in GigSky's terms"
-   ],
    "check_url": "https://www.gigsky.com/visa/terms?tab=CEMEA",
    "until": "2030-12-31",
    "checked_on": "2026-12-25"
@@ -387,10 +357,6 @@
     "Free internet abroad once a year: an eSIM with 3 GB, good for 15 days after you turn it on. It is in the Visa Airport Companion app."
    ],
    "post": "https://x.com/credit_cards_sa/status/2133259080294633530",
-   "check": [
-    "موجودة أيضاً في شروط GigSky",
-    "Also in GigSky's terms"
-   ],
    "check_url": "https://www.gigsky.com/visa/terms?tab=CEMEA",
    "until": "2030-12-31",
    "checked_on": "2026-12-25"
@@ -428,10 +394,6 @@
     "Free internet abroad once a year: an eSIM with 1 GB, good for 15 days after you turn it on. It is in the Visa Airport Companion app."
    ],
    "post": "https://x.com/credit_cards_sa/status/2133259080294633530",
-   "check": [
-    "موجودة أيضاً في شروط GigSky",
-    "Also in GigSky's terms"
-   ],
    "check_url": "https://www.gigsky.com/visa/terms?tab=CEMEA",
    "until": "2030-12-31",
    "checked_on": "2026-12-25"
@@ -450,14 +412,10 @@
     "alinma_travel_akthr_signature"
    ],
    "text": [
-    "سنة مجانية من نون One: افتح صفحة الاشتراك في تطبيق نون، واضغط على \"عندك كود؟\"، وأدخل VISAKSA. العرض لبعض بطاقات فيزا فقط، وهذه البطاقة من التي قُبلت. بعد السنة يصبح الاشتراك 29 ريال في الشهر إذا لم تلغه.",
-    "A free year of noon One: open the membership page in the noon app, tap the line that asks if you have a code, and enter VISAKSA. It works with some Visa cards only, and this is one of those that were accepted. After the year it costs 29 riyals a month unless you cancel."
+    "سنة مجانية من نون One: افتح صفحة الاشتراك في تطبيق نون، واضغط على \"عندك كود؟\"، وأدخل VISAKSA. العرض لبعض بطاقات فيزا فقط، وقد نجح الكود مع هذه البطاقة. بعد السنة يصبح الاشتراك 29 ريال في الشهر إذا لم تلغه.",
+    "A free year of noon One: open the membership page in the noon app, tap the line that asks if you have a code, and enter VISAKSA. It works with some Visa cards only, and it has worked with this one. After the year it costs 29 riyals a month unless you cancel."
    ],
    "post": "https://x.com/mg_cvv/status/2131109183109873912",
-   "check": [
-    "نون أكدت العرض في رد على عميل",
-    "noon confirmed the offer in a reply to a customer"
-   ],
    "check_url": "https://x.com/noon_cares/status/2109089536441524518",
    "checked_on": "2026-12-25"
   },
@@ -466,14 +424,10 @@
     "anb_almatar_infinite"
    ],
    "text": [
-    "سنة مجانية من نون One: افتح صفحة الاشتراك في تطبيق نون، واضغط على \"عندك كود؟\"، وأدخل VISAKSA. العرض لبعض بطاقات فيزا فقط، وهذه البطاقة من التي قُبلت. بعد السنة يصبح الاشتراك 29 ريال في الشهر إذا لم تلغه.",
-    "A free year of noon One: open the membership page in the noon app, tap the line that asks if you have a code, and enter VISAKSA. It works with some Visa cards only, and this is one of those that were accepted. After the year it costs 29 riyals a month unless you cancel."
+    "سنة مجانية من نون One: افتح صفحة الاشتراك في تطبيق نون، واضغط على \"عندك كود؟\"، وأدخل VISAKSA. العرض لبعض بطاقات فيزا فقط، وقد نجح الكود مع هذه البطاقة. بعد السنة يصبح الاشتراك 29 ريال في الشهر إذا لم تلغه.",
+    "A free year of noon One: open the membership page in the noon app, tap the line that asks if you have a code, and enter VISAKSA. It works with some Visa cards only, and it has worked with this one. After the year it costs 29 riyals a month unless you cancel."
    ],
    "post": "https://x.com/FintechTraveler/status/2121592286521806978",
-   "check": [
-    "نون أكدت العرض في رد على عميل",
-    "noon confirmed the offer in a reply to a customer"
-   ],
    "check_url": "https://x.com/noon_cares/status/2109089536441524518",
    "checked_on": "2026-12-25"
   },
@@ -484,10 +438,6 @@
     "Pay the whole statement, to the last riyal. A customer paid 124,958.76 of 125,000 riyals, with 41.24 left, and the bank charged 2,242.94 in profit. If this happens to you, object to the statement within 30 days."
    ],
    "post": "https://x.com/mg_cvv/status/2122250594375086365",
-   "check": [
-    "مدة الاعتراض في إجابات البنك المركزي",
-    "The time to object is in the central bank's answers"
-   ],
    "check_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/FAQ.pdf",
    "checked_on": "2026-12-25"
   },
@@ -498,10 +448,6 @@
     "Paying only the minimum costs a lot. If you owe 10,000 riyals and pay the 5% minimum every month, at a profit rate of 2.20% a month, it takes 81 months to finish and 6,333 riyals in profit."
    ],
    "post": "https://x.com/credit_cards_sa/status/2127104900295508091",
-   "check": [
-    "أعدنا الحساب ووجدنا الرقم نفسه",
-    "We did the sum again and got the same figure"
-   ],
    "checked_on": "2026-12-25"
   },
   {
@@ -511,10 +457,6 @@
     "The bank sends you a message at least 14 days before the annual fee is due. If you cancel the card before that day, you do not pay the fee."
    ],
    "post": "https://x.com/mg_cvv/status/2030083122768052594",
-   "check": [
-    "موجود أيضاً في إجابات البنك المركزي",
-    "Also in the central bank's answers"
-   ],
    "check_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/FAQ.pdf",
    "checked_on": "2026-12-25"
   },
@@ -525,10 +467,6 @@
     "If the bank changes the fees or the benefits, you can cancel the card within 14 days of the notice and get back the rest of the annual fee."
    ],
    "post": "https://x.com/aziz_credit/status/2057173850379444548",
-   "check": [
-    "موجود أيضاً في إجابات البنك المركزي",
-    "Also in the central bank's answers"
-   ],
    "check_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/FAQ.pdf",
    "checked_on": "2026-12-25"
   },
@@ -539,10 +477,6 @@
     "Topping up an account at a digital bank (STC Bank, D360 or Vision) with a credit card counts as a transfer and costs 3%, up to 75 riyals before VAT. Topping up a wallet such as barq or urpay is free."
    ],
    "post": "https://x.com/mg_cvv/status/2082109504536068393",
-   "check": [
-    "موجود أيضاً في إجابات البنك المركزي",
-    "Also in the central bank's answers"
-   ],
    "check_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/FAQ.pdf",
    "checked_on": "2026-12-25"
   },

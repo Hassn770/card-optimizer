@@ -79,7 +79,7 @@ def test_the_site_speaks_plainly():
     written = [file for file in SOURCES if file.name not in ("admin.html", "admin.js")]
     written += [PROJECT_ROOT / "backend" / name for name in
                 ("names.py", "wording.py", "pages.py", "account_api.py", "code_senders.py")]
-    written += [PROJECT_ROOT / "data" / name for name in ("offers.json", "point_programs.json")]
+    written += [PROJECT_ROOT / "data" / name for name in ("offers.json", "point_programs.json", "tips.json")]
     for file in written:
         for number, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
             assert not DIALECT.search(line), f"{file.name}:{number}: {line.strip()}"

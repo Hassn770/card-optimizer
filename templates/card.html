@@ -79,11 +79,9 @@
 {% endif %}
 {% endmacro %}
 
-{# What someone on X says about the card, and who else says so. #}
+{# What a bank does not make clear about its card (see tips.py). #}
 {% macro tip_list(tips) %}
-<ul class="notes tips">{% for tip in tips %}
-  <li>{{ with_percents(tip.text[at]) }} <small class="from"><a href="{{ tip.post }}" target="_blank" rel="noopener">{{ say(tip.name + " ", "") }}<bdi dir="ltr">@{{ tip.handle }}</bdi></a>{{ say("، ", ", ") }}{{ day(tip.posted_on) }}. {% if tip.check_url %}<a href="{{ tip.check_url }}" target="_blank" rel="noopener">{{ tip.check[at] }}</a>{% else %}{{ tip.check[at] }}{% endif %}.</small></li>
-{% endfor %}</ul>
+<ul class="notes">{% for tip in tips %}<li>{{ with_percents(tip.text[at]) }}</li>{% endfor %}</ul>
 {% endmacro %}
 
 {% set fee_names = {
@@ -196,13 +194,13 @@
 
     {% if facts.tips or facts.general_tips %}
     <section>
-      <h2>{{ say("نصائح من خبراء البطاقات", "Tips from card experts") }}</h2>
+      <h2>{{ say("ملاحظات", "Notes") }}</h2>
       {% if facts.tips %}{{ tip_list(facts.tips[:4]) }}{% endif %}
       {% if facts.tips | length > 4 %}
-      <details class="rest"><summary>{{ say("باقي النصائح", "The other tips") }} ({{ facts.tips | length - 4 }})</summary>{{ tip_list(facts.tips[4:]) }}</details>
+      <details class="rest"><summary>{{ say("باقي الملاحظات", "The other notes") }} ({{ facts.tips | length - 4 }})</summary>{{ tip_list(facts.tips[4:]) }}</details>
       {% endif %}
       {% if facts.general_tips %}
-      <details class="rest"><summary>{{ say("نصائح لأي بطاقة ائتمانية", "Tips for any credit card") }} ({{ facts.general_tips | length }})</summary>{{ tip_list(facts.general_tips) }}</details>
+      <details class="rest"><summary>{{ say("ملاحظات لأي بطاقة ائتمانية", "Notes for any credit card") }} ({{ facts.general_tips | length }})</summary>{{ tip_list(facts.general_tips) }}</details>
       {% endif %}
     </section>
     {% endif %}
