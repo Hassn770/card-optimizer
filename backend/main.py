@@ -127,7 +127,7 @@ async def database_does_not_answer(request: Request, error: SQLAlchemyError):
     log.error("database error on %s", request.url.path, exc_info=error)
     if is_for_a_person(request):
         return pages.not_working(request)
-    return JSONResponse(status_code=503, content={"detail": "الخدمة متوقفة لحظات. حاول بعد قليل."})
+    return JSONResponse(status_code=503, content={"detail": "الموقع لا يعمل الآن. حاول مرة أخرى بعد قليل."})
 
 
 # At most 10 corrections per IP address per hour. See rate_limit.py for what
@@ -378,7 +378,7 @@ def catalog(
 
 # Events counted by /api/usage and by the endpoints themselves.
 PAGE_EVENTS = {
-    "home", "compare", "pay", "my-cards", "cards", "card", "points", "offers",
+    "home", "get-card", "offers", "compare", "pay", "my-cards", "cards", "card", "points",
     "account", "about", "privacy",
 }
 

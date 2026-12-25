@@ -1,0 +1,128 @@
+{# The questions people ask before they take a card. A page picks the ones it
+   needs: {{ questions(["best", "choose"]) }}. What the central bank's rules say
+   is from rulebook.sama.gov.sa (rules of 19 June 2025 and their FAQ). #}
+
+{% macro question(id, title) %}
+<details class="question" id="q-{{ id }}">
+  <summary><h3>{{ title }}</h3></summary>
+  <div>{{ caller() }}</div>
+</details>
+{% endmacro %}
+
+{% macro best() %}
+{% call question("best", say("ما هي أفضل بطاقة ائتمانية في السعودية؟", "What is the best credit card in Saudi Arabia?")) %}
+<p>{{ say("لا توجد بطاقة واحدة هي الأفضل للجميع، لأن كل بطاقة ترجع لك نسبة مختلفة على كل نوع من المشتريات. من يصرف أكثر على المقاضي تناسبه بطاقة، ومن يسافر كثيراً تناسبه بطاقة أخرى.", "There is no one best card for everyone, because each card pays back a different rate on each kind of purchase. Someone who spends mostly on groceries needs one card, and someone who travels a lot needs another.") }}</p>
+<p>{{ say("أجب عن ثلاثة أسئلة وتظهر لك البطاقات الأنسب لصرفك:", "Answer three questions and see the cards that suit your spending:") }} <a href="{{ link('/get-card') }}">{{ say("احصل على بطاقة", "Get a card") }}</a>.</p>
+{% endcall %}
+{% endmacro %}
+
+{% macro choose() %}
+{% call question("choose", say("كيف أختار البطاقة المناسبة؟", "How do I choose the right card?")) %}
+<p>{{ say("قارن بين البطاقات في أربعة أشياء:", "Compare cards on four things:") }}</p>
+<ul class="notes">
+  <li>{{ say("النسبة التي ترجع لك على ما تشتريه كثيراً. أعلى نسبة في الإعلان قد تكون على شيء لا تشتريه.", "The rate on what you buy often. The highest rate in the advert may be on something you never buy.") }}</li>
+  <li>{% if lang == "ar" %}الحد الأقصى في الشهر. مثال: إذا كنت تصرف {{ sar(5000) }} في الشهر، فبطاقة ترجع {{ pct(2) }} بدون حد أقصى تعطيك {{ sar(100) }}، وبطاقة ترجع {{ pct(10) }} بحد أقصى {{ sar(50) }} تعطيك {{ sar(50) }} فقط.{% else %}The monthly limit. For example, on {{ sar(5000) }} a month, a card that pays {{ pct(2) }} with no limit gives you {{ sar(100) }}, and a card that pays {{ pct(10) }} up to {{ sar(50) }} gives you only {{ sar(50) }}.{% endif %}</li>
+  <li>{{ say("الرسوم السنوية.", "The yearly fee.") }}</li>
+  <li>{{ say("الحد الأدنى للصرف. بعض البطاقات لا ترجع شيئاً إذا صرفت أقل منه في الشهر.", "The minimum spend. Some cards pay nothing in a month when you spend less than it.") }}</li>
+</ul>
+<p>{{ say("نحسب هذه الأشياء كلها على صرفك في صفحة", "We work all of this out on your own spending on the") }} <a href="{{ link('/compare') }}">{{ say("قارن", "Compare page") }}</a>.</p>
+{% endcall %}
+{% endmacro %}
+
+{% macro apply() %}
+{% call question("apply", say("كيف أقدّم على بطاقة ائتمانية؟", "How do I apply for a credit card?")) %}
+<p>{{ say("من موقع البنك أو تطبيقه أو أحد فروعه. نحن لا نستقبل الطلبات ولا نطلب بياناتك.", "On the bank's site, in its app or at a branch. We do not take applications and do not ask for your details.") }}</p>
+<p>{{ say("يراجع البنك دخلك والتزاماتك وسجلك الائتماني ثم يقرر. وعليه أن يرسل لك رسالة نصية بالقبول أو الرفض، مع سبب الرفض، خلال 3 أيام عمل من قراره.", "The bank looks at your income, what you already owe and your credit record, then decides. It has to text you a yes or a no, with the reason for a no, within 3 working days of its decision.") }}</p>
+{% endcall %}
+{% endmacro %}
+
+{% macro salary() %}
+{% call question("salary", say("كم الراتب المطلوب للبطاقة الائتمانية؟", "What salary do I need for a credit card?")) %}
+<p>{{ say("يختلف من بنك إلى بنك ومن بطاقة إلى بطاقة، ومعظم البنوك لا تنشر الرقم. وينظر البنك أيضاً إلى التزاماتك الأخرى، مثل القروض والبطاقات. اسأل البنك قبل أن تقدّم.", "It differs from bank to bank and from card to card, and most banks do not publish the number. The bank also looks at what else you owe, such as loans and other cards. Ask the bank before you apply.") }}</p>
+{% endcall %}
+{% endmacro %}
+
+{% macro apr() %}
+{% call question("apr", say("ما هو معدل النسبة السنوي (APR)؟", "What is the APR?")) %}
+<p>{% if lang == "ar" %}هو تكلفة البطاقة في السنة إذا لم تسدد المبلغ كاملاً. النسب التي وجدناها في مواقع البنوك بين {{ pct(yearly_cost[0]) }} و{{ pct(yearly_cost[1]) }}، وهي أعلى بكثير من أي كاش باك.{% else %}What the card costs in a year when you do not pay all you owe. The rates we found on the banks' sites run from {{ pct(yearly_cost[0]) }} to {{ pct(yearly_cost[1]) }}, far above any cashback.{% endif %}</p>
+<p>{{ say("إذا سددت المبلغ كاملاً قبل تاريخ الاستحقاق فلن تدفع منه شيئاً. ويعطيك البنك 25 يوماً على الأقل للسداد من تاريخ كشف الحساب.", "If you pay everything by the due date, you pay none of it. The bank gives you at least 25 days from the statement date.") }}</p>
+{% endcall %}
+{% endmacro %}
+
+{% macro points() %}
+{% call question("points", say("أيهما أفضل، الكاش باك أم النقاط؟", "Which is better, cashback or points?")) %}
+<p>{{ say("الكاش باك أسهل، لأنه مبلغ يرجع لك وتصرفه كما تريد. النقاط قد تعطيك أكثر إذا كنت تستبدلها بتذاكر أو فنادق، لكن قيمتها تختلف من بنك إلى بنك وقد تنتهي صلاحيتها.", "Cashback is simpler: it is money back that you spend as you like. Points can give you more if you use them for flights or hotels, but their value differs from bank to bank and they may expire.") }}</p>
+<p>{{ say("في هذا الموقع نحوّل النقاط إلى ريالات حتى تقارنها بالكاش باك:", "On this site we turn points into riyals so that you can compare them with cashback:") }} <a href="{{ link('/points') }}">{{ say("كم قيمة نقاطك؟", "What are your points worth?") }}</a></p>
+{% endcall %}
+{% endmacro %}
+
+{% macro no_fee() %}
+{% call question("no-fee", say("هل البطاقة بدون رسوم سنوية أفضل؟", "Is a card with no yearly fee better?")) %}
+<p>{{ say("إذا كان صرفك قليلاً، فغالباً نعم. وإذا كان صرفك أكبر، فقد ترجع لك بطاقة برسوم أكثر من رسومها. لذلك نخصم الرسوم السنوية من كل بطاقة قبل أن نرتب البطاقات.", "If you spend little, usually yes. If you spend more, a card with a fee can pay you back more than its fee. That is why we take the yearly fee off every card before we rank them.") }}</p>
+{% endcall %}
+{% endmacro %}
+
+{% macro abroad() %}
+{% call question("abroad", say("كم رسوم الشراء من خارج السعودية؟", "What does it cost to buy from abroad?")) %}
+<p>{% if lang == "ar" %}أعلى رسوم يسمح بها البنك المركزي هي {{ pct(2) }} من المبلغ، ومعظم البطاقات الائتمانية تأخذها كاملة. تُحسب عند الشراء من أي متجر موجود خارج السعودية، ومنها المتاجر الإلكترونية.{% else %}The central bank allows at most {{ pct(2) }} of the amount, and most credit cards charge all of it. It applies to every shop that is outside Saudi Arabia, online shops included.{% endif %}</p>
+{% set free = catalog.data.cards | selectattr("type", "equalto", "credit") | selectattr("abroad_fee", "defined") | selectattr("abroad_fee", "equalto", 0) | list %}
+{% if free %}
+<p>{{ say("بطاقات ائتمانية بدون هذه الرسوم:", "Credit cards without this fee:") }} {% for card in free %}<a href="{{ card_path(card) }}">{{ card.name[at] }}</a>{{ say("، ", ", ") if not loop.last else "." }}{% endfor %}</p>
+{% endif %}
+{% endcall %}
+{% endmacro %}
+
+{% macro cancel() %}
+{% call question("cancel", say("هل يمكنني إلغاء البطاقة قبل الرسوم السنوية؟", "Can I cancel before the yearly fee?")) %}
+<p>{{ say("نعم. على البنك أن يرسل لك رسالة قبل موعد الرسوم بـ 14 يوماً على الأقل، ويمكنك خلال هذه المدة إلغاء البطاقة بدون رسوم بعد سداد ما عليك.", "Yes. The bank has to message you at least 14 days before the fee is due, and in that time you can cancel the card without a fee, once you have paid what you owe on it.") }}</p>
+{% endcall %}
+{% endmacro %}
+
+{% macro kinds_of_card() %}
+{% call question("kinds", say("ما الفرق بين البطاقة الائتمانية وبطاقة مدى والبطاقة مسبقة الدفع؟", "What is the difference between a credit card, a mada card and a prepaid card?")) %}
+<ul class="notes">
+  <li>{{ say("الائتمانية: تشتري الآن وتسدد للبنك لاحقاً.", "Credit card: you buy now and pay the bank later.") }}</li>
+  <li>{{ say("مدى: يُخصم المبلغ من حسابك مباشرة.", "mada card: the money leaves your account straight away.") }}</li>
+  <li>{{ say("مسبقة الدفع: تشحنها بمبلغ، ثم تصرف منه.", "Prepaid card: you load it with money, then spend that.") }}</li>
+</ul>
+{% endcall %}
+{% endmacro %}
+
+{% macro independent() %}
+{% call question("independent", say("هل BestCard تابع لبنك؟", "Does BestCard belong to a bank?")) %}
+<p>{{ say("لا. BestCard موقع مستقل، وترتيب البطاقات يعتمد على الحساب فقط:", "No. BestCard is independent, and the order of the cards comes from the sums alone:") }} <a href="{{ link('/about') }}">{{ say("كيف نحسب", "How we work it out") }}</a>.</p>
+{% endcall %}
+{% endmacro %}
+
+{% macro discount() %}
+{% call question("discount", say("لماذا لم يُطبق الخصم عند الدفع؟", "Why did I not get the discount?")) %}
+<p>{{ say("غالباً لأحد هذه الأسباب:", "Usually for one of these reasons:") }}</p>
+<ul class="notes">
+  <li>{{ say("دفعت من خلال Apple Pay، والعرض يشترط البطاقة نفسها.", "You paid with Apple Pay, and the offer needs the card itself.") }}</li>
+  <li>{{ say("لم تكتب الكود قبل الدفع، أو لم تخبر الموظف بالعرض.", "You did not enter the code before paying, or did not tell the cashier about the offer.") }}</li>
+  <li>{{ say("بطاقتك ليست من البطاقات المشمولة بالعرض.", "Your card is not one of those the offer is for.") }}</li>
+  <li>{{ say("وصل الخصم إلى الحد الأقصى، أو انتهى العرض.", "The discount reached its limit, or the offer has ended.") }}</li>
+</ul>
+<p>{{ say("إذا لم ينطبق عليك أي سبب منها، فاتصل بالبنك واحتفظ بالفاتورة.", "If none of these fits, call the bank and keep the receipt.") }}</p>
+{% endcall %}
+{% endmacro %}
+
+{% macro mada_offers() %}
+{% call question("mada", say("هل تشمل العروض بطاقات مدى؟", "Do the offers include mada cards?")) %}
+<p>{{ say("بعضها فقط. افتح العرض واقرأ خانة البطاقات فيه.", "Only some. Open the offer and read which cards it is for.") }}</p>
+{% endcall %}
+{% endmacro %}
+
+{% set ALL = {
+  "best": best, "choose": choose, "apply": apply, "salary": salary, "apr": apr, "points": points, "no-fee": no_fee,
+  "abroad": abroad, "cancel": cancel, "kinds": kinds_of_card, "independent": independent,
+  "discount": discount, "mada": mada_offers,
+} %}
+
+{% macro questions(names) %}
+<div class="questions">
+  {% for name in names %}
+  {{ ALL[name]() }}
+  {% endfor %}
+</div>
+{% endmacro %}

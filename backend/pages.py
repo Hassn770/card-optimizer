@@ -22,17 +22,16 @@ from typing import Any, Callable, Optional
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse, Response
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
-from markupsafe import Markup
-from sqlalchemy import select
-from sqlalchemy.orm import Session, selectinload
+from markupsafe import Markup, escape
+from sqlalchemy.orm import Session
 
 from backend import code_senders
 from backend.card_facts import card_facts
 from backend.catalog import Catalog, get_catalog
 from backend.database import PROJECT_ROOT
 from backend.deps import get_session, get_today
-from backend.models import Offer
-from backend.names import BANK_LOGOS, BANKS, BANKS_ALSO, CARD_TYPES, KINDS, MONTHS
+from backend.names import BANK_LOGOS, BANKS, BANKS_ALSO, CARD_TYPES, KINDS, MONTHS, slug
+from backend.offers import CardOffer, Offers, current_offers, read_file
 from backend.wording import LANGUAGES, MILES, POINTS, count, number
 
 FRONTEND = PROJECT_ROOT / "frontend"
@@ -53,6 +52,7 @@ templates = Environment(
     trim_blocks=True,
     lstrip_blocks=True,
 )
+templates.policies["json.dumps_kwargs"] = {"ensure_ascii": False}
 
 
 @dataclass(frozen=True)
@@ -60,15 +60,18 @@ class NavItem:
     path: str
     name: tuple[str, str]
     icon: Optional[str] = None  # with one, it is in the bar at the bottom of a phone
+    extra: bool = False  # in the header only when the window has room for every name
 
 
 NAV = (
     NavItem("/", ("الرئيسية", "Home"), "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"),
+    NavItem("/get-card", ("احصل على بطاقة", "Get a card")),
+    NavItem("/offers", ("العروض", "Offers"), "M3 8a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 8v2.1a2 2 0 0 0 0 3.8V16a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16v-2.1a2 2 0 0 0 0-3.8zM14.5 10v.6M14.5 13.4v.6"),
     NavItem("/compare", ("قارن", "Compare"), "M6 3h12v18l-3-2-3 2-3-2-3 2zM9.5 8h5M9.5 12h5"),
-    NavItem("/pay", ("وش أستخدم؟", "Pay"), "M4.5 11v8.5h15V11M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 19.5V15h4v4.5"),
+    NavItem("/pay", ("عند الدفع", "Pay"), "M4.5 11v8.5h15V11M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 19.5V15h4v4.5"),
     NavItem("/my-cards", ("بطاقاتي", "My cards"), "M5 6h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM3 10.5h18M7 15h4"),
-    NavItem("/cards", ("كل البطاقات", "All cards")),
-    NavItem("/points", ("النقاط", "Points")),
+    NavItem("/cards", ("كل البطاقات", "All cards"), extra=True),
+    NavItem("/points", ("النقاط", "Points"), extra=True),
 )
 
 # ---------------------------------------------------------------------------
@@ -132,6 +135,12 @@ def percent(value: Any) -> Markup:
     return Markup('<bdi dir="ltr">{}%</bdi>').format(number(value))
 
 
+def with_percents(text: str) -> Markup:
+    """A sentence someone wrote, with the sign of every percentage on the same
+    side as percent() puts it. Arabic text would move it to the other side."""
+    return Markup(re.sub(r"\d[\d.,]*%", r'<bdi dir="ltr">\g<0></bdi>', str(escape(text))))
+
+
 def for_one_riyal(lang: str, program: dict) -> str:
     """0.004 riyals a point: "250 points"."""
     exact = 1 / program["value"]
@@ -143,9 +152,22 @@ def long_date(lang: str, day: date) -> str:
     return f"{day.day} {MONTHS[lang][day.month - 1]} {day.year}"
 
 
-def slug(name_en: str) -> str:
-    """Also in frontend/js/words.js, which writes the same addresses."""
-    return re.sub(r"[^a-z0-9]+", "-", name_en.lower()).strip("-")
+# The lowest and the highest yearly rate (APR) we found on the banks' own
+# sites for a card that is not paid in full. The lowest is an example on
+# Al Rajhi's page of prices, from 29 October 2026.
+YEARLY_COST = (31, 44)
+
+SOON = 7  # days
+
+
+def ends_soon(lang: str, end: date, today: date) -> Optional[str]:
+    """What an offer's last week says about it. None: it has longer than that."""
+    left = (end - today).days
+    if left > SOON:
+        return None
+    if lang == "ar":
+        return ("ينتهي اليوم", "ينتهي غداً", "ينتهي بعد يومين")[left] if left < 3 else f"ينتهي بعد {left} أيام"
+    return ("Ends today", "Ends tomorrow")[left] if left < 2 else f"Ends in {left} days"
 
 
 def card_path(card: dict) -> str:
@@ -191,17 +213,20 @@ def render(
         sar=lambda value, digits=2: riyals(lang, value, digits),
         num=number,
         pct=percent,
+        with_percents=with_percents,
         points=lambda n, unit="point": count(lang, n, MILES if unit == "mile" else POINTS),
         for_one_riyal=lambda program: for_one_riyal(lang, program),
         day=lambda value: long_date(lang, value),
+        ends_soon=lambda end, today: ends_soon(lang, end, today),
         catalog=catalog,
         kinds=KINDS,
         banks=BANKS,
         bank_logos=BANK_LOGOS,
         card_types=CARD_TYPES,
+        yearly_cost=YEARLY_COST,
         contact_email=CONTACT_EMAIL,
         sign_in={"email": code_senders.email_is_on(), "phone": code_senders.phone_is_on()},
-        has_offers=getattr(request.app.state, "offers", (0, False))[1],
+        has_offers=bool(getattr(request.app.state, "offers", (0, None))[1]),
         **values,
     )
     tag = f'"{sha256(html.encode("utf-8")).hexdigest()[:20]}"'
@@ -211,7 +236,7 @@ def render(
     return HTMLResponse(html, status, headers)
 
 
-OFFERS_CHECK_SECONDS = 600
+OFFERS_KEPT_SECONDS = 600
 
 
 def look_for_offers(
@@ -219,18 +244,13 @@ def look_for_offers(
     session: Session = Depends(get_session),
     today: date = Depends(get_today),
 ) -> None:
-    """Whether the pages show a link to the offers: without any, it would lead
-    to an empty page. Asked at most every ten minutes, so that opening a page
+    """Keep the running offers at hand for every page: without any, no page
+    links to them. Looked up at most every ten minutes, so that opening a page
     does not have to wait for the database."""
     state = request.app.state
-    checked_at, _ = getattr(state, "offers", (None, False))
-    if checked_at is None or time.monotonic() - checked_at > OFFERS_CHECK_SECONDS:
-        found = session.scalar(select(Offer.id).where(*running_offers(today)).limit(1))
-        state.offers = (time.monotonic(), found is not None)
-
-
-def running_offers(today: date) -> tuple:
-    return (Offer.status == "approved", Offer.start_date <= today, Offer.end_date >= today)
+    looked_at, _ = getattr(state, "offers", (None, None))
+    if looked_at is None or time.monotonic() - looked_at > OFFERS_KEPT_SECONDS:
+        state.offers = (time.monotonic(), current_offers(session, today))
 
 
 router = APIRouter(include_in_schema=False, dependencies=[Depends(look_for_offers)])
@@ -248,12 +268,18 @@ def page(path: str) -> Callable:
 
 
 @page("/")
-def home(request: Request, catalog: Catalog = Depends(get_catalog)):
+def home(
+    request: Request,
+    catalog: Catalog = Depends(get_catalog),
+    today: date = Depends(get_today),
+):
     if language_of(request) == "ar" and request.cookies.get("lang") == "en":
         # They chose English last time (the cookie is set by js/site.js).
         query = f"?{request.url.query}" if request.url.query else ""
         return RedirectResponse("/en/" + query, 302, {"Cache-Control": "no-store"})
-    response = render(request, "home.html", "/", catalog)
+    offers = request.app.state.offers[1]
+    response = render(request, "home.html", "/", catalog, today=today,
+                      card_offers=with_cards(catalog, offers), shops=offers.shops)
     response.headers["Vary"] = "Cookie"
     return response
 
@@ -318,12 +344,63 @@ def about(request: Request, catalog: Catalog = Depends(get_catalog)):
     return render(request, "about.html", "/about", catalog)
 
 
-PRIVACY_CHANGED_ON = date(2026, 12, 24)  # change it with templates/privacy.html
+PRIVACY_CHANGED_ON = date(2026, 12, 25)  # change it with templates/privacy.html
 
 
 @page("/privacy")
 def privacy(request: Request):
     return render(request, "privacy.html", "/privacy", changed_on=PRIVACY_CHANGED_ON)
+
+
+def with_cards(catalog: Catalog, offers: Offers) -> list[tuple[CardOffer, list[dict]]]:
+    """The offers on the cards themselves, each with its cards."""
+    by_id = {card["id"]: card for card in catalog.data["cards"]}
+    found = [
+        (offer, [by_id[catalog.ids[offer.bank, name]]
+                 for name in offer.cards if (offer.bank, name) in catalog.ids])
+        for offer in offers.cards
+    ]
+    return [(offer, cards) for offer, cards in found if cards]
+
+
+# What someone has to know before asking for one of these, besides what its
+# figures say. (bank, English name as in data/cards)
+CONDITIONS = {
+    ("RIYAD", "Level Up Low Limit Digital Credit Card"): (
+        "حدها الائتماني منخفض ولا يمكن رفعه.", "Its credit limit is low and cannot be raised."),
+}
+
+# Credit cards that most people cannot get, or cannot use as one, so /get-card
+# does not suggest them. /compare still ranks them.
+NOT_FOR_EVERYONE = {
+    # For a Premier account: a salary of 40,000 riyals or a balance of 500,000.
+    ("SAB", "SAB Premier Mastercard Credit Card"),
+    # For an Advance account: an income of 20,000 riyals or a balance of 100,000.
+    ("SAB", "SAB Advance Visa Credit Card"),
+    # For the bank's Private and Diamond customers only.
+    ("RIYAD", "World Elite Mastercard Islamic Credit Card"),
+    ("RIYAD", "World Mastercard Islamic Credit Card"),
+    # Its credit limit is one riyal: it is loaded before it is used.
+    ("GIB", "meem Go Credit Card"),
+}
+
+
+@page("/get-card")
+def get_card(request: Request, catalog: Catalog = Depends(get_catalog)):
+    left_out = {catalog.ids.get(key) for key in NOT_FOR_EVERYONE}
+    choices = {
+        card["id"]: {"page": catalog.bank_pages[card["id"]]} for card in catalog.data["cards"]
+        if card["type"] == "credit" and "fee" in card and card["id"] not in left_out
+    }
+    for key, sentence in CONDITIONS.items():
+        if (card_id := catalog.ids.get(key)) in choices:
+            choices[card_id]["condition"] = sentence
+    for offer, cards in with_cards(catalog, request.app.state.offers[1]):
+        for card in cards:
+            if card["id"] in choices:
+                choices[card["id"]].setdefault("offers", []).append(
+                    {"deal": offer.deal, "until": offer.end.isoformat()})
+    return render(request, "get-card.html", "/get-card", catalog, choices=choices)
 
 
 @page("/offers")
@@ -333,14 +410,11 @@ def offers(
     session: Session = Depends(get_session),
     today: date = Depends(get_today),
 ):
-    running = session.scalars(
-        select(Offer)
-        .where(*running_offers(today))
-        .options(selectinload(Offer.cards), selectinload(Offer.bank), selectinload(Offer.merchant))
-        .order_by(Offer.end_date)
-    ).all()
-    cards = {card["id"]: card for card in catalog.data["cards"]}
-    return render(request, "offers.html", "/offers", catalog, offers=running, cards=cards)
+    # Not the kept ones: an offer approved a moment ago has to be here.
+    running = current_offers(session, today)
+    request.app.state.offers = (time.monotonic(), running)
+    return render(request, "offers.html", "/offers", catalog, today=today, offers=running,
+                  card_offers=with_cards(catalog, running), bank_lists=read_file()["lists"])
 
 
 def best_rate(card: dict) -> tuple[float, Optional[dict]]:
@@ -447,7 +521,7 @@ def robots():
 
 @router.get("/sitemap.xml")
 def sitemap(catalog: Catalog = Depends(get_catalog)):
-    paths = ["/", "/compare", "/pay", "/cards", "/points", "/about", "/privacy"]
+    paths = ["/", "/get-card", "/offers", "/compare", "/pay", "/cards", "/points", "/about", "/privacy"]
     paths += [card_path(card) for card in catalog.data["cards"]]
     rows = "\n".join(
         f"<url><loc>{SITE_URL}{address(path, lang)}</loc></url>"

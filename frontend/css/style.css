@@ -2,8 +2,8 @@
   BestCard styles, for every page except the admin one (admin.css).
 
   Order: fonts, tokens, base, buttons and fields, header, wallet, sections of
-  the home page, inner pages, compare, pay, cards, card, my cards, text pages,
-  sign-in and account.
+  the home page, compare, get a card, pay, all cards, one card, points, text
+  pages, questions, offers, my cards, sign-in and account.
 
   The page is right-to-left in Arabic and left-to-right in English, so spacing
   uses "inline-start/end" and never left/right. Colours come only from the
@@ -419,7 +419,7 @@ h2 {
   z-index: 5;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: clamp(8px, 5vw - 32px, 28px);
   width: min(var(--wide), 100% - 40px);
   margin-inline: auto;
   height: 72px;
@@ -447,7 +447,8 @@ h2 {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 clamp(8px, 1.2vw, 14px); /* the English names just fit at 820px */
+  padding: 0 clamp(6px, 2.4vw - 13px, 14px); /* the names just fit at 820px */
+  white-space: nowrap;
   text-decoration: none;
   font-weight: 500;
   border-radius: 12px;
@@ -457,6 +458,11 @@ h2 {
   font-weight: 750;
   box-shadow: inset 0 -3px 0 var(--gold);
   border-radius: 12px 12px 0 0;
+}
+@media (max-width: 1099px) {
+  .nav .extra {
+    display: none; /* the footer has them too */
+  }
 }
 .tools {
   display: flex;
@@ -563,7 +569,8 @@ h2 {
     bottom: 0;
     z-index: 20;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
     padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
     background: var(--surface);
     border-top: 1px solid var(--line);
@@ -1327,7 +1334,10 @@ input[type="range"]:active::-webkit-slider-thumb {
   }
   .sum div,
   .sum .net {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0; /* a long name takes two lines, and the amounts stay on one */
     margin: 0;
     padding: 0;
     border: 0;
@@ -1371,6 +1381,118 @@ input[type="range"]:active::-webkit-slider-thumb {
 }
 .band.alt {
   background: var(--surface);
+}
+.under {
+  margin-top: 8px;
+  max-width: 62ch;
+  color: var(--ink-2);
+}
+.lives {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 26px;
+}
+.lives a {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 20px 8px 16px;
+  border-radius: 20px;
+  background: var(--surface-2);
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.16s var(--out);
+}
+.lives .kind-place {
+  width: 64px;
+  height: 64px;
+}
+.lives a:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lives a:hover .kind-place {
+    transform: translateY(-4px) scale(1.06);
+  }
+}
+.offer-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+.offer-link {
+  display: grid;
+  align-content: start;
+  height: 100%;
+  padding: 20px 20px 18px;
+  border-radius: 20px;
+  background: var(--surface);
+  text-decoration: none;
+}
+.offer-link b {
+  margin-top: 16px;
+  font-size: 1.1875rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.offer-link .until {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+/* The cards of one offer, held like a hand of cards. */
+.hand {
+  display: flex;
+}
+.hand .picture {
+  width: 116px;
+  box-shadow: 0 6px 12px -5px rgba(var(--shadow), 0.55);
+}
+.hand .picture + .picture {
+  margin-inline-start: -58px;
+}
+.offer-links + .coupons {
+  margin-top: 18px;
+}
+/* These lead to the offers page and never open here, so a row keeps one height. */
+.band .coupons {
+  align-items: stretch;
+}
+a.coupon {
+  height: 100%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .offer-link:hover b,
+  a.coupon:hover .shop {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+}
+@media (max-width: 819px) {
+  .lives {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .lives a {
+    padding: 14px 4px 12px;
+    font-size: 1rem;
+  }
+  .lives .kind-place {
+    width: 52px;
+    height: 52px;
+  }
+  .offer-links {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .offer-links + .coupons {
+    margin-top: 10px;
+  }
 }
 .pick {
   display: flex;
@@ -1454,6 +1576,9 @@ input[type="range"]:active::-webkit-slider-thumb {
   font-size: 1rem;
   line-height: 1.45;
   display: block;
+}
+.uses .room::first-letter {
+  text-transform: uppercase; /* it starts with whichever limit comes first */
 }
 .uses .rate {
   font-weight: 800;
@@ -1698,11 +1823,15 @@ input[type="range"]:active::-webkit-slider-thumb {
   min-height: 300px; /* the six lines of the month we assume */
 }
 .line {
+  --name: 5.1em; /* as wide as the longest word of a name: "Electronics" */
   display: grid;
-  grid-template-columns: 34px 5.1em minmax(0, 1fr) 4.6em;
+  grid-template-columns: 34px var(--name) minmax(0, 1fr) 4.6em;
   gap: 10px;
   align-items: center;
   min-height: 50px;
+}
+.line:lang(en) {
+  --name: 5.65em;
 }
 .line svg {
   width: 32px;
@@ -2035,13 +2164,24 @@ input[type="range"]:active::-webkit-slider-thumb {
     padding: 20px 16px 30px;
   }
   .line {
-    grid-template-columns: 30px 4.6em minmax(0, 1fr) 4em;
+    --name: 4.95em;
+    grid-template-columns: 30px var(--name) minmax(0, 1fr) 4em;
     gap: 8px;
   }
   .line svg {
     width: 28px;
     height: 28px;
   }
+  .picture {
+    grid-row: 1;
+    width: 84px;
+  }
+  .detail {
+    padding: 4px 14px 18px;
+  }
+}
+/* On a phone, and beside the receipt on a small laptop. */
+@container (max-width: 620px) {
   .rank > button,
   .rank.first > button {
     grid-template-columns: 84px minmax(0, 1fr) auto;
@@ -2051,7 +2191,7 @@ input[type="range"]:active::-webkit-slider-thumb {
   .rank.first > button {
     grid-template-columns: 112px minmax(0, 1fr) auto;
   }
-  .picture {
+  .rank .picture {
     grid-row: 1;
     width: 84px;
   }
@@ -2088,8 +2228,358 @@ input[type="range"]:active::-webkit-slider-thumb {
     margin-top: 0;
     height: 8px;
   }
-  .detail {
-    padding: 4px 14px 18px;
+}
+@container (max-width: 340px) {
+  .rank.first > button {
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+  }
+  .rank.first .picture {
+    width: 84px;
+  }
+}
+@container (max-width: 300px) {
+  .rank.first .net {
+    font-size: 1.25rem;
+  }
+}
+
+/* ---------- get a card: a form on a clipboard and the cards it leads to ---------- */
+.page > .wrap + .columns {
+  margin-top: 46px;
+}
+.clipboard {
+  position: sticky;
+  top: 30px;
+  padding: 22px 14px 14px;
+  border-radius: 22px;
+  background: linear-gradient(var(--device), var(--device-end));
+  box-shadow:
+    0 6px 0 var(--device-edge),
+    0 26px 34px -18px rgba(var(--shadow), 0.6);
+}
+/* The clip, with a hole to hang the board by. */
+.clipboard::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -16px;
+  inset-inline: 0;
+  width: 138px;
+  height: 50px;
+  margin-inline: auto;
+  border-radius: 16px 16px 9px 9px;
+  background:
+    radial-gradient(circle at 50% 15px, var(--device-end) 5px, #0000 5.5px),
+    linear-gradient(#0000 34px, rgba(0, 0, 0, 0.16) 34px 36px, #0000 36px),
+    linear-gradient(#edf2f1, #b9c9cc);
+  box-shadow:
+    0 5px 8px -3px rgba(0, 0, 0, 0.4),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.14);
+}
+.form {
+  padding: 40px 20px 20px;
+  border-radius: 5px 5px 10px 10px;
+  background: var(--surface);
+}
+.form > div:not(.winner) + div:not(.winner) {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--line);
+}
+.answers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+.answer {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 46px;
+  padding: 10px 4px;
+  font-weight: 550;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+.answer input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* The answer is circled with a pen. */
+.answer::after {
+  content: "";
+  position: absolute;
+  inset: -2px -3px -7px;
+  border: 2.5px solid var(--ink);
+  border-radius: 40% 46% 42% 38% / 46% 40% 50% 42%;
+  opacity: 0;
+  transform: rotate(-9deg) scale(0.86);
+  transition:
+    transform 0.2s var(--out),
+    opacity 0.12s;
+  pointer-events: none;
+}
+.answer:has(:checked) {
+  font-weight: 750;
+}
+.answer:has(:checked)::after {
+  opacity: 1;
+  transform: rotate(-2deg);
+}
+.answer:has(:focus-visible) {
+  outline: 3px solid var(--field);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+.month-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.month-line output {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.month-line input::-webkit-slider-runnable-track {
+  background: linear-gradient(var(--to, to left), var(--ink) var(--p), var(--soft) var(--p));
+}
+.month-line input::-moz-range-track {
+  background: linear-gradient(var(--to, to left), var(--ink) var(--p), var(--soft) var(--p));
+}
+.check-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-top: 14px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.check-line input {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border: 2.5px solid var(--field);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.check-line input::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 6px;
+  top: -9px;
+  width: 11px;
+  height: 24px;
+  border: solid var(--ink);
+  border-width: 0 4px 4px 0;
+  border-radius: 2px;
+  opacity: 0;
+  transform: rotate(38deg) scale(0.6);
+  transition:
+    transform 0.16s var(--out),
+    opacity 0.1s;
+}
+.check-line input:checked::after {
+  opacity: 1;
+  transform: rotate(38deg);
+}
+.form .winner {
+  display: none; /* beside the form there is no need for it */
+}
+.results h2 {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+}
+.results {
+  container-type: inline-size;
+}
+.results > .fine {
+  max-width: 66ch;
+}
+.results > .fine + .fine {
+  margin-top: 8px;
+}
+.results a {
+  text-underline-offset: 5px;
+}
+.picks {
+  display: grid;
+  gap: 14px;
+  min-height: 60svh; /* until the cards come */
+  align-content: start;
+  margin: 18px 0 20px;
+}
+.pick-card {
+  padding: 18px 22px 22px;
+  border-radius: 20px;
+  background: var(--surface);
+}
+.pick-head {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 18px;
+}
+.pick-head .picture {
+  grid-row: auto;
+  width: 100%;
+  border-radius: 9px;
+}
+.pick-head h3 {
+  font-size: 1.1875rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.pick-head h3 a {
+  text-decoration: none;
+}
+.pick-head .bank {
+  color: var(--ink-2);
+}
+.pick-head .net {
+  text-align: end;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.pick-head strong {
+  font-size: 1.75rem;
+  font-weight: 850;
+  line-height: 1.15;
+}
+.pick-head .net span {
+  display: block;
+}
+.pick-head small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-weight: 450;
+}
+.pick-card.first .pick-head {
+  grid-template-columns: 172px minmax(0, 1fr) auto;
+}
+.pick-card.first h3 {
+  font-size: 1.375rem;
+}
+.pick-card.first strong {
+  font-size: 2.3rem;
+}
+.pick-card .uses {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--line);
+}
+.pick-card .uses li {
+  grid-template-columns: 36px 3.1em minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.pick-card .uses li > svg {
+  width: 36px;
+  height: 36px;
+}
+.pick-card .uses :is(b, .rate) {
+  padding-top: 5px; /* the first line is level with the icon's middle */
+  font-size: 1.125rem;
+  line-height: 26px;
+}
+.pick-card .uses b {
+  display: block;
+  font-weight: 650;
+}
+.pick-card .uses .room:empty {
+  display: none;
+}
+.pick-card .notes {
+  gap: 4px;
+  margin-top: 16px;
+  color: var(--ink-2);
+}
+.now {
+  margin-top: 16px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--gold) 24%, var(--surface));
+}
+.now a {
+  white-space: nowrap;
+}
+.pick-card .after {
+  margin-top: 18px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pick-head h3 a:hover {
+    text-decoration: underline;
+  }
+}
+@media (max-width: 959px) {
+  .page > .wrap + .columns {
+    margin-top: 40px;
+  }
+  .clipboard {
+    position: relative;
+    top: 0;
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+  .form .winner:not(:empty) {
+    display: grid;
+  }
+}
+@media (max-width: 559px) {
+  .clipboard {
+    padding: 20px 10px 10px;
+  }
+  .form {
+    padding: 36px 14px 16px;
+  }
+}
+/* On a phone, and beside the form on a small laptop. */
+@container (max-width: 620px) {
+  .pick-card {
+    padding: 16px 16px 20px;
+  }
+  .pick-head,
+  .pick-card.first .pick-head {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 10px 14px;
+  }
+  .pick-card.first h3 {
+    font-size: 1.1875rem;
+  }
+  .pick-head .net {
+    grid-column: 1/-1;
+    text-align: start;
+  }
+  .pick-head small {
+    display: inline;
+  }
+  .pick-head small + small::before {
+    content: "\b7";
+    margin-inline: 8px;
+  }
+  .pick-card.first strong {
+    font-size: 2rem;
+  }
+  .pick-card .uses {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
   }
 }
 
@@ -2436,7 +2926,21 @@ input[type="range"]:active::-webkit-slider-thumb {
   justify-items: start;
   gap: 14px;
 }
+@media (min-width: 360px) and (max-width: 389px) {
+  .key:lang(en) {
+    font-size: 0.75rem; /* for "Everything" and "Electronics", four in a row */
+  }
+}
 @media (max-width: 359px) {
+  .line {
+    --name: 4.4em;
+  }
+  .line:lang(en) {
+    --name: 5em;
+  }
+  .line label {
+    font-size: 0.9375rem;
+  }
   .keys {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -2487,7 +2991,7 @@ input[type="range"]:active::-webkit-slider-thumb {
   }
   .key {
     min-height: 68px;
-    padding: 4px 1px 6px;
+    padding: 4px 2px 6px;
     font-size: 0.8125rem;
   }
   .key .kind-place {
@@ -2790,6 +3294,12 @@ input[type="range"]:active::-webkit-slider-thumb {
     width: auto;
   }
 }
+@media (max-width: 359px) {
+  .tile {
+    grid-template-columns: 80px minmax(0, 1fr) auto;
+    column-gap: 10px;
+  }
+}
 
 /* ---------- one card ---------- */
 .card-page {
@@ -2823,15 +3333,18 @@ input[type="range"]:active::-webkit-slider-thumb {
   gap: 4px 10px;
   margin-top: 8px;
 }
-.whose img {
+.whose img,
+.logo {
+  flex: none;
   width: 40px;
   height: 28px;
   padding: 3px;
   object-fit: contain;
   border-radius: 7px;
-  background: #fff;
+  background: #fff; /* the logos are drawn for white */
 }
-.whose [data-bank="ALINMA"] {
+.whose [data-bank="ALINMA"],
+.logo[data-logo="ALINMA"] {
   background: #002134;
 }
 .whose a {
@@ -2846,7 +3359,7 @@ input[type="range"]:active::-webkit-slider-thumb {
   color: var(--ink-2);
 }
 .year-box {
-  min-height: 236px; /* its height once the script has filled it */
+  min-height: 239px; /* its height once the script has filled it */
   margin-top: 18px;
   padding: 16px 18px 14px;
   border-radius: 18px;
@@ -3003,14 +3516,14 @@ p.from {
     margin-inline: auto;
   }
   .year-box {
-    min-height: 186px;
+    min-height: 187px;
   }
   .facts {
     padding: 22px 18px 26px;
     border-radius: 22px;
   }
   .facts .uses li {
-    grid-template-columns: 40px 3.7em minmax(0, 1fr);
+    grid-template-columns: 40px 3.95em minmax(0, 1fr);
     gap: 10px;
   }
   .facts .kind-place {
@@ -3265,22 +3778,399 @@ p.from {
   border-radius: 22px;
   background: var(--surface);
 }
-.offers li {
-  max-width: 46rem;
-  margin-top: 18px;
-  padding: 22px 26px 24px;
-  border-radius: 22px;
-  background: var(--surface);
-}
-.offers h2 {
-  font-size: 1.3125rem;
-}
-.offers a {
-  text-underline-offset: 4px;
-}
 @media (max-width: 819px) {
   .prose .mark {
     padding: 20px 18px 22px;
+  }
+}
+
+/* ---------- questions ---------- */
+.questions {
+  margin-top: 14px;
+  max-width: 48rem;
+}
+.question {
+  border-top: 2px dashed var(--line);
+  scroll-margin-top: 16px;
+}
+.question:last-child {
+  border-bottom: 2px dashed var(--line);
+}
+.question summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 60px;
+  padding: 12px 0;
+  list-style: none;
+  cursor: pointer;
+}
+.question summary::-webkit-details-marker {
+  display: none;
+}
+.question h3 {
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.question summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 8px;
+  border: solid var(--ink-2);
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 0.2s var(--out);
+}
+.question[open] summary::after {
+  transform: translateY(25%) rotate(225deg);
+}
+.question > div {
+  max-width: 64ch;
+  padding: 0 0 20px;
+  line-height: 1.75;
+}
+.question > div > * + * {
+  margin-top: 10px;
+}
+.question a {
+  text-underline-offset: 5px;
+}
+
+/* ---------- offers ---------- */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  background: var(--soft);
+  font-weight: 600;
+  text-decoration: none;
+}
+.part,
+.topic,
+.coupon {
+  scroll-margin-top: 16px;
+}
+.soon {
+  color: var(--bad);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.card-offers {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+/* What it says, and next to it the cards it is for. */
+.card-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(316px);
+  grid-template-rows: repeat(5, auto) 1fr; /* the last one takes what the pictures leave */
+  gap: 0 48px;
+  padding: 18px 24px 20px;
+  border-radius: 22px;
+  background: var(--surface);
+}
+.card-offer > * {
+  grid-column: 1;
+}
+.card-offer .whose {
+  margin-top: 0;
+}
+.card-offer .soon::before {
+  content: "\b7";
+  margin-inline-end: 10px;
+}
+.card-offer h3 {
+  margin-top: 10px;
+  font-size: 1.375rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.card-offer .offer-cards {
+  grid-column: 2;
+  grid-row: 1/7;
+}
+.offer-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-content: start;
+}
+.offer-cards a {
+  display: block;
+  width: 96px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.offer-cards li:only-child a {
+  width: 168px;
+}
+.offer-cards .picture {
+  width: 100%;
+  margin-bottom: 6px;
+}
+.card-offer .notes {
+  margin-top: 12px;
+}
+.card-offer .warning {
+  margin: 14px 0 0;
+}
+.card-offer .from {
+  margin-top: 14px;
+}
+.topic {
+  margin-top: 40px;
+}
+.topic h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.3125rem;
+  font-weight: 750;
+}
+/* A discount is a paper coupon: the shop on one side of the tear line, and on
+   the other what the cards of each bank get there. */
+.coupons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  align-items: start;
+  margin-top: 16px;
+}
+.coupon {
+  --deals: 56%;
+  --tear: var(--deals); /* from the left edge */
+  --hole: 8px;
+  display: block;
+}
+[dir="ltr"] .coupon {
+  --tear: calc(100% - var(--deals));
+}
+.coupon summary,
+a.coupon {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--deals);
+  align-items: center;
+  min-height: 76px;
+  border-radius: 14px;
+  background: var(--surface);
+  text-decoration: none;
+  cursor: pointer;
+  --holes:
+    radial-gradient(circle at var(--tear) 0, #0000 var(--hole), #000 calc(var(--hole) + 0.5px)),
+    radial-gradient(circle at var(--tear) 100%, #0000 var(--hole), #000 calc(var(--hole) + 0.5px));
+  -webkit-mask: var(--holes);
+  -webkit-mask-composite: source-in;
+  mask: var(--holes);
+  mask-composite: intersect;
+}
+.coupon summary {
+  list-style: none;
+}
+.coupon summary::-webkit-details-marker {
+  display: none;
+}
+.coupon summary:focus-visible,
+a.coupon:focus-visible {
+  outline-offset: -5px; /* the holes would cut a line drawn outside */
+  border-radius: 14px;
+}
+.coupon .shop {
+  padding: 12px 18px;
+  font-size: 1.125rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.coupon .deals {
+  align-self: stretch;
+  display: grid;
+  gap: 8px;
+  align-content: center;
+  margin-block: 14px;
+  padding-inline: 16px 42px;
+  border-inline-start: 2px dashed var(--line);
+}
+.coupon .logo {
+  width: 54px;
+  height: 32px;
+  padding: 2px;
+}
+.coupon .deal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.35;
+}
+.coupon .deal b {
+  font-weight: 700;
+}
+.coupon .soon {
+  display: block;
+  font-size: 0.875rem;
+}
+.coupon summary::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 20px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border: solid var(--ink-2);
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.2s var(--out);
+}
+.coupon[open] summary::after {
+  transform: translateY(-20%) rotate(225deg);
+}
+.coupon[open] summary {
+  border-radius: 14px 14px 0 0;
+}
+.terms {
+  padding: 0 18px 16px;
+  border-radius: 0 0 14px 14px;
+  background: var(--surface);
+}
+.terms > div {
+  padding-top: 14px;
+  border-top: 2px dashed var(--line);
+}
+.terms > div + div {
+  margin-top: 16px;
+}
+.terms .whose {
+  margin: 0 0 8px;
+}
+.terms dl {
+  margin-top: 12px;
+}
+.terms dl div {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  gap: 12px;
+}
+.terms dt {
+  color: var(--ink-2);
+}
+.terms .from {
+  margin-top: 8px;
+}
+.code {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.code button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px dashed var(--field);
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: transform 0.14s var(--out);
+}
+.code button:active {
+  transform: scale(0.97);
+}
+.code svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+.bank-lists {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 16px;
+}
+.bank-lists a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 16px 0 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+[dir="rtl"] .bank-lists a {
+  padding: 0 12px 0 16px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .jump a:hover {
+    background: var(--line);
+  }
+  .bank-lists a:hover span,
+  .offer-cards a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+@media (max-width: 819px) {
+  .coupons {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .coupon {
+    --deals: 60%;
+  }
+  .card-offer {
+    display: block;
+    padding: 16px 18px 18px;
+  }
+  .card-offer .offer-cards {
+    margin-top: 14px;
+  }
+  .coupon .shop {
+    padding-inline: 16px 12px;
+  }
+  .coupon .deals {
+    padding-inline: 12px 36px;
+  }
+  .coupon summary::after {
+    inset-inline-end: 16px;
+  }
+}
+@media (max-width: 374px) {
+  .coupon .shop {
+    padding-inline: 14px 6px;
+    font-size: 1rem;
+  }
+  .coupon .deals {
+    padding-inline: 10px 30px;
+  }
+  .coupon .deal {
+    gap: 8px;
+  }
+  .coupon .logo {
+    width: 46px;
+    height: 28px;
+  }
+  .coupon summary::after {
+    inset-inline-end: 13px;
   }
 }
 
@@ -3550,6 +4440,8 @@ p.from {
   .purchases {
     padding: 0 14px 8px;
   }
+  .routes li,
+  .owned li,
   .purchases li {
     gap: 10px;
   }
@@ -3558,6 +4450,30 @@ p.from {
   }
   #pocket .pick .button {
     flex: 1;
+  }
+}
+@media (max-width: 559px) {
+  .owned li {
+    grid-template-columns: 72px minmax(0, 1fr) auto 40px;
+  }
+  .owned .picture {
+    width: 72px;
+  }
+}
+@media (max-width: 359px) {
+  .routes li {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+  }
+  .routes .picture {
+    display: none; /* its name is there */
+  }
+  .owned li {
+    grid-template-columns: 50px minmax(0, 1fr) auto 40px;
+    gap: 8px;
+  }
+  .owned .picture {
+    width: 50px;
+    border-radius: 5px;
   }
 }
 

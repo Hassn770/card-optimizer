@@ -1,0 +1,3704 @@
+{
+ "lists": {
+  "RAJHI": "https://www.alrajhibank.com.sa/ar/Personal/Offers/CardsOffers",
+  "SNB": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/credit-card-promotions",
+  "RIYAD": "https://www.riyadbank.com/ar/personal-banking/credit-cards/offers",
+  "SAB": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/all-offers/",
+  "ALINMA": "https://www.alinma.com/ar/Media-Campaigns/Stores",
+  "BSF": "https://bsf.sa/arabic/personal/cards/offers/all-offers",
+  "ANB": "https://anb.com.sa/en/web/anb/cc-offers",
+  "ALBILAD": "https://www.bankalbilad.com.sa/ar/personal/cards/offers/Pages/default.aspx",
+  "ALJAZIRA": "https://www.aljazirabank.com.sa/ar-sa/personal/offers",
+  "SAIB": "https://sib.com.sa/ar/personal/loyalty-programs/sib-discounts-program"
+ },
+ "cards": [
+  {
+   "bank": "RAJHI",
+   "cards": [
+    "Infinite Credit Card",
+    "Signature Credit Card",
+    "SELECTIVE Credit Card",
+    "Platinum Credit Card"
+   ],
+   "deal": [
+    "بدون رسوم إصدار أو رسوم سنوية، مع نقاط ترحيبية",
+    "No issuing fee and no yearly fee, plus welcome points"
+   ],
+   "text": [
+    [
+     "الرسوم المعتادة قبل الضريبة: 990 ريال لإنفينيت، و790 لسيجنتشر وسيليكتيف، و490 لبلاتينيوم.",
+     "The usual fees before VAT are 990 riyals for Infinite, 790 for Signature and SELECTIVE, and 490 for Platinum."
+    ],
+    [
+     "النقاط الترحيبية: 150,000 لإنفينيت و75,000 لسيجنتشر وسيليكتيف إذا صرفت 25,000 ريال خلال أول 90 يوماً، و25,000 لبلاتينيوم إذا صرفت 15,000 ريال.",
+     "Welcome points: 150,000 for Infinite and 75,000 for Signature and SELECTIVE if you spend 25,000 riyals in the first 90 days, and 25,000 for Platinum if you spend 15,000."
+    ]
+   ],
+   "watch": [
+    "إذا ألغيت البطاقة قبل موعد رسوم السنة الثانية، فقد يأخذ منك البنك رسوم سنة كاملة حسب شروطه.",
+    "If you cancel before the second year's fee is due, the bank may charge you a full year's fee under its terms."
+   ],
+   "start": "2026-10-01",
+   "end": "2026-12-31",
+   "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Credit-Cards/Infinite-Credit-Card",
+   "verified_at": "2026-12-25"
+  },
+  {
+   "bank": "ALINMA",
+   "cards": [
+    "Alinma Credit Card Infinite",
+    "Alinma Credit Card Signature",
+    "Alinma Credit Card Platinum"
+   ],
+   "deal": [
+    "بدون رسوم إصدار أو رسوم سنوية",
+    "No issuing fee and no yearly fee"
+   ],
+   "text": [
+    [
+     "للبطاقة الأساسية وأول بطاقة إضافية، عند طلبها من الفرع.",
+     "For the main card and the first extra card, when you ask for them at a branch."
+    ],
+    [
+     "الرسوم المعتادة قبل الضريبة: 300 ريال لإنفينيت، و250 لسيجنتشر، و100 لبلاتينيوم.",
+     "The usual fees before VAT are 300 riyals for Infinite, 250 for Signature and 100 for Platinum."
+    ]
+   ],
+   "watch": [
+    "صفحة البنك لا توضح هل الإعفاء للسنة الأولى فقط أو لكل السنوات. اسأل الفرع قبل التوقيع.",
+    "The bank's page does not say whether this is for the first year only or for every year. Ask the branch before you sign."
+   ],
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "source_url": "https://www.alinma.com/ar/Retail/Cards/alinma-Credit-Card/Infinite",
+   "verified_at": "2026-12-25"
+  },
+  {
+   "bank": "ALINMA",
+   "cards": [
+    "Alinma AlFursan Platinum Credit Card"
+   ],
+   "deal": [
+    "5,000 ميل ترحيبي",
+    "5,000 welcome miles"
+   ],
+   "text": [
+    [
+     "تصل أميال الفرسان بعد تفعيل البطاقة واستخدامها.",
+     "The AlFursan miles arrive after you activate the card and use it."
+    ]
+   ],
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "source_url": "https://www.alinma.com/ar/Retail/Cards/AlFursan-Credit-Card",
+   "verified_at": "2026-12-25"
+  },
+  {
+   "bank": "ALINMA",
+   "cards": [
+    "Alinma Traveler Card"
+   ],
+   "deal": [
+    "بدون رسوم إصدار، وبدون رسوم على الشراء من خارج السعودية",
+    "No issuing fee and no fee on foreign purchases"
+   ],
+   "text": [
+    [
+     "بطاقة مسبقة الدفع متعددة العملات، أي أنك تشحنها قبل استخدامها. إضافة العملات مجانية.",
+     "A prepaid card for several currencies: you load it before you use it. Adding currencies is free."
+    ]
+   ],
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "source_url": "https://www.alinma.com/ar/Retail/Cards/Traveler-Card",
+   "verified_at": "2026-12-25"
+  },
+  {
+   "bank": "RIYAD",
+   "cards": [
+    "Cashback Visa Signature Islamic Credit Card"
+   ],
+   "deal": [
+    "استرداد رسوم السنة الأولى، 500 ريال",
+    "The first year's 500 riyal fee back"
+   ],
+   "text": [
+    [
+     "للبطاقات الجديدة الصادرة في ديسمبر، إذا صرفت 3,000 ريال خلال أول 30 يوماً. يصل المبلغ خلال 60 يوماً بعد نهاية الحملة.",
+     "For new cards issued in December, if you spend 3,000 riyals in the first 30 days. The money arrives within 60 days after the campaign ends."
+    ],
+    [
+     "السحب النقدي وفواتير سداد والتحويلات وشحن المحافظ لا تدخل في الـ 3,000 ريال.",
+     "Cash withdrawals, SADAD bills, transfers and wallet top-ups do not count towards the 3,000."
+    ]
+   ],
+   "watch": [
+    "تدفع الرسوم كاملة من السنة الثانية.",
+    "You pay the full fee from the second year."
+   ],
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "source_url": "https://www.riyadbank.com/ar/cashback",
+   "verified_at": "2026-12-25"
+  },
+  {
+   "bank": "RIYAD",
+   "cards": [
+    "Level Up Low Limit Digital Credit Card"
+   ],
+   "deal": [
+    "بدون رسوم على الشراء من خارج السعودية",
+    "No fee on foreign purchases"
+   ],
+   "text": [
+    [
+     "بدون حد أدنى أو أقصى. بعد نهاية العرض تصبح الرسوم 2%.",
+     "No minimum or maximum. When the offer ends, the fee becomes 2%."
+    ],
+    [
+     "ومع البطاقة شهر مجاني من جاهز برايم إذا صرفت 1,000 ريال خلال أول 30 يوماً، وكاش باك 15% في متجر الهلال الإلكتروني حتى 10 ديسمبر 2027.",
+     "The card also gives a free month of Jahez Prime if you spend 1,000 riyals in the first 30 days, and 15% cashback at the Al Hilal online store until 10 December 2027."
+    ]
+   ],
+   "start": "2026-12-13",
+   "end": "2027-02-13",
+   "source_url": "https://www.riyadbank.com/ar/level-up-low-limit-virtual-card",
+   "verified_at": "2026-12-25"
+  },
+  {
+   "bank": "ALBILAD",
+   "cards": [
+    "Albilad Travel Pass Infinite Credit Card",
+    "Albilad Travel Pass Signature Credit Card"
+   ],
+   "deal": [
+    "استرداد رسوم السنة الأولى",
+    "The first year's fee back"
+   ],
+   "text": [
+    [
+     "إنفينيت: تسترد 1,000 ريال إذا صرفت 10,000 خلال أول 90 يوماً. سيغنتشر: تسترد 500 ريال إذا صرفت 5,000. الضريبة لا تُسترد.",
+     "Infinite: 1,000 riyals back if you spend 10,000 in the first 90 days. Signature: 500 riyals back if you spend 5,000. VAT is not returned."
+    ],
+    [
+     "ومعها نقاط ترحيبية على أول عملية شراء: 300,000 لإنفينيت و150,000 لسيغنتشر.",
+     "Both also give welcome points on the first purchase: 300,000 with Infinite and 150,000 with Signature."
+    ]
+   ],
+   "watch": [
+    "صفحة العرض تذكر 31 ديسمبر للبطاقتين، لكن صفحة بطاقة سيغنتشر تذكر أن عرضها انتهى في 30 نوفمبر. اسأل البنك قبل التقديم على سيغنتشر.",
+    "The offer's page says 31 December for both cards, but the Signature card's own page says its offer ended on 30 November. Ask the bank before you apply for the Signature."
+   ],
+   "start": "2026-09-17",
+   "end": "2026-12-31",
+   "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/offers/Pages/Travel-Pass-Card-offer.aspx",
+   "verified_at": "2026-12-25"
+  },
+  {
+   "bank": "ALBILAD",
+   "cards": [
+    "Albilad Travel Pass Infinite Credit Card",
+    "Albilad Travel Pass Signature Credit Card",
+    "Albilad Tamkeen Plus Infinite Credit Card",
+    "Albilad Tamkeen Plus Signature Credit Card",
+    "Albilad Tamkeen Plus Platinum Credit Card",
+    "Albilad Tamkeen Plus Classic Credit Card"
+   ],
+   "deal": [
+    "بدون رسوم على الشراء أونلاين من خارج السعودية",
+    "No fee on online purchases from abroad"
+   ],
+   "text": [
+    [
+     "يحسب البنك الرسوم عند الشراء، ثم يعيدها لك كاش باك قبل 31 يناير 2027. الضريبة لا تُسترد.",
+     "The bank charges the fee when you buy, then pays it back as cashback by 31 January 2027. VAT is not returned."
+    ],
+    [
+     "للمتاجر الإلكترونية فقط. لا يشمل الدفع بالبطاقة في المحلات والسحب النقدي.",
+     "For online shops only. Not for paying by card in shops or withdrawing cash."
+    ]
+   ],
+   "start": "2026-12-20",
+   "end": "2027-01-05",
+   "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/offers/Pages/0-International-Transaction.aspx",
+   "verified_at": "2026-12-25"
+  },
+  {
+   "bank": "GIB",
+   "cards": [
+    "meem Signature Credit Card",
+    "meem Platinum Credit Card"
+   ],
+   "deal": [
+    "بدون رسوم سنوية",
+    "No yearly fee"
+   ],
+   "text": [
+    [
+     "الرسوم المعتادة قبل الضريبة: 500 ريال لسيغنتشر و350 لبلاتينيوم.",
+     "The usual fees before VAT are 500 riyals for Signature and 350 for Platinum."
+    ]
+   ],
+   "watch": [
+    "صفحة البطاقة تذكر 31 ديسمبر، لكن شروط العرض تذكر البطاقات الصادرة حتى 30 سبتمبر 2026 فقط. اسأل البنك قبل التقديم.",
+    "The card's page says until 31 December, but the terms mention only cards issued up to 30 September 2026. Ask the bank before you apply."
+   ],
+   "end": "2026-12-31",
+   "source_url": "https://meem.com.sa/signature-credit-card",
+   "verified_at": "2026-12-25"
+  }
+ ],
+ "shops": [
+  {
+   "shop": [
+    "مايسترو بيتزا",
+    "Maestro Pizza"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 40%",
+      "40% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "في موقع مايسترو فقط، ومرة واحدة لكل عميل.",
+      "On the Maestro website only, once per customer."
+     ],
+     "code": "SNB40",
+     "start": "2026-10-22",
+     "end": "2027-10-18",
+     "source_url": "https://www.alahli.com/ar/offers/maestro-pizza",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 40%",
+      "40% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في موقع مايسترو وتطبيقه، ومرة واحدة لكل عميل. لا يشمل تطبيقات التوصيل.",
+      "On the Maestro website and app, once per customer. Not on delivery apps."
+     ],
+     "code": "SAB40",
+     "wallets": false,
+     "start": "2026-10-25",
+     "end": "2027-10-25",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/maestro-pizza-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "كوستا كوفي",
+    "Costa Coffee"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "في كل الفروع، بدون حد أدنى أو أقصى. أظهر البطاقة نفسها عند الدفع.",
+      "In every branch, with no minimum or maximum. Show the card itself when you pay."
+     ],
+     "start": "2026-07-19",
+     "end": "2027-07-01",
+     "source_url": "https://www.alahli.com/ar/offers/costa-coffee",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في كل فروع السعودية، بدون حد أدنى أو أقصى. اطلب الخصم قبل الدفع.",
+      "In every branch in Saudi Arabia, with no minimum or maximum. Ask for the discount before you pay."
+     ],
+     "wallets": false,
+     "start": "2026-08-01",
+     "end": "2027-07-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/costa-coffee-tc/",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "ALJAZIRA",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الجزيرة الائتمانية ومدى",
+      "Aljazira credit and mada cards"
+     ],
+     "text": [
+      "في كل الفروع، بدون حد أدنى أو أقصى. أظهر البطاقة نفسها عند الدفع.",
+      "In every branch, with no minimum or maximum. Show the card itself when you pay."
+     ],
+     "start": "2026-07-05",
+     "end": "2027-07-01",
+     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/offers",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "تيم هورتنز",
+    "Tim Hortons"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الإنماء الائتمانية ومدى ومسبقة الدفع",
+      "Alinma credit, mada and prepaid cards"
+     ],
+     "text": [
+      "في الفروع ما عدا فروع المطارات. لا يشمل تطبيقات التوصيل والأكواب وأكياس القهوة.",
+      "In branches, except at airports. Not on delivery apps, cups or bags of coffee."
+     ],
+     "start": "2026-12-03",
+     "end": "2027-06-21",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Restaurants-and-Sweets/Tim-Hortons-New",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "SAB",
+     "deal": [
+      "اشترِ مشروباً واحصل على الثاني مجاناً",
+      "Buy one drink, get one free"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ما عدا بطاقتي وعملتي وأقساط",
+      "SAB credit cards except Bitaqati, Omlaty and Aqsat"
+     ],
+     "text": [
+      "في الفروع فقط. يمكن استخدامه أكثر من مرة.",
+      "In branches only. You can use it more than once."
+     ],
+     "wallets": false,
+     "start": "2026-05-05",
+     "end": "2026-12-31",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/tim-hortons-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "كيتا",
+    "Keeta"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "RIYAD",
+     "deal": [
+      "خصم 50 ريال على طلب قيمته 100 ريال",
+      "50 riyals off when you order for 100"
+     ],
+     "cards": [
+      "بطاقات الرياض ماستركارد الائتمانية",
+      "Riyad Bank Mastercard credit cards"
+     ],
+     "text": [
+      "كل جمعة وسبت، ومرتين في الأسبوع بحد أقصى. للتوصيل فقط. أدخل بيانات البطاقة في التطبيق. العدد محدود.",
+      "Every Friday and Saturday, twice a week at most. Delivery only. Type the card's details in the app. The number of discounts is limited."
+     ],
+     "wallets": false,
+     "start": "2026-11-20",
+     "end": "2027-01-02",
+     "source_url": "https://www.riyadbank.com/ar/keeta-campaign",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "آيهوب",
+    "IHOP"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "كل بطاقات الإنماء",
+      "Every Alinma card"
+     ],
+     "text": [
+      "داخل المطعم أو للاستلام من الفرع. لا يشمل التوصيل وعروض الغداء. يطلب المطعم اسمك ورقم جوالك.",
+      "Dine in or pick up. Not on delivery, lunch deals or value meals. The restaurant asks for your name and mobile number."
+     ],
+     "start": "2026-12-03",
+     "end": "2027-10-19",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Restaurants-and-Sweets/IHOP",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "أوليف جاردن",
+    "Olive Garden"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الإنماء الائتمانية ومدى ومسبقة الدفع",
+      "Alinma credit, mada and prepaid cards"
+     ],
+     "text": [
+      "بدون حد أدنى أو أقصى. أخبر الكاشير قبل الدفع.",
+      "No minimum or maximum. Tell the cashier before you pay."
+     ],
+     "wallets": true,
+     "start": "2026-06-18",
+     "end": "2026-12-31",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Restaurants-and-Sweets/Olive-Garden",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "فابيانو",
+    "Vapiano"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "داخل المطعم فقط. اطلب الخصم قبل الدفع.",
+      "Dine in only. Ask for the discount before you pay."
+     ],
+     "wallets": false,
+     "start": "2026-06-01",
+     "end": "2027-06-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/vapiano-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "ميت موت",
+    "Meat Moot"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "داخل المطعم في الرياض وجدة وتبوك. الخصم بحد أقصى 300 ريال، ومرة واحدة لكل طاولة.",
+      "Dine in, in Riyadh, Jeddah and Tabuk. At most 300 riyals off, once per table."
+     ],
+     "wallets": false,
+     "start": "2026-06-01",
+     "end": "2027-06-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/meat-moot-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "الحلاب 1881",
+    "Hallab 1881"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في فرعي الرياض والخبر. لا يشمل تطبيقات التوصيل.",
+      "In the Riyadh and Khobar branches. Not on delivery apps."
+     ],
+     "wallets": false,
+     "start": "2026-03-10",
+     "end": "2028-01-15",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/hallab-1881-tc/",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "ALJAZIRA",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الجزيرة الائتمانية ومدى",
+      "Aljazira credit and mada cards"
+     ],
+     "text": [
+      "في فروع الرياض والخبر. أظهر البطاقة نفسها عند الدفع. لا يشمل تطبيقات التوصيل.",
+      "In the Riyadh and Khobar branches. Show the card itself when you pay. Not on delivery apps."
+     ],
+     "wallets": false,
+     "start": "2026-03-16",
+     "end": "2027-01-18",
+     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/offers",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "كريزي بيتزا",
+    "Crazy Pizza"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية",
+      "SAB credit cards"
+     ],
+     "text": [
+      "داخل المطعم في ميدان العود والساحة الشمالية والخبر، من الأحد إلى الخميس، من 1 ظهراً إلى 6 مساءً. لا يشمل الإجازات الرسمية.",
+      "Dine in at Oud Square, North Yard and Khobar, Sunday to Thursday, 1 pm to 6 pm. Not on public holidays."
+     ],
+     "wallets": true,
+     "start": "2026-07-08",
+     "end": "2027-07-08",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/crazy-pizza-tc0/",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "ALJAZIRA",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الجزيرة الائتمانية",
+      "Aljazira credit cards"
+     ],
+     "text": [
+      "داخل المطعم. فرع التحلية كل يوم. باقي الفروع من الأحد إلى الخميس، من 1 ظهراً إلى 6 مساءً. لا يشمل الإجازات الرسمية.",
+      "Dine in. The Tahlia branch every day; the other branches Sunday to Thursday, 1 pm to 6 pm. Not on public holidays."
+     ],
+     "wallets": true,
+     "start": "2026-07-08",
+     "end": "2027-07-08",
+     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/offers",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "إيرث كافيه",
+    "Urth Caffe"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية",
+      "SAB credit cards"
+     ],
+     "text": [
+      "داخل المقهى في الرياض وجدة والخبر، من الأحد إلى الخميس، من 7 صباحاً إلى 6 مساءً. لا يشمل الإجازات الرسمية.",
+      "Dine in, in Riyadh, Jeddah and Khobar, Sunday to Thursday, 7 am to 6 pm. Not on public holidays."
+     ],
+     "wallets": true,
+     "start": "2026-07-08",
+     "end": "2027-07-08",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/urth-caffe-tc0/",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "ALJAZIRA",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الجزيرة الائتمانية",
+      "Aljazira credit cards"
+     ],
+     "text": [
+      "داخل المقهى في الرياض وجدة والخبر، من الأحد إلى الخميس، من 7 صباحاً إلى 6 مساءً. لا يشمل الإجازات الرسمية.",
+      "Dine in, in Riyadh, Jeddah and Khobar, Sunday to Thursday, 7 am to 6 pm. Not on public holidays."
+     ],
+     "wallets": true,
+     "start": "2026-07-08",
+     "end": "2027-07-08",
+     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/offers",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "سارابيث",
+    "Sarabeth's"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "ALJAZIRA",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الجزيرة الائتمانية ومدى",
+      "Aljazira credit and mada cards"
+     ],
+     "text": [
+      "داخل المطعم في مطل البجيري بالرياض، على أطباق الغداء والعشاء. أخبر الكاشير قبل الدفع.",
+      "Dine in at Bujairi Terrace, Riyadh, on lunch and dinner dishes. Tell the cashier before you pay."
+     ],
+     "start": "2026-03-16",
+     "end": "2027-01-31",
+     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/offers",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "القرية النجدية",
+    "Najd Village"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SAIB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات عملاء الذهبي والبلاتينيوم في البنك السعودي للاستثمار",
+      "Cards of SAIB Gold and Platinum customers"
+     ],
+     "text": [
+      "اطلب الخصم قبل دفع الفاتورة.",
+      "Ask for the discount before you pay the bill."
+     ],
+     "end": "2026-12-31",
+     "source_url": "https://sib.com.sa/ar/personal/loyalty-programs/discounts-program/partner/najd-village",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "بنيهانا",
+    "Benihana"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SAIB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات البنك السعودي للاستثمار",
+      "SAIB cards"
+     ],
+     "text": [
+      "اطلب الخصم قبل دفع الفاتورة.",
+      "Ask for the discount before you pay the bill."
+     ],
+     "end": "2026-12-31",
+     "source_url": "https://sib.com.sa/ar/personal/loyalty-programs/discounts-program/partner/benihana",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "المليوري",
+    "Il Migliore"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "كل بطاقات الأهلي",
+      "Every SNB card"
+     ],
+     "text": [
+      "على كل المنتجات. أظهر البطاقة للموظف.",
+      "On everything they sell. Show the card to the staff."
+     ],
+     "start": "2024-12-15",
+     "end": "2027-12-31",
+     "source_url": "https://www.alahli.com/ar/offers/il-migliore",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "إمبراطور الشاورما",
+    "Shawarma Emperor"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في تطبيق إمبراطور الشاورما، للطلبات من 35 ريال فأكثر.",
+      "In the Shawarma Emperor app, on orders of 35 riyals or more."
+     ],
+     "code": "SAB10",
+     "wallets": false,
+     "start": "2026-06-01",
+     "end": "2027-06-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/shawarma-emperor-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "بيت الشاورما",
+    "Shawarma House"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في موقع بيت الشاورما فقط.",
+      "On the Shawarma House website only."
+     ],
+     "code": "SABSH",
+     "wallets": false,
+     "start": "2025-08-10",
+     "end": "2027-08-09",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/shawarma-house-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "محمصة ستيم",
+    "Steam Roastery"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "ALJAZIRA",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الجزيرة مدى وفيزا الائتمانية",
+      "Aljazira mada and Visa credit cards"
+     ],
+     "text": [
+      "في المتجر الإلكتروني على محاصيل القهوة فقط. وفي فروع الازدهار والروضة والملك سلمان على القهوة والمشروبات والحلويات.",
+      "In the online shop, on coffee beans only. In the Izdihar, Rawdah and King Salman branches, on coffee, drinks and desserts."
+     ],
+     "code": "ajb",
+     "wallets": true,
+     "start": "2026-11-25",
+     "end": "2027-10-31",
+     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/offers",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "وكف",
+    "Wacafe"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في موقع وكف. يظهر الخصم بعد إدخال رقم البطاقة. لا يشمل منتجات ذر.",
+      "On the Wacafe website. The discount shows once you type the card number. Not on Thrr products."
+     ],
+     "wallets": false,
+     "start": "2026-06-20",
+     "end": "2027-06-20",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/wacafe-tc/",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "RIYAD",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الرياض الائتمانية ومدى",
+      "Riyad Bank credit and mada cards"
+     ],
+     "text": [
+      "في موقع وكف فقط. لا يشمل منتجات ذر.",
+      "On the Wacafe website only. Not on Thrr products."
+     ],
+     "code": "RB",
+     "start": "2026-07-07",
+     "end": "2026-12-31",
+     "source_url": "https://www.riyadbank.com/ar/wacafe",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "بيت التحميص",
+    "Roasting House"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية",
+      "SAB credit cards"
+     ],
+     "text": [
+      "على محاصيل القهوة وأدواتها، في الفروع والموقع.",
+      "On coffee beans and coffee tools, in branches and online."
+     ],
+     "code": "SAB15",
+     "wallets": false,
+     "end": "2027-12-31",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/roasting-house-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "Soil Roasters",
+    "Soil Roasters"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم حتى 15%",
+      "Up to 15% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "15% على محاصيل القهوة، و10% على المشروبات في الفروع. مرة واحدة لكل عميل.",
+      "15% off coffee beans, and 10% off drinks in branches. Once per customer."
+     ],
+     "code": "SAB15",
+     "wallets": false,
+     "start": "2025-09-01",
+     "end": "2027-09-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/soil-roasters-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "Coffee Planet",
+    "Coffee Planet"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "في الرياض وسكاكا وحائل. أظهر البطاقة وأعطِ الكاشير الكود. لا يشمل الإجازات الرسمية ورأس السنة.",
+      "In Riyadh, Sakaka and Hail. Show the card and give the cashier the code. Not on public holidays or New Year."
+     ],
+     "code": "HB25",
+     "start": "2026-11-01",
+     "end": "2027-05-31",
+     "source_url": "https://www.alahli.com/ar/offers/coffee-planet",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "رايز كافيه",
+    "Rise Cafe"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "في فرعي جدة، الريان والمحمدية. أظهر البطاقة قبل الدفع. لا يشمل الإجازات الرسمية ورأس السنة.",
+      "In both Jeddah branches, Al Rayyan and Al Muhammadiyah. Show the card before you pay. Not on public holidays or New Year."
+     ],
+     "start": "2026-11-01",
+     "end": "2027-05-31",
+     "source_url": "https://www.alahli.com/ar/offers/rise-cafe",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "نوساوند",
+    "No Sound"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "RIYAD",
+     "deal": [
+      "خصم 50% على الحلى",
+      "50% off desserts"
+     ],
+     "cards": [
+      "بطاقات الرياض الائتمانية ومدى ومسبقة الدفع",
+      "Riyad Bank credit, mada and prepaid cards"
+     ],
+     "text": [
+      "عند شراء أي قهوة. أخبر الموظف وأظهر البطاقة.",
+      "When you buy any coffee. Tell the staff and show the card."
+     ],
+     "start": "2026-10-27",
+     "end": "2027-10-25",
+     "source_url": "https://www.riyadbank.com/ar/no-sound",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "سورن",
+    "Soren"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "RIYAD",
+     "deal": [
+      "قهوة اليوم مجاناً مع الحلى",
+      "Free coffee of the day with a dessert"
+     ],
+     "cards": [
+      "بطاقات الرياض الائتمانية ومدى ومسبقة الدفع",
+      "Riyad Bank credit, mada and prepaid cards"
+     ],
+     "text": [
+      "في فرع سيهات فقط. ومعه خصم 15% على محاصيل القهوة. أخبر الموظف وأظهر البطاقة.",
+      "In the Saihat branch only. There is also 15% off coffee beans. Tell the staff and show the card."
+     ],
+     "start": "2026-12-01",
+     "end": "2027-12-01",
+     "source_url": "https://www.riyadbank.com/ar/soren-coffee-roastery",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "دايت سنتر",
+    "Diet Center"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 30%",
+      "30% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "على باقات الوجبات في الفرع أو التطبيق، ما عدا باقتي Lunch Break وLightly Match'd.",
+      "On meal plans in the branch or the app, except Lunch Break and Lightly Match'd."
+     ],
+     "code": "DCSNB30",
+     "start": "2026-11-01",
+     "end": "2027-06-30",
+     "source_url": "https://www.alahli.com/ar/offers/diet-center",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "كابتن شيف",
+    "Captain Chef"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 30%",
+      "30% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "على الاشتراك الشهري، والتوصيل مجاني. أظهر البطاقة في الفرع قبل الدفع.",
+      "On monthly plans, with free delivery. Show the card in the branch before you pay."
+     ],
+     "start": "2026-11-01",
+     "end": "2027-05-31",
+     "source_url": "https://www.alahli.com/ar/offers/captain-chef",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "نمو",
+    "Numo"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 30%",
+      "30% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "على كل باقات الوجبات ورسوم التوصيل، في تطبيق نمو.",
+      "On every meal plan and on delivery fees, in the Numo app."
+     ],
+     "code": "SAB30",
+     "wallets": false,
+     "start": "2026-09-15",
+     "end": "2027-09-15",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/dining-groceries/numo-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "باقيت",
+    "Bagit"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم حتى 35%",
+      "Up to 35% off"
+     ],
+     "cards": [
+      "كل بطاقات الإنماء",
+      "Every Alinma card"
+     ],
+     "text": [
+      "35% على الباقة الشهرية و30% على غداء العمل، في الفروع. أخبر الموظف قبل الدفع.",
+      "35% off the monthly plan and 30% off the work lunch, in branches. Tell the staff before you pay."
+     ],
+     "start": "2026-11-02",
+     "end": "2027-10-12",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Restaurants-and-Sweets/Bagit-New",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "آني وداني",
+    "Aani & Dani"
+   ],
+   "kind": "food",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الإنماء الائتمانية ومدى ومسبقة الدفع",
+      "Alinma credit, mada and prepaid cards"
+     ],
+     "text": [
+      "في الفروع. أخبر الكاشير قبل الدفع.",
+      "In branches. Tell the cashier before you pay."
+     ],
+     "start": "2026-07-22",
+     "end": "2027-06-30",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Restaurants-and-Sweets/Ani-and-Dani",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "إكسترا",
+    "eXtra"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم إضافي 15%",
+      "Extra 15% off"
+     ],
+     "cards": [
+      "بطاقات الإنماء الائتمانية",
+      "Alinma credit cards"
+     ],
+     "text": [
+      "على المنتجات من 300 ريال فأكثر، والخصم بحد أقصى 300 ريال. مرة في المعرض ومرة في الموقع. لا يشمل الجوالات ومنتجات Apple وبلايستيشن 5 والمكيفات.",
+      "On items of 300 riyals or more, at most 300 riyals off. Once in store and once online. Not on phones, Apple products, PlayStation 5 or air conditioners."
+     ],
+     "wallets": false,
+     "start": "2026-12-24",
+     "end": "2027-01-02",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/E-commerce-websites/Extra",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "فارفيتش",
+    "Farfetch"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "RIYAD",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الرياض ماستركارد الائتمانية",
+      "Riyad Bank Mastercard credit cards"
+     ],
+     "text": [
+      "للطلبات من 750 ريال فأكثر، والخصم بحد أقصى 1,000 ريال. لا يشمل المنتجات المخفضة.",
+      "On orders of 750 riyals or more, at most 1,000 riyals off. Not on discounted items."
+     ],
+     "code": "MC42026",
+     "start": "2026-11-15",
+     "end": "2026-12-31",
+     "source_url": "https://www.riyadbank.com/ar/farfetch1",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم حتى 300 دولار",
+      "Up to 300 dollars off"
+     ],
+     "cards": [
+      "بطاقات الأول ماستركارد الائتمانية",
+      "SAB Mastercard credit cards"
+     ],
+     "text": [
+      "للطلبات من 200 دولار فأكثر. لا يشمل المنتجات المخفضة.",
+      "On orders of 200 dollars or more. Not on discounted items."
+     ],
+     "code": "MC42026",
+     "wallets": false,
+     "start": "2026-12-02",
+     "end": "2026-12-31",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/farfetch-tc3/",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "ALBILAD",
+     "deal": [
+      "خصم حتى 500 ريال",
+      "Up to 500 riyals off"
+     ],
+     "cards": [
+      "بطاقات البلاد فيزا",
+      "Albilad Visa cards"
+     ],
+     "text": [
+      "50 ريال إذا اشتريت بـ 1,000، و200 إذا اشتريت بـ 2,000، و500 إذا اشتريت بـ 3,500. أقل طلب 300 دولار أو ما يعادلها. لا يشمل المنتجات المخفضة.",
+      "50 riyals off 1,000, 200 off 2,000 and 500 off 3,500. The smallest order is 300 dollars or the same in riyals. Not on discounted items."
+     ],
+     "code": "VISAME26",
+     "start": "2026-01-15",
+     "end": "2026-12-31",
+     "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/offers/Pages/Farfetch-Offer.aspx",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "لوفت",
+    "Loft Store"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 40%",
+      "40% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "على الأثاث والإكسسوارات. لا يشمل المجموعة الجديدة والأدوات الصحية والطلبات الخاصة.",
+      "On furniture and accessories. Not on the new collection, bathroom items or special orders."
+     ],
+     "wallets": false,
+     "start": "2026-06-01",
+     "end": "2027-06-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/loft-store-tc/",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 40%",
+      "40% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "في الفروع فقط. لا يشمل الأدوات الصحية والطلبات الخاصة.",
+      "In branches only. Not on bathroom items or special orders."
+     ],
+     "wallets": false,
+     "start": "2026-09-15",
+     "end": "2026-12-31",
+     "source_url": "https://www.alahli.com/ar/offers/loft",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "بيت السرير",
+    "Bed House"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 40%",
+      "40% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "بدون حد أدنى أو أقصى. اطلب الخصم قبل الدفع.",
+      "No minimum or maximum. Ask for the discount before you pay."
+     ],
+     "wallets": false,
+     "start": "2026-06-25",
+     "end": "2027-06-25",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/bed-house-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "ليزي بوي",
+    "La-Z-Boy"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 30%",
+      "30% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "بدون حد أدنى أو أقصى. اطلب الخصم قبل الدفع.",
+      "No minimum or maximum. Ask for the discount before you pay."
+     ],
+     "wallets": false,
+     "start": "2026-06-25",
+     "end": "2027-06-25",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/la-z-boy-tc/",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "ALJAZIRA",
+     "deal": [
+      "خصم 30%",
+      "30% off"
+     ],
+     "cards": [
+      "بطاقات الجزيرة الائتمانية ومدى، ما عدا بطاقات الحد المنخفض",
+      "Aljazira credit and mada cards, except low-limit cards"
+     ],
+     "text": [
+      "في الفروع فقط. أخبر الكاشير قبل الدفع.",
+      "In branches only. Tell the cashier before you pay."
+     ],
+     "start": "2026-07-08",
+     "end": "2027-06-01",
+     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/offers",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "مفروشات الشماسي",
+    "Al Shammasi Furniture"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 25%",
+      "25% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في الفروع، بدون حد أدنى أو أقصى. اطلب الخصم قبل الدفع.",
+      "In branches, with no minimum or maximum. Ask for the discount before you pay."
+     ],
+     "wallets": false,
+     "start": "2026-02-10",
+     "end": "2027-10-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/alshammasi-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "سيدار",
+    "Sedar"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 25%",
+      "25% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في الفروع فقط. لا يشمل ورق الجدران والمحركات والمظلات ومجموعة سواروفسكي.",
+      "In branches only. Not on wallpaper, motors, awnings or the Swarovski collection."
+     ],
+     "wallets": false,
+     "start": "2025-08-10",
+     "end": "2027-08-10",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/sedar-global-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "بيتونيا",
+    "Baytonia"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد الائتمانية ومدى",
+      "SNB Mastercard credit and mada cards"
+     ],
+     "text": [
+      "للمشتريات من 5,000 ريال فأكثر، في الفروع والموقع. لا يشمل المنتجات المخفضة.",
+      "On purchases of 5,000 riyals or more, in branches and online. Not on discounted items."
+     ],
+     "code": "SNB15",
+     "start": "2026-03-03",
+     "end": "2027-05-06",
+     "source_url": "https://www.alahli.com/ar/offers/baytonia",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "ساكو",
+    "SACO"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "تقسيط حتى 12 شهراً بدون أرباح",
+      "Up to 12 months, with no profit"
+     ],
+     "cards": [
+      "بطاقات الإنماء الائتمانية وبطاقات الفرسان",
+      "Alinma credit and AlFursan cards"
+     ],
+     "text": [
+      "للمشتريات من 500 ريال فأكثر، في المعارض والموقع.",
+      "On purchases of 500 riyals or more, in stores and online."
+     ],
+     "start": "2026-01-01",
+     "end": "2026-12-31",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/alinma-Products-and-Services-Offers/SACO",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "الفوزان سنتر",
+    "Fouzan Center"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في موقع الفوزان سنتر. لا يشمل رسوم التوصيل.",
+      "On the Fouzan Center website. Not on delivery fees."
+     ],
+     "code": "SAB10",
+     "wallets": false,
+     "start": "2026-02-10",
+     "end": "2027-11-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/alfouzan-center-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "قولدن سنت",
+    "Golden Scent"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم إضافي 10%",
+      "Extra 10% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "الخصم بحد أقصى 75 ريال لكل طلب. لا يشمل شانيل وديور وتوم فورد والماركات العربية.",
+      "At most 75 riyals off each order. Not on Chanel, Dior, Tom Ford or Arabic brands."
+     ],
+     "code": "SAB10",
+     "wallets": false,
+     "start": "2025-09-01",
+     "end": "2027-09-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/golden-scent-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "الدفة",
+    "Al Daffah"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "كل بطاقات الإنماء",
+      "Every Alinma card"
+     ],
+     "text": [
+      "في موقع Daffah.sa فقط. لا يشمل المنتجات المخفضة.",
+      "On Daffah.sa only. Not on discounted items."
+     ],
+     "wallets": false,
+     "start": "2026-12-21",
+     "end": "2027-12-31",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Fashion-and-beauty/AlDaffah",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "الأصيل",
+    "Al Aseel"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم حتى 20%",
+      "Up to 20% off"
+     ],
+     "cards": [
+      "بطاقات الإنماء الائتمانية ومدى ومسبقة الدفع",
+      "Alinma credit, mada and prepaid cards"
+     ],
+     "text": [
+      "في موقع الأصيل. الخصم 20%، ويصبح 7% في فترة التخفيضات.",
+      "On the Al Aseel website. The discount is 20%, and 7% while the site has a sale."
+     ],
+     "wallets": false,
+     "start": "2026-06-29",
+     "end": "2027-06-11",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Fashion-and-beauty/Alaseel",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "جيلا",
+    "Jayla"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية",
+      "SAB credit cards"
+     ],
+     "text": [
+      "على كل المنتجات. في الفروع اطلب الخصم قبل الدفع، وفي الموقع استخدم الكود.",
+      "On everything they sell. In branches ask for the discount before you pay; online use the code."
+     ],
+     "code": "SAB",
+     "wallets": false,
+     "start": "2025-08-20",
+     "end": "2027-12-31",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/jayla-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "لامودا",
+    "Lamuda"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في فرع الرياض، وفي الموقع بالكود. لا يشمل رسوم التوصيل.",
+      "In the Riyadh branch, and online with the code. Not on delivery fees."
+     ],
+     "code": "SAB15",
+     "wallets": false,
+     "start": "2026-05-01",
+     "end": "2027-05-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/lamuda-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "العيسائي للأطفال",
+    "Alesaei Kids"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في الفروع، وفي الموقع بالكود. بدون حد أدنى أو أقصى.",
+      "In branches, and online with the code. No minimum or maximum."
+     ],
+     "code": "SAB10",
+     "wallets": false,
+     "start": "2026-05-01",
+     "end": "2027-05-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/alesayi-kids-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "نيو بالانس",
+    "New Balance"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "في موقع نيو بالانس السعودية. لا يشمل المنتجات المخفضة.",
+      "On the New Balance Saudi website. Not on discounted items."
+     ],
+     "code": "SNB",
+     "start": "2026-11-01",
+     "end": "2027-10-31",
+     "source_url": "https://www.alahli.com/ar/offers/new-balance",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "الشمس والرمال للرياضة",
+    "Sun & Sand Sports"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم حتى 20%",
+      "Up to 20% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "للطلبات من 370 ريال فأكثر، والخصم بحد أقصى 100 ريال. لا يشمل ماركات كثيرة، منها نايك وريبوك وهوكا.",
+      "On orders of 370 riyals or more, at most 100 riyals off. Many brands are left out, Nike, Reebok and Hoka among them."
+     ],
+     "code": "MC26",
+     "wallets": false,
+     "end": "2026-12-31",
+     "source_url": "https://www.alahli.com/ar/offers/sun-and-sand-sports-2",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "سكوات وولف",
+    "Squatwolf"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في موقع سكوات وولف. لا يشمل المنتجات المخفضة.",
+      "On the Squatwolf website. Not on discounted items."
+     ],
+     "code": "SAB15",
+     "wallets": false,
+     "start": "2026-06-01",
+     "end": "2027-06-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/squatwolf-tc0/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "نينتندو",
+    "Nintendo"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في متجر نينتندو السعودية الإلكتروني، والخصم بحد أقصى 50 ريال. لا يشمل المنتجات المخفضة.",
+      "In the Nintendo Saudi online store, at most 50 riyals off. Not on discounted items."
+     ],
+     "code": "SAB10",
+     "wallets": false,
+     "start": "2026-06-01",
+     "end": "2027-06-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/nintendo-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "هواوي",
+    "Huawei"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم إضافي 10%",
+      "Extra 10% off"
+     ],
+     "cards": [
+      "بطاقات الإنماء الائتمانية ومدى ومسبقة الدفع",
+      "Alinma credit, mada and prepaid cards"
+     ],
+     "text": [
+      "في متجر هواوي الإلكتروني. لا يشمل Mate XT وMate 80 Pro وnova 14 Pro والأجهزة الجديدة.",
+      "In the Huawei online store. Not on Mate XT, Mate 80 Pro, nova 14 Pro or newly launched devices."
+     ],
+     "code": "ALINMA",
+     "end": "2027-05-31",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/E-commerce-websites/Huawei",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "إيوا",
+    "eyewa"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في الفروع وموقع إيوا، بدون حد أدنى أو أقصى.",
+      "In branches and on the eyewa website, with no minimum or maximum."
+     ],
+     "code": "SAB10",
+     "wallets": false,
+     "start": "2026-06-15",
+     "end": "2027-05-15",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/eyewa-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "البدر للبصريات",
+    "Al Badr Optical"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "لا يشمل كارتييه ومايباخ وشانيل، ولا المشتريات التي يغطيها التأمين.",
+      "Not on Cartier, Maybach or Chanel, or on what your insurance covers."
+     ],
+     "wallets": false,
+     "start": "2026-06-01",
+     "end": "2027-06-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/al-badr-optical-tc/",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "SAIB",
+     "deal": [
+      "خصم حتى 20%",
+      "Up to 20% off"
+     ],
+     "cards": [
+      "بطاقات البنك السعودي للاستثمار",
+      "SAIB cards"
+     ],
+     "text": [
+      "على النظارات. لا يشمل كارتييه وشانيل ومايباخ، ولا العدسات الطبية واللاصقة. اطلب الخصم قبل الدفع.",
+      "On frames and sunglasses. Not on Cartier, Chanel or Maybach, or on prescription and contact lenses. Ask for the discount before you pay."
+     ],
+     "code": "SIB",
+     "end": "2026-12-31",
+     "source_url": "https://sib.com.sa/ar/personal/loyalty-programs/discounts-program/partner/al-badr-optical",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "المها للبصريات",
+    "Al Maha Optical"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم حتى 25%",
+      "Up to 25% off"
+     ],
+     "cards": [
+      "بطاقات الإنماء الائتمانية ومدى ومسبقة الدفع",
+      "Alinma credit, mada and prepaid cards"
+     ],
+     "text": [
+      "25% على النظارات. وللعدسات اللاصقة 20% بالكود alinma20.",
+      "25% off glasses. For contact lenses, 20% off with the code alinma20."
+     ],
+     "code": "alinma25",
+     "wallets": true,
+     "start": "2026-11-02",
+     "end": "2026-12-31",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Fashion-and-beauty/Almaha-Optical",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "الجمال الراقي",
+    "Al Jamal Al Raqi"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "كل بطاقات الأهلي",
+      "Every SNB card"
+     ],
+     "text": [
+      "في المتجر، بدون حد أدنى أو أقصى. أظهر البطاقة عند الدفع.",
+      "In store, with no minimum or maximum. Show the card when you pay."
+     ],
+     "end": "2026-12-31",
+     "source_url": "https://www.alahli.com/ar/offers/aljamal-alraqi",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الإنماء الائتمانية ومدى ومسبقة الدفع",
+      "Alinma credit, mada and prepaid cards"
+     ],
+     "text": [
+      "في المتجر عند إظهار البطاقة، وفي الموقع بالكود.",
+      "In store when you show the card, and online with the code."
+     ],
+     "code": "ALINMA",
+     "start": "2026-06-18",
+     "end": "2027-06-11",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Fashion-and-beauty/Aljamal-Alraqi",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "فلاورد",
+    "Floward"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "كل بطاقات الإنماء",
+      "Every Alinma card"
+     ],
+     "text": [
+      "على الورد فقط، للطلبات من الموقع أو التطبيق.",
+      "On flowers only, for orders on the website or the app."
+     ],
+     "code": "ALINMA",
+     "start": "2026-10-01",
+     "end": "2027-08-10",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Jewelry-and-watches-and-perfumes/Floward",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "فيرنز آند بيتلز",
+    "Ferns N Petals"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 18%",
+      "18% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في موقع fnp.sa. لا يشمل الشحن والماركات والتوصيل الدولي.",
+      "On fnp.sa. Not on shipping, branded items or international delivery."
+     ],
+     "code": "SAB18",
+     "wallets": false,
+     "start": "2025-07-31",
+     "end": "2027-07-31",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/ferns-n-petals-tc/",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 18%",
+      "18% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي الائتمانية ومدى ولك",
+      "SNB credit, mada and Lak cards"
+     ],
+     "text": [
+      "في موقع fnp.sa. لا يشمل الماركات والشحن الدولي.",
+      "On fnp.sa. Not on branded items or international shipping."
+     ],
+     "code": "SNB18",
+     "end": "2026-12-31",
+     "source_url": "https://www.alahli.com/ar/offers/ferns-n-petals",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "مكتبة البوادي",
+    "Al Bawadi Library"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "في الموقع فقط. لا يشمل الأحبار وورق التصوير.",
+      "Online only. Not on ink or copy paper."
+     ],
+     "code": "SNB10",
+     "start": "2026-07-24",
+     "end": "2027-07-23",
+     "source_url": "https://www.alahli.com/ar/offers/al-bawadi-library",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "السنيدي",
+    "Al Sanidi"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم حتى 13%",
+      "Up to 13% off"
+     ],
+     "cards": [
+      "كل بطاقات الإنماء",
+      "Every Alinma card"
+     ],
+     "text": [
+      "10% في الفروع و13% في المتجر الإلكتروني. التوصيل مجاني للطلبات فوق 199 ريال.",
+      "10% off in branches and 13% off online. Delivery is free above 199 riyals."
+     ],
+     "wallets": true,
+     "start": "2026-12-03",
+     "end": "2026-12-31",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Travel-and-Tour/Alsanidi",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "سامسونايت",
+    "Samsonite"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "ALJAZIRA",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الجزيرة الائتمانية ومدى، ما عدا بطاقات الحد المنخفض",
+      "Aljazira credit and mada cards, except low-limit cards"
+     ],
+     "text": [
+      "في موقع سامسونايت، على تشكيلة الإصدار الجديد فقط.",
+      "On the Samsonite website, on the new collection only."
+     ],
+     "code": "ajb15",
+     "start": "2026-07-09",
+     "end": "2026-12-31",
+     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/offers",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "الشايع للساعات",
+    "Alshaya Watches"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "RIYAD",
+     "deal": [
+      "خصم حتى 15%",
+      "Up to 15% off"
+     ],
+     "cards": [
+      "بطاقات الرياض الائتمانية ومدى ومسبقة الدفع",
+      "Riyad Bank credit, mada and prepaid cards"
+     ],
+     "text": [
+      "15% على المنتجات غير المخفضة، و5% على المخفضة بالكود RB5. في الموقع والفروع.",
+      "15% off full-price items, and 5% off discounted ones with the code RB5. Online and in branches."
+     ],
+     "code": "RB15",
+     "start": "2026-10-19",
+     "end": "2027-10-19",
+     "source_url": "https://www.riyadbank.com/ar/alshaya-watch",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "MyUS",
+    "MyUS"
+   ],
+   "kind": "shopping",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "عضوية مجانية لسنة وخصم على الشحن",
+      "A free year's membership and cheaper shipping"
+     ],
+     "cards": [
+      "بطاقات الأول ماستركارد الائتمانية",
+      "SAB Mastercard credit cards"
+     ],
+     "text": [
+      "عضوية MyUS Premium، مع خصم 15% على الشحن في الشهر الأول و10% بعده. سجّل من الرابط الموجود في صفحة البنك.",
+      "MyUS Premium, with 15% off shipping in the first month and 10% after that. Sign up with the link on the bank's page."
+     ],
+     "start": "2026-07-01",
+     "end": "2026-12-31",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/myus-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "المطار",
+    "almatar"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "10% على الفنادق و5% على الطيران",
+      "10% off hotels, 5% off flights"
+     ],
+     "cards": [
+      "كل بطاقات الإنماء",
+      "Every Alinma card"
+     ],
+     "text": [
+      "هذا الكود للفنادق، وكود الطيران Alinma5. بدون حد أقصى للخصم.",
+      "This code is for hotels; for flights use Alinma5. No limit on the discount."
+     ],
+     "code": "Alinma10",
+     "wallets": false,
+     "start": "2026-10-01",
+     "end": "2026-12-31",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Travel-and-Tour/almatar",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "RIYAD",
+     "deal": [
+      "10% على الفنادق و5% على الطيران",
+      "10% off hotels, 5% off flights"
+     ],
+     "cards": [
+      "بطاقات الرياض الائتمانية ومدى ومسبقة الدفع",
+      "Riyad Bank credit, mada and prepaid cards"
+     ],
+     "text": [
+      "هذا الكود للفنادق، وكود الطيران RB5F. بدون حد أقصى للخصم.",
+      "This code is for hotels; for flights use RB5F. No limit on the discount."
+     ],
+     "code": "RB10H",
+     "wallets": false,
+     "start": "2026-06-23",
+     "end": "2026-12-31",
+     "source_url": "https://www.riyadbank.com/ar/almatar",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "ALBILAD",
+     "deal": [
+      "10% على الفنادق و5% على الطيران",
+      "10% off hotels, 5% off flights"
+     ],
+     "cards": [
+      "بطاقات البلاد ترافل باس وتمكين بلس ومدى ومداد متعددة العملات",
+      "Albilad Travel Pass, Tamkeen Plus, mada and Medad multi-currency cards"
+     ],
+     "text": [
+      "هذا الكود للفنادق، وكود الطيران BAB5. بدون حد أقصى للخصم.",
+      "This code is for hotels; for flights use BAB5. No limit on the discount."
+     ],
+     "code": "BAB10",
+     "wallets": false,
+     "start": "2026-05-13",
+     "end": "2026-12-31",
+     "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/offers/Pages/almatar-with-albilad-card.aspx",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "فلاي إن",
+    "Flyin"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم حتى 12%",
+      "Up to 12% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "12% عند حجز الطيران مع الفندق (بحد أقصى 1,000 ريال)، و8% على الفنادق (بحد أقصى 500 ريال)، و3% على الطيران (بحد أقصى 250 ريال).",
+      "12% off a flight booked with a hotel (at most 1,000 riyals), 8% off hotels (at most 500) and 3% off flights (at most 250)."
+     ],
+     "code": "SAB",
+     "wallets": false,
+     "start": "2025-01-01",
+     "end": "2027-05-31",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/travel/flyin-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "مشاوير المطار",
+    "Airport rides"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "RIYAD",
+     "deal": [
+      "حتى 4 مشاوير مجانية في الشهر",
+      "Up to 4 free rides a month"
+     ],
+     "cards": [
+      "بعض بطاقات الرياض الائتمانية",
+      "Some Riyad Bank credit cards"
+     ],
+     "text": [
+      "من مطارات الرياض وجدة والدمام وإليها. عدد المشاوير ونوع السيارة حسب بطاقتك، والجدول في صفحة البنك.",
+      "To and from the airports of Riyadh, Jeddah and Dammam. The number of rides and the car depend on your card; the table is on the bank's page."
+     ],
+     "start": "2025-09-01",
+     "end": "2027-08-31",
+     "source_url": "https://www.riyadbank.com/ar/start-your-trip-with-ease",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "SNB",
+     "deal": [
+      "حتى 6 مشاوير مجانية",
+      "Up to 6 free rides"
+     ],
+     "cards": [
+      "بطاقات الأهلي وورلد ووورلد إيليت الائتمانية",
+      "SNB World and World Elite credit cards"
+     ],
+     "text": [
+      "مع كريم، وقيمة المشوار بحد أقصى 23 دولار. بطاقات وورلد إيليت: 6 مشاوير بهذا الكود. بطاقات وورلد: 2 بالكود MAKSA2.",
+      "With Careem, up to 23 dollars a ride. World Elite cards get 6 rides with this code; World cards get 2 with MAKSA2."
+     ],
+     "code": "MAKSA6",
+     "wallets": false,
+     "start": "2026-01-15",
+     "end": "2026-12-31",
+     "source_url": "https://www.alahli.com/ar/offers/careem",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "SAB",
+     "deal": [
+      "حتى 6 مشاوير مجانية في السنة",
+      "Up to 6 free rides a year"
+     ],
+     "cards": [
+      "بطاقة الأول الفرسان بلاك وبطاقة الأول بريميير ماستركارد",
+      "SAB AlFursan Black and SAB Premier Mastercard"
+     ],
+     "text": [
+      "مع كريم، وقيمة المشوار بحد أقصى 23 دولار. الفرسان بلاك: 6 مشاوير بهذا الكود. بريميير ماستركارد: 2 بالكود MAKSA2.",
+      "With Careem, up to 23 dollars a ride. AlFursan Black gets 6 rides with this code; Premier Mastercard gets 2 with MAKSA2."
+     ],
+     "code": "MAKSA6",
+     "wallets": false,
+     "start": "2026-07-01",
+     "end": "2026-12-31",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/travel/complimentary-airport-transfers-with-careem-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "صالات حياك",
+    "Hayyak lounges"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "SAIB",
+     "deal": [
+      "خصم 30%",
+      "30% off"
+     ],
+     "cards": [
+      "بطاقات البنك السعودي للاستثمار",
+      "SAIB cards"
+     ],
+     "text": [
+      "في صالات حياك وفلاي ناس في المطارات، وصالات حياك في محطات قطار الحرمين.",
+      "In Hayyak and flynas airport lounges, and Hayyak lounges in Haramain train stations."
+     ],
+     "end": "2026-12-31",
+     "source_url": "https://sib.com.sa/ar/personal/loyalty-programs/discounts-program/partner/hayyak-lounge",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "الفلاح لتأجير السيارات",
+    "Al Falah Car Rental"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم حتى 50%",
+      "Up to 50% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "50% على الإيجار الشهري و30% على اليومي، في كل الفروع وعلى كل السيارات.",
+      "50% off monthly and 30% off daily rentals, in every branch and on every car."
+     ],
+     "wallets": false,
+     "start": "2026-06-20",
+     "end": "2027-06-20",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/travel/al-falah-auto-tc/",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "RAJHI",
+     "deal": [
+      "خصم حتى 50%",
+      "Up to 50% off"
+     ],
+     "cards": [
+      "كل بطاقات الراجحي",
+      "Every Al Rajhi card"
+     ],
+     "text": [
+      "50% على الإيجار الشهري و30% على اليومي، في الفروع. يشمل 400 كيلومتر في اليوم.",
+      "50% off monthly and 30% off daily rentals, in branches. Includes 400 km a day."
+     ],
+     "start": "2026-04-18",
+     "end": "2026-12-31",
+     "source_url": "https://www.alrajhibank.com.sa/ar/Personal/Offers/CardsOffers/Car-Services/Alfalah",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "يلو لتأجير السيارات",
+    "Yelo Car Rental"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي الائتمانية ومدى",
+      "SNB credit and mada cards"
+     ],
+     "text": [
+      "في الموقع والتطبيق. يمكن جمعه مع عروض يلو الأخرى.",
+      "On the website and the app. It adds to Yelo's own offers."
+     ],
+     "code": "SNB10",
+     "start": "2026-05-01",
+     "end": "2027-05-01",
+     "source_url": "https://www.alahli.com/ar/offers/yelo",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "الأسطول الحديث لتأجير السيارات",
+    "Modern Fleet Car Rental"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في فروع الرياض وجدة، بدون حد أدنى أو أقصى. اطلب الخصم قبل الدفع.",
+      "In the Riyadh and Jeddah branches, with no minimum or maximum. Ask for the discount before you pay."
+     ],
+     "wallets": false,
+     "start": "2026-09-15",
+     "end": "2027-09-15",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/travel/modern-fleet-car-rental-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "فنادق بودل",
+    "Boudl Hotels"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الإنماء الائتمانية ومدى ومسبقة الدفع",
+      "Alinma credit, mada and prepaid cards"
+     ],
+     "text": [
+      "في تطبيق بودل فقط، بدون حد أقصى للخصم.",
+      "In the Boudl app only, with no limit on the discount."
+     ],
+     "code": "NMA15",
+     "start": "2026-06-17",
+     "end": "2026-12-31",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Travel-and-Tour/Boudl-Hotels-New",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "RIYAD",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الرياض الائتمانية ومدى ومسبقة الدفع",
+      "Riyad Bank credit, mada and prepaid cards"
+     ],
+     "text": [
+      "في تطبيق بودل فقط، على سعر الغرفة قبل الضريبة.",
+      "In the Boudl app only, on the room rate before VAT."
+     ],
+     "code": "RB15",
+     "start": "2026-11-08",
+     "end": "2026-12-31",
+     "source_url": "https://www.riyadbank.com/ar/boudl-hotel",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "فنادق إيواء",
+    "Ewaa Hotels"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم حتى 25%",
+      "Up to 25% off"
+     ],
+     "cards": [
+      "بطاقات عملاء الأهلي إيليت والوسام البلاتيني",
+      "Cards of SNB Elite and Wisam Platinum customers"
+     ],
+     "text": [
+      "25% لعملاء إيليت بهذا الكود، و20% لعملاء الوسام البلاتيني بالكود SNB20.",
+      "25% for Elite customers with this code, and 20% for Wisam Platinum customers with SNB20."
+     ],
+     "code": "SNB25",
+     "start": "2026-04-06",
+     "end": "2027-04-06",
+     "source_url": "https://www.alahli.com/ar/offers/ewaa-hotels-group",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الإنماء الائتمانية ومدى ومسبقة الدفع",
+      "Alinma credit, mada and prepaid cards"
+     ],
+     "text": [
+      "بدون حد أقصى للخصم. يمكن استخدامه أكثر من مرة.",
+      "No limit on the discount. You can use it more than once."
+     ],
+     "wallets": true,
+     "start": "2026-02-15",
+     "end": "2027-01-30",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Travel-and-Tour/EWAA-Hotels",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "فنادق IHG",
+    "IHG Hotels"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "احجز من صفحة ihg.com/mastercardoffer. الإلغاء مجاني حتى 24 ساعة قبل الوصول.",
+      "Book at ihg.com/mastercardoffer. Free cancellation up to 24 hours before you arrive."
+     ],
+     "start": "2026-01-15",
+     "end": "2026-12-31",
+     "source_url": "https://www.alahli.com/ar/offers/ihg",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "موفنبيك برج هاجر، مكة",
+    "Movenpick Hajar Tower, Makkah"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "RIYAD",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الرياض الائتمانية ومدى ومسبقة الدفع",
+      "Riyad Bank credit, mada and prepaid cards"
+     ],
+     "text": [
+      "احجز من هاتف الفندق أو موقعه. لا يشمل موسم الحج.",
+      "Book by phone or on the hotel's website. Not in the Hajj season."
+     ],
+     "start": "2026-06-26",
+     "end": "2027-05-05",
+     "source_url": "https://www.riyadbank.com/ar/movenpick-l-residences",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "دار طنطورة، العلا",
+    "Dar Tantora, AlUla"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "بدون كود. يظهر السعر المخفض في رابط الحجز الموجود في صفحة البنك.",
+      "No code. The lower price shows on the booking link on the bank's page."
+     ],
+     "wallets": false,
+     "start": "2026-07-01",
+     "end": "2027-04-30",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/travel/dar-tantora-alula-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "جولدن توليب الرياض",
+    "Golden Tulip Riyadh"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 40%",
+      "40% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "على الغرف والأجنحة مع الفطور. احجز بالهاتف أو البريد الإلكتروني واطلب خصم البنك الأول.",
+      "On rooms and suites with breakfast. Book by phone or email and ask for the SAB discount."
+     ],
+     "wallets": false,
+     "start": "2026-06-01",
+     "end": "2027-06-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/travel/golden-tulip-hotel-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "ألوفت الرياض",
+    "Aloft Riyadh"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "10% على الغرف و20% على المطاعم",
+      "10% off rooms, 20% off restaurants"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "خصم الغرف يشمل الفطور وبدون كود. يظهر السعر المخفض في رابط الحجز الموجود في صفحة البنك.",
+      "The room rate includes breakfast and needs no code. The lower price shows on the booking link on the bank's page."
+     ],
+     "wallets": false,
+     "start": "2026-05-01",
+     "end": "2027-05-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/travel/aloft-riyadh-hotel-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "منتجع نوفا، الرياض",
+    "Nofa Resort, Riyadh"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "ALJAZIRA",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الجزيرة الائتمانية",
+      "Aljazira credit cards"
+     ],
+     "text": [
+      "على الفلل، و10% على الطعام والمشروبات للنزلاء. احجز بالهاتف أو البريد الإلكتروني وادفع مقدماً. لا يشمل الإجازات الرسمية.",
+      "On villas, and 10% off food and drinks for guests. Book by phone or email and pay in advance. Not on public holidays."
+     ],
+     "start": "2026-04-19",
+     "end": "2027-03-12",
+     "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/offers",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "شريحة Airalo للسفر",
+    "Airalo travel eSIM"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "RAJHI",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "كل بطاقات الراجحي",
+      "Every Al Rajhi card"
+     ],
+     "text": [
+      "في التطبيق، والخصم بحد أقصى 20 دولار. يمكن استخدامه أكثر من مرة.",
+      "In the app, at most 20 dollars off. You can use it more than once."
+     ],
+     "code": "ARB20",
+     "start": "2026-07-01",
+     "end": "2026-12-31",
+     "source_url": "https://www.alrajhibank.com.sa/ar/Personal/Offers/CardsOffers/Summer-offers/Airalo",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "شريحة Virgin Connect Roam للسفر",
+    "Virgin Connect Roam travel eSIM"
+   ],
+   "kind": "travel",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد الائتمانية",
+      "SNB Mastercard credit cards"
+     ],
+     "text": [
+      "على الشرائح الجديدة وإعادة الشحن، في الموقع أو التطبيق.",
+      "On new eSIMs and top-ups, on the website or the app."
+     ],
+     "code": "SNB20",
+     "wallets": false,
+     "start": "2026-07-20",
+     "end": "2026-12-31",
+     "source_url": "https://www.alahli.com/ar/offers/virgin-connect-roam-travel-esim",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "سيكس فلاقز القدية وأكواريبيا",
+    "Six Flags Qiddiya and Aquarabia"
+   ],
+   "kind": "fun",
+   "offers": [
+    {
+     "bank": "RAJHI",
+     "deal": [
+      "خصم 50%",
+      "50% off"
+     ],
+     "cards": [
+      "كل بطاقات الراجحي",
+      "Every Al Rajhi card"
+     ],
+     "text": [
+      "على تذاكر اليوم الواحد، أيام الخميس والجمعة والسبت، من الموقع أو التطبيق الرسمي.",
+      "On one-day tickets on Thursdays, Fridays and Saturdays, on the official website or app."
+     ],
+     "wallets": false,
+     "start": "2026-11-05",
+     "end": "2026-12-31",
+     "source_url": "https://www.alrajhibank.com.sa/ar/Personal/Offers/CardsOffers/Travel-and-Entertainment/Qiddiya-City-Weekend",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "ويبوك",
+    "webook.com"
+   ],
+   "kind": "fun",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "للتذاكر من 250 ريال فأكثر، والخصم بحد أقصى 75 ريال. 3 مرات لكل عميل.",
+      "On tickets of 250 riyals or more, at most 75 riyals off. 3 times per customer."
+     ],
+     "wallets": false,
+     "start": "2026-12-01",
+     "end": "2026-12-31",
+     "source_url": "https://www.alahli.com/ar/offers/webook",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأول ماستركارد الائتمانية",
+      "SAB Mastercard credit cards"
+     ],
+     "text": [
+      "للتذاكر من 250 ريال فأكثر، والخصم بحد أقصى 75 ريال. 3 مرات لكل عميل. احفظ البطاقة في ويبوك وادفع بها.",
+      "On tickets of 250 riyals or more, at most 75 riyals off. 3 times per customer. Save the card on webook and pay with it."
+     ],
+     "wallets": false,
+     "start": "2026-12-07",
+     "end": "2026-12-31",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/entertainment/webook-com-tc/",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "RIYAD",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الرياض ماستركارد الائتمانية ومدى ومسبقة الدفع",
+      "Riyad Bank Mastercard credit, mada and prepaid cards"
+     ],
+     "text": [
+      "للتذاكر من 250 ريال فأكثر، والخصم بحد أقصى 75 ريال. 3 مرات لكل عميل. احفظ البطاقة في ويبوك وادفع بها.",
+      "On tickets of 250 riyals or more, at most 75 riyals off. 3 times per customer. Save the card on webook and pay with it."
+     ],
+     "wallets": false,
+     "end": "2026-12-31",
+     "source_url": "https://www.riyadbank.com/ar/webook",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "كيدزانيا",
+    "KidZania"
+   ],
+   "kind": "fun",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في تطبيق Sala Hub. لا يشمل الطعام والمشروبات.",
+      "In the Sala Hub app. Not on food and drinks."
+     ],
+     "code": "SAB15",
+     "wallets": false,
+     "start": "2026-06-01",
+     "end": "2027-06-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/entertainment/kidzania-tc/",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد الائتمانية",
+      "SNB Mastercard credit cards"
+     ],
+     "text": [
+      "في تطبيق Sala Hub. لا يشمل الطعام والمشروبات.",
+      "In the Sala Hub app. Not on food and drinks."
+     ],
+     "code": "MC26",
+     "wallets": false,
+     "start": "2026-07-20",
+     "end": "2026-12-31",
+     "source_url": "https://www.alahli.com/ar/offers/kidzania",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "بيلي بيز",
+    "Billy Beez"
+   ],
+   "kind": "fun",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الإنماء الائتمانية ومدى ومسبقة الدفع",
+      "Alinma credit, mada and prepaid cards"
+     ],
+     "text": [
+      "في الفروع. لا يشمل الحفلات والطعام والمشروبات.",
+      "In branches. Not on parties, food or drinks."
+     ],
+     "start": "2026-07-20",
+     "end": "2027-06-30",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Entertainment/Billy-Beez",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في تطبيق Sala Hub. لا يشمل الطعام والمشروبات.",
+      "In the Sala Hub app. Not on food and drinks."
+     ],
+     "code": "SAB15",
+     "wallets": false,
+     "start": "2026-06-01",
+     "end": "2027-06-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/entertainment/billybeez-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "صالة سيتي وصالة كارتنج",
+    "Sala City and Sala Karting"
+   ],
+   "kind": "fun",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في تطبيق Sala Hub. لا يشمل الطعام والمشروبات.",
+      "In the Sala Hub app. Not on food and drinks."
+     ],
+     "code": "SAB15",
+     "wallets": false,
+     "start": "2026-06-01",
+     "end": "2027-06-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/entertainment/sala-city-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "مهارة كارتنج، الدمام",
+    "Mahara Karting, Dammam"
+   ],
+   "kind": "fun",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في فرع الدمام فقط. يمكن استخدامه أكثر من مرة. اطلب الخصم قبل الدفع. لا يشمل الإجازات الرسمية.",
+      "In the Dammam branch only. You can use it more than once. Ask for the discount before you pay. Not on public holidays."
+     ],
+     "wallets": false,
+     "start": "2026-06-01",
+     "end": "2027-06-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/lifestyle/mahara-karting-tc0/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "سينما VOX",
+    "VOX Cinemas"
+   ],
+   "kind": "fun",
+   "offers": [
+    {
+     "bank": "RIYAD",
+     "deal": [
+      "اشترِ تذكرة واحصل على الثانية مجاناً",
+      "Buy one ticket, get one free"
+     ],
+     "cards": [
+      "بطاقة الرياض Level Up",
+      "The Riyad Bank Level Up card"
+     ],
+     "text": [
+      "مرتين في الشهر لكل عميل.",
+      "Twice a month per customer."
+     ],
+     "start": "2026-12-13",
+     "end": "2027-09-01",
+     "source_url": "https://www.riyadbank.com/ar/level-up-low-limit-virtual-card",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "ترامبو بارك، الطائف",
+    "Trampo Park, Taif"
+   ],
+   "kind": "fun",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 50%",
+      "50% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في فرع الطائف فقط. يمكن استخدامه أكثر من مرة.",
+      "In the Taif branch only. You can use it more than once."
+     ],
+     "wallets": false,
+     "start": "2025-12-02",
+     "end": "2027-12-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/entertainment/trampo-park-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "بادل وي، الرياض",
+    "Padel Way, Riyadh"
+   ],
+   "kind": "fun",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 30%",
+      "30% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في فرع الرياض، بدون حد أدنى أو أقصى.",
+      "In the Riyadh branch, with no minimum or maximum."
+     ],
+     "wallets": false,
+     "start": "2026-09-15",
+     "end": "2027-09-15",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/spa-health-wellness/padel-way-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "بادل الرياض",
+    "Riyadh Padel"
+   ],
+   "kind": "fun",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 15%",
+      "15% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "في فرع الرياض، عند الحجز من منصة سنجاب.",
+      "In the Riyadh branch, when you book on Sanjab."
+     ],
+     "code": "SAB15",
+     "wallets": false,
+     "start": "2026-03-10",
+     "end": "2027-07-31",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/spa-health-wellness/riyadh-padel-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "اشتراك ChatGPT أو Claude",
+    "ChatGPT or Claude subscription"
+   ],
+   "kind": "services",
+   "offers": [
+    {
+     "bank": "RAJHI",
+     "deal": [
+      "كاش باك 50%",
+      "50% cashback"
+     ],
+     "cards": [
+      "بطاقات الراجحي الائتمانية",
+      "Al Rajhi credit cards"
+     ],
+     "text": [
+      "بحد أقصى 50 ريال. اشترك من موقع الشركة نفسها، وليس من App Store أو Google Play. يصل المبلغ خلال 90 يوماً بعد نهاية العرض.",
+      "At most 50 riyals. Subscribe on the company's own website, not through the App Store or Google Play. The money arrives within 90 days after the offer ends."
+     ],
+     "start": "2026-12-15",
+     "end": "2027-01-15",
+     "source_url": "https://www.alrajhibank.com.sa/personal/offers/cardsoffers/others/ai-subscription",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "مختبرات البرج",
+    "Al Borg Laboratories"
+   ],
+   "kind": "services",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم 30%",
+      "30% off"
+     ],
+     "cards": [
+      "بطاقات الإنماء الائتمانية ومسبقة الدفع",
+      "Alinma credit and prepaid cards"
+     ],
+     "text": [
+      "على الباقات والفحوصات الروتينية، في الفروع. أخبر الموظف قبل الدفع. لا يشمل الفحوصات الجينية.",
+      "On packages and routine tests, in branches. Tell the staff before you pay. Not on genetic tests."
+     ],
+     "wallets": true,
+     "start": "2026-10-01",
+     "end": "2027-09-19",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Health-and-Medical/Al-Borg",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "Hakeem Care",
+    "Hakeem Care"
+   ],
+   "kind": "services",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم حتى 15%",
+      "Up to 15% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "15% على الاستشارات عن بُعد، و10% على باقي الخدمات.",
+      "15% off online consultations, and 10% off the other services."
+     ],
+     "code": "SAB",
+     "wallets": false,
+     "start": "2025-10-01",
+     "end": "2027-10-01",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/spa-health-wellness/hakeem-care-tc/",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "صيدلية إنوفا",
+    "Innova Pharmacy"
+   ],
+   "kind": "services",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم حتى 10%",
+      "Up to 10% off"
+     ],
+     "cards": [
+      "كل بطاقات الإنماء",
+      "Every Alinma card"
+     ],
+     "text": [
+      "10% على المكملات ومنتجات العناية والتجميل، و5% على منتجات الأطفال والمنزل. لا يشمل الأدوية. في الفروع أخبر الكاشير، وفي الموقع والتطبيق استخدم الكود.",
+      "10% off supplements, care and beauty, and 5% off baby and home products. Not on medicines. In branches tell the cashier; on the website and app use the code."
+     ],
+     "code": "alinma",
+     "start": "2026-10-01",
+     "end": "2027-10-01",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Health-and-Medical/Innova-Pharmacy",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "فاليو هيلث",
+    "Valeo Health"
+   ],
+   "kind": "services",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "على تحاليل الدم والمكملات في الموقع، والخصم بحد أقصى 300 ريال.",
+      "On blood tests and supplements on the website, at most 300 riyals off."
+     ],
+     "code": "MC26",
+     "wallets": false,
+     "start": "2026-09-15",
+     "end": "2026-12-31",
+     "source_url": "https://www.alahli.com/ar/offers/valeo-health",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "FitNeeds",
+    "FitNeeds"
+   ],
+   "kind": "services",
+   "offers": [
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 10%",
+      "10% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "في المتجر فقط. أظهر البطاقة قبل الدفع. لا يشمل الإجازات الرسمية ورأس السنة.",
+      "In store only. Show the card before you pay. Not on public holidays or New Year."
+     ],
+     "start": "2026-11-01",
+     "end": "2027-10-31",
+     "source_url": "https://www.alahli.com/ar/offers/fitneeds",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "ملاذ للتأمين",
+    "Malath Insurance"
+   ],
+   "kind": "services",
+   "offers": [
+    {
+     "bank": "SAIB",
+     "deal": [
+      "خصم حتى 15%",
+      "Up to 15% off"
+     ],
+     "cards": [
+      "بطاقات البنك السعودي للاستثمار",
+      "SAIB cards"
+     ],
+     "text": [
+      "15% على التأمين الشامل (بحد أقصى 1,500 ريال)، و10% على التأمين ضد الغير (بحد أقصى 50 ريال)، من الموقع.",
+      "15% off comprehensive insurance (at most 1,500 riyals) and 10% off third-party insurance (at most 50), online."
+     ],
+     "code": "SIB",
+     "end": "2026-12-31",
+     "source_url": "https://sib.com.sa/ar/personal/loyalty-programs/discounts-program/partner/malath-insurance",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "مسمار",
+    "Mismar"
+   ],
+   "kind": "services",
+   "offers": [
+    {
+     "bank": "ALINMA",
+     "deal": [
+      "خصم 85% على رسوم الخدمة",
+      "85% off service fees"
+     ],
+     "cards": [
+      "بطاقات الإنماء الائتمانية ومدى ومسبقة الدفع",
+      "Alinma credit, mada and prepaid cards"
+     ],
+     "text": [
+      "على رسوم السطحة وفحص السيارة ووصول الفني، في تطبيق مسمار. لا يشمل قيمة الإصلاح.",
+      "On the fees for towing, checking the car and sending a technician, in the Mismar app. Not on the repair itself."
+     ],
+     "code": "Alinma",
+     "wallets": true,
+     "start": "2026-05-21",
+     "end": "2027-05-20",
+     "source_url": "https://www.alinma.com/ar/Media-Campaigns/Stores/Cars-Accessories-and-Services/Mismar",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "درايف 7",
+    "DRIVE 7"
+   ],
+   "kind": "services",
+   "offers": [
+    {
+     "bank": "SAB",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الأول الائتمانية ومدى",
+      "SAB credit and mada cards"
+     ],
+     "text": [
+      "بدون حد أدنى أو أقصى. اطلب الخصم قبل الدفع.",
+      "No minimum or maximum. Ask for the discount before you pay."
+     ],
+     "wallets": false,
+     "start": "2026-09-15",
+     "end": "2027-09-15",
+     "source_url": "https://www.sab.com/ar/personal/compare-credit-cards/credit-card-special-offers/shopping/drive7-tc/",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "SNB",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الأهلي ماستركارد",
+      "SNB Mastercard cards"
+     ],
+     "text": [
+      "في الفروع فقط. أظهر البطاقة واطلب الخصم قبل الدفع.",
+      "In branches only. Show the card and ask for the discount before you pay."
+     ],
+     "end": "2027-06-10",
+     "source_url": "https://www.alahli.com/ar/offers/drive7",
+     "verified_at": "2026-12-25"
+    },
+    {
+     "bank": "RIYAD",
+     "deal": [
+      "خصم 20%",
+      "20% off"
+     ],
+     "cards": [
+      "بطاقات الرياض وورلد ووورلد إيليت الائتمانية، ومدى الماسية والبلاتينية",
+      "Riyad Bank World and World Elite credit cards, and mada Diamond and Platinum"
+     ],
+     "text": [
+      "في كل الفروع. أظهر البطاقة واطلب الخصم قبل الدفع.",
+      "In every branch. Show the card and ask for the discount before you pay."
+     ],
+     "start": "2026-08-01",
+     "end": "2027-06-01",
+     "source_url": "https://www.riyadbank.com/ar/drive-7",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "همّة",
+    "Hemmah"
+   ],
+   "kind": "services",
+   "offers": [
+    {
+     "bank": "RIYAD",
+     "deal": [
+      "خصم حتى 25%",
+      "Up to 25% off"
+     ],
+     "cards": [
+      "بطاقات الرياض الائتمانية ومدى ومسبقة الدفع",
+      "Riyad Bank credit, mada and prepaid cards"
+     ],
+     "text": [
+      "25% على باقات الساعات في التطبيق، و15% على باقات العمالة المقيمة في الفرع.",
+      "25% off hourly packages in the app, and 15% off live-in packages in branches."
+     ],
+     "code": "RB2026",
+     "start": "2026-04-16",
+     "end": "2027-02-04",
+     "source_url": "https://www.riyadbank.com/ar/hemah",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "shop": [
+    "انترناشونال هاوس",
+    "International House"
+   ],
+   "kind": "services",
+   "offers": [
+    {
+     "bank": "RAJHI",
+     "deal": [
+      "خصم حتى 30%",
+      "Up to 30% off"
+     ],
+     "cards": [
+      "كل بطاقات الراجحي",
+      "Every Al Rajhi card"
+     ],
+     "text": [
+      "30% على التدريب الفردي، و25% على دورات اللغة الإنجليزية، و20% على باقي الدورات. في الموقع والفروع.",
+      "30% off one-to-one lessons, 25% off English courses and 20% off the other courses. Online and in branches."
+     ],
+     "start": "2026-06-14",
+     "end": "2027-06-14",
+     "source_url": "https://www.alrajhibank.com.sa/ar/Personal/Offers/CardsOffers/Back-To-School/International-House",
+     "verified_at": "2026-12-25"
+    }
+   ]
+  }
+ ]
+}

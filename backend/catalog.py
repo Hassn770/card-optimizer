@@ -164,6 +164,15 @@ class Catalog:
     data: dict
     content: bytes  # the same, written as JSON
     tag: str  # changes when the content does
+    # Only for the pages the server writes:
+    ids: dict[tuple[str, str], int]  # (bank code, full English name) -> id
+    bank_pages: dict[int, str]  # id -> where the card is on the bank's own site
+
+
+# The figures of some cards come from a PDF. This is where their bank shows them.
+PAGE_INSTEAD_OF_PDF = {
+    "RAJHI": "https://www.alrajhibank.com.sa/Personal/Cards/Cashback-Cards",
+}
 
 
 def get_catalog(request: Request, session: Session = Depends(get_session)) -> Catalog:
@@ -175,5 +184,18 @@ def get_catalog(request: Request, session: Session = Depends(get_session)) -> Ca
         content = json.dumps(
             data, ensure_ascii=False, separators=(",", ":"), default=str
         ).encode("utf-8")
-        state.catalog = Catalog(data, content, hashlib.sha256(content).hexdigest()[:20])
+        rows = session.execute(
+            select(Card.id, Card.name_en, Card.source_url, Bank.code, Bank.website_url).join(Card.bank)
+        ).all()
+        state.catalog = Catalog(
+            data,
+            content,
+            hashlib.sha256(content).hexdigest()[:20],
+            ids={(row.code, row.name_en): row.id for row in rows},
+            bank_pages={
+                row.id: PAGE_INSTEAD_OF_PDF.get(row.code, row.website_url)
+                if ".pdf" in row.source_url.lower() else row.source_url
+                for row in rows
+            },
+        )
     return state.catalog

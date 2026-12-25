@@ -156,7 +156,7 @@ export function createWallet({ floor }) {
       shown.forEach((item) => place(item, "in"));
       later(() => { wallet.dataset.state = "closed"; drawPocket(); }, 260);
     }
-    snap.setAttribute("aria-label", open ? say("قفل المحفظة", "Close the wallet") : say("افتح المحفظة", "Open the wallet"));
+    snap.setAttribute("aria-label", open ? say("إغلاق المحفظة", "Close the wallet") : say("فتح المحفظة", "Open the wallet"));
     drawPocket();
   }
 

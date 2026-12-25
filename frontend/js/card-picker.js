@@ -37,7 +37,7 @@ export function addingPicker(node, catalog, mine, beside = "") {
   draw(node, html`<div class="pick">
     <span class="select"><select aria-label="${say("البنك", "Bank")}"></select></span>
     <span class="select"><select aria-label="${say("البطاقة", "Card")}"></select></span>
-    <button class="button" type="button">${say("أضفها", "Add it")}</button>${beside}</div>`);
+    <button class="button" type="button">${say("إضافة", "Add it")}</button>${beside}</div>`);
   const [banks, cards] = node.querySelectorAll("select");
   pickFrom(catalog, banks, cards, (picked) => { card = picked; }, {
     first: catalog.byId.get(mine.at(-1)) ?? null, // the bank they added from last

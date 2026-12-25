@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% set programs = catalog.data.programs %}
 {% set bases = {
-  "bank": say("من البنك", "From the bank"),
-  "partner": say("من شركاء البرنامج", "From its partners"),
-  "estimate": say("تقديرنا", "Our estimate"),
+  "bank": say("المصدر: البنك", "Source: the bank"),
+  "partner": say("المصدر: شركاء البرنامج", "Source: the programme's partners"),
+  "estimate": say("تقديرنا بناءً على هذا الموقع", "Our estimate, based on this site"),
 } %}
 {% block page %}points{% endblock %}
-{% block title %}{{ say("كم تسوى نقاط بطاقتك؟ | BestCard", "What are card points worth? | BestCard") }}{% endblock %}
-{% block description %}{{ say("كم تسوى نقاط الراجحي والأهلي والإنماء وباقي البنوك بالريال، ومصدر كل رقم.", "What the points of Al Rajhi, SNB, Alinma and the other Saudi banks are worth in riyals, and where each figure comes from.") }}{% endblock %}
+{% block title %}{{ say("كم قيمة نقاط بطاقتك؟ | BestCard", "What are card points worth? | BestCard") }}{% endblock %}
+{% block description %}{{ say("قيمة نقاط الراجحي والأهلي والإنماء وباقي البنوك بالريال، مع مصدر كل رقم.", "What the points of Al Rajhi, SNB, Alinma and the other Saudi banks are worth in riyals, with the source of each figure.") }}{% endblock %}
 {% block head %}
   {{ script("points.js") }}
 {% endblock %}
@@ -21,51 +21,51 @@
 <li><a href="{{ card_path(card) }}"><span class="picture"><img src="/img/cards/{{ '' if card.image.endswith('.svg') else 'small/' }}{{ card.image }}" alt="" width="320" height="202" loading="lazy" {% if card.upright is defined %}class="upright"{% endif %}></span>
   <b>{{ card.name[at] }}</b></a>
   <span>{{ banks[card.bank][at] }}</span>
-  <p><strong>{{ points(rule.points) }}</strong> {{ say("لكل ريال، يعني", "for each riyal, which makes") }} <strong>{{ pct(rule.rate) }}</strong></p></li>
+  <p>{{ say("تعطيك", "Gives you") }} <strong>{{ points(rule.points) }}</strong> {{ say("لكل ريال، أي", "on each riyal, which is") }} <strong>{{ pct(rule.rate) }}</strong></p></li>
 {% endmacro %}
 
 {% block main %}
 <div class="wrap">
-  <h1 class="page-title">{{ say("كم تسوى نقاطك؟", "What are your points worth?") }}</h1>
-  <p class="lede-2">{{ say("نقطة كل بنك لها سعر. اكتب كم نقطة عندك ونحوّلها لك لريالات.", "Every bank's point has its own price. Write how many you have, and see them in riyals.") }}</p>
+  <h1 class="page-title">{{ say("كم قيمة نقاطك؟", "What are your points worth?") }}</h1>
+  <p class="lede-2">{{ say("تختلف قيمة النقطة من بنك إلى بنك. اكتب عدد نقاطك واختر البرنامج لتعرف قيمتها بالريال.", "A point is worth a different amount at each bank. Enter how many you have and choose the programme to see their value in riyals.") }}</p>
   {% set heading = "h2" %}
   <div class="paper-box">{% include "points-converter.html" %}</div>
 
   <section class="part" aria-labelledby="how">
     <h2 id="how">{{ say("كيف نحسب بطاقات النقاط", "How we count points cards") }}</h2>
-    <p>{{ say("البنك يقول لك كم نقطة تاخذ على كل ريال. ما يقول لك كم تسوى. فنحوّلها لنسبة، مثل الكاش باك بالضبط:", "The bank tells you how many points each riyal earns. It does not tell you what they are worth. So we turn them into a percentage, just like cash back:") }}</p>
+    <p>{{ say("يذكر البنك كم نقطة تكسب على كل ريال، وأحياناً لا يذكر قيمتها. لذلك نحوّل النقاط إلى نسبة مئوية مثل الكاش باك:", "Banks say how many points you earn on each riyal, and sometimes do not say what they are worth. So we turn points into a percentage, like cashback:") }}</p>
     <ol class="chain">
       <li><span>{{ say("تصرف", "You spend") }}</span><b>{{ sar(1000) }}</b></li>
-      <li>{{ arrow() }}<span>{{ say("تاخذ نقطتين على كل ريال", "2 points for each riyal") }}</span><b>{{ points(2000) }}</b></li>
-      <li>{{ arrow() }}<span>{{ say("كل 250 نقطة بريال", "250 points make one riyal") }}</span><b>{{ sar(8) }}</b></li>
-      <li>{{ arrow() }}<span>{{ say("يعني البطاقة ترجّع لك", "So the card pays back") }}</span><b>{{ pct(0.8) }}</b></li>
+      <li>{{ arrow() }}<span>{{ say("تكسب نقطتين على كل ريال", "You earn 2 points on each riyal") }}</span><b>{{ points(2000) }}</b></li>
+      <li>{{ arrow() }}<span>{{ say("كل 250 نقطة تساوي ريالاً", "250 points make one riyal") }}</span><b>{{ sar(8) }}</b></li>
+      <li>{{ arrow() }}<span>{{ say("النسبة التي ترجع لك", "So the card pays back") }}</span><b>{{ pct(0.8) }}</b></li>
     </ol>
   </section>
 
   {% if pair %}
   <section class="part" aria-labelledby="many">
-    <h2 id="many">{{ say("لا يغرّك عدد النقاط", "More points is not more money") }}</h2>
-    <p>{{ say("هذي بطاقتين حقيقية. الأولى تعطيك نقاط أكثر بكثير، والاثنين يرجّعون لك نفس الشي تقريباً:", "Two real cards. The first gives far more points, and both pay you back about the same:") }}</p>
+    <h2 id="many">{{ say("عدد النقاط لا يكفي للمقارنة", "The number of points is not enough to compare") }}</h2>
+    <p>{{ say("هاتان بطاقتان من بنكين مختلفين. الأولى تعطيك نقاطاً أكثر بكثير، لكن ما يرجع لك من البطاقتين متقارب:", "Here are two cards from two banks. The first gives far more points, yet both pay back about the same:") }}</p>
     <ul class="pair">{{ example(pair[0]) }}{{ example(pair[1]) }}</ul>
   </section>
   {% endif %}
 
   <section class="part" aria-labelledby="cash">
-    <h2 id="cash">{{ say("نقاط ولا كاش؟", "Points or cash?") }}</h2>
-    <p>{{ say("إذا الفرق بينهم بسيط، خذ الكاش. النقاط ممكن تنتهي، وتستخدمها عند متاجر محددة، والبنك يقدر يغيّر سعرها أي وقت. النقاط تستاهل إذا كانت ترجّع لك أكثر بوضوح، أو إذا أنت تحجز فيها طيران وفنادق أصلاً.", "If the difference is small, take the cash. Points can expire, you can spend them only in certain shops, and the bank can change what they are worth at any time. They are worth it when they clearly pay more, or when you already book flights and hotels with them.") }}</p>
-    <p class="after"><a class="button" href="{{ link('/compare') }}">{{ say("قارنها على صرفك", "Compare them on your spending") }}</a></p>
+    <h2 id="cash">{{ say("النقاط أم الكاش باك؟", "Points or cashback?") }}</h2>
+    <p>{{ say("إذا كان الفرق بسيطاً، فالكاش باك أفضل. قد تنتهي صلاحية النقاط، ولا تستخدمها إلا في متاجر محددة، ويمكن للبنك تغيير قيمتها في أي وقت. اختر النقاط إذا كانت ترجع لك أكثر بفرق واضح، أو إذا كنت تحجز بها الطيران والفنادق.", "If the difference is small, cashback is better. Points can expire, you can use them only in certain shops, and the bank can change their value at any time. Choose points when they clearly pay back more, or when you book flights and hotels with them.") }}</p>
+    <p class="after"><a class="button" href="{{ link('/compare') }}">{{ say("قارن بين البطاقات", "Compare cards") }}</a></p>
   </section>
 
   <section class="part" aria-labelledby="prices">
-    <h2 id="prices">{{ say("سعر كل برنامج، ومن وين جبناه", "What each programme is worth, and where we got it") }}</h2>
+    <h2 id="prices">{{ say("قيمة النقاط في كل برنامج ومصدرها", "What each programme's points are worth, and the source") }}</h2>
     <ul class="prices">
       {% for program in programs if program.unit != "riyal" %}
       <li><b>{{ program.name[at] }}</b>
-        <span class="price">{{ sar(program.value * 1000) }} <small>{{ say("لكل ألف", "a thousand") }}</small></span>
-        <span class="why">{{ program.note[at] }}. <a href="{{ program.source }}" target="_blank" rel="noopener">{{ bases[program.basis] if program.basis != "estimate" else say("تقديرنا، من هنا", "Our estimate, from here") }}</a></span></li>
+        <span class="price">{{ sar(program.value * 1000) }} <small>{{ say("لكل 1,000", "per 1,000") }}</small></span>
+        <span class="why">{{ program.note[at] }}. <a href="{{ program.source }}" target="_blank" rel="noopener">{{ bases[program.basis] }}</a></span></li>
       {% endfor %}
     </ul>
-    <p class="fine">{{ say("آخر مراجعة للأسعار", "Prices last checked on") }} {{ day(programs | map(attribute="checked_on") | max) }}. {{ say("إذا البنك نشر أكثر من سعر، ناخذ سعر الكاش لأنه الأضمن.", "Where a bank publishes several, we take its cash rate, because everyone can get it.") }}</p>
+    <p class="fine">{{ say("آخر مراجعة:", "Last checked on") }} {{ day(programs | map(attribute="checked_on") | max) }}. {{ say("إذا نشر البنك أكثر من قيمة، نأخذ قيمة الاسترداد النقدي لأنها متاحة للجميع.", "Where a bank publishes more than one value, we take its cash value, because everyone can get it.") }}</p>
   </section>
 </div>
 {% endblock %}

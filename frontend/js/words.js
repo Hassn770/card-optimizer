@@ -102,6 +102,6 @@ export function monthName(iso) {
 
 export const link = (path) => (at ? "/en" + path : path);
 
-/* Also in backend/pages.py, which serves these addresses. */
+/* Also in backend/names.py: the server knows these addresses by the same names. */
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const cardLink = (card) => link(`/card/${card.id}-${slug(card.name[1])}`);
