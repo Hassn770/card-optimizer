@@ -1,17 +1,17 @@
 /*
-  The home page: the wallet with the best cards for one kind of spending, where
+  The home page: the wallet that unrolls the best card of every bank, where
   to use a card the visitor has, and what points are worth.
 */
 
 import { pickFrom } from "./card-picker.js";
 import { startConverter } from "./converter.js";
 import { loadCatalog, sayNoCards } from "./data.js";
-import { CARD_TYPES, choiceNote, forOneRiyal, inWhole, minimumNote, notCash, useNotes, usesList, usesOf } from "./explain.js";
+import { choiceNote, forOneRiyal, inWhole, minimumNote, notCash, useNotes, usesList, usesOf } from "./explain.js";
 import { face } from "./face.js";
 import { mineButton } from "./mine-button.js";
 import { paintSlider } from "./slider.js";
 import { my } from "./store.js";
-import { createWallet } from "./wallet.js";
+import { createUnroll } from "./unroll.js";
 import { at, cardLink, draw, html, link, listed, pct, sar, say, spokenSar } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -21,14 +21,7 @@ const $ = (id) => document.getElementById(id);
 const range = $("range");
 let kind = "groceries";
 
-const compareLink = () => link(`/compare?${kind}=${range.value}`);
-
-const wallet = createWallet({
-  floor: (held) => (held === null
-    ? html`<a class="button" id="to-compare" href="${compareLink()}">${say("قارن على كل صرفك", "Compare on all my spending")}</a>`
-    : html`<a class="button" href="${cardLink(held.card)}">${say("تفاصيل البطاقة", "Card details")}</a>
-        <button class="quiet" type="button" data-put-back>${say("أعدها إلى المحفظة", "Put it back")}</button>`),
-});
+const unroll = createUnroll();
 
 function howItPays(catalog, { card, month }) {
   const [line] = month.lines;
@@ -43,23 +36,25 @@ function howItPays(catalog, { card, month }) {
     ${choiceNote(catalog, month.chosen)} ${minimumNote(card)}`;
 }
 
-function slip(catalog, result) {
+function backOf(catalog, result) {
   const { back, fee, net } = inWhole(result);
-  return html`<div class="slip">
-    <div><h2>${result.card.name[at]}</h2>
-      <p class="by">${listed([catalog.bank[result.card.bank], CARD_TYPES[result.card.type]])}</p>
-      <p class="how">${howItPays(catalog, result)}</p></div>
-    <dl class="sum">
-      <div><dt>${say("يرجع لك", "Pays back")}</dt><dd>${sar(back)}</dd></div>
-      <div><dt>${say("الرسوم السنوية", "Yearly fee")}</dt><dd>${fee ? sar(fee) : say("بدون رسوم", "No fee")}</dd></div>
-      <div class="net"><dt>${say("الصافي لك في السنة", "You keep in a year")}</dt><dd>${sar(net)}</dd></div>
-    </dl></div>`;
+  return html`<h3>${result.card.name[at]}</h3>
+    <p>${howItPays(catalog, result)}</p>
+    <dl><div><dt>${say("يرجع لك", "Pays back")}</dt><dd>${sar(back)}</dd></div>
+      <div><dt>${say("الرسوم", "Fee")}</dt><dd>${fee ? sar(fee) : say("بدون رسوم", "No fee")}</dd></div>
+      <div><dt>${say("الصافي لك", "You keep")}</dt><dd>${sar(net)}</dd></div></dl>
+    <a class="quiet" href="${cardLink(result.card)}">${say("تفاصيل البطاقة", "Card details")}</a>`;
 }
 
-function bestCards(catalog) {
+/* The best card of every bank that pays something, the best bank first. */
+function bestOfBanks(catalog) {
+  const banks = new Set();
   return catalog.engine.rank(catalog.cards, { [kind]: Number(range.value) })
-    .filter((result) => result.fee !== null)
-    .slice(0, 5)
+    .filter((result) => {
+      if (result.fee === null || inWhole(result).net <= 0 || banks.has(result.card.bank)) return false;
+      banks.add(result.card.bank);
+      return true;
+    })
     .map((result) => {
       const { net } = inWhole(result), bank = catalog.bank[result.card.bank];
       return {
@@ -67,7 +62,7 @@ function bestCards(catalog) {
         bank,
         over: sar(net),
         label: listed([result.card.name[at], bank, say(`الصافي لك ${spokenSar(net)} في السنة`, `you keep ${spokenSar(net)} a year`)]),
-        slip: () => slip(catalog, result),
+        back: () => backOf(catalog, result),
       };
     });
 }
@@ -79,9 +74,8 @@ function paintAmount() {
 
 function startWallet(catalog) {
   const deal = () => {
-    wallet.show(bestCards(catalog));
-    const compare = $("to-compare");
-    if (compare) compare.href = compareLink();
+    unroll.show(bestOfBanks(catalog));
+    $("to-compare").href = link(`/compare?${kind}=${range.value}`);
   };
   range.addEventListener("input", () => { paintAmount(); deal(); });
   $("kinds").addEventListener("click", (event) => {
@@ -92,8 +86,7 @@ function startWallet(catalog) {
     deal();
   });
   deal();
-  // The wallet is closed when the page arrives: let it be seen, then open it.
-  document.fonts.ready.then(() => setTimeout(wallet.open, 420));
+  document.fonts.ready.then(() => unroll.fall());
 }
 
 /* ---------- "Have a card?" ---------- */
@@ -123,8 +116,7 @@ function start() {
     startMine(catalog);
     startConverter(catalog);
   }).catch(() => {
-    sayNoCards($("face-front"));
-    wallet.open();
+    sayNoCards($("roll"));
   });
 }
 
