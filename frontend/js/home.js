@@ -1,17 +1,17 @@
 /*
-  The home page: the wallet that unrolls the best card of every bank, where
+  The home page: the wallet that drops the best card of every bank, where
   to use a card the visitor has, and what points are worth.
 */
 
 import { pickFrom } from "./card-picker.js";
 import { startConverter } from "./converter.js";
 import { loadCatalog, sayNoCards } from "./data.js";
-import { choiceNote, forOneRiyal, inWhole, minimumNote, notCash, useNotes, usesList, usesOf } from "./explain.js";
+import { CARD_TYPES, choiceNote, forOneRiyal, inWhole, minimumNote, notCash, useNotes, usesList, usesOf } from "./explain.js";
 import { face } from "./face.js";
 import { mineButton } from "./mine-button.js";
 import { paintSlider } from "./slider.js";
 import { my } from "./store.js";
-import { createUnroll } from "./unroll.js";
+import { createSpill } from "./spill.js";
 import { at, cardLink, draw, html, link, listed, pct, sar, say, spokenSar } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -21,7 +21,18 @@ const $ = (id) => document.getElementById(id);
 const range = $("range");
 let kind = "groceries";
 
-const unroll = createUnroll();
+/* The desk the cards fall on: it asks about the spending, and turns into the
+   slip of a card that is held up. */
+const spill = createSpill({
+  picked(entry) {
+    $("face-front").inert = entry !== null;
+    $("face-card").inert = entry === null;
+    if (!entry) return;
+    draw($("face-card"), entry.slip());
+    $("face-card").parentElement.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  },
+});
+$("face-card").addEventListener("click", (event) => { if (event.target.closest("[data-put-back]")) spill.putBack(); });
 
 function howItPays(catalog, { card, month }) {
   const [line] = month.lines;
@@ -36,14 +47,19 @@ function howItPays(catalog, { card, month }) {
     ${choiceNote(catalog, month.chosen)} ${minimumNote(card)}`;
 }
 
-function backOf(catalog, result) {
+function slip(catalog, result) {
   const { back, fee, net } = inWhole(result);
-  return html`<h3>${result.card.name[at]}</h3>
-    <p>${howItPays(catalog, result)}</p>
-    <dl><div><dt>${say("يرجع لك", "Pays back")}</dt><dd>${sar(back)}</dd></div>
-      <div><dt>${say("الرسوم", "Fee")}</dt><dd>${fee ? sar(fee) : say("بدون رسوم", "No fee")}</dd></div>
-      <div><dt>${say("الصافي لك", "You keep")}</dt><dd>${sar(net)}</dd></div></dl>
-    <a class="quiet" href="${cardLink(result.card)}">${say("تفاصيل البطاقة", "Card details")}</a>`;
+  return html`<div class="slip">
+    <div><h2>${result.card.name[at]}</h2>
+      <p class="by">${listed([catalog.bank[result.card.bank], CARD_TYPES[result.card.type]])}</p>
+      <p class="how">${howItPays(catalog, result)}</p></div>
+    <dl class="sum">
+      <div><dt>${say("يرجع لك", "Pays back")}</dt><dd>${sar(back)}</dd></div>
+      <div><dt>${say("الرسوم السنوية", "Yearly fee")}</dt><dd>${fee ? sar(fee) : say("بدون رسوم", "No fee")}</dd></div>
+      <div class="net"><dt>${say("الصافي لك في السنة", "You keep in a year")}</dt><dd>${sar(net)}</dd></div>
+    </dl></div>
+    <div class="desk-buttons"><a class="button" href="${cardLink(result.card)}">${say("تفاصيل البطاقة", "Card details")}</a>
+      <button class="quiet" type="button" data-put-back>${say("أعدها إلى مكانها", "Put it back")}</button></div>`;
 }
 
 /* The best card of every bank that pays something, the best bank first. */
@@ -62,7 +78,7 @@ function bestOfBanks(catalog) {
         bank,
         over: sar(net),
         label: listed([result.card.name[at], bank, say(`الصافي لك ${spokenSar(net)} في السنة`, `you keep ${spokenSar(net)} a year`)]),
-        back: () => backOf(catalog, result),
+        slip: () => slip(catalog, result),
       };
     });
 }
@@ -74,7 +90,7 @@ function paintAmount() {
 
 function startWallet(catalog) {
   const deal = () => {
-    unroll.show(bestOfBanks(catalog));
+    spill.show(bestOfBanks(catalog));
     $("to-compare").href = link(`/compare?${kind}=${range.value}`);
   };
   range.addEventListener("input", () => { paintAmount(); deal(); });
@@ -86,7 +102,7 @@ function startWallet(catalog) {
     deal();
   });
   deal();
-  document.fonts.ready.then(() => unroll.fall());
+  document.fonts.ready.then(() => spill.start());
 }
 
 /* ---------- "Have a card?" ---------- */
@@ -116,7 +132,7 @@ function start() {
     startMine(catalog);
     startConverter(catalog);
   }).catch(() => {
-    sayNoCards($("roll"));
+    sayNoCards($("face-front"));
   });
 }
 

@@ -8,32 +8,40 @@
 {% endblock %}
 
 {% block main %}
-<section class="stage unroll" aria-labelledby="title">
-  <div class="unroll-copy">
-    <h1 id="title">{{ say("اكتشف أفضل بطاقة حسب صرفك", "Find the best card for your spending") }}</h1>
-    <p class="lede">{{ say("اختر نوع الصرف والمبلغ، وتظهر لك أفضل بطاقة من كل بنك.", "Choose what you spend on and how much, and see the best card of every bank.") }}</p>
-    <div class="controls">
-      <p class="ask" id="ask-kind">{{ say("على ماذا تصرف؟", "What do you spend on?") }}</p>
-      <div class="kinds" id="kinds" role="group" aria-labelledby="ask-kind">
-        {% for kind in ("groceries", "dining", "fuel", "online_shopping", "travel") %}
-        <button class="kind" type="button" data-kind="{{ kind }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span class="kind-place" data-kind-icon="{{ kind }}"></span><span>{{ say(*kinds[kind]) }}</span></button>
-        {% endfor %}
+<section class="stage spill" id="spill" data-state="closed" aria-labelledby="title">
+  <h1 id="title">{{ say("اكتشف أفضل بطاقة حسب صرفك", "Find the best card for your spending") }}</h1>
+  <p class="lede">{{ say("اضغط المحفظة، وتسقط منها أفضل بطاقة من كل بنك.", "Tap the wallet, and the best card of every bank falls out of it.") }}</p>
+  <div class="spill-room">
+    <ul class="spill-floor" id="spill-floor" aria-label="{{ say('أفضل بطاقة من كل بنك', 'The best card of every bank') }}"></ul>
+    <div class="spill-place">
+      <button class="spill-wallet" id="spill-wallet" type="button" aria-label="{{ say('فتح المحفظة', 'Open the wallet') }}">
+        <span class="spill-body">
+          <span class="spill-back"></span>
+          <span class="spill-mouth" id="spill-mouth"></span>
+          <span class="spill-front"></span>
+          <span class="spill-cover"><span class="spill-cover-out"><b>BestCard</b></span><span class="spill-cover-in"></span></span>
+          <span class="snap"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+  <div class="pocket desk">
+    <div class="face" id="face-front">
+      <div class="controls">
+        <p class="ask" id="ask-kind">{{ say("على ماذا تصرف؟", "What do you spend on?") }}</p>
+        <div class="kinds" id="kinds" role="group" aria-labelledby="ask-kind">
+          {% for kind in ("groceries", "dining", "fuel", "online_shopping", "travel") %}
+          <button class="kind" type="button" data-kind="{{ kind }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span class="kind-place" data-kind-icon="{{ kind }}"></span><span>{{ say(*kinds[kind]) }}</span></button>
+          {% endfor %}
+        </div>
+        <label class="ask amount" for="range">{{ say("كم في الشهر؟", "How much a month?") }}</label>
+        <div class="money"><input type="range" id="range" min="500" max="10000" step="500" value="2000"><output id="amount" for="range">{{ sar(2000) }}</output></div>
       </div>
-      <label class="ask amount" for="range">{{ say("كم في الشهر؟", "How much a month?") }}</label>
-      <div class="money"><input type="range" id="range" min="500" max="10000" step="500" value="2000"><output id="amount" for="range">{{ sar(2000) }}</output></div>
     </div>
-    <p class="fine">{{ say("المبلغ بجانب كل بنك هو ما يبقى لك في السنة بعد الرسوم. اضغط على البطاقة لترى الحساب.", "The amount beside each bank is what you keep in a year after the fee. Tap a card to see the sums.") }}</p>
-    <p class="unroll-go"><a class="button" id="to-compare" href="{{ link('/compare') }}">{{ say("قارن على كل صرفك", "Compare on all my spending") }}</a></p>
+    <div class="face" id="face-card" aria-live="polite" inert></div>
   </div>
-  <div class="roll" id="roll" data-state="closed">
-    <div class="roll-wallet" id="roll-wallet">
-      <div class="roll-flap" aria-hidden="true"><div class="roll-flap-out"><span>BestCard</span></div><div class="roll-flap-in"></div></div>
-      <div class="roll-pocket"></div>
-      <button class="snap" id="roll-snap" type="button" aria-label="{{ say('فتح المحفظة', 'Open the wallet') }}"></button>
-    </div>
-    <ol class="roll-strip" id="strip" aria-label="{{ say('أفضل بطاقة من كل بنك', 'The best card of every bank') }}" inert></ol>
-    <p class="roll-end"><a class="button" href="{{ link('/cards') }}">{{ say("كل البطاقات (%d)", "All cards (%d)") % (catalog.data.cards | length) }}</a></p>
-  </div>
+  <p class="spill-after"><span>{{ say("المبلغ على كل بطاقة هو ما يبقى لك في السنة بعد الرسوم. اضغط على البطاقة لترى الحساب.", "The amount on each card is what you keep in a year after the fee. Tap a card to see the sums.") }}</span>
+    <a class="quiet" id="to-compare" href="{{ link('/compare') }}">{{ say("قارن على كل صرفك", "Compare on all my spending") }}</a></p>
 </section>
 
 <section class="band alt" aria-labelledby="get-title">

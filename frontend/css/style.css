@@ -4688,347 +4688,384 @@ dialog[open] {
   }
 }
 
-/* ---------- the wallet that unrolls (home) ---------- */
-.unroll {
-  --w: 372px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--w);
-  gap: 0 clamp(40px, 7vw, 112px);
-  align-items: start;
-  padding-inline: max(24px, (100% - 1080px) / 2);
+/* ---------- the wallet the cards fall out of (home) ---------- */
+.spill {
+  --wallet: clamp(300px, min(44vw, 62svh), 560px);
+  --desk: min(1080px, 100% - 28px);
+  min-height: 0;
+  padding-bottom: 40px;
+  user-select: none; /* a card that is dragged does not select the words */
+  -webkit-user-select: none;
 }
-.unroll-copy {
-  position: sticky;
-  top: 0;
-  display: grid;
-  align-content: center;
-  gap: 18px;
-  min-height: calc(100svh - 72px);
-  padding-block: 20px 40px;
+.spill-room {
+  position: relative;
+  z-index: 1;
+  width: var(--desk);
+  height: clamp(380px, 100svh - 410px, 560px);
+  margin-top: 10px;
 }
-.unroll h1,
-.unroll .lede {
+.spill-floor {
+  --card: clamp(150px, 15.5vw, 188px);
+  position: absolute;
+  inset: 0;
   margin: 0;
   padding: 0;
-  text-align: start;
-}
-.unroll h1 {
-  font-size: clamp(2.4rem, min(4.7vw, 8.4svh), 4rem);
-  text-wrap: balance;
-}
-.unroll .controls {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-  margin-top: 6px;
-}
-.unroll .kinds {
-  justify-content: flex-start;
-  margin-inline: -8px;
-}
-.unroll .kind {
-  min-width: 0;
-  flex: 1 1 0;
-}
-.unroll .fine {
-  max-width: 52ch;
-}
-.roll {
-  position: relative;
-  width: var(--w);
-  padding-top: 18px;
-}
-.roll:not(.here) > * {
-  visibility: hidden;
-}
-.roll-wallet {
-  --lift: 168px;
-  position: relative;
-  z-index: 3;
-  height: calc(var(--lift) + 118px);
-  margin-inline: -14px;
-  perspective: 1300px;
-  perspective-origin: 50% 40%;
-}
-.roll-pocket {
-  position: absolute;
-  inset: var(--lift) 0 0;
-  border-radius: 12px 12px 30px 30px;
-  background: linear-gradient(var(--leather), var(--leather-end));
-  outline: 2px dashed var(--stitch);
-  outline-offset: -11px;
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.35),
-    0 7px 0 var(--leather-edge),
-    0 22px 22px -8px rgba(var(--shadow), 0.5);
-}
-[data-theme="dark"] .roll-pocket {
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.1),
-    0 7px 0 var(--leather-edge),
-    0 22px 22px -8px rgba(0, 0, 0, 0.7);
-}
-/* The cover hangs over the pocket, and swings up when the wallet opens. */
-.roll-flap {
-  position: absolute;
-  z-index: 2;
-  inset: var(--lift) 0 auto;
-  height: var(--lift);
-  transform-origin: 50% 0;
-  transform-style: preserve-3d;
-  transition: transform 0.62s var(--io);
-}
-.roll[data-state="open"] .roll-flap {
-  transform: rotateX(180deg);
-}
-.roll-flap > div {
-  position: absolute;
-  inset: 0;
-  border-radius: 14px 14px 76px 76px;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.roll-flap-out {
-  display: grid;
-  place-items: center;
-  padding-bottom: 62px;
-  background: linear-gradient(var(--leather), var(--leather-end));
-  outline: 2px dashed var(--stitch);
-  outline-offset: -12px;
-  box-shadow: 0 7px 0 var(--leather-edge);
-}
-.roll-flap-out span {
-  direction: ltr;
-  font-weight: 850;
-  font-size: 2.1rem;
-  color: color-mix(in srgb, var(--stitch) 62%, var(--leather-end));
-  text-shadow:
-    0 1.5px 0 rgba(255, 255, 255, 0.4),
-    0 -1px 0 var(--crease);
-}
-.roll-flap-in {
-  transform: rotateX(180deg) scaleY(-1);
-  background:
-    radial-gradient(circle at 1px 1px, var(--lining-dots) 1.2px, transparent 1.6px) 0 0/12px 12px,
-    linear-gradient(var(--lining-end), var(--lining));
-  box-shadow:
-    inset 0 0 0 9px var(--leather),
-    inset 0 0 0 10px var(--leather-edge);
-}
-.roll .snap {
-  z-index: 4;
-  bottom: 32px;
-  transition:
-    transform 0.16s var(--out),
-    box-shadow 0.16s var(--out),
-    bottom 0.4s var(--io);
-}
-/* closed, it holds the cover, which hangs lower than the pocket */
-.roll[data-state="closed"] .snap {
-  bottom: -28px;
-}
-.roll .snap.pop {
-  transform: translateY(3px) scale(0.9);
-}
-.roll-strip {
-  position: relative;
-  z-index: 2;
-  margin: -4px 0 0;
-  padding: 0;
   list-style: none;
-  min-height: 2400px; /* until the cards are here */
-  perspective: 1500px;
-  transform-style: preserve-3d; /* the folded sleeves are behind the flat ones */
-}
-.roll[data-state="closed"] .roll-strip {
-  visibility: hidden;
-  transition: visibility 0s 0.45s;
-}
-.leaf {
-  --shade: 0;
-  position: absolute;
-  inset: 0 0 auto;
-  padding: 20px 22px 0;
-  height: calc((var(--w) - 44px) / 1.585 + 74px);
-  transform-origin: 50% 0;
-  background: linear-gradient(var(--leather), var(--leather-end));
-  outline: 2px dashed var(--stitch);
-  outline-offset: -8px;
-  box-shadow:
-    inset 0 9px 9px -9px rgba(var(--shadow), 0.55),
-    inset 0 -9px 9px -9px rgba(var(--shadow), 0.4),
-    0 14px 26px -16px rgba(var(--shadow), 0.6);
-  will-change: transform;
-}
-.leaf:last-child {
-  border-radius: 0 0 26px 26px;
-}
-/* a sleeve that is not flat yet is in the shade */
-.leaf::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: #12222d;
-  opacity: calc(var(--shade) * 0.55);
+  /* A card let go of falls behind the desk, and is not seen under it. */
+  clip-path: inset(-120vh -50vw -8px);
   pointer-events: none;
 }
-.roll-window {
-  height: calc((var(--w) - 44px) / 1.585);
-  margin: -8px;
-  padding: 8px;
-  box-sizing: content-box;
-  overflow: hidden;
-  perspective: 1100px;
+/* A length, so that spill.js reads it in pixels. */
+@property --card {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 150px;
 }
-.roll-card {
-  position: relative;
-  height: 100%;
-}
-.roll-front,
-.roll-back {
+.fallen {
   position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: 14px;
-  box-shadow: 0 5px 12px -4px rgba(10, 24, 34, 0.55);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transition: transform 0.6s var(--out);
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
 }
-.roll-front {
+.fallen button {
+  pointer-events: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--card);
+  height: calc(var(--card) / 1.585);
+  margin: calc(var(--card) / -3.17) 0 0 calc(var(--card) / -2);
   padding: 0;
+  border: 0;
+  border-radius: calc(var(--card) * 0.05);
   background: var(--lining-end);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.3) inset,
+    0 7px 14px -5px rgba(10, 24, 34, 0.55);
 }
-.roll-front img,
-.roll-front .plain {
+.fallen.best {
+  --card-size: calc(var(--card) * 1.3);
+  z-index: 2;
+}
+.fallen.best button {
+  width: var(--card-size);
+  height: calc(var(--card-size) / 1.585);
+  margin: calc(var(--card-size) / -3.17) 0 0 calc(var(--card-size) / -2);
+  outline: 4px solid var(--gold);
+}
+.fallen img,
+.fallen .plain {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
 }
-.roll-front img.upright {
+.fallen .plain {
+  display: flex;
+}
+.fallen img.upright {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: calc((var(--w) - 44px) / 1.585);
-  height: calc(var(--w) - 44px);
+  width: calc(var(--card) / 1.585);
+  height: var(--card);
   max-width: none;
   transform: translate(-50%, -50%) rotate(-90deg);
 }
-.roll-back {
-  transform: rotateY(180deg);
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-content: space-between;
-  gap: 4px 12px;
-  padding: 12px 16px;
-  background: var(--surface);
-  font-size: 0.9375rem;
-  line-height: 1.4;
+.fallen.best img.upright {
+  width: calc(var(--card-size) / 1.585);
+  height: var(--card-size);
 }
-.roll-back :is(h3, p, dl) {
-  grid-column: 1/-1;
-  margin: 0;
-}
-.roll-back h3 {
-  font-size: 1.125rem;
-}
-.roll-back dl {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-.roll-back dt {
-  color: var(--ink-2);
-}
-.roll-back dd {
-  margin: 0;
-  font-weight: 800;
-  font-size: 1.125rem;
-}
-.leaf.over .roll-front {
-  transform: rotateY(-180deg);
-}
-.leaf.over .roll-back {
-  transform: none;
-}
-.roll-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 46px;
-  margin: 0;
-  padding-inline: 4px;
-  font-weight: 650;
-  font-size: 1.0625rem;
-}
-.roll-line b {
+.tag {
+  position: absolute;
+  inset-inline-end: 7px;
+  bottom: 7px;
+  padding: 3px 9px 4px;
+  border-radius: 9px;
+  background: var(--key);
+  color: var(--ink);
   font-weight: 850;
-  font-size: 1.625rem;
+  font-size: 1.0625rem;
+  line-height: 1.25;
 }
-.roll-end {
-  position: relative;
-  margin: 34px 0 0;
-  text-align: center;
+.best .tag {
+  font-size: 1.5rem;
+  background: var(--gold);
+  color: #1d3345;
+}
+.fallen.carried {
+  z-index: 5;
+}
+.fallen.carried button {
+  cursor: grabbing;
+}
+.fallen.held {
+  z-index: 9;
+  transition: transform 0.42s var(--out);
+}
+.fallen button {
+  transition:
+    scale 0.42s var(--out),
+    filter 0.2s;
+}
+.fallen.held button {
+  scale: var(--up, 1);
+  cursor: pointer;
+}
+.spill.holding .fallen:not(.held) button {
+  filter: brightness(0.55) saturate(0.7);
 }
 @media (hover: hover) and (pointer: fine) {
-  .roll-front:hover {
-    transform: translateY(-5px);
+  .fallen:not(.held) button:hover {
+    filter: brightness(1.07);
   }
 }
-@media (max-width: 899px) {
-  .unroll {
-    --w: min(100vw - 56px, 356px);
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: 14px;
-    padding-inline: 16px;
+
+/* The wallet stands on the desk. Open, it lies on its side above one end of it,
+   with its mouth to the middle. Empty, it falls on the heap, and spill.js moves
+   it with the cards. */
+.spill-place {
+  position: absolute;
+  z-index: 3;
+  bottom: 6px;
+  left: 50%;
+  width: var(--wallet);
+  height: calc(var(--wallet) * 0.62);
+  margin-left: calc(var(--wallet) / -2);
+  pointer-events: none;
+  transition: transform 0.72s var(--io) 0.4s;
+}
+.spill[data-state="open"] .spill-place {
+  --side: calc(min(1080px, 100vw - 28px) / -2 + var(--wallet) * 0.24);
+  transform: translate(var(--side), calc(-1 * clamp(380px, 100svh - 410px, 560px) + var(--wallet) * 0.6)) rotate(112deg) scale(0.62);
+}
+[dir="ltr"] .spill[data-state="open"] .spill-place {
+  transform: translate(calc(-1 * var(--side)), calc(-1 * clamp(380px, 100svh - 410px, 560px) + var(--wallet) * 0.6)) rotate(-112deg) scale(0.62);
+}
+.spill[data-state="empty"] .spill-place {
+  z-index: -1; /* behind the cards */
+  transition: none;
+}
+.spill-wallet {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.spill:not(.here) .spill-wallet {
+  visibility: hidden;
+}
+.spill-body {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  perspective: 1500px;
+  transition: transform 0.2s var(--out);
+}
+.spill-wallet:active .spill-body {
+  transform: scale(0.98);
+}
+.spill-body > span {
+  position: absolute;
+  display: block;
+}
+.spill-back {
+  inset: 0;
+  border-radius: 26px 26px 48px 48px;
+  background: linear-gradient(var(--lining-end), var(--leather-edge) 60%);
+  box-shadow:
+    0 9px 0 var(--leather-edge),
+    0 34px 30px -16px rgba(var(--shadow), 0.55);
+}
+.spill-mouth {
+  top: 6%;
+  left: 50%;
+  width: 2px;
+  height: 2px;
+}
+.spill-front {
+  inset: 9% 0 0;
+  border-radius: 16px 16px 48px 48px;
+  background: linear-gradient(var(--leather), var(--leather-end));
+  outline: 2px dashed var(--stitch);
+  outline-offset: -14px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 -4px 12px -3px rgba(var(--shadow), 0.4);
+}
+.spill-cover {
+  inset: 0 0 auto;
+  height: 66%;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transition: transform 0.46s var(--io) 0.12s;
+}
+.spill[data-state="open"] .spill-cover {
+  transform: rotateX(172deg);
+}
+.spill-cover > span {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px 26px 34% 34% / 26px 26px 62% 62%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.spill-cover-out {
+  display: grid;
+  place-items: center;
+  padding-bottom: 9%;
+  background: linear-gradient(var(--leather), var(--leather-end));
+  outline: 2px dashed var(--stitch);
+  outline-offset: -14px;
+  box-shadow:
+    0 7px 0 var(--leather-edge),
+    0 20px 22px -10px rgba(var(--shadow), 0.4);
+}
+.spill-cover-out b {
+  direction: ltr;
+  font-weight: 850;
+  font-size: calc(var(--wallet) * 0.1);
+  line-height: 1;
+  color: color-mix(in srgb, var(--stitch) 62%, var(--leather-end));
+  text-shadow:
+    0 1.5px 0 rgba(255, 255, 255, 0.45),
+    0 -1px 0 var(--crease);
+}
+[data-theme="dark"] .spill-cover-out b {
+  text-shadow:
+    0 1.5px 0 rgba(255, 255, 255, 0.1),
+    0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+.spill-cover-in {
+  transform: rotateX(180deg);
+  background:
+    radial-gradient(circle at 1px 1px, var(--lining-dots) 1.2px, transparent 1.6px) 0 0/12px 12px,
+    linear-gradient(var(--lining), var(--lining-end));
+  box-shadow:
+    inset 0 0 0 9px var(--leather),
+    inset 0 0 0 10px var(--leather-edge);
+}
+.spill-body > .snap {
+  top: calc(66% - 34px);
+  bottom: auto;
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+}
+/* It asks to be tapped. */
+.spill[data-state="closed"] .snap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  animation: tap-me 1.9s var(--out) 1.4s infinite both;
+}
+@keyframes tap-me {
+  from {
+    opacity: 0.9;
+    transform: none;
   }
-  .unroll-copy {
-    position: static;
-    width: 100%;
-    max-width: 480px;
-    min-height: 0;
-    gap: 10px;
-    padding-block: 4px 0;
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(2.1);
   }
-  .unroll h1,
-  .unroll .lede,
-  .unroll .fine {
+}
+@media (hover: hover) and (pointer: fine) {
+  .spill[data-state="closed"] .spill-wallet:hover .spill-body {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+  .spill[data-state="closed"] .spill-wallet:hover .spill-cover {
+    transform: rotateX(16deg);
+  }
+}
+.desk {
+  z-index: 4;
+  width: var(--desk);
+  border-radius: 14px 14px 34px 34px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 9px 0 var(--leather-edge),
+    0 26px 26px -14px rgba(var(--shadow), 0.5);
+}
+.desk {
+  scroll-margin-bottom: 28px;
+}
+.desk .face {
+  min-height: 0;
+  padding: 26px clamp(22px, 4vw, 48px);
+}
+.desk-buttons {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 16px;
+}
+.spill-after {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 40px;
+  width: var(--desk);
+  margin: 26px 0 0;
+  padding-inline: 12px;
+  color: var(--ink-2);
+}
+@media (max-width: 819px) {
+  .spill {
+    --wallet: min(84vw, 360px);
+    padding-bottom: 30px;
+  }
+  .spill-room {
+    height: clamp(330px, 100svh - 440px, 420px);
+    margin-top: 6px;
+  }
+  .spill-floor {
+    --card: clamp(104px, 31vw, 132px);
+  }
+  .spill[data-state="open"] .spill-place {
+    --side: calc((100vw - 28px) / -2 + var(--wallet) * 0.2);
+    transform: translate(var(--side), calc(-1 * clamp(330px, 100svh - 440px, 420px) + var(--wallet) * 0.36)) rotate(112deg) scale(0.46);
+  }
+  [dir="ltr"] .spill[data-state="open"] .spill-place {
+    transform: translate(calc(-1 * var(--side)), calc(-1 * clamp(330px, 100svh - 440px, 420px) + var(--wallet) * 0.36)) rotate(-112deg) scale(0.46);
+  }
+  .tag {
+    font-size: 0.9375rem;
+    inset-inline-end: 5px;
+    bottom: 5px;
+    padding: 2px 7px 3px;
+  }
+  .best .tag {
+    font-size: 1.1875rem;
+  }
+  .desk {
+    scroll-margin-bottom: 96px; /* the bar at the bottom */
+  }
+  .desk .face {
+    padding: 20px 18px;
+  }
+  .spill-after {
+    display: block;
     text-align: center;
-    margin-inline: auto;
   }
-  .unroll h1 {
-    font-size: clamp(1.9rem, 8.4vw, 2.6rem);
-  }
-  .unroll-go {
-    display: none;
-  }
-  .unroll .kinds {
-    margin-inline: 0;
-  }
-  .unroll .fine {
-    display: none; /* a card says it on its back */
-  }
-  .roll {
-    padding-top: 4px;
-  }
-  .roll-wallet {
-    --lift: 112px;
-    height: calc(var(--lift) + 84px);
-  }
-  .roll-flap-out {
-    padding-bottom: 44px;
-  }
-  .roll-flap-out span {
-    font-size: 1.75rem;
-  }
-  .roll .snap {
-    bottom: 18px;
-  }
-  .roll[data-state="closed"] .snap {
-    bottom: -20px;
+  .spill-after span {
+    display: block;
+    margin-bottom: 10px;
   }
 }
 
