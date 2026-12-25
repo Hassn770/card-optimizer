@@ -62,7 +62,7 @@ KINDS = {
     "food_delivery": ("توصيل الطعام", "Food delivery"),
     "pharmacy": ("الصيدلية", "Pharmacy"),
     "fashion": ("الملابس", "Fashion"),
-    "telecom": ("الجوال والإنترنت", "Phone, internet"),
+    "telecom": ("الجوال والإنترنت", "Phone and internet"),
     "education": ("التعليم", "Education"),
     "international": ("خارج السعودية", "Abroad"),
     "electronics": ("الإلكترونيات", "Electronics"),
@@ -71,7 +71,7 @@ KINDS = {
     "cars": ("السيارات والصيانة", "Car care"),
     "gaming": ("الألعاب", "Gaming"),
     "public_transport": ("النقل العام", "Transit"),
-    "real_estate": ("الإيجار والعقار", "Rent, property"),
+    "real_estate": ("الإيجار والعقار", "Rent and property"),
     "other": ("باقي المشتريات", "Everything else"),
 }
 

@@ -110,7 +110,7 @@ export function reach(card, { rate, cap, purchaseCap, minPurchase }) {
   return listed([
     spending < 20000
       ? html`${say("على أول", "On the first")} ${sar(spending)} ${say("في الشهر فقط", "a month only")}`
-      : say("بدون حد أقصى", "No limit"),
+      : purchaseCap === null && say("بدون حد أقصى", "No limit"),
     minPurchase !== null && html`${say("للعمليات من", "on purchases of")} ${sar(minPurchase)} ${say("فأكثر", "or more")}`,
     purchaseCap !== null && html`${say("بحد أقصى", "at most")} ${sar(purchaseCap, 2)} ${say("للعملية", "a purchase")}`,
   ]);
