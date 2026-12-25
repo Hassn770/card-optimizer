@@ -1820,11 +1820,15 @@ a.coupon {
   min-height: 300px; /* the six lines of the month we assume */
 }
 .line {
+  --name: 5.1em; /* as wide as the longest word of a name: "Electronics" */
   display: grid;
-  grid-template-columns: 34px 5.1em minmax(0, 1fr) 4.6em;
+  grid-template-columns: 34px var(--name) minmax(0, 1fr) 4.6em;
   gap: 10px;
   align-items: center;
   min-height: 50px;
+}
+.line:lang(en) {
+  --name: 5.65em;
 }
 .line svg {
   width: 32px;
@@ -2157,13 +2161,24 @@ a.coupon {
     padding: 20px 16px 30px;
   }
   .line {
-    grid-template-columns: 30px 4.6em minmax(0, 1fr) 4em;
+    --name: 4.95em;
+    grid-template-columns: 30px var(--name) minmax(0, 1fr) 4em;
     gap: 8px;
   }
   .line svg {
     width: 28px;
     height: 28px;
   }
+  .picture {
+    grid-row: 1;
+    width: 84px;
+  }
+  .detail {
+    padding: 4px 14px 18px;
+  }
+}
+/* On a phone, and beside the receipt on a small laptop. */
+@container (max-width: 620px) {
   .rank > button,
   .rank.first > button {
     grid-template-columns: 84px minmax(0, 1fr) auto;
@@ -2173,7 +2188,7 @@ a.coupon {
   .rank.first > button {
     grid-template-columns: 112px minmax(0, 1fr) auto;
   }
-  .picture {
+  .rank .picture {
     grid-row: 1;
     width: 84px;
   }
@@ -2210,8 +2225,18 @@ a.coupon {
     margin-top: 0;
     height: 8px;
   }
-  .detail {
-    padding: 4px 14px 18px;
+}
+@container (max-width: 340px) {
+  .rank.first > button {
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+  }
+  .rank.first .picture {
+    width: 84px;
+  }
+}
+@container (max-width: 300px) {
+  .rank.first .net {
+    font-size: 1.25rem;
   }
 }
 
@@ -2899,6 +2924,15 @@ a.coupon {
   gap: 14px;
 }
 @media (max-width: 359px) {
+  .line {
+    --name: 4.4em;
+  }
+  .line:lang(en) {
+    --name: 5em;
+  }
+  .line label {
+    font-size: 0.9375rem;
+  }
   .keys {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -3252,6 +3286,12 @@ a.coupon {
     width: auto;
   }
 }
+@media (max-width: 359px) {
+  .tile {
+    grid-template-columns: 80px minmax(0, 1fr) auto;
+    column-gap: 10px;
+  }
+}
 
 /* ---------- one card ---------- */
 .card-page {
@@ -3475,7 +3515,7 @@ p.from {
     border-radius: 22px;
   }
   .facts .uses li {
-    grid-template-columns: 40px 3.7em minmax(0, 1fr);
+    grid-template-columns: 40px 3.95em minmax(0, 1fr);
     gap: 10px;
   }
   .facts .kind-place {
@@ -4106,6 +4146,25 @@ a.coupon:focus-visible {
     inset-inline-end: 16px;
   }
 }
+@media (max-width: 374px) {
+  .coupon .shop {
+    padding-inline: 14px 6px;
+    font-size: 1rem;
+  }
+  .coupon .deals {
+    padding-inline: 10px 30px;
+  }
+  .coupon .deal {
+    gap: 8px;
+  }
+  .coupon .logo {
+    width: 46px;
+    height: 28px;
+  }
+  .coupon summary::after {
+    inset-inline-end: 13px;
+  }
+}
 
 /* ---------- pages of one column ---------- */
 .narrow {
@@ -4373,6 +4432,8 @@ a.coupon:focus-visible {
   .purchases {
     padding: 0 14px 8px;
   }
+  .routes li,
+  .owned li,
   .purchases li {
     gap: 10px;
   }
@@ -4381,6 +4442,30 @@ a.coupon:focus-visible {
   }
   #pocket .pick .button {
     flex: 1;
+  }
+}
+@media (max-width: 559px) {
+  .owned li {
+    grid-template-columns: 72px minmax(0, 1fr) auto 40px;
+  }
+  .owned .picture {
+    width: 72px;
+  }
+}
+@media (max-width: 359px) {
+  .routes li {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+  }
+  .routes .picture {
+    display: none; /* its name is there */
+  }
+  .owned li {
+    grid-template-columns: 50px minmax(0, 1fr) auto 40px;
+    gap: 8px;
+  }
+  .owned .picture {
+    width: 50px;
+    border-radius: 5px;
   }
 }
 

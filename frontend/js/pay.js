@@ -61,6 +61,10 @@ function choose(one) {
 input.addEventListener("input", () => {
   closeShops();
   note.textContent = "";
+  if (shop) { // the answer was for the name that stood here
+    shop = null;
+    answer();
+  }
   const text = input.value.trim();
   if (text.length < 2) return;
   const mine = search;
