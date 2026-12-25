@@ -4,12 +4,12 @@
 */
 
 import { loadCatalog, sayNoCards } from "./data.js";
-import { forOneRiyal, inWhole, minimumNote, notCash, pointsNote } from "./explain.js";
+import { choiceNote, inWhole, limitNote, minimumNote, notCash, pointsNote } from "./explain.js";
 import { picture } from "./face.js";
 import { kindIcon } from "./icons.js";
 import { mineButton } from "./mine-button.js";
 import { paintSlider } from "./slider.js";
-import { my, onChange, saveMonth, USUAL_MONTH } from "./store.js";
+import { HIGHEST_LIMIT, my, onChange, saveLimit, saveMonth, USUAL_MONTH } from "./store.js";
 import { at, cardLink, draw, html, listed, number, pct, readNumber, sar, say } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -117,6 +117,16 @@ function listenToTheBill() {
   });
 }
 
+/* ---------- the credit limit ---------- */
+
+const limitField = $("limit");
+const showLimit = () => { limitField.value = my.limit === null ? "" : number(my.limit); };
+
+function listenToTheLimit() {
+  limitField.addEventListener("input", () => saveLimit(Math.min(readNumber(limitField.value) ?? 0, HIGHEST_LIMIT)));
+  limitField.addEventListener("blur", showLimit);
+}
+
 /* ---------- which cards ---------- */
 
 const fits = (card) =>
@@ -155,7 +165,8 @@ function lineNote(card, line) {
   if (!line.rate) return say("ما ترجّع شي", "pays nothing");
   const { min_purchase: minimum, purchase_cap: each } = line.rule;
   return listed([
-    html`${pct(line.rate)} ${say("من", "of")} ${sar(line.amount)} ${say("بالشهر", "a month")}`,
+    html`${pct(line.rate)} ${say("من", "of")} ${sar(line.earning)} ${say("بالشهر", "a month")}`,
+    line.earning < line.amount && say("والباقي فوق حدك الائتماني", "the rest is above your credit limit"),
     line.capped && each == null && say("وصلت السقف", "limit reached"),
     minimum != null && html`${say("للعمليات من", "on purchases of")} ${sar(minimum)} ${say("وفوق", "or more")}`,
     each != null && html`${say("أقصى شي", "at most")} ${sar(each, 2)} ${say("للعملية", "a purchase")}`,
@@ -166,13 +177,14 @@ function lineNote(card, line) {
 function sums(result) {
   const { card } = result, { lines, back, fee, net } = inWhole(result);
   const program = catalog.program[card.program];
+  const notes = [choiceNote(catalog, result.month.chosen), limitNote(card, my.limit, result.month), program && pointsNote(program)];
   return html`<div class="detail"><table><tbody>
     ${lines.map((line) => html`<tr><th scope="row">${catalog.kind[line.category]}<small>${lineNote(card, line)}</small></th><td>${sar(line.year)}</td></tr>`)}
     <tr class="line-above"><th scope="row">${say("ترجّع بالسنة", "Pays back in a year")}</th><td>${sar(back)}</td></tr>
     <tr><th scope="row">${say("الرسوم السنوية", "Yearly fee")}</th><td>${yearlyFee(fee)}</td></tr>
     <tr class="line-above"><th scope="row">${say("يبقى لك بالسنة", "You keep in a year")}</th><td>${sar(net)}</td></tr></tbody></table>
     ${minimumNote(card) && html`<p class="note">${minimumNote(card)}${result.month.belowMinimum ? say(" وصرفك أقل، فما ترجّع شي.", " Your month is below that, so it pays nothing.") : ""}</p>`}
-    ${program && html`<p class="note">${pointsNote(program)}</p>`}
+    ${notes.filter(Boolean).map((note) => html`<p class="note">${note}</p>`)}
     <div class="after">${mineButton(card)}<a class="quiet" href="${cardLink(card)}">${say("كل تفاصيلها", "All its details")}</a></div></div>`;
 }
 
@@ -209,7 +221,7 @@ function setOpen(row, isOpen) {
 function drawResults() {
   const total = Object.values(month).reduce((sum, amount) => sum + amount, 0);
   draw($("total"), sar(total));
-  const results = total > 0 ? catalog.engine.rank(catalog.cards, month).filter(({ card }) => fits(card)) : [];
+  const results = total > 0 ? catalog.engine.rank(catalog.cards, month, my.limit).filter(({ card }) => fits(card)) : [];
   const top = results.slice(0, shown).map((result) => ({ ...result, whole: inWhole(result) }));
   $("show-more").hidden = results.length <= shown;
   drawWinner(top[0]);
@@ -268,15 +280,22 @@ loadCatalog().then((loaded) => {
   catalog = loaded;
   month = startingMonth();
   drawLines();
+  showLimit();
   drawResults();
   sayWhose();
   listenToTheBill();
+  listenToTheLimit();
   listenToTheSentence();
   $("show-more").addEventListener("click", () => { shown += 12; drawResults(); });
   // Changed in another tab, or on another device and brought by the account.
-  let seen = JSON.stringify(my.month);
+  let seen = JSON.stringify(my.month), limit = my.limit;
   onChange(() => {
     sayWhose();
+    if (my.limit !== limit) {
+      limit = my.limit;
+      if (document.activeElement !== limitField) showLimit(); // they may still be typing it
+      drawResults();
+    }
     const now = JSON.stringify(my.month);
     if (now === seen || saving !== null) return;
     seen = now;

@@ -14,7 +14,12 @@
     "program": "skywards",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
-    "image": "sab_emirates_infinite.webp"
+    "image": "sab_emirates_infinite.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-credit-card-application-with-tc26.pdf",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -87,6 +92,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.sab.com/content/dam/sabpws/quick-links/personal/schedule-of-bank-charges.pdf",
       "verified_at": "2026-12-14"
     },
@@ -94,6 +100,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.sab.com/content/dam/sabpws/quick-links/personal/schedule-of-bank-charges.pdf",
       "verified_at": "2026-12-14"
     },

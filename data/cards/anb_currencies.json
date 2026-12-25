@@ -28,6 +28,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://anb.com.sa/documents/55607/0/ANB_Currencies+Card_T&C_EN+(1).pdf/5016a263-d5ef-1e94-ade2-83958e23f593?t=1756812243854",
       "verified_at": "2026-12-14"
     },
@@ -35,6 +36,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://anb.com.sa/documents/55607/0/ANB_Currencies+Card_T&C_EN+(1).pdf/5016a263-d5ef-1e94-ade2-83958e23f593?t=1756812243854",
       "verified_at": "2026-12-14"
     }

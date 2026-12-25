@@ -14,7 +14,12 @@
     "program": "alfursan",
     "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/alfursan-credit-card-infinite",
     "verified_at": "2026-12-14",
-    "image": "snb_alfursan_infinite.webp"
+    "image": "snb_alfursan_infinite.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -42,6 +47,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/TC/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
       "verified_at": "2026-12-14"
     },
@@ -49,6 +55,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/TC/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
       "verified_at": "2026-12-14"
     },

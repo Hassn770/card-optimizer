@@ -14,7 +14,12 @@
     "program": "alfursan",
     "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Miles-Card/AlFursan-Platinum-Credit-Card",
     "verified_at": "2026-12-14",
-    "image": "rajhi_fursan_platinum.webp"
+    "image": "rajhi_fursan_platinum.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Fursan-Card-Arb---May-26.pdf",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -78,6 +83,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Fursan-Card-Arb---May-26.pdf",
       "verified_at": "2026-12-14"
     },
@@ -85,6 +91,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Fursan-Card-Arb---May-26.pdf",
       "verified_at": "2026-12-14"
     },

@@ -29,6 +29,11 @@
       <div class="lines" id="lines"></div>
       <span class="select add-line"><select id="add-line" aria-label="{{ say('زد بند', 'Add a line') }}"></select></span>
       <p class="total"><span>{{ say("المجموع", "Total") }}</span><b id="total">&nbsp;</b></p>
+      <div class="how-much">
+        <label for="limit">{{ say("حدك الائتماني (اختياري)", "Your credit limit (optional)") }}</label>
+        <span class="field money-field" dir="ltr"><i aria-hidden="true">&#x20c1;</i><input id="limit" inputmode="numeric" autocomplete="off" aria-describedby="limit-note"></span>
+      </div>
+      <p class="fine" id="limit-note">{{ say("كثير من البطاقات ما ترجّع شي على الصرف اللي فوق الحد، حتى لو سددتها بنص الشهر. نحفظه في هذا المتصفح بس.", "Many cards pay nothing on spending above the limit, even if you pay them off halfway through the month. We keep it in this browser only.") }}</p>
       <div class="winner" id="winner" aria-live="polite"></div>
     </div>
   </section>

@@ -9,7 +9,7 @@ import { addingPicker } from "./card-picker.js";
 import { ask, loadCatalog, said, sayNoCards } from "./data.js";
 import { picture } from "./face.js";
 import { checkSign, plusSign } from "./icons.js";
-import { addPurchase, my, onChange, removePurchase, spentThisMonth, today } from "./store.js";
+import { addPurchase, my, onChange, removePurchase, spentThisMonth, today, USUAL_MONTH } from "./store.js";
 import { at, cardLink, draw, html, link, longDate, number, readNumber, sar, say, spokenSar } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -128,6 +128,11 @@ abroad.addEventListener("change", answer);
 const place = $("answer");
 let asked = 0;
 
+const own = () => my.cards.map((id) => catalog.byId.get(id)).filter(Boolean);
+
+/* How to set the cards that let them choose, as "My cards" tells them to. */
+const chosenRates = () => catalog.engine.split(own(), my.month ?? USUAL_MONTH, my.limit).chosen;
+
 async function answer() {
   if (!catalog || !my.cards.length) return;
   if (!shop && !kind && !abroad.checked) return drawIdle();
@@ -139,9 +144,11 @@ async function answer() {
       merchant_id: shop?.id ?? null,
       category_code: kind,
       amount_sar: purchase.amount ?? TYPICAL,
-      card_ids: my.cards.filter((id) => catalog.byId.has(id)),
+      card_ids: own().map((card) => card.id),
       is_international: purchase.isAbroad,
       spent_this_month: spentThisMonth(),
+      credit_limit_sar: my.limit,
+      chosen_rates: chosenRates(),
     });
     if (mine === asked) drawAnswer(result, purchase);
   } catch (error) {
@@ -285,30 +292,27 @@ function drawCorrection(details, merchant) {
 /* ---------- their cards ---------- */
 
 function drawOwn() {
-  const own = $("own"), mine = my.cards.filter((id) => catalog.byId.has(id));
-  own.hidden = false;
+  const section = $("own"), mine = own();
+  section.hidden = false;
   if (!mine.length) {
     asked += 1;
     lights(false);
     draw(place, "");
-    draw(own, html`<h2 id="own-title">${say("وش بطاقاتك؟", "Which cards do you have?")}</h2>
+    draw(section, html`<h2 id="own-title">${say("وش بطاقاتك؟", "Which cards do you have?")}</h2>
       <p>${say("أضف اللي عندك، ونقول لك أي وحدة تدفع بها في كل مكان. نحتاج اسمها بس، مو رقمها.", "Add the ones you have, and we tell you which to pay with everywhere. Only the name, never the number.")}</p>
       <div class="adding"></div>`);
-    addingPicker(own.querySelector(".adding"), catalog, mine);
+    addingPicker(section.querySelector(".adding"), catalog, []);
     return;
   }
-  draw(own, html`<h3 id="own-title">${say("بطاقاتك", "Your cards")}</h3>
-    <div class="small-deck">${mine.map((id) => {
-      const card = catalog.byId.get(id);
-      return html`<a href="${cardLink(card)}" aria-label="${card.name[at]}">${picture(card, catalog.bank[card.bank])}</a>`;
-    })}<button class="add-tile" type="button" aria-expanded="false" aria-label="${say("أضف بطاقة", "Add a card")}">${plusSign}</button></div>
+  draw(section, html`<h3 id="own-title">${say("بطاقاتك", "Your cards")}</h3>
+    <div class="small-deck">${mine.map((card) => html`<a href="${cardLink(card)}" aria-label="${card.name[at]}">${picture(card, catalog.bank[card.bank])}</a>`)}<button class="add-tile" type="button" aria-expanded="false" aria-label="${say("أضف بطاقة", "Add a card")}">${plusSign}</button></div>
     <div class="adding" hidden></div>
     <p class="fine"><a href="${link("/my-cards")}">${say("عدّل بطاقاتك", "Change your cards")}</a></p>`);
-  own.querySelector(".add-tile").addEventListener("click", (event) => {
-    const adding = own.querySelector(".adding");
+  section.querySelector(".add-tile").addEventListener("click", (event) => {
+    const adding = section.querySelector(".adding");
     adding.hidden = !adding.hidden;
     event.currentTarget.setAttribute("aria-expanded", String(!adding.hidden));
-    if (!adding.hidden) { addingPicker(adding, catalog, mine); adding.querySelector("select").focus(); }
+    if (!adding.hidden) { addingPicker(adding, catalog, mine.map((card) => card.id)); adding.querySelector("select").focus(); }
   });
 }
 
@@ -316,12 +320,13 @@ function drawOwn() {
 
 loadCatalog().then((loaded) => {
   catalog = loaded;
-  let before = my.cards.join();
+  const whatCounts = () => JSON.stringify([my.cards, my.limit]);
+  let before = whatCounts();
   drawOwn();
   if (my.cards.length) answer();
   onChange(() => {
-    if (my.cards.join() === before) return; // only a purchase or the month
-    before = my.cards.join();
+    if (whatCounts() === before) return; // only a purchase or the month
+    before = whatCounts();
     drawOwn();
     answer();
   });

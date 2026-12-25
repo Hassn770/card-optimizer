@@ -12,7 +12,12 @@
     "total_monthly_cap_sar": 500,
     "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
     "verified_at": "2026-11-29",
-    "image": "rajhi_cashback_plus_platinum.webp"
+    "image": "rajhi_cashback_plus_platinum.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -111,6 +116,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
       "verified_at": "2026-11-29"
     },
@@ -118,6 +124,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
       "verified_at": "2026-11-29"
     },

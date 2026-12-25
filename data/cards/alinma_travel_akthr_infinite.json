@@ -74,6 +74,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alinma.com/-/media/ExtraImages/Travel_akthr/akthr-Travel-Credit-Card-Terms-and-Conditions-26July26.pdf",
       "verified_at": "2026-11-29"
     }

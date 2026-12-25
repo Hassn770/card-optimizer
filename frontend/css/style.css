@@ -2204,6 +2204,9 @@ input[type="range"]:active::-webkit-slider-thumb {
 .how-much label {
   font-weight: 650;
 }
+.how-much + .fine {
+  margin-top: 8px;
+}
 .money-field {
   display: flex;
   align-items: center;

@@ -34,6 +34,9 @@ def oldest_verified(card: Card) -> date:
         item.verified_at
         for items in (card.cashback_rules, card.fees, card.spending_limits, card.exclusions)
         for item in items
+    ] + [
+        date.fromisoformat(json.loads(text)["verified_at"])
+        for text in (card.credit_limit_rule_json, card.choice_json) if text
     ]
     return min(dates)
 
@@ -92,6 +95,8 @@ class CardFacts:
     rates: Section
     fees: Section
     limits: Section
+    # "all" or "local": what earns nothing above the credit limit, and who says so.
+    stops_at_limit: Optional[tuple[str, Source]]
     excluded: Section
     pros: list[list[Optional[str]]]
     cons: list[list[Optional[str]]]
@@ -105,32 +110,49 @@ def _source(item: Any) -> Source:
     return Source(item.source_url, item.verified_at)
 
 
-def _to_halala(value: Optional[Decimal]) -> Optional[Decimal]:
+def _source_in(facts: dict) -> Source:
+    """The same, for facts kept as JSON."""
+    return Source(facts["source_url"], date.fromisoformat(facts["verified_at"]))
+
+
+def _two_decimals(value: Optional[Decimal]) -> Optional[Decimal]:
     return None if value is None else value.quantize(Decimal("0.01"), rounding=ROUND_DOWN)
 
 
-def _rates(card: Card) -> list[dict[str, Any]]:
+def _next_change(rule: CashbackRule, today: date) -> Optional[dict[str, Any]]:
+    """The next rate the bank announced, if there is one."""
+    for first_day, rate, points in rule.changes:
+        if first_day > today:
+            return {"day": first_day, "rate": _two_decimals(rate), "points": points}
+    return None
+
+
+def _rates(card: Card, today: date) -> list[dict[str, Any]]:
     """One row for each rate and limit. Kinds that get the same share a row;
     each says whether they share the limit too, or have one each."""
     rows: dict[tuple, dict[str, Any]] = {}
     groups: dict[str, set[tuple]] = {}  # the rows that share one limit
+    choice = json.loads(card.choice_json or "null")
     for rule in sorted(card.cashback_rules, key=_highest, reverse=True):
         shops = [SHOPS.get(name, (name, name)) for name in json.loads(rule.merchants_json or "[]")]
         kind = rule.category.code if rule.category else None
         tiers = [[Decimal(value) for value in tier] for tier in json.loads(rule.tiers_json or "[]")]
+        rate, points = rule.rate_on(today)
         alone = rule.id if (shops or kind is None) else None
-        key = (rule.rate_percent, rule.points_per_sar, rule.monthly_cap_sar, rule.cap_group,
+        key = (rate, points, rule.changes_json, rule.monthly_cap_sar, rule.cap_group,
                rule.per_transaction_cap_sar, rule.min_transaction_sar, rule.tiers_json, alone)
         groups.setdefault(rule.cap_group or "", set()).add(key)
         row = rows.setdefault(key, {
             "kinds": [],
             "shops": shops,
-            "rate": rule.rate_percent.quantize(Decimal("0.01"), rounding=ROUND_DOWN),
-            "points": rule.points_per_sar,
-            "cap": None if any(len(tier) > 2 for tier in tiers) else _to_halala(rule.monthly_cap_sar),
+            "rate": _two_decimals(rate),
+            "points": points,
+            "change": _next_change(rule, today),
+            "chosen": None,
+            "cap": None if any(len(tier) > 2 for tier in tiers) else _two_decimals(rule.monthly_cap_sar),
             "has_cap": rule.monthly_cap_sar is not None or any(len(tier) > 2 for tier in tiers),
             "group": rule.cap_group,
-            "purchase_cap": _to_halala(rule.per_transaction_cap_sar),
+            "purchase_cap": _two_decimals(rule.per_transaction_cap_sar),
             "min_purchase": rule.min_transaction_sar,
             "tiers": tiers,
             "source": _source(rule),
@@ -143,8 +165,19 @@ def _rates(card: Card) -> list[dict[str, Any]]:
         row["limit_for"] = (
             "each" if not row["group"] else "row" if len(groups[row["group"]]) == 1 else "rows"
         )
+    # Kinds whose rate the owner chooses: a row for each of the rates instead,
+    # with how many of the kinds get it.
+    listed = []
+    for row in rows.values():
+        if choice and set(row["kinds"]) <= set(choice["categories"]) and row["kinds"]:
+            listed += [
+                {**row, "rate": Decimal(str(rate)), "chosen": how_many}
+                for rate, how_many in Counter(choice["rates"]).items()
+            ]
+        else:
+            listed.append(row)
     # The rate for everything else reads best at the end.
-    return sorted(rows.values(), key=lambda row: not (row["kinds"] or row["shops"]))
+    return sorted(listed, key=lambda row: not (row["kinds"] or row["shops"]))
 
 
 def _highest(rule: CashbackRule) -> Decimal:
@@ -181,18 +214,25 @@ def card_facts(session: Session, card_id: int, today: date) -> CardFacts:
     if card.total_monthly_cap_sar is not None:
         limits.insert(0, {
             "type": "total_cap",
-            "amount": _to_halala(card.total_monthly_cap_sar),
+            "amount": _two_decimals(card.total_monthly_cap_sar),
             "tiers": [[Decimal(value) for value in tier]
                       for tier in json.loads(card.total_cap_tiers_json or "[]")],
             "source": _source(card),
         })
+    above_limit = json.loads(card.credit_limit_rule_json or "null")
     return CardFacts(
-        rates=Section(_rates(card)),
+        rates=Section(_rates(card, today)),
         fees=Section([
-            {"type": fee.fee_type, "amount": fee.amount, "unit": fee.unit, "source": _source(fee)}
+            {
+                "type": fee.fee_type, "amount": fee.charged, "unit": fee.unit, "source": _source(fee),
+                # What the bank writes, when that is not all of it.
+                "before_vat": fee.amount if fee.vat_included is False else None,
+                "vat_unknown": fee.unit == "percent" and fee.amount > 0 and fee.vat_included is None,
+            }
             for fee in fees
         ]),
         limits=Section(limits),
+        stops_at_limit=above_limit and (above_limit["applies_to"], _source_in(above_limit)),
         excluded=Section([
             {"text": in_both(exclusion.description_ar), "source": _source(exclusion)}
             for exclusion in card.exclusions

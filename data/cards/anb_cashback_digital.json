@@ -42,6 +42,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://anb.com.sa/documents/55607/0/Digital+Cashback_EN_V3.pdf/ed1e6aa3-dc59-2b49-53cd-a38d5cbd503e?t=1770200020066",
       "verified_at": "2026-12-15"
     },
@@ -49,6 +50,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://anb.com.sa/documents/55607/0/Digital+Cashback_EN_V3.pdf/ed1e6aa3-dc59-2b49-53cd-a38d5cbd503e?t=1770200020066",
       "verified_at": "2026-12-15"
     },

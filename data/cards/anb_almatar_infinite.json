@@ -14,7 +14,12 @@
     "program": "almatar",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
-    "image": "anb_almatar_infinite.webp"
+    "image": "anb_almatar_infinite.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://anb.com.sa/documents/55607/0/AlMatar+Credit+Card+T%26C+_EN_V4.pdf/f72fe46a-9c9f-4b8d-0351-264310cff533?t=1789055303484",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -58,6 +63,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://anb.com.sa/documents/55607/0/AlMatar+Credit+Card+T%26C+_EN_V4.pdf/f72fe46a-9c9f-4b8d-0351-264310cff533?t=1789055303484",
       "verified_at": "2026-12-14"
     },

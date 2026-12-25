@@ -7,6 +7,7 @@ the money to the halala. Without Node on the computer these are skipped.
 """
 
 import random
+from datetime import date
 from decimal import Decimal as D
 
 import pytest
@@ -14,21 +15,23 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend import pages
-from backend.catalog import build_catalog
+from backend.catalog import build_catalog, rates_day
 from backend.main import to_card_info
 from backend.models import Card, Category
 from backend.savings import monthly_saving, one_card_month
 from backend.validate_cards import find_card_files
 
+TODAY = date(2026, 12, 25)
 AMOUNTS = [50, 200, 500, 800, 1500, 2000, 3000, 5000, 10000]
+LIMITS = [None, 3000, 7777, 15000]  # a credit limit, or none given
 
 MONTHS = """
 const engine = script.createEngine(data.catalog);
 const byId = new Map(data.catalog.cards.map((card) => [card.id, card]));
 return {
-  alone: data.mixes.map((mix) => data.catalog.cards.map((card) => engine.month(card, mix).back)),
-  shared: data.hands.map(({ ids, mix }) => {
-    const { back, lines } = engine.split(ids.map((id) => byId.get(id)), mix);
+  alone: data.months.map(({ mix, limit }) => data.catalog.cards.map((card) => engine.month(card, mix, limit).back)),
+  shared: data.hands.map(({ ids, mix, limit }) => {
+    const { back, lines } = engine.split(ids.map((id) => byId.get(id)), mix, limit);
     return { back, cards: lines.map((line) => line.card?.id ?? null) };
   }),
 };
@@ -40,8 +43,10 @@ def real_cards(real_database):
     """Every card in data/cards: as the browser gets it, and as the engine does."""
     with Session(real_database) as session:
         code_of = {c.id: c.code for c in session.scalars(select(Category))}
-        infos = [to_card_info(card, code_of) for card in session.scalars(select(Card).order_by(Card.id))]
-        return build_catalog(session), infos
+        cards = session.scalars(select(Card).order_by(Card.id))
+        return build_catalog(session, TODAY), [
+            to_card_info(card, code_of, rates_day(TODAY)) for card in cards
+        ]
 
 
 def exact(mix):
@@ -52,26 +57,39 @@ def test_both_engines_agree_on_every_card(real_cards, run_script):
     catalog, infos = real_cards
     chance = random.Random(24)  # the same months on every run
     categories = [category["code"] for category in catalog["categories"]]
-    mixes = [
-        {c: chance.choice(AMOUNTS) for c in chance.sample(categories, chance.randint(1, 7))}
-        for _ in range(8)
+    months = [
+        {
+            "mix": {c: chance.choice(AMOUNTS) for c in chance.sample(categories, chance.randint(1, 7))},
+            "limit": limit,
+        }
+        for limit in LIMITS
+        for _ in range(6)
     ]
+    # The card that lets its owner choose is in every fourth hand.
+    [chooser] = [info for info in infos if info.choice]
     hands = [
-        {"ids": [info.id for info in chance.sample(infos, chance.randint(1, 5))], "mix": mix}
-        for mix in mixes
-        for _ in range(4)
+        {
+            "ids": list({info.id for info in chance.sample(infos, chance.randint(1, 5))}
+                        | ({chooser.id} if turn == 0 else set())),
+            **month,
+        }
+        for month in months
+        for turn in range(4)
     ]
 
     browser = run_script(
-        "engine.js", MONTHS, {"catalog": catalog, "mixes": mixes, "hands": hands}
+        "engine.js", MONTHS, {"catalog": catalog, "months": months, "hands": hands}
     )
 
-    for mix, numbers in zip(mixes, browser["alone"]):
+    def server_side(month):
+        return exact(month["mix"]), month["limit"] and D(month["limit"])
+
+    for month, numbers in zip(months, browser["alone"]):
         for info, number in zip(infos, numbers):
-            assert one_card_month(info, exact(mix)) == D(str(number)), (info.name, mix)
+            assert one_card_month(info, *server_side(month)) == D(str(number)), (info.name, month)
     by_id = {info.id: info for info in infos}
     for hand, answer in zip(hands, browser["shared"]):
-        saving = monthly_saving([by_id[number] for number in hand["ids"]], exact(hand["mix"]))
+        saving = monthly_saving([by_id[number] for number in hand["ids"]], *server_side(hand))
         assert saving.optimized_sar == D(str(answer["back"])), hand
         assert [item.best_card_id for item in saving.by_category] == answer["cards"], hand
 

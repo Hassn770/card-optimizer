@@ -8,6 +8,7 @@ Rules that apply to every table:
   verified_at (see SourcedMixin).
 """
 
+import json
 from datetime import date, datetime, timezone
 from decimal import Decimal
 from typing import Optional
@@ -67,6 +68,10 @@ Percent = Numeric(5, 2)  # 0.00 to 100.00
 # 0.170068%, a cap of 0.170068 SAR) needs more digits than a bank ever prints.
 Rate = Numeric(9, 6)
 Cap = Numeric(14, 6)
+
+# Banks state most of their percentage fees before this tax, which is charged on
+# the fee itself: 2% becomes 2.3%.
+WITH_VAT = Decimal("1.15")
 
 
 class Bank(Base):
@@ -160,6 +165,14 @@ class Card(SourcedMixin, Base):
     # File name in frontend/img/cards, the bank's own picture of the card.
     # NULL = no official picture; the page draws a plain card instead.
     image: Mapped[Optional[str]] = mapped_column(String(80))
+    # Set when the bank writes that a month's spending above the credit limit
+    # earns nothing, as JSON text: {"applies_to": "all" or "local", "source_url",
+    # "verified_at"}. NULL = its terms do not say so.
+    credit_limit_rule_json: Mapped[Optional[str]] = mapped_column(Text)
+    # Set when the owner decides which kind gets which rate, as JSON text:
+    # {"rates": [10, 3, 3, 2, 2], "categories": [...], "source_url", "verified_at"}.
+    # The cashback rules of those kinds then hold the lowest of the rates.
+    choice_json: Mapped[Optional[str]] = mapped_column(Text)
 
     bank: Mapped["Bank"] = relationship(back_populates="cards")
     point_program: Mapped[Optional["PointProgram"]] = relationship()
@@ -222,9 +235,32 @@ class CashbackRule(SourcedMixin, Base):
     # Points per riyal as the bank states them, on points cards only.
     # rate_percent is worked out from it when the card is loaded.
     points_per_sar: Mapped[Optional[Decimal]] = mapped_column(Numeric(10, 4))
+    # New rates the bank announced ahead of time, earliest first, as JSON text:
+    # [{"from": "2027-01-01", "rate_percent": "1.25", "points_per_sar": "0.25"}].
+    changes_json: Mapped[Optional[str]] = mapped_column(Text)
 
     card: Mapped["Card"] = relationship(back_populates="cashback_rules")
     category: Mapped[Optional["Category"]] = relationship()
+
+    @property
+    def changes(self) -> list[tuple[date, Decimal, Optional[Decimal]]]:
+        """(first day, rate, points a riyal) of each announced change."""
+        return [
+            (
+                date.fromisoformat(change["from"]),
+                Decimal(change["rate_percent"]),
+                Decimal(change["points_per_sar"]) if change["points_per_sar"] else None,
+            )
+            for change in json.loads(self.changes_json or "[]")
+        ]
+
+    def rate_on(self, day: date) -> tuple[Decimal, Optional[Decimal]]:
+        """(rate, points a riyal) on that day."""
+        now = (self.rate_percent, self.points_per_sar)
+        for first_day, rate, points in self.changes:
+            if first_day <= day:
+                now = (rate, points)
+        return now
 
 
 class CardFee(SourcedMixin, Base):
@@ -239,8 +275,16 @@ class CardFee(SourcedMixin, Base):
     fee_type: Mapped[str] = mapped_column(String(50))  # e.g. "annual"
     amount: Mapped[Decimal] = mapped_column(Money)
     unit: Mapped[str] = mapped_column(String(10))
+    # Percentages only: whether the figure has the 15% VAT in it already. NULL =
+    # the bank does not say. Amounts in riyals are always kept with the VAT.
+    vat_included: Mapped[Optional[bool]] = mapped_column(Boolean)
 
     card: Mapped["Card"] = relationship(back_populates="fees")
+
+    @property
+    def charged(self) -> Decimal:
+        """What the person pays, with the VAT when the bank adds it on top."""
+        return self.amount * WITH_VAT if self.vat_included is False else self.amount
 
 
 class CardSpendingLimit(SourcedMixin, Base):

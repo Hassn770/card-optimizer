@@ -28,6 +28,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
       "verified_at": "2026-12-15"
     },
@@ -35,6 +36,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://stcbank.com.sa/en/web/guest/cards-terms-conditions",
       "verified_at": "2026-12-15"
     },

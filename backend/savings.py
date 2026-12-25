@@ -20,6 +20,13 @@ A card that asks for a minimum spend a month pays nothing below it. For one
 purchase the engine can only state that condition; here the month is known, so
 it is applied.
 
+Many credit cards pay nothing on what goes above the credit limit in a month,
+even for someone who pays the card off halfway and uses it again. When the
+limit is known, that part of the month is left out.
+
+A card that lets its owner choose which kind of spending gets the high rate is
+counted in the best order for this month.
+
 The pages do the same sums in the browser (frontend/js/engine.js), so that the
 numbers follow the slider under the finger. tests/test_engine_parity.py runs
 both on the real cards and fails if they ever disagree.
@@ -27,12 +34,22 @@ both on the real cards and fails if they ever disagree.
 Pure functions: no database, no clock.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from decimal import ROUND_DOWN, Decimal
+from itertools import permutations
 from typing import Mapping, Optional, Sequence
 
-from backend.recommend import CardInfo, MerchantInfo, Recommendation, recommend
+from backend.recommend import (
+    CardInfo,
+    MerchantInfo,
+    Recommendation,
+    arranged,
+    counts_toward_limit,
+    evaluate_card,
+    recommend,
+    rule_for,
+)
 
 HALALA = Decimal("0.01")
 ZERO = Decimal("0.00")
@@ -98,29 +115,80 @@ def _meets_minimum(card: CardInfo, month_total: Decimal) -> bool:
     return card.min_monthly_spend_sar is None or month_total >= card.min_monthly_spend_sar
 
 
-def one_card_month(card: CardInfo, monthly_spending: Mapping[str, Decimal]) -> Decimal:
-    """What the month returns if this one card pays for everything. Below the
+def arrangements(card: CardInfo, spending: list[tuple[str, Decimal]]) -> list[CardInfo]:
+    """The card in every order its owner can give the kinds it lets them choose,
+    or just the card. Only kinds with spending count, and they get the highest
+    of the rates: a higher rate never pays less."""
+    if card.choice is None:
+        return [card]
+    kinds = []
+    for category, _ in spending:
+        rule = rule_for(card, category)
+        if rule is not None and rule.category in card.choice.categories:
+            kinds.append(rule.category)
+    kinds = list(dict.fromkeys(kinds))  # food delivery uses the rate of dining
+    rates = sorted(card.choice.rates, reverse=True)[: len(kinds)]
+    orders = sorted(set(permutations(rates)), reverse=True)
+    return [arranged(card, dict(zip(kinds, order))) for order in orders]
+
+
+def _rooms(
+    card: CardInfo, spending: list[tuple[str, Decimal]], credit_limit: Optional[Decimal]
+) -> list[Optional[Decimal]]:
+    """How much of each kind of spending still earns, on a card that pays nothing
+    above its credit limit. Which purchases come first in a month is not known,
+    so every kind gets its share of the limit."""
+    counted = _total([item for item in spending if counts_toward_limit(card, item[0])])
+    if credit_limit is None or counted <= credit_limit:
+        return [None] * len(spending)
+    return [
+        _round_down(amount * credit_limit / counted)
+        if counts_toward_limit(card, category)
+        else None
+        for category, amount in spending
+    ]
+
+
+def _on_one_card(
+    card: CardInfo, spending: list[tuple[str, Decimal]], credit_limit: Optional[Decimal]
+) -> list[Decimal]:
+    """What each kind of the month returns with all of it on this card. Below the
     card's minimum it returns nothing, but the bank still takes its fee on
     purchases abroad, so the month can end below zero."""
-    spending = _ordered(monthly_spending)
     month_total = _total(spending)
     pays = _meets_minimum(card, month_total)
-    returned = ZERO
+    returned = []
     spent: dict[str, Decimal] = {}
-    for category, amount in spending:
-        result = recommend(
-            _category_merchant(category), amount, [card], [], {card.id: spent}, _NO_DATE,
+    for (category, amount), room in zip(spending, _rooms(card, spending, credit_limit)):
+        result = evaluate_card(
+            card, _category_merchant(category), amount, [], spent, _NO_DATE,
             # One card pays for everything, so the whole budget sets its tier.
             tier_basis_sar=month_total,
-        )[0]
-        returned += result.amount_returned_sar if pays else -result.foreign_fee_sar
-        # Remember the spending, so later categories see the caps being used.
-        spent[category] = spent.get(category, ZERO) + amount
+            room=room,
+        )
+        returned.append(result.amount_returned_sar if pays else -result.foreign_fee_sar)
+        # Remember what earned, so later categories see the caps being used.
+        spent[category] = amount if room is None else room
     return returned
 
 
+def one_card_month(
+    card: CardInfo,
+    monthly_spending: Mapping[str, Decimal],
+    credit_limit_sar: Optional[Decimal] = None,
+) -> Decimal:
+    """What the month returns if this one card pays for everything."""
+    spending = _ordered(monthly_spending)
+    return max(
+        sum(_on_one_card(version, spending, credit_limit_sar), ZERO)
+        for version in arrangements(card, spending)
+    )
+
+
 def _split(
-    cards: Sequence[CardInfo], spending: list[tuple[str, Decimal]]
+    cards: Sequence[CardInfo],
+    spending: list[tuple[str, Decimal]],
+    credit_limit: Optional[Decimal],
 ) -> tuple[list[CategorySaving], dict[int, Decimal]]:
     """Each category on the card the engine ranks first, and what that puts on
     every card."""
@@ -130,7 +198,7 @@ def _split(
         # Tiered rates see only what was already put on that card: the split
         # between cards is not known in advance, so this never overstates.
         ranked = recommend(
-            _category_merchant(category), amount, cards, [], spent_by_card, _NO_DATE
+            _category_merchant(category), amount, cards, [], spent_by_card, _NO_DATE, credit_limit
         )
         best = ranked[0] if ranked and ranked[0].amount_returned_sar > 0 else None
         if best is not None:
@@ -144,12 +212,30 @@ def _split(
                 returned_sar=best.amount_returned_sar if best else ZERO,
             )
         )
+    # So far the kinds that came first filled a card up to its credit limit. The
+    # figures of such a card are those of a month on it, as one_card_month() has.
+    for card in cards:
+        own = _ordered(spent_by_card[card.id])
+        if any(room is not None for room in _rooms(card, own, credit_limit)):
+            returned = dict(zip((kind for kind, _ in own), _on_one_card(card, own, credit_limit)))
+            by_category = [
+                replace(item, returned_sar=returned[item.category])
+                if item.best_card_id == card.id
+                else item
+                for item in by_category
+            ]
     totals = {card_id: sum(spent.values(), ZERO) for card_id, spent in spent_by_card.items()}
     return by_category, totals
 
 
-def _best_split(
-    cards: Sequence[CardInfo], spending: list[tuple[str, Decimal]]
+def _returned(by_category: list[CategorySaving]) -> Decimal:
+    return sum((item.returned_sar for item in by_category), ZERO)
+
+
+def _split_without_the_short(
+    cards: Sequence[CardInfo],
+    spending: list[tuple[str, Decimal]],
+    credit_limit: Optional[Decimal],
 ) -> list[CategorySaving]:
     """_split, without the cards that would end the month below their minimum.
 
@@ -159,29 +245,53 @@ def _best_split(
     """
     usable = list(cards)
     while True:
-        by_category, on_card = _split(usable, spending)
+        by_category, on_card = _split(usable, spending, credit_limit)
         short = [
             card for card in usable
             if on_card[card.id] > 0 and not _meets_minimum(card, on_card[card.id])
         ]
         if not short:
             return by_category
-        returned = {card.id: ZERO for card in short}
-        for item in by_category:
-            if item.best_card_id in returned:
-                returned[item.best_card_id] += item.returned_sar
+        returned = {
+            card.id: _returned([item for item in by_category if item.best_card_id == card.id])
+            for card in short
+        }
         usable.remove(min(short, key=lambda card: (returned[card.id], card.id)))
 
 
+def _best_split(
+    cards: Sequence[CardInfo],
+    spending: list[tuple[str, Decimal]],
+    credit_limit: Optional[Decimal],
+) -> list[CategorySaving]:
+    """The split, with every card that lets its owner choose set in the order
+    that pays most next to the others."""
+    versions = [arrangements(card, spending) for card in sorted(cards, key=lambda c: c.id)]
+    chosen = [first for first, *_ in versions]
+    best = _split_without_the_short(chosen, spending, credit_limit)
+    for place, (_, *others) in enumerate(versions):
+        for version in others:
+            tried = [*chosen[:place], version, *chosen[place + 1:]]
+            by_category = _split_without_the_short(tried, spending, credit_limit)
+            if _returned(by_category) > _returned(best):
+                chosen, best = tried, by_category
+    return best
+
+
 def monthly_saving(
-    cards: Sequence[CardInfo], monthly_spending: Mapping[str, Decimal]
+    cards: Sequence[CardInfo],
+    monthly_spending: Mapping[str, Decimal],
+    credit_limit_sar: Optional[Decimal] = None,
 ) -> MonthlySaving:
+    """credit_limit_sar: the limit of each of the cards, when it is known."""
     # --- optimized: for each category, the best of the user's cards ---
-    by_category = _best_split(cards, _ordered(monthly_spending))
-    optimized = sum((item.returned_sar for item in by_category), ZERO)
+    by_category = _best_split(cards, _ordered(monthly_spending), credit_limit_sar)
+    optimized = _returned(by_category)
 
     # --- baseline: the average of "one card for everything" ---
-    single_card_totals = {card.id: one_card_month(card, monthly_spending) for card in cards}
+    single_card_totals = {
+        card.id: one_card_month(card, monthly_spending, credit_limit_sar) for card in cards
+    }
     baseline = ZERO
     if single_card_totals:
         baseline = _round_down(

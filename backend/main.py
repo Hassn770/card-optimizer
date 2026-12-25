@@ -18,7 +18,7 @@ from contextlib import asynccontextmanager
 from dataclasses import replace
 from datetime import date, datetime, timezone
 from decimal import Decimal
-from typing import Optional
+from typing import Mapping, Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.exception_handlers import http_exception_handler
@@ -50,10 +50,12 @@ from backend.models import (
 )
 from backend.recommend import (
     CardInfo,
+    ChoiceInfo,
     MerchantInfo,
     OfferInfo,
     ProgramInfo,
     RuleInfo,
+    arranged,
     recommend,
 )
 from backend.rate_limit import RateLimiter
@@ -173,6 +175,8 @@ _FIELD_NAMES_AR = {
     "category_code": "الفئة",
     "device_id": "معرّف الجهاز",
     "monthly_spending": "الصرف الشهري",
+    "credit_limit_sar": "الحد الائتماني",
+    "chosen_rates": "نسب الفئات",
 }
 
 _ERROR_MESSAGES_AR = {
@@ -271,19 +275,20 @@ def engine_merchant(
     return replace(info, category="international", classification_source="official")
 
 
-def to_rule_info(rule: CashbackRule, category_codes: dict[int, str]) -> RuleInfo:
+def to_rule_info(rule: CashbackRule, category_codes: dict[int, str], day: date) -> RuleInfo:
     tiers = json.loads(rule.tiers_json) if rule.tiers_json else []
     merchants = json.loads(rule.merchants_json) if rule.merchants_json else []
+    rate, points = rule.rate_on(day)
     return RuleInfo(
         category=category_codes[rule.category_id] if rule.category_id else None,
-        rate_percent=rule.rate_percent,
+        rate_percent=rate,
         monthly_cap_sar=rule.monthly_cap_sar,
         per_transaction_cap_sar=rule.per_transaction_cap_sar,
         min_transaction_sar=rule.min_transaction_sar,
         cap_group=rule.cap_group,
         tiers=tuple(tuple(Decimal(value) for value in tier) for tier in tiers),
         merchants=frozenset(name.strip().lower() for name in merchants),
-        points_per_sar=rule.points_per_sar,
+        points_per_sar=points,
     )
 
 
@@ -297,11 +302,20 @@ def to_program_info(program: PointProgram) -> ProgramInfo:
     )
 
 
-def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
+def to_choice_info(text: Optional[str]) -> Optional[ChoiceInfo]:
+    choice = json.loads(text or "null")
+    return choice and ChoiceInfo(
+        rates=tuple(Decimal(str(rate)) for rate in choice["rates"]),
+        categories=tuple(choice["categories"]),
+    )
+
+
+def to_card_info(card: Card, category_codes: dict[int, str], day: date) -> CardInfo:
+    """The card as it is on that day: a bank may have announced a new rate."""
     return CardInfo(
         id=card.id,
         name=card.name_ar,
-        rules=[to_rule_info(rule, category_codes) for rule in card.cashback_rules],
+        rules=[to_rule_info(rule, category_codes, day) for rule in card.cashback_rules],
         total_monthly_cap_sar=card.total_monthly_cap_sar,
         total_cap_tiers=tuple(
             (Decimal(minimum), Decimal(cap))
@@ -314,10 +328,12 @@ def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
         reward_type=card.reward_type or "cashback",
         program=to_program_info(card.point_program) if card.point_program else None,
         foreign_fee_percent=sum(
-            (fee.amount for fee in card.fees
+            (fee.charged for fee in card.fees
              if fee.fee_type == "foreign_transaction" and fee.unit == "percent"),
             Decimal("0"),
         ),
+        stops_at_limit=json.loads(card.credit_limit_rule_json or "{}").get("applies_to"),
+        choice=to_choice_info(card.choice_json),
         min_monthly_spend_sar=max(
             (
                 limit.amount_sar
@@ -327,6 +343,19 @@ def to_card_info(card: Card, category_codes: dict[int, str]) -> CardInfo:
             default=None,
         ),
     )
+
+
+def owner_rates(card: CardInfo, sent: Mapping[str, Decimal]) -> dict[str, Decimal]:
+    """The rates the owner set on a card that lets them choose. What the card
+    does not offer is dropped, so the answer never promises more than it pays."""
+    if card.choice is None:
+        return {}
+    left, rates = list(card.choice.rates), {}
+    for category, rate in sent.items():
+        if category in card.choice.categories and rate in left:
+            left.remove(rate)
+            rates[category] = rate
+    return rates
 
 
 def to_offer_info(offer: Offer) -> OfferInfo:
@@ -469,13 +498,17 @@ def create_recommendation(
 
     # --- the engine ---
     known_merchant = engine_merchant(merchant, body.category_code, body.is_international)
+    infos = [to_card_info(card, category_codes, today) for card in cards]
     results = recommend(
         merchant=known_merchant,
         amount_sar=body.amount_sar,
-        cards=[to_card_info(card, category_codes) for card in cards],
+        cards=[
+            arranged(info, owner_rates(info, body.chosen_rates.get(info.id, {}))) for info in infos
+        ],
         offers=[to_offer_info(offer) for offer in offers],
         spent_this_month=body.spent_this_month,
         today=today,
+        credit_limit_sar=body.credit_limit_sar,
     )
 
     cards_by_id = {card.id: card for card in cards}

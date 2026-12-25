@@ -36,6 +36,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2.75,
       "unit": "percent",
+      "vat_included": null,
       "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/virtual-card",
       "verified_at": "2026-12-14"
     }

@@ -45,6 +45,15 @@ _SENTENCES = {
         "{text}، بس باقي من سقف هذا الشهر {left} ريال",
         "{text}, but only {left} riyals are left of this month's cap",
     ),
+    # --- the credit limit ---
+    "limit_reached": (
+        "{text}، بس وصلت حدك الائتماني هذا الشهر، وفوقه ما ترجّع شي",
+        "{text}, but you have reached your credit limit this month, and it pays nothing above that",
+    ),
+    "limit_left": (
+        "{text}، بس على أول {left} ريال، لأن الباقي فوق حدك الائتماني",
+        "{text}, but only on the first {left} riyals, because the rest is above your credit limit",
+    ),
     # --- nothing earned ---
     "excluded": (
         "البنك مستثني هذا النوع من الصرف، ما يرجّع عليه شي",
@@ -85,6 +94,11 @@ _SENTENCES = {
         "{text}, and it charges a {fee} riyal fee for buying abroad",
     ),
     # --- conditions ---
+    "choice": (
+        "النسبة حسب ترتيبك أنت لفئات البطاقة. حسبناها على إنك حاط هذي الفئة على {rate}%",
+        "The rate depends on the order you set for the card's kinds. "
+        "We counted this kind at {rate}%",
+    ),
     "tiers": (
         "النسبة تعتمد على كل اللي تصرفه على البطاقة بالشهر. حسبناها على {total} ريال "
         "(اللي سجّلته مع هذي العملية)، والبنك يحسبها على الشهر كامل",

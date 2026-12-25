@@ -58,6 +58,25 @@ def _source(item: dict) -> dict:
     }
 
 
+def _json(value) -> Optional[str]:
+    return json.dumps(value) if value else None
+
+
+def _changes(rule: dict, program: Optional[PointProgram]) -> Optional[str]:
+    """The rates a bank announced ahead of time, worked out like today's."""
+    return _json([
+        {
+            "from": change["from"],
+            "rate_percent": str(
+                rate_percent(_money(change["points_per_sar"]), program.value_sar)
+                if program else _money(change["rate_percent"])
+            ),
+            "points_per_sar": str(change["points_per_sar"]) if program else None,
+        }
+        for change in sorted(rule.get("changes") or [], key=lambda change: change["from"])
+    ])
+
+
 def _reward(rule: dict, program: Optional[PointProgram]) -> dict:
     """What a rule pays, in riyals. A points card states points, so its rate and
     its caps are worked out here from what a point of its programme is worth."""
@@ -121,6 +140,8 @@ def save_card(
     program = programs[card_data["program"]] if card_data.get("program") else None
     card.point_program = program
     card.image = card_data.get("image") or None
+    card.credit_limit_rule_json = _json(card_data.get("credit_limit_rule"))
+    card.choice_json = _json(card_data.get("choice"))
     card.source_url = _source(card_data)["source_url"]
     card.verified_at = _source(card_data)["verified_at"]
 
@@ -158,6 +179,7 @@ def save_card(
                 if rule.get("merchants")
                 else None
             ),
+            changes_json=_changes(rule, program),
             **_source(rule),
         )
         for rule in data["cashback_rules"]
@@ -167,6 +189,7 @@ def save_card(
             fee_type=fee["fee_type"],
             amount=_money(fee["amount"]),
             unit=fee["unit"],
+            vat_included=fee.get("vat_included"),
             **_source(fee),
         )
         for fee in data["fees"]

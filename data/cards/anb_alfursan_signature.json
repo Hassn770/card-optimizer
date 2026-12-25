@@ -14,7 +14,12 @@
     "program": "alfursan",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
-    "image": "anb_alfursan_signature.webp"
+    "image": "anb_alfursan_signature.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -90,6 +95,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
       "verified_at": "2026-12-14"
     },
@@ -97,6 +103,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
       "verified_at": "2026-12-14"
     },

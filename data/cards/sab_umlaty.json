@@ -35,6 +35,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/low-limit-credit-cards/sab-umlaty-card/",
       "verified_at": "2026-12-14"
     },
@@ -42,6 +43,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/low-limit-credit-cards/sab-umlaty-card/",
       "verified_at": "2026-12-14"
     },

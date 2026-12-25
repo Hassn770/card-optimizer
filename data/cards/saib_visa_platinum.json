@@ -42,6 +42,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
       "verified_at": "2026-12-15"
     },
@@ -49,6 +50,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.sib.com.sa/sites/default/files/approved-documents/C.13.011.32-Credit-Card-Application-Form.docx",
       "verified_at": "2026-12-15"
     },

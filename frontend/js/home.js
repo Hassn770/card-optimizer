@@ -6,7 +6,7 @@
 import { pickFrom } from "./card-picker.js";
 import { startConverter } from "./converter.js";
 import { loadCatalog, sayNoCards } from "./data.js";
-import { CARD_TYPES, forOneRiyal, inWhole, minimumNote, notCash, useNotes, usesList, usesOf } from "./explain.js";
+import { CARD_TYPES, choiceNote, forOneRiyal, inWhole, minimumNote, notCash, useNotes, usesList, usesOf } from "./explain.js";
 import { face } from "./face.js";
 import { mineButton } from "./mine-button.js";
 import { paintSlider } from "./slider.js";
@@ -40,7 +40,7 @@ function howItPays(catalog, { card, month }) {
     : html`${pct(line.rate)} ${say("كاش باك على", "cashback on")} ${name}`;
   return html`${listed([what, cap !== null && html`${say("وأقصى شي", "at most")} ${sar(cap)} ${say("بالشهر", "a month")}`])}.
     ${program && program.unit !== "riyal" && html`${say(`كل ${forOneRiyal(program)} بريال`, `${forOneRiyal(program)} make one riyal`)}${program.basis === "estimate" ? say(" (تقديرنا)", " (our estimate)") : ""}.`}
-    ${minimumNote(card)}`;
+    ${choiceNote(catalog, month.chosen)} ${minimumNote(card)}`;
 }
 
 function slip(catalog, result) {

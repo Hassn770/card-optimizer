@@ -14,7 +14,12 @@
     "program": "alfursan",
     "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card",
     "verified_at": "2026-12-15",
-    "image": "alinma_fursan_signature.webp"
+    "image": "alinma_fursan_signature.webp",
+    "credit_limit_rule": {
+      "applies_to": "local",
+      "source_url": "https://www.alinma.com/-/media/Project/AlinmaRevamp/Portal/Cards/AlFursan_Credit_Cards_T-C.pdf",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -42,6 +47,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alinma.com/Prices-Finance-and-Products",
       "verified_at": "2026-12-15"
     }

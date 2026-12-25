@@ -74,6 +74,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
       "verified_at": "2026-12-14"
     },
@@ -81,6 +82,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
       "verified_at": "2026-12-14"
     },

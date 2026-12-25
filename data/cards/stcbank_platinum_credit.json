@@ -12,7 +12,12 @@
     "total_monthly_cap_sar": null,
     "source_url": "https://stcbank.com.sa/en/web/guest/credit-cards",
     "verified_at": "2026-12-04",
-    "image": "stcbank_platinum_credit.webp"
+    "image": "stcbank_platinum_credit.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -70,6 +75,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
       "verified_at": "2026-12-04"
     },
@@ -77,6 +83,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://stcbank.com.sa/documents/d/guest/credit-cards-terms-conditions-stc-bank-en",
       "verified_at": "2026-12-04"
     },

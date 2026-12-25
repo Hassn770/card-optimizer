@@ -21,6 +21,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://assets.visionbank.com.sa/web/uploads/Fees_and_Charges_Dec_2025_002_43cf7ba39b.pdf",
       "verified_at": "2026-12-15"
     },
@@ -28,6 +29,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://assets.visionbank.com.sa/web/uploads/Fees_and_Charges_Dec_2025_002_43cf7ba39b.pdf",
       "verified_at": "2026-12-15"
     },

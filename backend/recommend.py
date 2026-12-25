@@ -8,7 +8,7 @@ All money is Decimal. Amounts shown to the user are rounded DOWN to the
 halala, so the app never promises more than the bank pays.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from decimal import ROUND_DOWN, ROUND_UP, Decimal
 from typing import Mapping, Optional, Sequence
@@ -77,6 +77,14 @@ class ProgramInfo:
 
 
 @dataclass(frozen=True)
+class ChoiceInfo:
+    """What the owner of the card decides: which kind gets which rate."""
+
+    rates: tuple  # (10, 3, 3, 2, 2): one kind at 10%, two at 3%, two at 2%
+    categories: tuple  # the kinds they can put in that order
+
+
+@dataclass(frozen=True)
 class CardInfo:
     id: int
     name: str
@@ -98,6 +106,13 @@ class CardInfo:
     # "points": the rates are what the points earned are worth.
     reward_type: str = "cashback"
     program: Optional[ProgramInfo] = None  # points cards only
+    # What earns nothing once the month's spending passes the credit limit:
+    # "all" of it, or only "local" purchases (then only those count toward the
+    # limit). None = the bank's terms do not say so.
+    stops_at_limit: Optional[str] = None
+    # The rules of these kinds hold the lowest of the rates; arranged() puts in
+    # the ones the owner set.
+    choice: Optional[ChoiceInfo] = None
 
 
 @dataclass(frozen=True)
@@ -146,6 +161,26 @@ class Recommendation:
     points_earned: Optional[Decimal] = None
 
 
+def rule_for(card: CardInfo, category: str) -> Optional[RuleInfo]:
+    """The rule this kind of spending uses, whatever a purchase comes to."""
+    return _category_rule(card, category, None)
+
+
+def arranged(card: CardInfo, rates: Mapping[str, Decimal]) -> CardInfo:
+    """The card with the rates its owner set: {"dining": 10, "travel": 3}."""
+    return replace(card, rules=[
+        replace(rule, rate_percent=rates[rule.category]) if rule.category in rates else rule
+        for rule in card.rules
+    ])
+
+
+def counts_toward_limit(card: CardInfo, category: Optional[str]) -> bool:
+    """Whether this kind of spending is cut off at the credit limit."""
+    if card.stops_at_limit == "local":
+        return category != "international"
+    return card.stops_at_limit is not None
+
+
 # --------------------------------------------------------------------------
 # The function
 # --------------------------------------------------------------------------
@@ -158,7 +193,7 @@ def recommend(
     offers: Sequence[OfferInfo],
     spent_this_month: Mapping[int, Mapping[str, Decimal]],
     today: date,
-    tier_basis_sar: Optional[Decimal] = None,
+    credit_limit_sar: Optional[Decimal] = None,
 ) -> list[Recommendation]:
     """Rank cards by the amount returned on this purchase, best first.
 
@@ -167,9 +202,8 @@ def recommend(
                       month}. A missing card or category counts as zero.
     today             passed in, not read from the clock, so tests can pick
                       any date.
-    tier_basis_sar    the month's total spending to use for tiered rates when
-                      it is known in advance (the savings calculator knows the
-                      whole monthly budget). None = spent so far + this purchase.
+    credit_limit_sar  the credit limit of the cards, None when it is not known.
+                      Many banks pay nothing on what goes above it in a month.
     """
     amount_sar = Decimal(amount_sar)
     if amount_sar <= ZERO:
@@ -178,9 +212,8 @@ def recommend(
     results = []
     for card in cards:
         spent = spent_this_month.get(card.id, {})
-        results.append(
-            _evaluate_card(card, merchant, amount_sar, offers, spent, today, tier_basis_sar)
-        )
+        room = _room_left(card, merchant, spent, credit_limit_sar)
+        results.append(evaluate_card(card, merchant, amount_sar, offers, spent, today, room=room))
 
     # Deterministic order: highest return first; on a tie the card that needs
     # no offer (simpler for the user); then the lowest card id.
@@ -190,17 +223,42 @@ def recommend(
     return results
 
 
-def _evaluate_card(
+def _room_left(
+    card: CardInfo,
+    merchant: Optional[MerchantInfo],
+    spent: Mapping[str, Decimal],
+    credit_limit: Optional[Decimal],
+) -> Optional[Decimal]:
+    """How much more can go on the card this month and still earn. None = no end."""
+    if credit_limit is None or not counts_toward_limit(card, merchant and merchant.category):
+        return None
+    used = sum(
+        (Decimal(amount) for kind, amount in spent.items() if counts_toward_limit(card, kind)),
+        ZERO,
+    )
+    return max(ZERO, credit_limit - used)
+
+
+def evaluate_card(
     card: CardInfo,
     merchant: Optional[MerchantInfo],
     amount: Decimal,
     offers: Sequence[OfferInfo],
     spent: Mapping[str, Decimal],
     today: date,
+    *,
     tier_basis_sar: Optional[Decimal] = None,
+    room: Optional[Decimal] = None,
 ) -> Recommendation:
-    """Work out the best outcome for one card."""
-    cashback_plan = _CashbackPlan(card, merchant, spent, amount, tier_basis_sar)
+    """Work out the best outcome for one card.
+
+    tier_basis_sar  the month's total spending to use for tiered rates when it
+                    is known in advance (the savings calculator knows the whole
+                    monthly budget). None = spent so far + this purchase.
+    room            how much of the amount can still earn, on a card that pays
+                    nothing above its credit limit. None = all of it.
+    """
+    cashback_plan = _CashbackPlan(card, merchant, spent, amount, tier_basis_sar, room)
 
     # Option 0: pay with the card and use no offer.
     best = _Outcome(
@@ -284,8 +342,11 @@ def _conditions(
     plan: "_CashbackPlan",
     language: str,
 ) -> tuple:
-    """Conditions the user should know: tiers and a minimum monthly spend."""
+    """Conditions the user should know: rates they set themselves, tiers, and a
+    minimum monthly spend."""
     notes = []
+    if card.choice and plan.rule is not None and plan.rule.category in card.choice.categories:
+        notes.append(say(language, "choice", rate=number(plan.rate)))
     if plan.rule is not None and plan.rule.tiers:
         notes.append(say(language, "tiers", total=number(_round_down(plan.month_total))))
     minimum = card.min_monthly_spend_sar
@@ -329,7 +390,8 @@ class _CashbackPlan:
     - a minimum amount per purchase (10% only on purchases of 50 SAR or more);
     - a cap per purchase (0.30% on fuel, at most 0.25 SAR per purchase);
     - tiers: the rate depends on the card's total spending this month;
-    - one monthly cap shared by several rules (restaurants and delivery apps).
+    - one monthly cap shared by several rules (restaurants and delivery apps);
+    - nothing on what goes above the credit limit in the month.
     """
 
     def __init__(
@@ -339,7 +401,9 @@ class _CashbackPlan:
         spent: Mapping[str, Decimal],
         amount: Decimal,
         tier_basis_sar: Optional[Decimal] = None,
+        room: Optional[Decimal] = None,
     ):
+        self.room = room
         self.reward_type = card.reward_type
         self.program = card.program
         self.excluded = merchant is not None and (
@@ -386,10 +450,14 @@ class _CashbackPlan:
         caps = [cap for cap in (self.rule_cap_left, self.card_cap_left) if cap is not None]
         return min(caps) if caps else None
 
+    def earning_part(self, amount: Decimal) -> Decimal:
+        """The part of this amount that is under the credit limit."""
+        return amount if self.room is None else min(amount, self.room)
+
     def uncapped_cashback_for(self, amount: Decimal) -> Decimal:
         if self.excluded or self.rule is None:
             return ZERO
-        cashback = amount * self.rate / HUNDRED
+        cashback = self.earning_part(amount) * self.rate / HUNDRED
         if self.rule.per_transaction_cap_sar is not None:
             cashback = min(cashback, self.rule.per_transaction_cap_sar)
         return _round_down(cashback)
@@ -407,7 +475,7 @@ class _CashbackPlan:
             return None
         if self.excluded or self.rule is None or self.rule.points_per_sar is None:
             return ZERO
-        points = amount * self.rule.points_per_sar
+        points = self.earning_part(amount) * self.rule.points_per_sar
         for limit in (self.rule.per_transaction_cap_sar, self.cap_left):
             if limit is not None:
                 points = min(points, limit / self.program.value_sar)
@@ -592,8 +660,14 @@ def _reward_reason(
     else:
         text = say(language, "cashback_category", rate=rate)
 
+    earning = plan.earning_part(amount)
+    if earning <= ZERO < amount:
+        return say(language, "limit_reached", text=text)
+    if earning < amount:
+        text = say(language, "limit_left", text=text, left=number(earning))
+
     per_purchase = plan.rule.per_transaction_cap_sar
-    if per_purchase is not None and amount * plan.rate / HUNDRED > per_purchase:
+    if per_purchase is not None and earning * plan.rate / HUNDRED > per_purchase:
         text = say(language, "per_purchase_cap", text=text, cap=number(per_purchase))
     cap_left = plan.cap_left
     if cap_left is not None and cap_left <= ZERO:

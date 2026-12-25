@@ -14,7 +14,12 @@
     "program": "alfursan",
     "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-signature-credit-card",
     "verified_at": "2026-12-14",
-    "image": "riyad_alfursan_signature.webp"
+    "image": "riyad_alfursan_signature.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -78,6 +83,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
       "verified_at": "2026-12-16"
     },
@@ -85,6 +91,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
       "verified_at": "2026-12-16"
     },

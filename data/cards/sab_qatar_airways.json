@@ -14,7 +14,12 @@
     "program": "avios",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
-    "image": "sab_qatar_airways.webp"
+    "image": "sab_qatar_airways.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/sab-credit-card-application-with-tc26.pdf",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {

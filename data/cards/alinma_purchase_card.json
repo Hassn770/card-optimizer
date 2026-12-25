@@ -49,6 +49,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alinma.com/-/media/Project/Alinma/PDF-Files/Cards/Prapaid-TC-V7.pdf",
       "verified_at": "2026-11-29"
     }

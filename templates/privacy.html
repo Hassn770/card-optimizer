@@ -17,7 +17,7 @@
 
   <section>
     <h2>{{ say("إذا ما عندك حساب", "Without an account") }}</h2>
-    <p>{{ say("بطاقاتك (اسمها بس) وصرفك وسجل مشترياتك محفوظة في متصفحك وما عندنا نسخة منها. لما تسأل أي بطاقة تستخدم، يرسل متصفحك أسماء بطاقاتك والمتجر والمبلغ عشان نحسبها، وما نحفظها. وإذا مسحت بيانات المتصفح راحت.", "Your cards (their names only), your spending and your purchases are kept in your browser, and we have no copy. When you ask which card to use, your browser sends us the names of your cards, the shop and the amount so that we can work it out. We do not keep them. If you clear your browser's data, they are gone.") }}</p>
+    <p>{{ say("بطاقاتك (اسمها بس) وصرفك وحدك الائتماني إذا كتبته وسجل مشترياتك محفوظة في متصفحك وما عندنا نسخة منها. لما تسأل أي بطاقة تستخدم، يرسل متصفحك أسماء بطاقاتك والمتجر والمبلغ وحدك الائتماني وكم صرفت بكل بطاقة هذا الشهر عشان نحسبها، وما نحفظها. وإذا مسحت بيانات المتصفح راحت.", "Your cards (their names only), your spending, your credit limit if you wrote it, and your purchases are kept in your browser, and we have no copy. When you ask which card to use, your browser sends us the names of your cards, the shop, the amount, your credit limit and what you spent on each card this month so that we can work it out. We do not keep them. If you clear your browser's data, they are gone.") }}</p>
   </section>
 
   <section>
@@ -27,7 +27,7 @@
     {% endif %}
     <ul class="notes">
       <li>{{ say("إيميلك أو رقم جوالك، عشان نرسل لك رمز الدخول ونعرف إن الحساب لك. ما نرسل لك أي شي ثاني.", "Your email or mobile number, to send you the sign-in code and to know that the account is yours. We send you nothing else.") }}</li>
-      <li>{{ say("أسماء بطاقاتك، وكم تصرف بالشهر، والمشتريات اللي تسجلها، عشان تلقاها على أي جهاز.", "The names of your cards, what you spend in a month and the purchases you record, so that they are there on any device.") }}</li>
+      <li>{{ say("أسماء بطاقاتك، وكم تصرف بالشهر، والمشتريات اللي تسجلها، عشان تلقاها على أي جهاز.", "The names of your cards, what you spend in a month and the purchases you record, so that they are there on any device.") }} {{ say("حدك الائتماني ما نحفظه في الحساب، يبقى في متصفحك.", "Your credit limit is not kept in the account. It stays in your browser.") }}</li>
       <li>{{ say("إنك داخل من هذا الجهاز، لمدة 90 يوم أو لين تطلع.", "That you are signed in on this device, for 90 days or until you sign out.") }}</li>
     </ul>
     <p>{{ say("نحفظها على أساس موافقتك لما تسوي الحساب. ما تبي تعطينا إيميل أو رقم؟ عادي، يفوتك الحفظ على أكثر من جهاز بس.", "We keep them on the basis of the consent you give when you make the account. If you would rather not give us an email or a number, all you miss is having your things on more than one device.") }}</p>
