@@ -50,7 +50,8 @@ data/tips.json ------------------------> tips.py (what card experts on X advise,
   published", never as free, and such a card is never called the best.
 - **What the terms take away is counted too.** Kinds of shops that earn less or nothing, spending
   above the credit limit where the bank says it earns nothing, the 15% VAT on a percentage fee, and
-  a rate the bank has announced for a later day, which takes over by itself on that day.
+  a rate the bank has announced for a later day. The Pay page takes that rate over by itself on the
+  day. The comparison works out the year ahead, so it counts the rate that holds for most of it.
 - **Points are turned into riyals, in the open.** A card file states points per riyal; what a point
   is worth is stated once per programme in `data/point_programs.json`, with its source. Where the
   bank publishes no value, ours is marked as an estimate next to the number.
