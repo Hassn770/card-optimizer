@@ -9,7 +9,7 @@ import { loadCatalog, sayNoCards } from "./data.js";
 import { CARD_TYPES, choiceNote, forOneRiyal, inWhole, minimumNote, notCash, useNotes, usesList, usesOf } from "./explain.js";
 import { face } from "./face.js";
 import { mineButton } from "./mine-button.js";
-import { fillLogos, paintSlider } from "./slider.js";
+import { paintSlider } from "./slider.js";
 import { my } from "./store.js";
 import { createWallet } from "./wallet.js";
 import { at, cardLink, draw, html, link, listed, pct, sar, say, spokenSar } from "./words.js";
@@ -74,7 +74,6 @@ function bestCards(catalog) {
 
 function paintAmount() {
   paintSlider(range, Number(range.value));
-  fillLogos($("kinds"), range);
   draw($("amount"), sar(Number(range.value)));
 }
 

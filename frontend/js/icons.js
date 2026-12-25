@@ -3,9 +3,9 @@
   Their colours are tokens in style.css, so they follow dark mode.
 
   Six of them are the logos of the sections, drawn with one line and one gold
-  dot. Each answers the amount in its own way: the basket fills, the burger
-  grows, the trip gets longer, the box opens, the tank fills and the cards come
-  out (.drawn in style.css). Anywhere else they are drawn full.
+  dot. Each answers in its own way when it is chosen: the basket fills, the
+  burger gets a second layer, the route is drawn, the box opens, the tank fills
+  and the cards come out (.drawn in style.css).
 */
 
 import { html } from "./words.js";
@@ -14,7 +14,7 @@ const NAVY = "var(--i-navy)", STEEL = "var(--i-steel)", LIGHT = "var(--i-light)"
 const GOLD = "var(--gold)", GOLD_LOW = "var(--gold-lo)", GOLD_HIGH = "var(--gold-hi)";
 
 const KINDS = {
-  groceries: html`<g class="drawn"><svg width="72" height="26"><g class="loaf"><path d="M7.5 30V13.5a4.75 4.75 0 0 1 9.5 0V30M10 16l4.5-2.5M10 22l4.5-2.5"/></g><g class="bottle"><path d="M55 30V17.5q0-2.5 2-4V7.5h5v6q2 1.5 2 4V30"/></g><g class="orange"><circle class="dot" cx="36" cy="20" r="5"/></g></svg><path d="M18.5 27L27.3 6.9a2.7 2.7 0 0 1 5 2.2L24.5 27M53.5 27L44.7 6.9a2.7 2.7 0 0 0-5 2.2L47.5 27"/><rect x="4" y="27" width="64" height="8" rx="4"/><path d="M8 39.5l4.3 22.5a5 5 0 0 0 5 4h37.4a5 5 0 0 0 5-4L64 39.5M14.5 47h43M16.5 56.5h39M25 40.5l2 20M36 40.5v20M47 40.5l-2 20"/></g>`,
+  groceries: html`<g class="drawn"><svg width="72" height="26"><g class="loaf"><path d="M7.5 30V13.5a4.75 4.75 0 0 1 9.5 0V30M10 16l4.5-2.5M10 22l4.5-2.5"/></g><g class="bottle"><path d="M55 30V17.5q0-2.5 2-4V7.5h5v6q2 1.5 2 4V30"/></g><circle class="dot" cx="36" cy="20" r="5"/></svg><path d="M18.5 27L27.3 6.9a2.7 2.7 0 0 1 5 2.2L24.5 27M53.5 27L44.7 6.9a2.7 2.7 0 0 0-5 2.2L47.5 27"/><rect x="4" y="27" width="64" height="8" rx="4"/><path d="M8 39.5l4.3 22.5a5 5 0 0 0 5 4h37.4a5 5 0 0 0 5-4L64 39.5M14.5 47h43M16.5 56.5h39M25 40.5l2 20M36 40.5v20M47 40.5l-2 20"/></g>`,
   dining: html`<g class="drawn"><g class="bun"><path d="M9 21.5C9 9.5 22 4 36 4s27 5.5 27 17.5q0 3-3 3H12q-3 0-3-3zM6 29.5q3.75 4 7.5 0t7.5 0 7.5 0 7.5 0 7.5 0 7.5 0 7.5 0 7.5 0M11 34h27c4.5 0 5 4 9 4s4.5-4 8.5-4H61a4 4 0 0 1 0 8H11a4 4 0 0 1 0-8z"/><circle class="dot" cx="47" cy="14.5" r="3.4"/></g><rect class="patty" x="7" y="46" width="58" height="8" rx="4"/><path d="M11 58h50q2 0 2 2a8 8 0 0 1-8 8H17a8 8 0 0 1-8-8q0-2 2-2z"/></g>`,
   fuel: html`<g class="drawn"><svg x="12.5" y="29.5" width="31" height="31" viewBox="12.5 29.5 31 31"><g class="tank"><path d="M8 32q3.5-3 7 0t7 0 7 0 7 0 7 0 7 0V64H8z"/></g></svg><path d="M10 61.5V10a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v51.5M4.5 67v-2.5a3 3 0 0 1 3-3h41a3 3 0 0 1 3 3V67z"/><rect x="15" y="10" width="26" height="16" rx="3"/><path class="needle" d="M28 23v-9.5"/><circle class="dot" cx="28" cy="22.5" r="2.8"/><path d="M46 36h3a4 4 0 0 1 4 4v11.5a5 5 0 0 0 10 0V27.5M59.5 27.5V19.5l-5-7.5 3-2.5 8 7.5q1.5 1.5 1.5 3.5v7z"/></g>`,
   online_shopping: html`<g class="drawn"><path d="M36 47L9 35v18.5q0 1.5 1.5 2.2L36 67.5l25.5-11.8q1.5-.7 1.5-2.2V35zv20.5M46.5 42.3v8.2l3-3 3 .3v-8.2"/><g class="lid"><path d="M36 6L9 18l27 12 27-12zM19.8 13.2l27 12M25.2 10.8l27 12"/></g><g class="gift"><circle class="dot" cx="36" cy="38.5" r="4.2"/></g></g>`,
