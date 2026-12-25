@@ -1116,6 +1116,71 @@ h2 {
 .k-to-top {
   transform: translateY(calc(var(--on) * -30px));
 }
+/* the rest, one small move each */
+.k-drive {
+  transform: translateX(calc(var(--on) * 4px));
+}
+.k-lid {
+  transform-origin: 53px 21px;
+  transform: rotate(calc(var(--on) * 16deg));
+}
+.k-beat {
+  transform-origin: 36px 46px;
+  transform: scale(calc(0.88 + var(--on) * 0.24));
+}
+.k-swing {
+  transform-origin: 36px 12px;
+  transform: rotate(calc(var(--on) * -8deg));
+}
+.k-bar {
+  transform-origin: 36px 48px;
+  transform: scaleY(calc(0.4 + var(--on) * 0.6));
+}
+.k-cap {
+  transform-origin: 36px 28px;
+  transform: translateY(calc(var(--on) * -7px)) rotate(calc(var(--on) * -6deg));
+}
+.k-globe {
+  transform-origin: 34px 36px;
+  transform: scaleX(calc(1 - var(--on) * 0.55));
+}
+.k-screen,
+.k-door {
+  transform-origin: 28px 43px;
+}
+.k-screen {
+  transform: scaleY(var(--on));
+}
+.k-door {
+  transform: scaleX(calc(1 - var(--on) * 0.6));
+}
+.k-ticket-back {
+  transform-origin: 36px 37px;
+  transform: rotate(calc(var(--on) * 16deg));
+}
+.k-ticket {
+  transform-origin: 36px 37px;
+  transform: rotate(calc(var(--on) * -10deg));
+}
+.k-turn {
+  transform-origin: 45px 25px;
+  transform: rotate(calc(var(--on) * -22deg));
+}
+.k-press {
+  transform-origin: 49px 34px;
+  transform: scale(calc(1 + var(--on) * 0.25));
+}
+.k-doors rect {
+  transition: transform 0.5s var(--spring);
+}
+.k-doors rect:first-child {
+  transform-origin: 19px 0;
+  transform: scaleX(calc(1 - var(--on) * 0.65));
+}
+.k-doors rect:last-child {
+  transform-origin: 53px 0;
+  transform: scaleX(calc(1 - var(--on) * 0.65));
+}
 .kind-place {
   transition: transform 0.35s var(--spring);
 }
