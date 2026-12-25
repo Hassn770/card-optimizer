@@ -38,6 +38,7 @@ browser                                        FastAPI (backend/main.py)
 data/cards/*.json --validate_cards.py--> load_cards.py (on every deploy, via seed.py)
 data/point_programs.json --------------> points.py
 data/offers.json ----------------------> offers.py (with the offers approved on the admin page)
+data/tips.json ------------------------> tips.py (what card experts on X advise, under the cards)
 ```
 
 ## Key decisions
@@ -47,6 +48,9 @@ data/offers.json ----------------------> offers.py (with the offers approved on 
   a bank contradicts itself, the card file says which value was stored
   ([docs/conflicts.md](docs/conflicts.md)). A fee the bank does not publish is shown as "not
   published", never as free, and such a card is never called the best.
+- **What the terms take away is counted too.** Kinds of shops that earn less or nothing, spending
+  above the credit limit where the bank says it earns nothing, the 15% VAT on a percentage fee, and
+  a rate the bank has announced for a later day, which takes over by itself on that day.
 - **Points are turned into riyals, in the open.** A card file states points per riyal; what a point
   is worth is stated once per programme in `data/point_programs.json`, with its source. Where the
   bank publishes no value, ours is marked as an estimate next to the number.
@@ -56,6 +60,9 @@ data/offers.json ----------------------> offers.py (with the offers approved on 
 - **An account is optional, and has no password.** A code goes to an email or a mobile number. The
   server keeps only hashes of codes and sessions. Without an account everything stays in the
   browser. Usage is counted as daily totals only: no IP, no cookie, no id.
+- **Experts' tips are kept apart from the numbers.** `data/tips.json` holds what card accounts on X
+  say that a bank does not make clear, in our words, with the author, the day and the post. A card's
+  page shows it as their advice. No figure in the ranking comes from a post.
 - **Offers are read by hand and leave by themselves.** Each one in `data/offers.json` holds the
   bank's page it was read on, the day of the reading and its last day. The site stops showing it the
   day after that. Where two pages of a bank disagree, the offer says so. New offers do not add
@@ -74,7 +81,9 @@ data/offers.json ----------------------> offers.py (with the offers approved on 
 
 - Merchant categories are estimates until confirmed; the bank decides the real category.
 - Card data goes stale: anything older than 60 days shows a warning and is listed on the admin page.
-- Some cards cannot be represented exactly (choose-your-category cards, partner bonuses).
+- Some rewards are not counted: bonuses at partner shops, welcome gifts, airport lounges.
+- 69 credit cards have terms that do not say whether spending above the credit limit earns. It is
+  counted as earning, and the comparison says so under such a card.
 - Who can get a card (salary, segment) is mostly not in the data, so the ranking can put first a
   card a person cannot have. "Get a card" leaves out four that a bank keeps for some of its
   customers, and one with a credit limit of one riyal.
@@ -94,7 +103,7 @@ framework and no build step. SQLite on your computer, PostgreSQL live.
 | `backend/`   | Python: the engine, the API, the pages, accounts, the loaders.            |
 | `templates/` | The pages. Arabic and English stand side by side: `say("قارن", "Compare")`. |
 | `frontend/`  | Scripts, styles, fonts and pictures, served as they are.                  |
-| `data/`      | Card files, offers, point programmes, MCC list, merchants, translations.  |
+| `data/`      | Card files, offers, tips, point programmes, MCC list, merchants, translations. |
 | `tests/`     | pytest. Some run the site's scripts in Node, and are skipped without it.  |
 | `docs/`      | Research per bank, how to add a card, deployment, picture sources.        |
 
