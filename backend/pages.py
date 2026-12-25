@@ -295,6 +295,7 @@ def home(
         return RedirectResponse("/en/" + query, 302, {"Cache-Control": "no-store"})
     offers = request.app.state.offers[1]
     response = render(request, "home.html", "/", catalog, today=today,
+                      card_count=len(catalog.data["cards"]),
                       card_offers=with_cards(catalog, offers), shops=offers.shops)
     response.headers["Vary"] = "Cookie"
     return response
