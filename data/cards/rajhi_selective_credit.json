@@ -28,6 +28,61 @@
       "points_per_sar": 5,
       "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Credit-Cards/SELECTIVE-Credit-Card",
       "verified_at": "2026-12-14"
+    },
+    {
+      "category": "groceries",
+      "points_per_sar": 2,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "dining",
+      "points_per_sar": 2,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "food_delivery",
+      "points_per_sar": 1,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "fashion",
+      "points_per_sar": 1,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "telecom",
+      "points_per_sar": 1,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "education",
+      "points_per_sar": 1,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "public_transport",
+      "points_per_sar": 1,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 1,
+      "per_transaction_cap_points": 100000,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "real_estate",
+      "points_per_sar": 1,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
     }
   ],
   "fees": [
@@ -42,6 +97,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Credit-Cards-Arb--May-26.pdf",
       "verified_at": "2026-12-14"
     },
@@ -49,6 +105,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Credit-Cards-Arb--May-26.pdf",
       "verified_at": "2026-12-14"
     },
@@ -61,10 +118,25 @@
     }
   ],
   "spending_limits": [],
-  "exclusions": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "محطات الوقود",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "ride_hailing",
+      "description_ar": "الأجرة والليموزين",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    }
+  ],
   "pros": [
     "75,000 نقطة ترحيبية عند إنفاق 25,000 ريال خلال 90 يوماً",
-    "دخول أكثر من 1,200 صالة مطار",
+    "دخول 25 صالة مطار: 12 زيارة لحامل البطاقة",
     "بطاقة للسيدات مع عروض نسائية (لياقة، زهور، فحوصات) وعروض فيزا",
     "تأمين سفر مثل بطاقة سيجنتشر",
     "بطاقتان إضافيتان مجاناً، وما بعدهما 50 ريال",
@@ -72,12 +144,16 @@
   ],
   "cons": [
     "الرسم السنوي 790 ريال قبل الضريبة حسب ملف الشروط. الصفحة تعرض إعفاءً من رسوم الإصدار والسنوية من 1 أكتوبر حتى 31 ديسمبر 2026 فقط، والمعروض هنا الرسم المعتاد",
+    "إذا كانت رسوم السنة الأولى مجانية وألغيت البطاقة قبل دفع رسوم السنة الثانية، يحق للبنك أن يخصم ما يعادل الرسوم السنوية (البند 2-3)",
     "رسوم العمليات الدولية 2% تنطبق أيضاً على الدفع بالريال لتاجر خارج المملكة (مثل Apple وAmazon الخارجية)",
     "السحب النقدي 3% للعمليات الأقل من 2,500 ريال وبحد أقصى 75 ريال لما فوقها، ومجاني أول 100 يوم من الإصدار، وبحد 30% من الحد الائتماني",
     "الاستبدال: لدى أكثر من 100 تاجر أو تحويل لأميال الفرسان أو ناس؛ صلاحية النقاط سنة (24 شهراً لعملاء التميز والخاصة)",
-    "الملف يذكر أن بعض فئات التجار قد تكسب نقاطاً أقل أو لا شيء، دون تفصيل",
+    "داخل السعودية: لا نقاط على البنزين والتاكسي. نقطتان لكل ريال على المقاضي والمطاعم والتجميل. نقطة واحدة على الوجبات السريعة والملابس والتعليم والاتصالات والنقل العام والسيارات ومكاتب العقار",
+    "المدفوعات الحكومية وفواتير الخدمات: نقطة واحدة لكل ريال، وبحد أقصى 300 نقطة للعملية",
+    "لا نقاط على سداد وشحن المحافظ والتبرعات والمصاريف التجارية ومحلات التمور والعسل والمنتجات العضوية",
     "البنك لا يوضح الحد الأدنى للراتب",
     "معدل الربح 2.5% شهرياً",
-    "رسم الـ790 ريال من ملف الشروط، وصفحة البطاقة نفسها ما تؤكده"
+    "رسم الـ790 ريال من ملف الشروط، وصفحة البطاقة نفسها ما تؤكده",
+    "دخول الصالات يحتاج مشتريات خارج السعودية بقيمة 100 دولار خلال آخر 90 يوماً، وقد يتأخر ظهورها 15 يوماً. الزيارة الزائدة 32 دولاراً للشخص"
   ]
 }

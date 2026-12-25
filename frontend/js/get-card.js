@@ -5,7 +5,7 @@
 */
 
 import { loadCatalog, sayNoCards } from "./data.js";
-import { inWhole, minimumNote, pointsNote } from "./explain.js";
+import { choiceNote, inWhole, minimumNote, pointsNote } from "./explain.js";
 import { picture } from "./face.js";
 import { kindIcon } from "./icons.js";
 import { paintSlider } from "./slider.js";
@@ -102,10 +102,12 @@ function notes(catalog, { card, month }) {
   const cap = catalog.engine.cardCapOf(card, month.total);
   const abroad = month.lines.some(({ category }) => category === "international") && card.abroad_fee;
   return [
+    choiceNote(catalog, month.chosen),
     minimumNote(card),
     choices[card.id].condition?.[at],
     cap !== null && html`${say("مجموع ما يرجع لك لا يزيد عن", "In all, it pays back up to")} ${sar(cap)} ${say("في الشهر.", "a month.")}`,
     abroad > 0 && html`${say("رسوم الشراء من خارج السعودية", "Buying from abroad costs")} ${pct(abroad)}${say("، وخصمناها من الحساب.", ", which we have taken off.")}`,
+    card.limit_stops && say("لا ترجع لك شيئاً على الصرف فوق الحد الائتماني.", "It pays nothing on spending above the credit limit."),
     program && pointsNote(program),
   ].filter(Boolean);
 }

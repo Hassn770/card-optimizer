@@ -49,6 +49,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/multi-currency.aspx",
       "verified_at": "2026-12-14"
     }

@@ -170,7 +170,7 @@ def site(real_database):
             yield session
 
     app.dependency_overrides[get_session] = session
-    app.dependency_overrides[get_today] = lambda: date(2026, 12, 24)
+    app.dependency_overrides[get_today] = lambda: date(2026, 12, 25)
     app.state.catalog = None
     app.state.offers = (None, None)
     yield TestClient(app, follow_redirects=False)

@@ -28,6 +28,49 @@
       "points_per_sar": 4,
       "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Charge-Credit-Card/Infinite-Charge-Credit-Card",
       "verified_at": "2026-12-14"
+    },
+    {
+      "category": "food_delivery",
+      "points_per_sar": 1,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "fashion",
+      "points_per_sar": 1,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "telecom",
+      "points_per_sar": 1,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "education",
+      "points_per_sar": 1,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "public_transport",
+      "points_per_sar": 1,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 1,
+      "per_transaction_cap_points": 100000,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "real_estate",
+      "points_per_sar": 1,
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
     }
   ],
   "fees": [
@@ -42,6 +85,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Charge-Card-arb.pdf",
       "verified_at": "2026-12-14"
     },
@@ -49,16 +93,32 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Charge-Card-arb.pdf",
       "verified_at": "2026-12-14"
     }
   ],
   "spending_limits": [],
-  "exclusions": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "محطات الوقود",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "ride_hailing",
+      "description_ar": "الأجرة والليموزين",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    }
+  ],
   "pros": [
     "2 نقطة مكافأة لكل ريال محلياً و4 دولياً (من 29 يناير 2026)",
     "بدون هامش ربح",
-    "دخول أكثر من 1,200 صالة مطار",
+    "دخول أكثر من 1,200 صالة مطار لحامل البطاقة وضيف واحد، بلا حد لعدد الزيارات",
     "تأمين سفر إنفنيت، والنقل من وإلى المطار، وركن السيارات، وبادل، وكونسيرج"
   ],
   "cons": [
@@ -67,6 +127,10 @@
     "رسوم العمليات الدولية 2% تنطبق أيضاً على الدفع بالريال لتاجر خارج المملكة (مثل Apple وAmazon الخارجية)",
     "السحب النقدي 3% بحد 9 ريال من صراف الراجحي و18 ريال من البنوك الأخرى، والتحويل للحساب 3% بحد 9",
     "قد يُطلب تأمين نقدي",
-    "الصفحة تذكر إعفاء عملاء التميز والتميز الماسي والخاصة من الرسوم، وملف الشروط لا يذكره"
+    "الصفحة تذكر إعفاء عملاء التميز والتميز الماسي والخاصة من الرسوم، وملف الشروط لا يذكره",
+    "داخل السعودية: لا نقاط على البنزين والتاكسي، ونقطة واحدة لكل ريال على الوجبات السريعة والملابس والتعليم والاتصالات والنقل العام والسيارات ومكاتب العقار",
+    "المدفوعات الحكومية وفواتير الخدمات: نقطة واحدة لكل ريال، وبحد أقصى 300 نقطة للعملية",
+    "لا نقاط على سداد وشحن المحافظ والتبرعات والمصاريف التجارية ومحلات التمور والعسل والمنتجات العضوية",
+    "دخول الصالات يحتاج مشتريات خارج السعودية بقيمة 100 دولار خلال آخر 90 يوماً، وقد يتأخر ظهورها 15 يوماً. الزيارة الزائدة 32 دولاراً للشخص"
   ]
 }

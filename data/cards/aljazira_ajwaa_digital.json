@@ -42,6 +42,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
       "verified_at": "2026-12-14"
     },
@@ -49,6 +50,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
       "verified_at": "2026-12-16"
     },
@@ -89,6 +91,20 @@
       "description_ar": "التعليم لا يكسب نقاط أجواء",
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
       "verified_at": "2026-12-14"
+    },
+    {
+      "mcc": null,
+      "category": "cars",
+      "description_ar": "السيارات وصيانتها",
+      "source_url": "https://www.aljazirabank.com.sa/-/media/project/baj/files/credit-cards/mcc-category.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "real_estate",
+      "description_ar": "مكاتب العقار",
+      "source_url": "https://www.aljazirabank.com.sa/-/media/project/baj/files/credit-cards/mcc-category.pdf",
+      "verified_at": "2026-12-25"
     },
     {
       "mcc": "9311",
@@ -133,20 +149,6 @@
       "verified_at": "2026-12-14"
     },
     {
-      "mcc": "5511",
-      "category": null,
-      "description_ar": "وكالات السيارات",
-      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
-      "verified_at": "2026-12-14"
-    },
-    {
-      "mcc": "5521",
-      "category": null,
-      "description_ar": "معارض السيارات المستعملة",
-      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-digital",
-      "verified_at": "2026-12-14"
-    },
-    {
       "mcc": "4900",
       "category": null,
       "description_ar": "فواتير الخدمات (المرافق)",
@@ -171,6 +173,6 @@
     "السحب النقدي 3% بحد أقصى 75 ريال قبل الضريبة حسب ملف الإفصاح (نوفمبر 2026)، وصفحة البطاقة تعرض رسماً ثابتاً 15 ريال",
     "طباعة بطاقة فعلية 50 ريال قبل الضريبة",
     "الصفحة تعرض الكسب المحلي 0.5 نقطة في موضعين و1.25 في موضع واحد، ونحسبها 0.5",
-    "رسوم البطاقة الإضافية ما قدرنا نتأكد منها"
+    "لم نتمكن من التأكد من رسوم البطاقة الإضافية"
   ]
 }

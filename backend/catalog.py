@@ -12,6 +12,7 @@ written next to it below. Names are [Arabic, English].
 import hashlib
 import json
 from dataclasses import dataclass
+from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, Optional
@@ -21,12 +22,19 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from backend.database import PROJECT_ROOT
-from backend.deps import get_session
+from backend.deps import get_session, get_today
 from backend.models import Bank, Card, CardFee, CashbackRule, Category, PointProgram
 from backend.names import BANKS, KINDS, SHOPS, short_card_names
 from backend.recommend import CATEGORY_FALLBACK
 
 PICTURES = PROJECT_ROOT / "frontend" / "img" / "cards"
+
+
+def rates_day(today: date) -> date:
+    """The day whose rates stand for the year ahead, which is what the pages
+    work out: a rate that is about to change counts as what it will be for most
+    of that year."""
+    return today + timedelta(days=183)
 
 
 def _number(value: Optional[Decimal]) -> Optional[float]:
@@ -42,11 +50,12 @@ def _tiers(text: Optional[str]) -> list:
     return [[_number(Decimal(value)) for value in tier] for tier in json.loads(text or "[]")]
 
 
-def _rule(rule: CashbackRule) -> dict:
+def _rule(rule: CashbackRule, day: date) -> dict:
+    rate, points = rule.rate_on(day)
     return _short(
         category=rule.category.code if rule.category else None,  # missing: every category
-        rate=_number(rule.rate_percent),
-        points=_number(rule.points_per_sar),  # per riyal, on points cards
+        rate=_number(rate),
+        points=_number(points),  # per riyal, on points cards
         cap=_number(rule.monthly_cap_sar),
         purchase_cap=_number(rule.per_transaction_cap_sar),
         min_purchase=_number(rule.min_transaction_sar),
@@ -58,7 +67,7 @@ def _rule(rule: CashbackRule) -> dict:
 
 
 def _fee(fees: list[CardFee], fee_type: str, unit: str) -> Optional[float]:
-    amounts = [fee.amount for fee in fees if fee.fee_type == fee_type and fee.unit == unit]
+    amounts = [fee.charged for fee in fees if fee.fee_type == fee_type and fee.unit == unit]
     return _number(sum(amounts, Decimal("0"))) if amounts else None
 
 
@@ -83,7 +92,14 @@ def is_upright(picture: Path) -> bool:
     return height > width
 
 
-def _card(card: Card, name: list[str], category_codes: dict[int, str]) -> dict:
+def _choice(card: Card) -> Optional[dict]:
+    """The rates whose kinds the owner chooses. The rules of those kinds hold the
+    lowest of them."""
+    choice = json.loads(card.choice_json or "null")
+    return choice and {"rates": choice["rates"], "kinds": choice["categories"]}
+
+
+def _card(card: Card, name: list[str], category_codes: dict[int, str], day: date) -> dict:
     minimums = [
         limit.amount_sar for limit in card.spending_limits
         if limit.limit_type == "min_monthly_spend"
@@ -98,18 +114,22 @@ def _card(card: Card, name: list[str], category_codes: dict[int, str]) -> dict:
         image=card.image,
         upright=(card.image is not None and is_upright(PICTURES / card.image)) or None,
         fee=_fee(card.fees, "annual", "SAR"),  # a year; missing: the bank does not say
-        abroad_fee=_fee(card.fees, "foreign_transaction", "percent"),  # missing: not known
+        # With the VAT, where the bank adds it on top. Missing: not known.
+        abroad_fee=_fee(card.fees, "foreign_transaction", "percent"),
         min_month=_number(max(minimums, default=None)),  # pays nothing below this
         cap=_number(card.total_monthly_cap_sar),
         cap_tiers=_tiers(card.total_cap_tiers_json),  # [from this much a month, cap]
+        # "all" or "local": what earns nothing above the credit limit in a month.
+        limit_stops=json.loads(card.credit_limit_rule_json or "{}").get("applies_to"),
+        choice=_choice(card),
         excluded=sorted(
             {category_codes[e.category_id] for e in card.exclusions if e.category_id}
         ),
-        rules=[_rule(rule) for rule in sorted(card.cashback_rules, key=lambda r: r.id)],
+        rules=[_rule(rule, day) for rule in sorted(card.cashback_rules, key=lambda r: r.id)],
     )
 
 
-def build_catalog(session: Session) -> dict:
+def build_catalog(session: Session, today: date) -> dict:
     categories = session.scalars(select(Category).order_by(Category.id)).all()
     category_codes = {category.id: category.code for category in categories}
     cards = session.scalars(
@@ -154,7 +174,9 @@ def build_catalog(session: Session) -> dict:
             }
             for program in session.scalars(select(PointProgram).order_by(PointProgram.id))
         ],
-        "cards": [_card(card, name, category_codes) for card, name in zip(cards, names)],
+        "cards": [
+            _card(card, name, category_codes, rates_day(today)) for card, name in zip(cards, names)
+        ],
         "checked_on": max((card.verified_at for card in cards), default=None),
     }
 
@@ -164,6 +186,7 @@ class Catalog:
     data: dict
     content: bytes  # the same, written as JSON
     tag: str  # changes when the content does
+    day: date
     # Only for the pages the server writes:
     ids: dict[tuple[str, str], int]  # (bank code, full English name) -> id
     bank_pages: dict[int, str]  # id -> where the card is on the bank's own site
@@ -175,12 +198,14 @@ PAGE_INSTEAD_OF_PDF = {
 }
 
 
-def get_catalog(request: Request, session: Session = Depends(get_session)) -> Catalog:
-    """The cards change only with a deployment, which starts a new process, so
-    the catalog is built once and kept."""
+def get_catalog(
+    request: Request, session: Session = Depends(get_session), today: date = Depends(get_today)
+) -> Catalog:
+    """The cards change only with a deployment, which starts a new process, or
+    on the day a new rate starts. So the catalog is built once a day and kept."""
     state = request.app.state
-    if getattr(state, "catalog", None) is None:
-        data = build_catalog(session)
+    if getattr(state, "catalog", None) is None or state.catalog.day != today:
+        data = build_catalog(session, today)
         content = json.dumps(
             data, ensure_ascii=False, separators=(",", ":"), default=str
         ).encode("utf-8")
@@ -191,6 +216,7 @@ def get_catalog(request: Request, session: Session = Depends(get_session)) -> Ca
             data,
             content,
             hashlib.sha256(content).hexdigest()[:20],
+            today,
             ids={(row.code, row.name_en): row.id for row in rows},
             bank_pages={
                 row.id: PAGE_INSTEAD_OF_PDF.get(row.code, row.website_url)

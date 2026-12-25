@@ -1,10 +1,11 @@
 /*
   What this person told the site: the cards they have, what they usually spend
-  in a month, and the purchases they recorded.
+  in a month, their credit limit, and the purchases they recorded.
 
   It is kept in this browser. Someone who is signed in has it in their account,
   and the browser holds a copy, so a page opens without waiting for the server:
   a change shows at once and is sent right after. Signing out empties the copy.
+  Only the credit limit is never sent to the account: it stays in the browser.
 
   Reading or writing the browser's storage can fail (private windows, blocked
   by settings, full, edited by hand). Then things are kept for this page only.
@@ -15,6 +16,7 @@ import { ask } from "./data.js";
 const KEYS = {
   cards: "cardOptimizer.myCards.v1", // the name from the first version; also read by boot.js
   month: "bc.month",
+  limit: "bc.limit",
   purchases: "bc.purchases",
   signedIn: "bc.signedIn", // 1, also read by boot.js
   toBring: "bc.toBring", // 1 from signing in until this browser's things reached the account
@@ -24,6 +26,8 @@ const KEYS = {
 export const USUAL_MONTH = {
   groceries: 2000, dining: 800, fuel: 400, online_shopping: 500, travel: 300, other: 700,
 };
+
+export const HIGHEST_LIMIT = 1000000; // riyals, as in backend/schemas.py
 
 /* ---------- the browser's copy ---------- */
 
@@ -46,6 +50,7 @@ const CLEAN = {
     return known.length
       ? Object.fromEntries(known.map(([kind, amount]) => [kind, Math.round(amount * 100) / 100])) : null;
   },
+  limit: (value) => (isAmount(value) && value > 0 ? Math.round(value * 100) / 100 || null : null),
   purchases: (value) => (Array.isArray(value) ? value.filter(isPurchase).slice(0, 5000) : []),
 };
 
@@ -74,7 +79,7 @@ function flag(what) {
   }
 }
 
-const readAll = () => ({ cards: read("cards"), month: read("month"), purchases: read("purchases") });
+const readAll = () => ({ cards: read("cards"), month: read("month"), limit: read("limit"), purchases: read("purchases") });
 
 /* Safari empties the storage after seven days without a visit. The cookie that
    keeps them signed in stays, and so does this one, which the server sets next
@@ -124,6 +129,7 @@ function showSignedIn(value) {
 export const my = {
   get cards() { return state.cards; },
   get month() { return state.month; }, // null until they say
+  get limit() { return state.limit; }, // null until they say
   get purchases() { return state.purchases; }, // newest first
   get signedIn() { return signedIn; },
   has: (cardId) => state.cards.includes(cardId),
@@ -174,6 +180,12 @@ export function setCard(cardId, isMine) {
 export function saveMonth(month) {
   keep({ month });
   send(() => ask("PUT", "/api/me/monthly-spending", { monthly_spending: state.month ?? {} }));
+}
+
+/* One limit for all their cards: the usual case, and one question instead of
+   one for every card. */
+export function saveLimit(limit) {
+  keep({ limit });
 }
 
 /* purchase: { card_id, merchant_id, shop, category_code, is_international,
@@ -228,7 +240,7 @@ function forget() {
   write("toBring", null);
   document.cookie = MARK + "=; path=/; secure; max-age=0";
   showSignedIn(false);
-  keep({ cards: [], month: null, purchases: [] });
+  keep({ cards: [], month: null, limit: null, purchases: [] });
 }
 
 /* The account as it is now. null when nobody is signed in. */

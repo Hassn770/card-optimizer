@@ -15,6 +15,7 @@ import re
 import time
 from dataclasses import dataclass
 from datetime import date
+from decimal import Decimal
 from functools import lru_cache
 from hashlib import sha256
 from typing import Any, Callable, Optional
@@ -148,6 +149,20 @@ def for_one_riyal(lang: str, program: dict) -> str:
                  MILES if program["unit"] == "mile" else POINTS)
 
 
+def for_spending(lang: str, points: Decimal, unit: str) -> str:
+    """How fast points are earned, the way people say it: "a mile for every 4
+    riyals", not "0.25 miles for each riyal"."""
+    words = MILES if unit == "mile" else POINTS
+    # Kept with four decimals, so 0.2353 is one for 4.25 riyals.
+    riyals_each = round(4 / points) / Decimal(4)
+    if points >= 1 or abs(riyals_each * points - 1) > Decimal("0.002"):
+        return count(lang, points, words) + (" لكل ريال" if lang == "ar" else " for each riyal")
+    (one, *_), (single, _) = words
+    if lang == "ar":
+        return f"{one} لكل {number(riyals_each)} ريال"
+    return f"a {single} for every {number(riyals_each)} riyals"
+
+
 def long_date(lang: str, day: date) -> str:
     return f"{day.day} {MONTHS[lang][day.month - 1]} {day.year}"
 
@@ -216,6 +231,7 @@ def render(
         with_percents=with_percents,
         points=lambda n, unit="point": count(lang, n, MILES if unit == "mile" else POINTS),
         for_one_riyal=lambda program: for_one_riyal(lang, program),
+        for_spending=lambda points, unit: for_spending(lang, points, unit),
         day=lambda value: long_date(lang, value),
         ends_soon=lambda end, today: ends_soon(lang, end, today),
         catalog=catalog,
@@ -421,7 +437,10 @@ def best_rate(card: dict) -> tuple[float, Optional[dict]]:
     """The highest rate the card can reach, and the rule that gives it."""
     best, best_rule = 0.0, None
     for rule in card.get("rules", []):
-        rate = max([rule["rate"]] + [tier[1] for tier in rule.get("tiers", [])])
+        rates = [rule["rate"]] + [tier[1] for tier in rule.get("tiers", [])]
+        if rule.get("category") in card.get("choice", {}).get("kinds", []):
+            rates += card["choice"]["rates"]
+        rate = max(rates)
         if rate > best:
             best, best_rule = rate, rule
     return best, best_rule

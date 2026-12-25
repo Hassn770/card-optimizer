@@ -12,7 +12,12 @@
     "total_monthly_cap_sar": 500,
     "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
     "verified_at": "2026-11-29",
-    "image": "rajhi_cashback_plus_platinum.webp"
+    "image": "rajhi_cashback_plus_platinum.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -111,6 +116,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
       "verified_at": "2026-11-29"
     },
@@ -118,6 +124,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Cashback-Cards/Cash-Back-AR.pdf",
       "verified_at": "2026-11-29"
     },
@@ -182,12 +189,14 @@
     }
   ],
   "pros": [
-    "لا يوجد حد أدنى للصرف للحصول على الكاش باك"
+    "لا يوجد حد أدنى للصرف للحصول على الكاش باك",
+    "دخول 25 صالة مطار: 6 زيارات لحامل البطاقة"
   ],
   "cons": [
     "مجموع الكاش باك لا يتجاوز 500 ريال شهرياً لكل العميل، وسقف 200 ريال لكل فئة",
     "لا كاش باك على شحن المحافظ الإلكترونية ولا سداد ولا تساهيل",
     "الحد الأدنى لتحويل رصيد الكاش باك 50 ريال، وتنتهي صلاحيته بعد 24 شهراً",
-    "رسوم السحب النقدي 3% للعمليات أقل من 2,500 ريال، وبحد أقصى 75 ريال لما فوقها"
+    "رسوم السحب النقدي 3% للعمليات أقل من 2,500 ريال، وبحد أقصى 75 ريال لما فوقها",
+    "دخول الصالات يحتاج مشتريات خارج السعودية بقيمة 100 دولار خلال آخر 90 يوماً، وقد يتأخر ظهورها 15 يوماً. الزيارة الزائدة 32 دولاراً للشخص"
   ]
 }

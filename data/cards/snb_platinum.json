@@ -14,7 +14,12 @@
     "program": "lak",
     "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/alahli-credit-card-platinum",
     "verified_at": "2026-11-29",
-    "image": "snb_platinum.webp"
+    "image": "snb_platinum.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -42,6 +47,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alahli.com/-/media/project/snb/snb-web/documents/tc/cc/cc-ar-terms-and-conditions-form-2026-cc-only.pdf",
       "verified_at": "2026-11-29"
     }
@@ -74,6 +80,7 @@
   "cons": [
     "القيمة محسوبة على الاسترداد النقدي: كل 10,000 نقطة لك = 80 ريال",
     "لا نقاط على شحن المحافظ الإلكترونية ولا سداد ولا الفواتير",
-    "يجب التسجيل في برنامج لك من التطبيق لتُحتسب النقاط"
+    "يجب التسجيل في برنامج لك من التطبيق لتُحتسب النقاط",
+    "لا نقاط على المشتريات التي تحوّلها إلى أقساط بخطة الدفع الذكي. وإذا أغلقت كل بطاقاتك الائتمانية من الأهلي، تُلغى نقاطك"
   ]
 }

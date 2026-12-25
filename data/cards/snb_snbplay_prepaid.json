@@ -48,6 +48,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2.75,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alahli.com/ar/pages/personal-banking/credit-cards/snbplay-prepaid-card",
       "verified_at": "2026-11-29"
     }

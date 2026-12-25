@@ -50,6 +50,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Prepaid-Cards/PPC/Gamers-Card-arabic.pdf",
       "verified_at": "2026-11-29"
     }

@@ -100,6 +100,24 @@ class RecommendationRequest(BaseModel):
         ),
         examples=[{"1": {"dining": "1400"}}],
     )
+    credit_limit_sar: Optional[Decimal] = Field(
+        default=None,
+        gt=0,
+        le=Decimal("1000000"),
+        description=(
+            "Optional. The credit limit of these cards. Many of them pay nothing on "
+            "what goes above it in a month."
+        ),
+        examples=["10000"],
+    )
+    chosen_rates: dict[Id, dict[str, Decimal]] = Field(
+        default_factory=dict,
+        description=(
+            "Optional. Card id -> category code -> percent, for a card whose owner decides "
+            "which category gets which rate. Left out, the lowest of its rates is used."
+        ),
+        examples=[{"1": {"dining": "10"}}],
+    )
 
 
 class RecommendationOut(BaseModel):

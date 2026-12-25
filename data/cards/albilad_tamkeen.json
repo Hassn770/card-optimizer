@@ -35,6 +35,7 @@
       "fee_type": "foreign_transaction",
       "amount": 1.15,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/tamkeen.aspx",
       "verified_at": "2026-12-14"
     },
@@ -42,6 +43,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/tamkeen.aspx",
       "verified_at": "2026-12-14"
     }

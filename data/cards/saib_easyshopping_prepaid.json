@@ -49,6 +49,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": null,
       "source_url": "https://www.sib.com.sa/en/personal/cards/prepaid-cards/easyshopping-card",
       "verified_at": "2026-12-15"
     },
@@ -56,6 +57,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": null,
       "source_url": "https://www.sib.com.sa/en/personal/cards/prepaid-cards/easyshopping-card",
       "verified_at": "2026-12-15"
     },

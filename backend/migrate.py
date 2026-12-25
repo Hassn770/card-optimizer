@@ -5,7 +5,7 @@ a database made before a column was added (the live PostgreSQL one, or a
 local SQLite file) would break on the first query that reads the new column.
 
 This file makes the changes the card data needed, and nothing else:
-1. new optional columns on cashback_rules and cards;
+1. new optional columns on cashback_rules, cards and card_fees;
 2. "prepaid" as an allowed card_type;
 3. more digits for the rates and caps on cashback_rules.
 
@@ -31,6 +31,7 @@ NEW_RULE_COLUMNS = {
     "tiers_json": "TEXT",
     "merchants_json": "TEXT",
     "points_per_sar": "NUMERIC(10, 4)",
+    "changes_json": "TEXT",
 }
 
 NEW_CARD_COLUMNS = {
@@ -38,7 +39,11 @@ NEW_CARD_COLUMNS = {
     "total_cap_tiers_json": "TEXT",
     "image": "VARCHAR(80)",
     "point_program_id": "INTEGER REFERENCES point_programs(id)",
+    "credit_limit_rule_json": "TEXT",
+    "choice_json": "TEXT",
 }
+
+NEW_FEE_COLUMNS = {"vat_included": "BOOLEAN"}
 
 SIX_DECIMAL_COLUMNS = {
     "rate_percent": "NUMERIC(9, 6)",
@@ -139,9 +144,10 @@ def main(engine: Engine = default_engine) -> int:
     added = add_missing_rule_columns(engine)
     print(f"cashback_rules: added columns {added}" if added else "cashback_rules: up to date")
     print("cards: now allows 'prepaid'" if allow_prepaid_cards(engine) else "cards: up to date")
-    added = add_missing_columns(engine, "cards", NEW_CARD_COLUMNS)
-    if added:
-        print(f"cards: added columns {added}")
+    for table, columns in (("cards", NEW_CARD_COLUMNS), ("card_fees", NEW_FEE_COLUMNS)):
+        added = add_missing_columns(engine, table, columns)
+        if added:
+            print(f"{table}: added columns {added}")
     changed = keep_six_decimals(engine)
     if changed:
         print(f"cashback_rules: now six decimals in {changed}")

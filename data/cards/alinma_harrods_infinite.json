@@ -42,6 +42,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alinma.com/-/media/ExtraImages/alinmaHarrodscreditcardTC.pdf",
       "verified_at": "2026-12-15"
     },
@@ -49,6 +50,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alinma.com/-/media/ExtraImages/alinmaHarrodscreditcardTC.pdf",
       "verified_at": "2026-12-15"
     }
@@ -56,7 +58,7 @@
   "spending_limits": [],
   "exclusions": [],
   "pros": [
-    "نقطة هارودز لكل 6 ريالات محلياً، ونقطتان دولياً، و4 نقاط في هارودز نفسه (وهذه الأخيرة ما تدخل في حسابنا)",
+    "نقطة هارودز لكل 6 ريالات محلياً، ونقطتان دولياً، و4 نقاط في هارودز نفسه (وهذه الأخيرة لا تدخل في حسابنا)",
     "تأمين سفر وحماية مشتريات وضمان حتى 24 شهراً"
   ],
   "cons": [

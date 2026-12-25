@@ -246,5 +246,5 @@ def test_the_card_page_shows_two_decimals_never_rounded_up(session):
 
 def test_the_engine_gets_the_programme(session):
     card = load(session, "rajhi_fursan_infinite")
-    info = to_card_info(card, {c.id: c.code for c in session.scalars(select(Category))})
+    info = to_card_info(card, {c.id: c.code for c in session.scalars(select(Category))}, TODAY)
     assert info.program.unit == "mile" and info.program.is_estimate

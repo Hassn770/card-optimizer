@@ -12,12 +12,13 @@
 
 {# The limits of one rate, after its name. #}
 {% macro limits_of(row) %}
-{% if row.points and program and program.unit != "riyal" %}<span>{{ say("تكسب", "You earn") }} {{ points(row.points, program.unit) }} {{ say("لكل ريال", "on each riyal") }}</span>{% endif %}
+{% if row.points and program and program.unit != "riyal" %}<span>{{ for_spending(row.points, program.unit) }}</span>{% endif %}
+{% if row.change %}<span>{{ say("من", "From") }} {{ day(row.change.day) }} {{ say("تصبح", "it becomes") }} {{ pct(row.change.rate) }}{% if row.change.points and program.unit != "riyal" %}{{ say("، أي ", ", ") }}{{ for_spending(row.change.points, program.unit) }}{% endif %}</span>{% endif %}
 {% if row.has_cap %}
 <span>{% if row.cap is not none %}{{ say("بحد أقصى", "At most") }} {{ sar(row.cap) }} {{ say("في الشهر", "a month") }}{{ " " }}{% endif %}
   {% if row.limit_for == "rows" %}{{ say("مشترك مع باقي الفئات", "shared with the other kinds") if row.cap is not none else say("الحد الأقصى مشترك مع باقي الفئات", "The limit is shared with the other kinds") }}
   {% elif row.kinds | length > 1 and row.limit_for == "row" %}{{ say("لهذه الفئات معاً", "for all of them together") if row.cap is not none else say("الحد الأقصى لهذه الفئات معاً", "The limit is for all of them together") }}
-  {% elif row.kinds | length > 1 %}{{ say("لكل فئة", "for each of them") if row.cap is not none else say("لكل فئة حد أقصى خاص بها", "Each of them has its own limit") }}{% endif %}</span>
+  {% elif (row.chosen or row.kinds | length) > 1 %}{{ say("لكل فئة", "for each of them") if row.cap is not none else say("لكل فئة حد أقصى خاص بها", "Each of them has its own limit") }}{% endif %}</span>
 {% endif %}
 {% if row.purchase_cap is not none %}<span>{{ say("بحد أقصى", "At most") }} {{ sar(row.purchase_cap) }} {{ say("للعملية", "a purchase") }}</span>{% endif %}
 {% if row.min_purchase is not none %}<span>{{ say("للعمليات من", "Only on purchases of") }} {{ sar(row.min_purchase) }} {{ say("فأكثر فقط", "or more") }}</span>{% endif %}
@@ -49,8 +50,21 @@
 {% if row.source %} <small class="from">{{ source(row.source) }}</small>{% endif %}
 {% endmacro %}
 
+{# "One kind you choose": rates that the owner of the card hands out. #}
+{% macro chosen(how_many) %}
+{% if how_many == 1 %}{{ say("فئة واحدة تختارها", "One kind that you choose") }}
+{%- elif how_many == 2 %}{{ say("فئتان تختارهما", "Two kinds that you choose") }}
+{%- else %}{{ how_many }} {{ say("فئات تختارها", "kinds that you choose") }}{% endif %}
+{% endmacro %}
+
+{# What a percentage fee comes to with the VAT. #}
+{% macro vat_of(fee) %}
+{% if fee.unit == "percent" and fee.before_vat %}<small>{{ pct(fee.before_vat) }} {{ with_percents(say("تُضاف إليها ضريبة 15%", "plus 15% VAT on it")) }}</small>
+{% elif fee.vat_unknown %}<small>{{ say("البنك لا يوضح هل تشمل الضريبة", "The bank does not say whether it includes VAT") }}</small>{% endif %}
+{% endmacro %}
+
 {% macro note(text) %}
-{% if text[at] %}<li>{{ text[at] }}</li>{% else %}<li lang="ar" dir="rtl">{{ text[0] }}</li>{% endif %}
+{% if text[at] %}<li>{{ with_percents(text[at]) }}</li>{% else %}<li lang="ar" dir="rtl">{{ with_percents(text[0]) }}</li>{% endif %}
 {% endmacro %}
 
 {% macro notes(title, texts) %}
@@ -63,6 +77,11 @@
   {% endif %}
 </section>
 {% endif %}
+{% endmacro %}
+
+{# What a bank does not make clear about its card (see tips.py). #}
+{% macro tip_list(tips) %}
+<ul class="notes">{% for tip in tips %}<li>{{ with_percents(tip.text[at]) }}</li>{% endfor %}</ul>
 {% endmacro %}
 
 {% set fee_names = {
@@ -108,14 +127,17 @@
         {% for row in facts.rates.rows %}
         {% set same_steps = row.tiers and not loop.first and row.tiers == loop.previtem.tiers %}
         {% set is_rest = not (row.kinds or row.shops) %}
-        <li><span class="kind-place" data-kind-icon="{{ 'other' if is_rest else (row.kinds + ['online_shopping'])[0] }}"></span>
+        <li><span class="kind-place" data-kind-icon="{{ 'other' if is_rest or row.chosen else (row.kinds + ['online_shopping'])[0] }}"></span>
           <span class="rate">{% if row.tiers %}<small>{{ say("حتى", "up to") }}</small> {{ pct(row.tiers | map(attribute=1) | max) }}{% else %}{{ pct(row.rate) }}{% endif %}</span>
-          <div><b>{% if is_rest %}{{ say("كل مشترياتك", "Everything you buy") if facts.rates.rows | length == 1 else say(*kinds.other) }}{% else %}{% for shop in row.shops %}{{ shop[at] }}{% if not loop.last or (row.kinds and not row.shops) %}{{ say("، ", ", ") }}{% endif %}{% endfor %}{% if not row.shops %}{% for kind in row.kinds %}{{ say(*kinds[kind]) }}{% if not loop.last %}{{ say("، ", ", ") }}{% endif %}{% endfor %}{% endif %}{% endif %}</b>
+          <div><b>{% if row.chosen %}{{ chosen(row.chosen) }}{% elif is_rest %}{{ say("كل مشترياتك", "Everything you buy") if facts.rates.rows | length == 1 else say(*kinds.other) }}{% else %}{% for shop in row.shops %}{{ shop[at] }}{% if not loop.last or (row.kinds and not row.shops) %}{{ say("، ", ", ") }}{% endif %}{% endfor %}{% if not row.shops %}{% for kind in row.kinds %}{{ say(*kinds[kind]) }}{% if not loop.last %}{{ say("، ", ", ") }}{% endif %}{% endfor %}{% endif %}{% endif %}</b>
             <span class="room">{{ limits_of(row) }}</span>{{ own_source(row) }}
             {% if same_steps %}<span class="room">{{ say("حسب الجدول السابق نفسه", "By the same table as above") }}</span>{% endif %}</div>
           {% if row.tiers and not same_steps %}{{ steps(row) }}{% endif %}</li>
         {% endfor %}
       </ul>
+      {% if card.choice is defined %}
+      <p class="fine">{{ say("الفئات التي تختار منها:", "The kinds you choose from:") }} {% for kind in card.choice.kinds %}{{ say(*kinds[kind]) }}{% if not loop.last %}{{ say("، ", ", ") }}{% endif %}{% endfor %}.</p>
+      {% endif %}
       {% if program and program.unit == "riyal" %}
       <p class="fine">{{ say("يرجع لك رصيد بالريال تستخدمه في المسافر فقط، وليس كاش.", "You get credit in riyals to spend at Almosafer only, not cash.") }}</p>
       {% elif program %}
@@ -132,18 +154,21 @@
       <dl class="rows">
         {% if card.fee is not defined %}<div><dt>{{ fee_names.annual }}</dt><dd>{{ say("غير منشورة", "not published") }}</dd></div>{% endif %}
         {% for fee in facts.fees.rows %}
-        <div><dt>{{ fee_names.get(fee.type, say("رسوم أخرى", "Other fee")) }}{{ own_source(fee) }}</dt><dd>{% if fee.type == "annual" and not fee.amount %}{{ say("بدون رسوم", "none") }}{% elif fee.unit == "percent" %}{{ pct(fee.amount) }}{% else %}{{ sar(fee.amount) }}{% endif %}</dd></div>
+        <div><dt>{{ fee_names.get(fee.type, say("رسوم أخرى", "Other fee")) }}{{ vat_of(fee) }}{{ own_source(fee) }}</dt><dd>{% if fee.type == "annual" and not fee.amount %}{{ say("بدون رسوم", "none") }}{% elif fee.unit == "percent" %}{{ pct(fee.amount) }}{% else %}{{ sar(fee.amount) }}{% endif %}</dd></div>
         {% endfor %}
         {% if card.abroad_fee is not defined %}<div><dt>{{ fee_names.foreign_transaction }}</dt><dd>{{ say("غير منشورة", "not published") }}</dd></div>{% endif %}
       </dl>
-      <p class="fine">{{ with_percents(say("المبالغ بالريال تشمل ضريبة القيمة المضافة. النسب كما نشرها البنك، وكثير من البنوك تضيف 15% ضريبة على الرسم نفسه.", "Amounts in riyals include VAT. Percentages are as the bank published them, and many banks add 15% VAT to the fee.")) }}</p>
+      <p class="fine">{{ with_percents(say("الرسوم هنا تشمل ضريبة القيمة المضافة 15%.", "The fees here include the 15% VAT.")) }}</p>
       {{ sources(facts.fees) }}
     </section>
 
-    {% if facts.limits.rows %}
+    {% if facts.limits.rows or facts.stops_at_limit %}
     <section>
       <h2>{{ say("الشروط", "Conditions") }}</h2>
       <dl class="rows">
+        {% if facts.stops_at_limit %}
+        <div><dt>{% if facts.stops_at_limit[0] == "local" %}{{ say("الصرف داخل السعودية فوق حدك الائتماني", "Spending in Saudi Arabia above your credit limit") }}{% else %}{{ say("الصرف فوق حدك الائتماني في الشهر", "Spending above your credit limit in a month") }}{% endif %}<small>{{ say("حتى لو سددت البطاقة واستخدمتها مرة أخرى قبل نهاية الشهر.", "Even if you pay the card off and use it again before the month ends.") }} <span class="from">{{ source(facts.stops_at_limit[1]) }}</span></small></dt><dd>{{ say("لا يكسب شيئاً", "earns nothing") }}</dd></div>
+        {% endif %}
         {% for limit in facts.limits.rows %}
         <div><dt>{{ limit_names.get(limit.type, say("شرط آخر", "Another condition")) }}{{ own_source(limit) }}{% for tier in limit.tiers | default([]) %}<small>{{ say("ويصبح", "It becomes") }} {{ sar(tier[1]) }} {{ say("إذا صرفت بها", "if you spend") }} {{ sar(tier[0]) }} {{ say("في الشهر", "on it in a month") }}</small>{% endfor %}</dt><dd>{{ sar(limit.amount) }}</dd></div>
         {% endfor %}
@@ -157,7 +182,7 @@
       <h2>{{ say("مشتريات لا ترجع لك شيئاً", "Purchases that earn nothing") }}</h2>
       <ul class="notes">
         {% for row in facts.excluded.rows %}
-        {% if row.text[at] %}<li>{{ row.text[at] }}{{ own_source(row) }}</li>{% else %}<li lang="ar" dir="rtl">{{ row.text[0] }}{{ own_source(row) }}</li>{% endif %}
+        {% if row.text[at] %}<li>{{ with_percents(row.text[at]) }}{{ own_source(row) }}</li>{% else %}<li lang="ar" dir="rtl">{{ with_percents(row.text[0]) }}{{ own_source(row) }}</li>{% endif %}
         {% endfor %}
       </ul>
       {{ sources(facts.excluded) }}
@@ -166,6 +191,19 @@
 
     {{ notes(say("المزايا", "What is good about it"), facts.pros) }}
     {{ notes(say("انتبه", "Watch out"), facts.cons) }}
+
+    {% if facts.tips or facts.general_tips %}
+    <section>
+      <h2>{{ say("ملاحظات", "Notes") }}</h2>
+      {% if facts.tips %}{{ tip_list(facts.tips[:4]) }}{% endif %}
+      {% if facts.tips | length > 4 %}
+      <details class="rest"><summary>{{ say("باقي الملاحظات", "The other notes") }} ({{ facts.tips | length - 4 }})</summary>{{ tip_list(facts.tips[4:]) }}</details>
+      {% endif %}
+      {% if facts.general_tips %}
+      <details class="rest"><summary>{{ say("ملاحظات لأي بطاقة ائتمانية", "Notes for any credit card") }} ({{ facts.general_tips | length }})</summary>{{ tip_list(facts.general_tips) }}</details>
+      {% endif %}
+    </section>
+    {% endif %}
   </div>
 </div>
 {% endblock %}

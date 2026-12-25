@@ -42,6 +42,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2.75,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://d360.com/en/personal/cards/ehsan-card/terms-and-conditions",
       "verified_at": "2026-12-15"
     },

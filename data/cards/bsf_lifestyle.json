@@ -13,7 +13,30 @@
     "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
-    "image": "bsf_lifestyle.webp"
+    "image": "bsf_lifestyle.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/EF.01.021.03_Credit_Card_Agreement.pdf",
+      "verified_at": "2026-12-25"
+    },
+    "choice": {
+      "rates": [
+        10,
+        3,
+        3,
+        2,
+        2
+      ],
+      "categories": [
+        "dining",
+        "groceries",
+        "travel",
+        "pharmacy",
+        "education"
+      ],
+      "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -78,6 +101,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
       "verified_at": "2026-12-14"
     },
@@ -85,6 +109,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/lifestyle-credit-card/lifestyle",
       "verified_at": "2026-12-14"
     },
@@ -115,7 +140,7 @@
     "صالات Visa Airport Companion: 12 دخولاً سنوياً لحامل البطاقة بشرط إنفاق دولي 100 دولار خلال 90 يوماً"
   ],
   "cons": [
-    "نحسبها 2% لكل فئة من الخمس لأنه الحد الأدنى المضمون. الفئة اللي تختارها لـ10% أو 3% تكسب أكثر",
+    "نحسب لك أفضل ترتيب للفئات حسب مصاريفك. لكن عليك أن تختاره بنفسك في تطبيق البنك",
     "الرعاية الطبية نحسبها كفئة الصيدليات تقريباً",
     "السقف 250 ريال شهرياً لكل فئة حسب اتفاقية مايو 2026",
     "رسوم سنوية 250 ريال قبل الضريبة (287.5 شاملة)، رغم أن عنوان الصفحة يقول بدون رسوم",

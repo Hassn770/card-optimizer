@@ -5,7 +5,7 @@
 
 import { addingPicker } from "./card-picker.js";
 import { loadCatalog, sayNoCards } from "./data.js";
-import { CARD_TYPES, minimumNote } from "./explain.js";
+import { CARD_TYPES, choiceNote, minimumNote } from "./explain.js";
 import { picture } from "./face.js";
 import { crossSign, kindIcon } from "./icons.js";
 import { notify } from "./notice.js";
@@ -24,12 +24,12 @@ let isAdding = false; // the pocket holds the two lists instead of the year
 /* A year with these cards, each kind of spending on the card that pays most
    for it: { lines, shares, back, fees, net }, in whole riyals that add up. */
 function workOut(cards) {
-  const lines = catalog.engine.split(cards, month).lines
-    .map((line) => ({ ...line, year: Math.round(line.kept * 12) }));
+  const { lines: shared, chosen } = catalog.engine.split(cards, month, my.limit);
+  const lines = shared.map((line) => ({ ...line, year: Math.round(line.kept * 12) }));
   const shares = cards.map((card) => {
     const own = lines.filter((line) => line.card?.id === card.id);
     const back = sum(own.map((line) => line.year)), fee = card.fee == null ? null : Math.round(card.fee);
-    return { card, lines: own, back, fee, net: back - (fee ?? 0) };
+    return { card, lines: own, back, fee, net: back - (fee ?? 0), chosen: chosen[card.id] ?? null };
   }).sort((a, b) => b.net - a.net || a.card.id - b.card.id);
   const back = sum(shares.map((share) => share.back)), fees = sum(shares.map((share) => share.fee ?? 0));
   return { lines, shares, back, fees, net: back - fees };
@@ -80,13 +80,13 @@ function drawPocket() {
   wallet.redraw();
 }
 
-const slip = ({ card, lines, back, fee, net }) => html`<div class="slip">
+const slip = ({ card, lines, back, fee, net, chosen }) => html`<div class="slip">
   <div><h2>${card.name[at]}</h2>
     <p class="by">${listed([bankOf(card), CARD_TYPES[card.type]])}</p>
     <p class="how">${lines.length ? html`${say("استخدمها في:", "Use it for:")} ${listed(lines.map(rateOn))}.`
       : card.reward === "none" ? say("ليس فيها كاش باك ولا نقاط، وهي للدفع فقط.", "It has no cashback and no points. It is only for paying.")
         : mine().length > 1 ? say("بطاقاتك الأخرى ترجع لك أكثر منها على كل مشترياتك.", "Your other cards pay back more on everything you buy.")
-          : say("لا ترجع لك شيئاً على صرفك.", "It pays nothing on your spending.")} ${minimumNote(card)}</p></div>
+          : say("لا ترجع لك شيئاً على صرفك.", "It pays nothing on your spending.")} ${choiceNote(catalog, chosen)} ${minimumNote(card)}</p></div>
   <dl class="sum">
     <div><dt>${say("يرجع لك", "Pays back")}</dt><dd>${sar(back)}</dd></div>
     <div><dt>${say("الرسوم السنوية", "Yearly fee")}</dt><dd>${fee === null ? say("غير منشورة", "Not published") : fee ? sar(fee) : say("بدون رسوم", "No fee")}</dd></div>
@@ -105,7 +105,7 @@ const entryOf = (share) => ({
 
 function drawRoutes() {
   draw($("month-note"), html`${my.month ? say("على صرفك", "On your spending of") : say("على صرف للمثال", "On example spending of")}
-    ${sar(sum(Object.values(month)))} ${say("في الشهر.", "a month.")} <a href="${link("/compare")}">${say("غيّر المبالغ", "Change the amounts")}</a>`);
+    ${sar(sum(Object.values(month)))} ${say("في الشهر", "a month")}${my.limit !== null && html`${say("، وحدك الائتماني", ", with a credit limit of")} ${sar(my.limit)}`}. <a href="${link("/compare")}">${say("غيّر المبالغ", "Change the amounts")}</a>`);
   draw($("routes"), year.lines.map((line) => html`<li>${kindIcon(line.category)}
     <div><b>${catalog.kind[line.category]}</b><span class="fine">${line.card
       ? listed([line.card.name[at], pct(line.rate)]) : say("بطاقاتك لا ترجع لك شيئاً هنا", "None of your cards pays back here")}</span></div>
@@ -170,7 +170,10 @@ function* aboutThisMonth(cards) {
   const spent = spentThisMonth();
   for (const card of cards) {
     if (!spent[card.id]) continue;
-    const soFar = catalog.engine.month(card, spent[card.id]);
+    const soFar = catalog.engine.month(card, spent[card.id], my.limit);
+    if (soFar.overLimit) {
+      yield { card, text: say("صرفت بها هذا الشهر أكثر من حدك الائتماني، ولا ترجع لك شيئاً على ما فوقه حتى لو سددتها. ادفع ببطاقة أخرى حتى يبدأ الشهر الجديد.", "You have spent more than your credit limit on it this month, and it pays nothing above that even if you pay it off. Pay with another card until the new month starts.") };
+    }
     if (soFar.belowMinimum) {
       yield { card, text: html`${say("اصرف بها", "Spend")} ${sar(card.min_month - soFar.total)} ${say("إضافية هذا الشهر لتصل إلى الحد الأدنى للصرف. قبل ذلك لا ترجع لك شيئاً.", "more on it this month to reach its minimum. Below that it pays nothing.")}` };
     }
@@ -278,11 +281,11 @@ function download() {
 
 /* ---------- start ---------- */
 
-let drawn = null; // the cards and the month on the page
+let drawn = null; // the cards, the month and the limit on the page
 let advising;
 
 function drawAll() {
-  const now = JSON.stringify([my.cards, my.month]);
+  const now = JSON.stringify([my.cards, my.month, my.limit]);
   if (now !== drawn) {
     drawn = now;
     const cards = mine();

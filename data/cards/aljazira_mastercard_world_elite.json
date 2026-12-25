@@ -42,6 +42,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/mastercard-world-elite",
       "verified_at": "2026-12-14"
     },
@@ -49,6 +50,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/mastercard-world-elite",
       "verified_at": "2026-12-14"
     },
@@ -68,7 +70,43 @@
     }
   ],
   "spending_limits": [],
-  "exclusions": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "محطات الوقود",
+      "source_url": "https://www.aljazirabank.com.sa/-/media/project/baj/files/credit-cards/mcc-category.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "telecom",
+      "description_ar": "الاتصالات",
+      "source_url": "https://www.aljazirabank.com.sa/-/media/project/baj/files/credit-cards/mcc-category.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "education",
+      "description_ar": "التعليم",
+      "source_url": "https://www.aljazirabank.com.sa/-/media/project/baj/files/credit-cards/mcc-category.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "cars",
+      "description_ar": "السيارات وصيانتها",
+      "source_url": "https://www.aljazirabank.com.sa/-/media/project/baj/files/credit-cards/mcc-category.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "real_estate",
+      "description_ar": "مكاتب العقار",
+      "source_url": "https://www.aljazirabank.com.sa/-/media/project/baj/files/credit-cards/mcc-category.pdf",
+      "verified_at": "2026-12-25"
+    }
+  ],
   "pros": [
     "البطاقات الإضافية مجانية",
     "دخول غير محدود لصالات المطارات لك ولضيف عند عملية دولية لا تقل عن 1 دولار (Mastercard Travel Pass)",
@@ -82,7 +120,7 @@
     "السحب النقدي 3% (+الضريبة) للعمليات أقل من 2,500 ريال وبحد أقصى 75 ريال لما فوقها، وحد السحب 30% من الحد",
     "شحن المحافظ الإلكترونية يُحتسب ضمن حد السحب النقدي ولا يكسب نقاطاً",
     "النقاط صالحة سنة واحدة وتُلغى عند إلغاء البطاقة",
-    "قائمة الاستثناءات الرسمية تذكر نقاط أجواء صراحة، ولا توضح هل تنطبق على مكافآتي",
+    "لا نقاط على البنزين والاتصالات والفواتير والتعليم والسيارات ومكاتب العقار والمدفوعات الحكومية، حسب قائمة التجار في صفحة البطاقة",
     "النقاط تُلغى عند التأخر في السداد أكثر من 89 يوماً",
     "إعادة إصدار البطاقة مجانية حسب ملف الإفصاح (أغسطس 2026)، وصفحة البطاقة تعرض 15 ريال",
     "معدل النسبة السنوي (APR) 36.57%"

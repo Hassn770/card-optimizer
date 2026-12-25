@@ -70,6 +70,18 @@
       "points_per_sar": 0.5,
       "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
       "verified_at": "2026-12-14"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "real_estate",
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
     }
   ],
   "fees": [
@@ -84,6 +96,7 @@
       "fee_type": "foreign_transaction",
       "amount": 1.9,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
       "verified_at": "2026-12-16"
     },
@@ -91,6 +104,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
       "verified_at": "2026-12-16"
     },

@@ -70,6 +70,18 @@
       "points_per_sar": 0.0075,
       "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
       "verified_at": "2026-11-29"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 0.0075,
+      "source_url": "https://www.sab.com/en/personal/icsab-plus/",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "real_estate",
+      "points_per_sar": 0.0075,
+      "source_url": "https://www.sab.com/en/personal/icsab-plus/",
+      "verified_at": "2026-12-25"
     }
   ],
   "fees": [
@@ -84,6 +96,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.sab.com/content/dam/sabpws/quick-links/personal/schedule-of-bank-charges.pdf",
       "verified_at": "2026-11-29"
     }
@@ -106,11 +119,12 @@
     }
   ],
   "pros": [
-    "7.5 نقطة لكل 100 ريال محلياً و10 دولياً"
+    "7.5 نقطة لكل 100 ريال محلياً و10 دولياً",
+    "صالات المطارات: زيارتان في السنة لحامل البطاقة، بشرط مشتريات خارج السعودية بقيمة 375 ريال خلال 90 يوماً"
   ],
   "cons": [
     "القيمة محسوبة على الاستبدال النقدي: كل 1,000 نقطة إكسب+ = 70 ريال (القسائم 100 ريال)",
-    "المطاعم والسوبرماركت والملابس والمواصلات والتعليم نقاط أقل بنسبة تصل إلى 90%، إلا عند الشراء عبر الإنترنت. نحسبها على أسوأ حالة",
+    "المقاضي والمطاعم والملابس والمواصلات والتعليم والسيارات والإيجار: نقاط أقل بنسبة تصل إلى 90%، إلا عند الشراء أونلاين. نحسبها على أقل نسبة",
     "لا نقاط على محطات الوقود"
   ]
 }

@@ -61,15 +61,87 @@
     }
   ],
   "spending_limits": [],
-  "exclusions": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "groceries",
+      "description_ar": "السوبرماركت والبقالات",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "dining",
+      "description_ar": "المطاعم والمقاهي",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "محطات الوقود",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "ride_hailing",
+      "description_ar": "الأجرة والليموزين",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "fashion",
+      "description_ar": "الملابس والإكسسوارات",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "telecom",
+      "description_ar": "الاتصالات",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "education",
+      "description_ar": "التعليم",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "public_transport",
+      "description_ar": "النقل العام",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "cars",
+      "description_ar": "السيارات وصيانتها",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "real_estate",
+      "description_ar": "مكاتب العقار",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    }
+  ],
   "pros": [
-    "نقطة لكل ريال على الشراء المحلي",
+    "نقطة لكل ريال على المشتريات داخل السعودية، ما عدا الفئات المستثناة",
     "بدون رسوم إصدار أو سنوية أو عمليات دولية أو سحب من الصراف محلياً ودولياً",
     "سعر الصرف هو سعر شبكة الدفع",
     "حد السحب اليومي 5,000 ريال",
     "لا يشترط تحويل الراتب"
   ],
   "cons": [
+    "لا نقاط على المقاضي والمطاعم والبنزين والتاكسي والملابس والتعليم والاتصالات والنقل العام والسيارات ومكاتب العقار والمدفوعات الحكومية والفواتير",
     "لا نقاط على العمليات الدولية ولا نقاط ترحيبية",
     "ملف الشروط يحتفظ بحق المصرف في تفعيل رسوم عمليات دولية 2% بإشعار قبل 30 يوماً",
     "ملف الشروط يسميها بطاقة ائتمانية منخفضة الرصيد"

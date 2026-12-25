@@ -48,6 +48,9 @@ LIMIT_TYPES = {
     "other",
 }
 
+# What earns nothing above the credit limit: all spending, or local only.
+LIMIT_APPLIES_TO = {"all", "local"}
+
 POINT_UNITS = {"point", "mile", "riyal"}
 # Who says what a point is worth: the bank, a partner shop, or us.
 VALUE_BASES = {"bank", "partner", "estimate"}
@@ -67,6 +70,96 @@ def check_points_rule(check: "_Checker", rule: dict, where: str) -> None:
     for key in ("rate_percent", "monthly_cap_sar", "per_transaction_cap_sar", "tiers"):
         if key in rule:
             check.error(where, f'"{key}" does not belong on a points card: state points instead')
+
+
+def check_changes(check: "_Checker", rule: dict, is_points: bool, where: str) -> None:
+    """Rates the bank announced ahead of time: [{"from": "2027-01-01", ...}]."""
+    changes = rule.get("changes")
+    if changes is None:
+        return
+    if not isinstance(changes, list) or not changes:
+        check.error(where, '"changes" must be a non-empty list or null')
+        return
+    for number, change in enumerate(changes, start=1):
+        change_where = f"{where}.changes[{number}]"
+        if not isinstance(change, dict):
+            check.error(change_where, "must be an object { }")
+            continue
+        if to_date(change.get("from")) is None:
+            check.error(change_where, f'"from" is {change.get("from")!r}; use the form YYYY-MM-DD')
+        if is_points:
+            check.amount(change, "points_per_sar", change_where)
+        else:
+            check.percent(change, "rate_percent", change_where)
+    if rule.get("tiers"):
+        check.error(where, '"changes" cannot be used together with "tiers"')
+
+
+def check_credit_limit_rule(check: "_Checker", card: dict) -> None:
+    """Set when the bank's terms say that spending above the credit limit earns
+    nothing. Left out when they do not."""
+    rule = card.get("credit_limit_rule")
+    if rule is None:
+        return
+    where = "card.credit_limit_rule"
+    if not isinstance(rule, dict):
+        check.error(where, "must be an object { } or null")
+        return
+    if card.get("card_type") != "credit":
+        check.error(where, "belongs on credit cards only")
+    check.choice(rule, "applies_to", LIMIT_APPLIES_TO, where)
+    check.source(rule, where)
+
+
+def check_choice(check: "_Checker", card: dict, rules: list) -> None:
+    """A card whose owner decides which category gets which rate."""
+    choice = card.get("choice")
+    if choice is None:
+        return
+    where = "card.choice"
+    if not isinstance(choice, dict):
+        check.error(where, "must be an object { } or null")
+        return
+    check.source(choice, where)
+    if card.get("reward_type") not in (None, "cashback"):
+        check.error(where, "belongs on cashback cards only")
+    rates = choice.get("rates")
+    numbers = [to_decimal(rate) for rate in rates] if isinstance(rates, list) else []
+    if not numbers or not all(number is not None and 0 < number <= 100 for number in numbers):
+        check.error(where, '"rates" must be a list of percentages, one for each category')
+        return
+    categories = choice.get("categories")
+    if (
+        not isinstance(categories, list)
+        or len(categories) != len(numbers)
+        or len(set(map(str, categories))) != len(categories)
+    ):
+        check.error(where, '"categories" must name as many different categories as there are rates')
+        return
+    own = {rule.get("category"): rule for rule in rules if isinstance(rule, dict)}
+    for category in categories:
+        if to_decimal(own.get(category, {}).get("rate_percent")) != min(numbers):
+            check.error(
+                where, f"{category!r} needs a cashback rule with the lowest rate, {min(numbers)}%"
+            )
+    # The page shows them as one: "one kind at 10%, at most 250 a month".
+    limits = [
+        [own.get(category, {}).get(key) for key in ("monthly_cap_sar", "cap_group", "tiers")]
+        for category in categories
+    ]
+    if any(limit != limits[0] for limit in limits):
+        check.error(where, "the rules of its categories must have the same limits")
+
+
+def check_vat(check: "_Checker", fee: dict, where: str) -> None:
+    """Whether a percentage fee has the VAT in it already: true, false (the bank
+    adds 15% of the fee) or null (it does not say). It has to be answered."""
+    is_rate = fee.get("unit") == "percent" and to_decimal(fee.get("amount")) != 0
+    if not is_rate:
+        if "vat_included" in fee:
+            check.error(where, '"vat_included" is for percentage fees above zero only')
+    elif check.get(fee, "vat_included", where) not in (True, False, None, MISSING):
+        check.error(where, '"vat_included" must be true, false, or null when the bank does not say')
 
 
 def check_optional_rule_fields(check: "_Checker", rule: dict, where: str) -> None:
@@ -311,6 +404,8 @@ def validate_card(
             check.error("card", '"program" belongs on points cards only')
         if reward_type == "none" and rules:
             check.error("card", 'a card with reward_type "none" must have no cashback_rules')
+        check_credit_limit_rule(check, card)
+        check_choice(check, card, rules)
         check.source(card, "card")
 
     # --- cashback rules ---
@@ -356,6 +451,7 @@ def validate_card(
             check.percent(rule, "rate_percent", where)
             check.amount(rule, "monthly_cap_sar", where, nullable=True)
         check_optional_rule_fields(check, rule, where)
+        check_changes(check, rule, is_points, where)
         check.source(rule, where)
 
     # --- fees ---
@@ -370,6 +466,7 @@ def validate_card(
             check.percent(fee, "amount", where)
         else:
             check.amount(fee, "amount", where)
+        check_vat(check, fee, where)
         check.source(fee, where)
 
     # --- spending limits ---

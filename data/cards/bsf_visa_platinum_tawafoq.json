@@ -14,7 +14,12 @@
     "program": "jana",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
-    "image": "bsf_visa_platinum_tawafoq.webp"
+    "image": "bsf_visa_platinum_tawafoq.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/EF.01.021.03_Credit_Card_Agreement.pdf",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -58,6 +63,18 @@
       "points_per_sar": 0.4,
       "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
       "verified_at": "2026-12-14"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 0.4,
+      "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "real_estate",
+      "points_per_sar": 0.4,
+      "source_url": "https://bsf.sa/Library/Assets/Gallery/Files/JanaSummaryofChanges.pdf",
+      "verified_at": "2026-12-14"
     }
   ],
   "fees": [
@@ -72,6 +89,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/features-added/visa-platinum-tawafoqa",
       "verified_at": "2026-12-14"
     },
@@ -79,6 +97,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/features-added/visa-platinum-tawafoqa",
       "verified_at": "2026-12-14"
     },

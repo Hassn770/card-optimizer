@@ -28,6 +28,49 @@
       "points_per_sar": 1.5,
       "source_url": "https://meem.com.sa/platinum-credit-card/",
       "verified_at": "2026-12-15"
+    },
+    {
+      "category": "groceries",
+      "points_per_sar": 0.3333,
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "dining",
+      "points_per_sar": 0.3333,
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "fashion",
+      "points_per_sar": 0.3333,
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "telecom",
+      "points_per_sar": 0.3333,
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "education",
+      "points_per_sar": 0.3333,
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "public_transport",
+      "points_per_sar": 0.3333,
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 0.3333,
+      "per_transaction_cap_points": 40000,
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
     }
   ],
   "fees": [
@@ -42,6 +85,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://meem.com.sa/fees-and-charges/",
       "verified_at": "2026-12-15"
     },
@@ -49,6 +93,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://meem.com.sa/fees-and-charges/",
       "verified_at": "2026-12-15"
     },
@@ -68,7 +113,15 @@
     }
   ],
   "spending_limits": [],
-  "exclusions": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "محطات الوقود",
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
+    }
+  ],
   "pros": [
     "دخول 25 صالة مطار، 6 زيارات مجانية سنوياً بشرط إنفاق دولي 100 دولار خلال 90 يوماً",
     "الصفحة تقول إنها بلا رسوم سنوية حتى 31 ديسمبر 2026",
@@ -77,13 +130,14 @@
   ],
   "cons": [
     "النقاط لا تتحول إلى نقد، والاستبدال من كتالوج عجيب فقط",
-    "معدل النقاط من صفحة البطاقة الحالية، وشروط عجيب القديمة (فبراير 2024) تذكر معدلاً أعلى",
+    "نقطة واحدة لكل 3 ريالات فقط على المقاضي والمطاعم والوجبات السريعة والملابس والتعليم والاتصالات والنقل العام والتأمين والسيارات، داخل السعودية وخارجها",
+    "الفنادق وتأجير السيارات: نقطة لكل 3 ريالات أيضاً، وهذه لا تدخل في حسابنا. والمدفوعات الحكومية والفواتير بحد أقصى 100 نقطة للعملية",
     "رسوم سنوية 350 ريال قبل الضريبة والإضافية 50 ريال. الإعفاء: الصفحة حتى 31 ديسمبر 2026، والشروط للبطاقات المصدرة من 1 يناير إلى 30 سبتمبر 2026",
     "رسوم العمليات الدولية 2% تطبق أيضاً على التاجر المسجل خارج المملكة حتى لو بالريال",
     "السحب النقدي 3% بحد أقصى 75 ريال قبل الضريبة",
     "هامش ربح 2.99% شهرياً (APR 43.86%)",
     "تتطلب حساب OnePack، والحد الأدنى للراتب غير منشور",
-    "صلاحية النقاط 3 سنوات",
+    "صلاحية النقاط سنتان حسب شروط البرنامج، وصفحة البرنامج تذكر 3 سنوات",
     "لا نقاط على سداد والفواتير والسحب النقدي والتحويلات، وشحن المحافظ الرقمية قد لا يكسب نقاطاً"
   ]
 }

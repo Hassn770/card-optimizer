@@ -35,6 +35,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": null,
       "source_url": "https://bsf.sa/arabic/personal/cards/credit/low-limit-cards/my-space-card",
       "verified_at": "2026-12-14"
     },

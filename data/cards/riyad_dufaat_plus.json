@@ -28,6 +28,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/dufaat-plus-credit-card",
       "verified_at": "2026-12-14"
     },

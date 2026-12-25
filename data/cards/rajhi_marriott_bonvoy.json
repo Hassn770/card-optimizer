@@ -14,7 +14,12 @@
     "program": "bonvoy",
     "source_url": "https://www.alrajhibank.com.sa/Personal/Cards/Credit-Cards/Marriott-Bonvoy",
     "verified_at": "2026-12-14",
-    "image": "rajhi_marriott_bonvoy.webp"
+    "image": "rajhi_marriott_bonvoy.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -64,6 +69,19 @@
       "points_per_sar": 0.2667,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
       "verified_at": "2026-12-14"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 0.0667,
+      "per_transaction_cap_points": 10000,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "real_estate",
+      "points_per_sar": 0.0667,
+      "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
+      "verified_at": "2026-12-14"
     }
   ],
   "fees": [
@@ -78,6 +96,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
       "verified_at": "2026-12-14"
     },
@@ -85,6 +104,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Last/Mariot-Bonvoy-Card-arb.pdf",
       "verified_at": "2026-12-14"
     },
@@ -114,10 +134,10 @@
     }
   ],
   "pros": [
-    "1.5 نقطة ماريوت لكل دولار محلياً، و3.5 دولياً، و6 نقاط لكل دولار في فنادق ماريوت (وهذه الأخيرة ما تدخل في حسابنا)",
+    "1.5 نقطة ماريوت لكل دولار محلياً، و3.5 دولياً، و6 نقاط لكل دولار في فنادق ماريوت (وهذه الأخيرة لا تدخل في حسابنا)",
     "عضوية النخبة الذهبية تلقائياً، والبلاتينية عند إنفاق 200,000 ريال سنوياً",
     "ليلة مجانية سنوية (حتى 50,000 نقطة) بشرط إنفاق 90,000 ريال وتجديد البطاقة",
-    "دخول أكثر من 1,200 صالة مطار لحامل البطاقة وضيف واحد",
+    "دخول أكثر من 1,200 صالة مطار لحامل البطاقة وضيف واحد، بلا حد لعدد الزيارات",
     "تأمين سفر إنفنيت (طبي طارئ حتى 2,500,000 دولار)",
     "النقل من وإلى المطار وركن السيارات وملاعب بادل وكونسيرج",
     "النقاط لا تنتهي ما دامت العضوية نشطة",
@@ -131,6 +151,7 @@
     "السحب النقدي 3% للعمليات الأقل من 2,500 ريال وبحد أقصى 75 ريال لما فوقها، ومجاني أول 100 يوم من الإصدار، وبحد 30% من الحد الائتماني",
     "لا مكافآت على شحن المحافظ الإلكترونية وسداد والتحويل والسحب والعمليات التجارية",
     "البنك لا يوضح الحد الأدنى للراتب",
-    "فئات تكسب أقل ولا تدخل في حسابنا، بمعدل 1 لكل 15 ريال: السيارات (حد 10,000 للعملية)، المدفوعات الحكومية والخدمات العامة (حد 30 للعملية)، ومكاتب العقار"
+    "المدفوعات الحكومية وفواتير الخدمات: 1 لكل 15 ريال، وبحد أقصى 30 للعملية. وهذه لا تدخل في حسابنا",
+    "دخول الصالات يحتاج مشتريات خارج السعودية بقيمة 100 دولار خلال آخر 90 يوماً، وقد يتأخر ظهورها 15 يوماً. الزيارة الزائدة 32 دولاراً للشخص"
   ]
 }

@@ -46,6 +46,12 @@
       "points_per_sar": 1,
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/mukafaat-albilad.aspx",
       "verified_at": "2026-12-14"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 1,
+      "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/Pages/mukafaat-albilad.aspx",
+      "verified_at": "2026-12-14"
     }
   ],
   "fees": [
@@ -67,6 +73,7 @@
       "fee_type": "foreign_transaction",
       "amount": 1.15,
       "unit": "percent",
+      "vat_included": true,
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/credit/Pages/signature.aspx",
       "verified_at": "2026-12-14"
     },
@@ -74,6 +81,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/credit/Pages/signature.aspx",
       "verified_at": "2026-12-14"
     }
@@ -93,6 +101,7 @@
     "البنك لا يوضح هل رسوم العمليات الدولية (1.15%) تنطبق على الدفع بالريال لتاجر أجنبي",
     "السحب النقدي 3% + الضريبة بحد أقصى 23 ريال",
     "البطاقة الإضافية 115 ريال سنوياً",
-    "لا نقاط على شحن المحافظ الرقمية والسحب النقدي"
+    "لا نقاط على شحن المحافظ الرقمية والسحب النقدي",
+    "نقطة واحدة فقط لكل ريال على البنزين والاتصالات والفواتير والتأمين والنقل والسيارات"
   ]
 }

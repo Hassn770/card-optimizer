@@ -14,7 +14,12 @@
     "program": "alfursan",
     "total_monthly_cap_sar": null,
     "verified_at": "2026-12-14",
-    "image": "anb_alfursan_infinite.webp"
+    "image": "anb_alfursan_infinite.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -76,6 +81,19 @@
       "points_per_sar": 0.0667,
       "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
       "verified_at": "2026-12-14"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 0.0667,
+      "per_transaction_cap_points": 10000,
+      "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "real_estate",
+      "points_per_sar": 0.0667,
+      "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
+      "verified_at": "2026-12-14"
     }
   ],
   "fees": [
@@ -90,6 +108,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
       "verified_at": "2026-12-14"
     },
@@ -97,6 +116,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://anb.com.sa/documents/55607/0/Tariff+Leaflet-EN.pdf/832cdb81-bad4-3755-20be-d3077f24ecf9?t=1795095746541",
       "verified_at": "2026-12-14"
     },
@@ -119,13 +139,14 @@
   "exclusions": [],
   "pros": [
     "30,000 ميل ترحيبي عند إنفاق 5,000 ريال خلال 30 يوماً، و20,000 كل 3 أشهر عند 35,000 ريال، و35,000 سنوياً عند 250,000 ريال",
-    "صالات +1,200 مع ضيف مجاني عبر Visa Airport Companion",
+    "80% أميال مستوى إضافية على رحلات الخطوط السعودية، وهي الأميال التي تقربك من عضوية الفرسان الفضية",
+    "دخول مجاني غير محدود إلى أكثر من 1,200 صالة مطار عبر Visa Airport Companion، مع ضيف مجاني",
     "البطاقة الإضافية مجانية حتى بطاقتين ثم 50%"
   ],
   "cons": [
     "إذا ألغيت عملية يحسب البنك الميل بـ 0.05 ريال عند استرجاع أميالها",
     "ميل لكل 6 ريال على المطاعم والبقالة والملابس والتاكسي، وميل لكل 15 ريال على الوقود والاتصالات والتعليم والنقل العام والعقار والسيارات والحكومية",
-    "جدول الشروط ما يوضح تماماً حدود الأميال تنطبق على أي فئات",
+    "جدول الشروط لا يوضح تماماً على أي فئات تنطبق حدود الأميال",
     "لا أميال على الرسوم والتحويل النقدي والتبرعات والضرائب والحكومية والسحب والتقسيط وسداد وشحن المحافظ",
     "رسوم العمليات الدولية 2% + ضريبة على الرسم، وتنطبق على الدفع بالريال لتاجر مسجل خارج المملكة",
     "السحب النقدي 3% بحد أقصى 75 ريال قبل الضريبة"

@@ -46,6 +46,12 @@
       "points_per_sar": 1,
       "source_url": "https://www.bankalbilad.com.sa/downloads/personal/202607%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A8%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85.pdf",
       "verified_at": "2026-12-14"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 1,
+      "source_url": "https://www.bankalbilad.com.sa/downloads/personal/202607%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A8%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85.pdf",
+      "verified_at": "2026-12-14"
     }
   ],
   "fees": [
@@ -60,6 +66,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/tamkeenplus/Pages/Tamkeen-plus-classic-credit-card.aspx",
       "verified_at": "2026-12-14"
     },
@@ -67,6 +74,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/tamkeenplus/Pages/Tamkeen-plus-classic-credit-card.aspx",
       "verified_at": "2026-12-14"
     },

@@ -42,6 +42,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Charge-Card-arb.pdf",
       "verified_at": "2026-12-14"
     },
@@ -49,15 +50,31 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alrajhibank.com.sa/-/media/Project/AlrajhiPWS/Shared/Home/Personal/Cards/Terms-and-Conditions/Charge-Card-arb.pdf",
       "verified_at": "2026-12-14"
     }
   ],
   "spending_limits": [],
-  "exclusions": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "محطات الوقود",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "ride_hailing",
+      "description_ar": "الأجرة والليموزين",
+      "source_url": "https://www.alrajhibank.com.sa/ar/personal/programs/mokafaa",
+      "verified_at": "2026-12-25"
+    }
+  ],
   "pros": [
     "بدون هامش ربح",
-    "دخول 25 صالة مطار",
+    "دخول 25 صالة مطار: 6 زيارات لحامل البطاقة",
     "حماية المشتريات وتمديد الضمان"
   ],
   "cons": [
@@ -66,6 +83,10 @@
     "رسوم العمليات الدولية 2% تنطبق أيضاً على الدفع بالريال لتاجر خارج المملكة (مثل Apple وAmazon الخارجية)",
     "السحب النقدي 3% بحد 9 ريال من صراف الراجحي و18 ريال من البنوك الأخرى، والتحويل للحساب 3% بحد 9",
     "قد يُطلب تأمين نقدي",
-    "الصفحة تذكر إعفاء عملاء التميز والتميز الماسي والخاصة من الرسوم، وملف الشروط لا يذكره"
+    "الصفحة تذكر إعفاء عملاء التميز والتميز الماسي والخاصة من الرسوم، وملف الشروط لا يذكره",
+    "لا نقاط على البنزين داخل السعودية، ولا على التاكسي",
+    "المدفوعات الحكومية وفواتير الخدمات: نقطة واحدة لكل ريال، وبحد أقصى 300 نقطة للعملية",
+    "لا نقاط على سداد وشحن المحافظ والتبرعات والمصاريف التجارية ومحلات التمور والعسل والمنتجات العضوية",
+    "دخول الصالات يحتاج مشتريات خارج السعودية بقيمة 100 دولار خلال آخر 90 يوماً، وقد يتأخر ظهورها 15 يوماً. الزيارة الزائدة 32 دولاراً للشخص"
   ]
 }

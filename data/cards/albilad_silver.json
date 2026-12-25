@@ -49,6 +49,7 @@
       "fee_type": "foreign_transaction",
       "amount": 1.15,
       "unit": "percent",
+      "vat_included": true,
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/credit/Pages/silver.aspx",
       "verified_at": "2026-12-14"
     },
@@ -56,6 +57,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.bankalbilad.com.sa/ar/personal/cards/credit/Pages/silver.aspx",
       "verified_at": "2026-12-14"
     }

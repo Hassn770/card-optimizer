@@ -14,20 +14,75 @@
     "program": "alfursan",
     "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card",
     "verified_at": "2026-12-15",
-    "image": "alinma_fursan_infinite.webp"
+    "image": "alinma_fursan_infinite.webp",
+    "credit_limit_rule": {
+      "applies_to": "local",
+      "source_url": "https://www.alinma.com/-/media/Project/AlinmaRevamp/Portal/Cards/AlFursan_Credit_Cards_T-C.pdf",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
       "category": null,
-      "points_per_sar": 0.3333,
-      "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card",
-      "verified_at": "2026-12-15"
+      "points_per_sar": 0.4,
+      "changes": [
+        {
+          "from": "2027-01-01",
+          "points_per_sar": 0.3333
+        }
+      ],
+      "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card/AlFursanInfiniteCard",
+      "verified_at": "2026-12-25"
     },
     {
       "category": "international",
-      "points_per_sar": 0.6667,
-      "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card",
-      "verified_at": "2026-12-15"
+      "points_per_sar": 1.0,
+      "changes": [
+        {
+          "from": "2027-01-01",
+          "points_per_sar": 0.6667
+        }
+      ],
+      "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card/AlFursanInfiniteCard",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "fuel",
+      "points_per_sar": 0.0714,
+      "per_transaction_cap_points": 5,
+      "source_url": "https://www.alinma.com/-/media/Project/AlinmaRevamp/Portal/Cards/AlFursan_Credit_Cards_T-C.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "telecom",
+      "points_per_sar": 0.0714,
+      "source_url": "https://www.alinma.com/-/media/Project/AlinmaRevamp/Portal/Cards/AlFursan_Credit_Cards_T-C.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "education",
+      "points_per_sar": 0.0714,
+      "source_url": "https://www.alinma.com/-/media/Project/AlinmaRevamp/Portal/Cards/AlFursan_Credit_Cards_T-C.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "public_transport",
+      "points_per_sar": 0.0714,
+      "source_url": "https://www.alinma.com/-/media/Project/AlinmaRevamp/Portal/Cards/AlFursan_Credit_Cards_T-C.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 0.0714,
+      "per_transaction_cap_points": 10000,
+      "source_url": "https://www.alinma.com/-/media/Project/AlinmaRevamp/Portal/Cards/AlFursan_Credit_Cards_T-C.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "real_estate",
+      "points_per_sar": 0.0714,
+      "source_url": "https://www.alinma.com/-/media/Project/AlinmaRevamp/Portal/Cards/AlFursan_Credit_Cards_T-C.pdf",
+      "verified_at": "2026-12-25"
     }
   ],
   "fees": [
@@ -42,23 +97,45 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.alinma.com/Prices-Finance-and-Products",
       "verified_at": "2026-12-15"
+    },
+    {
+      "fee_type": "cash_advance",
+      "amount": 3,
+      "unit": "percent",
+      "vat_included": false,
+      "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card/AlFursanInfiniteCard",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "fee_type": "card_replacement",
+      "amount": 17.25,
+      "unit": "SAR",
+      "source_url": "https://www.alinma.com/Retail/Cards/AlFursan-Credit-Card/AlFursanInfiniteCard",
+      "verified_at": "2026-12-25"
     }
   ],
   "spending_limits": [],
   "exclusions": [],
   "pros": [
-    "ميل الفرسان لكل 3 ريال محلياً ولكل 1.5 ريال دولياً",
-    "45,000 ميل ترحيبية"
+    "ميل لكل 2.5 ريال داخل السعودية ولكل ريال خارجها. ومن 1 يناير 2027: ميل لكل 3 ريالات داخلها ولكل 1.5 ريال خارجها",
+    "45,000 ميل ترحيبية عند إنفاق 1,000 ريال خلال 90 يوماً، ومن 1 يناير 2027 عند إنفاق 10,000 ريال",
+    "7,500 ميل إضافية في كل شهر تصرف فيه 10,000 ريال، ومن 1 يناير 2027 يصبح المطلوب 20,000 ريال",
+    "7,500 ميل كل سنة عند تجديد البطاقة، إلا إذا كانت الرسوم السنوية مجانية",
+    "من 1 يناير 2027: عضوية الفرسان الفضية عند كسب 70,000 ميل من المشتريات وإتمام 3 رحلات ذهاب وعودة على الخطوط السعودية خلال 12 شهراً",
+    "دخول أكثر من 1,200 صالة مطار، بشرط مشتريات خارج السعودية بقيمة 100 دولار خلال آخر 90 يوماً. الصفحة لا تذكر عدد الزيارات",
+    "تأمين سفر للرحلات حتى 90 يوماً (طبي طارئ حتى 1,000,000 دولار)، وحماية المشتريات 365 يوماً"
   ],
   "cons": [
-    "رسم إصدار 2,000 ريال إضافة إلى الرسم السنوي 1,000 ريال حسب قائمة الأسعار، والقائمة لا تذكر هل تشمل الضريبة، فأضفنا 15%",
-    "معدلات الأميال هذه يعلنها المصرف ابتداءً من 1 يناير 2027، والمعدل قبل ذلك غير موضح",
+    "رسم إصدار 2,000 ريال إضافة إلى الرسم السنوي 1,000 ريال (قبل الضريبة)",
     "البطاقة الإضافية 75 ريال قبل الضريبة",
     "البنك لا يوضح الحد الأدنى للراتب ولا شروط الأهلية",
-    "البنك لا يوضح رسوم السحب النقدي",
+    "السحب النقدي والتحويل من البطاقة إلى الحساب 3% وبحد أقصى 75 ريال، قبل الضريبة",
     "البنك لا يوضح هل رسم العمليات الدولية يطبق على الدفع بالريال لتاجر خارج المملكة",
-    "ما لقينا معلومات واضحة عن الصالات والتأمين"
+    "ميل لكل 14 ريال فقط على البنزين والاتصالات والتعليم والنقل العام والسيارات ومكاتب العقار والتأمين. والبنزين بحد أقصى 5 أميال للعملية",
+    "المدفوعات الحكومية والفواتير: ميل لكل 14 ريال، وبحد أقصى 25 ميلاً للعملية. وهذه لا تدخل في حسابنا",
+    "لا أميال على الفواتير المدفوعة عن طريق المصرف وشحن المحافظ والسحب النقدي والمشتريات التي تحوّلها إلى أقساط"
   ]
 }

@@ -14,7 +14,12 @@
     "program": "alfursan",
     "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-infinite-credit-card",
     "verified_at": "2026-12-14",
-    "image": "riyad_alfursan_infinite.webp"
+    "image": "riyad_alfursan_infinite.webp",
+    "credit_limit_rule": {
+      "applies_to": "all",
+      "source_url": "https://www.riyadbank.com/documents/d/guest/unified-from-pw-alfursan-cvp-v7.pdf",
+      "verified_at": "2026-12-25"
+    }
   },
   "cashback_rules": [
     {
@@ -64,6 +69,24 @@
       "points_per_sar": 0.08,
       "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-infinite-credit-card",
       "verified_at": "2026-12-14"
+    },
+    {
+      "category": "public_transport",
+      "points_per_sar": 0.08,
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-infinite-credit-card",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 0.08,
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-infinite-credit-card",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "real_estate",
+      "points_per_sar": 0.08,
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-infinite-credit-card",
+      "verified_at": "2026-12-25"
     }
   ],
   "fees": [
@@ -78,6 +101,7 @@
       "fee_type": "foreign_transaction",
       "amount": 2,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
       "verified_at": "2026-12-16"
     },
@@ -85,6 +109,7 @@
       "fee_type": "cash_advance",
       "amount": 3,
       "unit": "percent",
+      "vat_included": false,
       "source_url": "https://www.riyadbank.com/documents/d/guest/credit-cards-initial-disclosure-6-nov-v1.pdf",
       "verified_at": "2026-12-16"
     },
@@ -102,6 +127,7 @@
     "ميل لكل 3 ريال محلياً ولكل 1.5 ريال دولياً",
     "20,000 ميل عند التفعيل و25,000 ميل إضافية عند إنفاق 20,000 ريال خلال 30 يوماً",
     "30,000 ميل كل 3 دورات كشف عند إنفاق 60,000 ريال، و10,000 ميل سنوياً عند إنفاق 240,000 ريال",
+    "100% أميال مستوى إضافية على رحلات الخطوط السعودية، وهي الأميال التي تقربك من عضوية الفرسان الفضية. الشرط أن تحجز خلال 3 أشهر من ظهور أول عملية بالبطاقة في حساب الفرسان، أو خلال شهر بعد كل تجديد",
     "دخول غير محدود لك ولضيف إلى أكثر من 1300 صالة عبر Visa Airport Companion (بشرط عمليات دولية 100 دولار خلال 90 يوماً)",
     "تأمين سفر حتى 2,500,000 دولار، وضمان ممتد وحماية مشتريات 12 شهراً",
     "ركن سيارات وتوصيل مجاني من وإلى المطار شهرياً، وكونسيرج، وخصومات Avis وSIXT وBudget",
@@ -113,8 +139,9 @@
     "فئات مخفضة تكسب ميلاً لكل 12.5 ريال فقط: الحكومية، الوقود، الاتصالات، التعليم، العقار، البقالة والسوبرماركت، المطاعم والمقاهي، الوجبات السريعة، الملابس وغيرها",
     "دول الاتحاد الأوروبي تُعامل بمعدل الكسب المحلي لا الدولي",
     "لا أميال على سداد والمحافظ الرقمية والرسوم والسحب النقدي",
+    "إذا استرجعت مبلغ عملية شراء، يخصم البنك أميالها من الأميال التي تكسبها بعدها",
     "البنك لا يوضح رسوم الإصدار ولا شروط الأهلية",
     "رسوم تأخير 50 ريال ورسوم إعادة تنشيط 100 ريال",
-    "من 20 نوفمبر 2026 صار الكسب المحلي 1 ميل لكل 3 ريال بعد ما كان أعلى، وتغيرت شروط الأميال الترحيبية والربعية"
+    "منذ 20 نوفمبر 2026 أصبح الكسب المحلي ميلاً لكل 3 ريال بعد أن كان أعلى، وتغيرت شروط الأميال الترحيبية والربعية"
   ]
 }
