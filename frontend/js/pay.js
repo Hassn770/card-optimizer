@@ -61,6 +61,10 @@ function choose(one) {
 input.addEventListener("input", () => {
   closeShops();
   note.textContent = "";
+  if (shop) { // the answer was for the name that stood here
+    shop = null;
+    answer();
+  }
   const text = input.value.trim();
   if (text.length < 2) return;
   const mine = search;
@@ -75,7 +79,7 @@ input.addEventListener("input", () => {
     if (mine !== search) return; // they typed on
     found = shops;
     drawShops();
-    if (!shops.length) note.textContent = say("ما هو في قائمتنا. اختر نوعه من الأزرار.", "It is not in our list. Choose its kind below.");
+    if (!shops.length) note.textContent = say("هذا المتجر ليس في قائمتنا. اختر نوعه من الأزرار.", "This shop is not in our list. Choose its kind below.");
   }, 250);
 });
 
@@ -154,7 +158,7 @@ async function answer() {
   } catch (error) {
     if (mine !== asked) return;
     draw(place, html`<div class="lost"><p>${said(error)}</p>
-      <button class="button" type="button">${say("جرّب مرة ثانية", "Try again")}</button></div>`);
+      <button class="button" type="button">${say("حاول مرة أخرى", "Try again")}</button></div>`);
     place.querySelector("button").addEventListener("click", answer);
   } finally {
     if (mine === asked) place.classList.remove("wait");
@@ -164,7 +168,7 @@ async function answer() {
 function drawIdle() {
   asked += 1;
   lights(false);
-  draw(place, html`<p class="idle">${say("اكتب اسم المتجر أو اختر نوعه، ونقول لك أي بطاقة من بطاقاتك تدفع بها.", "Type the shop or choose its kind, and we tell you which of your cards to pay with.")}</p>`);
+  draw(place, html`<p class="idle">${say("اكتب اسم المتجر أو اختر نوعه، وتظهر لك أفضل بطاقة لديك.", "Enter the shop or choose its kind to see which of your cards to pay with.")}</p>`);
 }
 
 /* The four lights of a terminal go on when it has read a card. */
@@ -174,22 +178,23 @@ function lights(isOn) {
 
 const returned = (result) => Number(result.amount_returned_sar);
 
-/* "at Danube", "on groceries", "abroad" */
+/* "at Danube", "for groceries", "abroad" */
 function whereOf({ shop: chosen, kind: code, isAbroad }) {
   if (chosen) return say(`في ${chosen.name_ar}`, `at ${chosen.name_en}`);
-  if (isAbroad) return say("برا السعودية", "abroad");
-  return say(`على ${catalog.kind[code]}`, `on ${catalog.kind[code].toLowerCase()}`);
+  if (isAbroad) return say("خارج السعودية", "abroad");
+  const name = catalog.kind[code];
+  return say("ل" + name.replace(/^ال/, "ل"), "for " + name.toLowerCase()); // المطاعم -> للمطاعم
 }
 
 function returnLine(value, given) {
   const of = given === null ? html`${say("من كل", "of every")} ${sar(TYPICAL)}` : html`${say("من", "of")} ${sar(given, 2)}`;
-  if (value < 0) return html`${say("تاخذ منك زيادة", "It costs you an extra")} ${sar(-value, 2)}. ${say("رسوم العمليات الدولية أعلى من اللي ترجّعه.", "Its foreign purchase fee is higher than what it pays back.")}`;
-  return html`${say("ترجّع لك", "paid back")} ${of}`;
+  if (value < 0) return html`${say("تدفع بها زيادة", "It costs you an extra")} ${sar(-value, 2)}. ${say("رسوم العمليات الدولية أعلى مما ترجعه لك.", "Its foreign purchase fee is higher than what it pays back.")}`;
+  return html`${say("ترجع لك", "paid back")} ${of}`;
 }
 
 const offerOf = (result) => result.offer_title && html`<p class="offer"><b lang="ar">${result.offer_title}</b>
   ${result.promo_code && html`<br>${say("كود الخصم:", "Code:")} <bdi class="promo">${result.promo_code}</bdi>`}
-  ${result.offer_end_date && html`<br>${say("ينتهي", "Ends")} ${longDate(result.offer_end_date)}`}</p>`;
+  ${result.offer_end_date && html`<br>${say("ينتهي في", "Ends on")} ${longDate(result.offer_end_date)}`}</p>`;
 
 const more = (result) => html`<p>${[result.reason, result.reason_en][at]}.</p>
   ${[result.conditions, result.conditions_en][at].map((text) => html`<p class="fine">${text}.</p>`)}${offerOf(result)}`;
@@ -198,9 +203,9 @@ function drawAnswer(data, purchase) {
   const [best, ...others] = data.results.map((result) => ({ ...result, card: catalog.byId.get(result.card_id) }));
   const nothing = returned(best) <= 0 && others.length > 0;
   const title = nothing
-    ? say(`ما فيه بطاقة عندك ترجّع شي ${whereOf(purchase)}`, `None of your cards pays anything ${whereOf(purchase)}`)
-    : others.length ? say(`أعلى بطاقة عندك ${whereOf(purchase)}`, `Your best card ${whereOf(purchase)}`)
-      : say(`بطاقتك ${whereOf(purchase)}`, `Your card ${whereOf(purchase)}`);
+    ? say("بطاقاتك لا ترجع لك شيئاً هنا", "None of your cards pays back here")
+    : others.length ? say(`أفضل بطاقة لديك ${whereOf(purchase)}`, `Your best card ${whereOf(purchase)}`)
+      : say("بطاقتك", "Your card");
   $("spoken").textContent = `${title}: ${best.card.name[at]}. ${spokenSar(returned(best))}.`;
   draw(place, html`<article class="best">
       ${picture(best.card, catalog.bank[best.card.bank], { small: false })}
@@ -210,14 +215,14 @@ function drawAnswer(data, purchase) {
       <div class="pays">${returned(best) >= 0 && html`<p class="worth">${sar(returned(best), 2)}</p>`}
         <p>${returnLine(returned(best), purchase.amount)}</p>
         ${more(best)}<div class="after" data-paid="0"></div></div></article>
-    ${others.length > 0 && html`<h3>${say("باقي بطاقاتك", "Your other cards")}</h3>
+    ${others.length > 0 && html`<h3>${say("بطاقاتك الأخرى", "Your other cards")}</h3>
       <ol class="ranking">${others.map((result, i) => html`<li class="rank other">${picture(result.card, catalog.bank[result.card.bank])}
         <span class="name"><a href="${cardLink(result.card)}">${result.card.name[at]}</a><span class="bank">${catalog.bank[result.card.bank]}</span></span>
         <strong class="net ${returned(result) < 0 ? "loss" : ""}">${sar(returned(result), 2)}</strong>
         <div class="because">${more(result)}<div class="links" data-paid="${i + 1}"></div></div></li>`)}</ol>`}
     ${data.is_estimated && data.merchant && html`<details class="guess"><summary>${say(
-      `حسبنا ${data.merchant.name_ar} على أنه ${catalog.kind[data.merchant.category_code]}، وهذا تقديرنا. طلع في كشفك غير كذا؟`,
-      `We count ${data.merchant.name_en} as ${catalog.kind[data.merchant.category_code].toLowerCase()}, which is our guess. Does your statement say otherwise?`)}</summary></details>`}`);
+      `نوع ${data.merchant.name_ar} في موقعنا: ${catalog.kind[data.merchant.category_code]}، وهذا تقديرنا. هل يظهر نوع آخر في كشف حسابك؟`,
+      `We count ${data.merchant.name_en} as ${catalog.kind[data.merchant.category_code].toLowerCase()}, which is our estimate. Does your statement show another kind?`)}</summary></details>`}`);
   for (const spot of place.querySelectorAll("[data-paid]")) {
     drawPaid(spot, [best, ...others][spot.dataset.paid], purchase, data);
   }
@@ -232,7 +237,7 @@ function drawPaid(spot, result, purchase, data) {
     <span class="fine" role="status"></span>`);
   spot.querySelector("button").addEventListener("click", () => {
     if (purchase.amount === null) {
-      spot.querySelector(".fine").textContent = say("اكتب المبلغ أول.", "Write the amount first.");
+      spot.querySelector(".fine").textContent = say("اكتب المبلغ أولاً.", "Enter the amount first.");
       $("paid").focus();
       return;
     }
@@ -246,8 +251,8 @@ function drawPaid(spot, result, purchase, data) {
       returned_sar: returned(result),
       bought_on: today(),
     });
-    draw(spot, html`<span class="mine-yes">${checkSign} ${say("سجّلناها", "Recorded")}</span>
-      <a class="quiet" href="${link("/my-cards#history")}">${say("شوف سجلك", "Your history")}</a>
+    draw(spot, html`<span class="mine-yes">${checkSign} ${say("تم التسجيل", "Recorded")}</span>
+      <a class="quiet" href="${link("/my-cards#history")}">${say("سجل مشترياتك", "Your purchases")}</a>
       <button class="quiet" type="button">${say("تراجع", "Undo")}</button>`);
     const undo = spot.querySelector("button");
     undo.focus({ preventScroll: true });
@@ -271,16 +276,16 @@ function deviceId() {
 
 function drawCorrection(details, merchant) {
   const form = document.createElement("form");
-  draw(form, html`<label for="right-kind">${say("وش مكتوب في كشفك؟", "What does your statement say?")}</label>
+  draw(form, html`<label for="right-kind">${say("ما النوع في كشف حسابك؟", "Which kind does your statement show?")}</label>
     <div class="pick"><span class="select"><select id="right-kind">${catalog.categories.map(({ code }) => html`<option value="${code}" ${code === merchant.category_code ? html`selected` : ""}>${catalog.kind[code]}</option>`)}</select></span>
-    <button class="button" type="submit">${say("أرسل", "Send")}</button></div><p class="fine" role="status"></p>`);
+    <button class="button" type="submit">${say("إرسال", "Send")}</button></div><p class="fine" role="status"></p>`);
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const button = form.querySelector("button"), status = form.querySelector(".fine");
     button.disabled = true;
     try {
       await ask("POST", `/api/merchants/${merchant.id}/corrections`, { category_code: form.querySelector("select").value, device_id: deviceId() });
-      status.textContent = say("وصلنا، شكراً. نراجعه قبل ما نغيّر التصنيف.", "Got it, thank you. A person checks it before anything changes.");
+      status.textContent = say("وصلنا تصحيحك، شكراً لك. سنراجعه قبل تغيير نوع المتجر.", "We got it, thank you. We check it before we change the shop's kind.");
     } catch (error) {
       status.textContent = said(error);
       button.disabled = false;
@@ -298,8 +303,8 @@ function drawOwn() {
     asked += 1;
     lights(false);
     draw(place, "");
-    draw(section, html`<h2 id="own-title">${say("وش بطاقاتك؟", "Which cards do you have?")}</h2>
-      <p>${say("أضف اللي عندك، ونقول لك أي وحدة تدفع بها في كل مكان. نحتاج اسمها بس، مو رقمها.", "Add the ones you have, and we tell you which to pay with everywhere. Only the name, never the number.")}</p>
+    draw(section, html`<h2 id="own-title">${say("ما البطاقات التي لديك؟", "Which cards do you have?")}</h2>
+      <p>${say("أضف بطاقاتك لتعرف أي بطاقة تستخدم في كل متجر. نحتاج اسم البطاقة فقط، وليس رقمها.", "Add your cards to see which one to use in each shop. We need only the card's name, never its number.")}</p>
       <div class="adding"></div>`);
     addingPicker(section.querySelector(".adding"), catalog, []);
     return;
@@ -307,7 +312,7 @@ function drawOwn() {
   draw(section, html`<h3 id="own-title">${say("بطاقاتك", "Your cards")}</h3>
     <div class="small-deck">${mine.map((card) => html`<a href="${cardLink(card)}" aria-label="${card.name[at]}">${picture(card, catalog.bank[card.bank])}</a>`)}<button class="add-tile" type="button" aria-expanded="false" aria-label="${say("أضف بطاقة", "Add a card")}">${plusSign}</button></div>
     <div class="adding" hidden></div>
-    <p class="fine"><a href="${link("/my-cards")}">${say("عدّل بطاقاتك", "Change your cards")}</a></p>`);
+    <p class="fine"><a href="${link("/my-cards")}">${say("تعديل بطاقاتك", "Change your cards")}</a></p>`);
   section.querySelector(".add-tile").addEventListener("click", (event) => {
     const adding = section.querySelector(".adding");
     adding.hidden = !adding.hidden;

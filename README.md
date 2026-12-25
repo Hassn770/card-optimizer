@@ -7,13 +7,14 @@ and fee linked to the bank's own page · Arabic and English, light and dark
 
 | Page | What it answers |
 | --- | --- |
-| Home | Move your monthly spending, and the cards that pay most rise out of the wallet |
+| Home | Move your monthly spending, and the cards that pay most rise out of the wallet. Below it: the latest offers and common questions |
+| Get a card | Three questions about how you spend, and the three credit cards that leave you the most, each with a link to apply at the bank |
+| Offers | What is on offer today: on the cards themselves, and discounts at 100 shops, each with its terms, its last day and the bank's page |
 | Compare | Your month as a receipt: all 152 cards ranked by what they leave you in a year, after fees |
 | Pay | At this shop, for this amount: which of your cards, after limits, exclusions and foreign fees |
 | My cards | Your own wallet: which card for what, which one costs more than it pays, which one to add, and your history |
 | All cards, one card | Every rate, limit and fee with its source and the day it was checked |
 | Points | What a point of each programme is worth in riyals, and who says so |
-| Offers | Only offers a person approved |
 
 ## The problem
 
@@ -36,6 +37,7 @@ browser                                        FastAPI (backend/main.py)
                                                   SQLAlchemy --> SQLite (local) / PostgreSQL (Neon, live)
 data/cards/*.json --validate_cards.py--> load_cards.py (on every deploy, via seed.py)
 data/point_programs.json --------------> points.py
+data/offers.json ----------------------> offers.py (with the offers approved on the admin page)
 ```
 
 ## Key decisions
@@ -54,8 +56,17 @@ data/point_programs.json --------------> points.py
 - **An account is optional, and has no password.** A code goes to an email or a mobile number. The
   server keeps only hashes of codes and sessions. Without an account everything stays in the
   browser. Usage is counted as daily totals only: no IP, no cookie, no id.
+- **Offers are read by hand and leave by themselves.** Each one in `data/offers.json` holds the
+  bank's page it was read on, the day of the reading and its last day. The site stops showing it the
+  day after that. Where two pages of a bank disagree, the offer says so. New offers do not add
+  themselves, so the file needs a new reading every month: 44 of the first 137 ended with
+  December 2026.
 - **A person approves every offer.** The agent only fills a form; an offer reaches users after it is
-  submitted as `pending_review` and then approved.
+  submitted as `pending_review` and then approved. Offers in the file are approved by the pull
+  request that adds them.
+- **Plain words.** Every sentence is written twice, in simple Modern Standard Arabic and in plain
+  English, side by side. One thing has one name on every page. A test
+  (`test_the_site_speaks_plainly`) keeps dialect and long dashes out.
 - **No other server sees a visitor.** Fonts, scripts and pictures all come from this site, and the
   Content-Security-Policy keeps it so.
 
@@ -65,7 +76,10 @@ data/point_programs.json --------------> points.py
 - Card data goes stale: anything older than 60 days shows a warning and is listed on the admin page.
 - Some cards cannot be represented exactly (choose-your-category cards, partner bonuses).
 - Who can get a card (salary, segment) is mostly not in the data, so the ranking can put first a
-  card a person cannot have.
+  card a person cannot have. "Get a card" leaves out four that a bank keeps for some of its
+  customers, and one with a credit limit of one riyal.
+- Two banks' shop offers are missing: BSF's page did not open, and anb publishes pictures without
+  terms. The offers page says so and links to both.
 - Agent accuracy has not been measured yet (Day 17 needs 10 hand-verified offers).
 
 ## Tech stack
@@ -80,7 +94,7 @@ framework and no build step. SQLite on your computer, PostgreSQL live.
 | `backend/`   | Python: the engine, the API, the pages, accounts, the loaders.            |
 | `templates/` | The pages. Arabic and English stand side by side: `say("قارن", "Compare")`. |
 | `frontend/`  | Scripts, styles, fonts and pictures, served as they are.                  |
-| `data/`      | Card files, point programmes, MCC list, merchants, English translations.  |
+| `data/`      | Card files, offers, point programmes, MCC list, merchants, translations.  |
 | `tests/`     | pytest. Some run the site's scripts in Node, and are skipped without it.  |
 | `docs/`      | Research per bank, how to add a card, deployment, picture sources.        |
 

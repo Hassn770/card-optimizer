@@ -25,20 +25,20 @@ const compareLink = () => link(`/compare?${kind}=${range.value}`);
 
 const wallet = createWallet({
   floor: (held) => (held === null
-    ? html`<a class="button" id="to-compare" href="${compareLink()}">${say("احسبها على صرفك كله", "Work it out on all my spending")}</a>`
-    : html`<a class="button" href="${cardLink(held.card)}">${say("كل تفاصيلها", "All its details")}</a>
-        <button class="quiet" type="button" data-put-back>${say("رجّعها للمحفظة", "Put it back")}</button>`),
+    ? html`<a class="button" id="to-compare" href="${compareLink()}">${say("قارن على كل صرفك", "Compare on all my spending")}</a>`
+    : html`<a class="button" href="${cardLink(held.card)}">${say("تفاصيل البطاقة", "Card details")}</a>
+        <button class="quiet" type="button" data-put-back>${say("أعدها إلى المحفظة", "Put it back")}</button>`),
 });
 
 function howItPays(catalog, { card, month }) {
   const [line] = month.lines;
   const name = catalog.kind[kind].toLowerCase();
-  if (!line?.rate) return html`${say(`ما ترجّع شي على ${name}.`, `Pays nothing on ${name}.`)}`;
+  if (!line?.rate) return html`${say(`لا ترجع لك شيئاً على ${name}.`, `It pays nothing on ${name}.`)}`;
   const cap = catalog.engine.capOf(line.rule, month.total);
   const program = catalog.program[card.program];
   const what = program ? listed([html`${pct(line.rate)} ${say("على", "on")} ${name}`, notCash(program)])
     : html`${pct(line.rate)} ${say("كاش باك على", "cashback on")} ${name}`;
-  return html`${listed([what, cap !== null && html`${say("وأقصى شي", "at most")} ${sar(cap)} ${say("بالشهر", "a month")}`])}.
+  return html`${listed([what, cap !== null && html`${say("بحد أقصى", "at most")} ${sar(cap)} ${say("في الشهر", "a month")}`])}.
     ${program && program.unit !== "riyal" && html`${say(`كل ${forOneRiyal(program)} بريال`, `${forOneRiyal(program)} make one riyal`)}${program.basis === "estimate" ? say(" (تقديرنا)", " (our estimate)") : ""}.`}
     ${choiceNote(catalog, month.chosen)} ${minimumNote(card)}`;
 }
@@ -50,9 +50,9 @@ function slip(catalog, result) {
       <p class="by">${listed([catalog.bank[result.card.bank], CARD_TYPES[result.card.type]])}</p>
       <p class="how">${howItPays(catalog, result)}</p></div>
     <dl class="sum">
-      <div><dt>${say("ترجّع لك", "Pays back")}</dt><dd>${sar(back)}</dd></div>
-      <div><dt>${say("رسومها", "Fee")}</dt><dd>${fee ? sar(fee) : say("بدون رسوم", "No fee")}</dd></div>
-      <div class="net"><dt>${say("يبقى لك بالسنة", "You keep a year")}</dt><dd>${sar(net)}</dd></div>
+      <div><dt>${say("يرجع لك", "Pays back")}</dt><dd>${sar(back)}</dd></div>
+      <div><dt>${say("الرسوم السنوية", "Yearly fee")}</dt><dd>${fee ? sar(fee) : say("بدون رسوم", "No fee")}</dd></div>
+      <div class="net"><dt>${say("الصافي لك في السنة", "You keep in a year")}</dt><dd>${sar(net)}</dd></div>
     </dl></div>`;
 }
 
@@ -66,7 +66,7 @@ function bestCards(catalog) {
         card: result.card,
         bank,
         over: sar(net),
-        label: listed([result.card.name[at], bank, say(`يبقى لك ${spokenSar(net)} بالسنة`, `you keep ${spokenSar(net)} a year`)]),
+        label: listed([result.card.name[at], bank, say(`الصافي لك ${spokenSar(net)} في السنة`, `you keep ${spokenSar(net)} a year`)]),
         slip: () => slip(catalog, result),
       };
     });
@@ -96,13 +96,13 @@ function startWallet(catalog) {
   document.fonts.ready.then(() => setTimeout(wallet.open, 420));
 }
 
-/* ---------- "Got a card?" ---------- */
+/* ---------- "Have a card?" ---------- */
 
 function startMine(catalog) {
   pickFrom(catalog, $("mine-bank"), $("mine-card"), (card) => {
     const photo = html`<figure>${face(card, catalog.bank[card.bank], { lazy: true })}</figure>`;
     if (card.reward === "none") {
-      draw($("mine-result"), html`${photo}<p class="uses"><b>${say("هذي البطاقة ما ترجّع كاش ولا نقاط. مناسبة للدفع بس.", "This card pays no cashback and no points. It is only for paying.")}</b></p>`);
+      draw($("mine-result"), html`${photo}<p class="uses"><b>${say("ليس في هذه البطاقة كاش باك ولا نقاط، وهي للدفع فقط.", "This card has no cashback and no points. It is only for paying.")}</b></p>`);
       return;
     }
     const uses = usesOf(catalog, card);
@@ -111,7 +111,7 @@ function startMine(catalog) {
       ${usesList(catalog, card, uses, 4)}
       ${notes.length > 0 && html`<div class="not-for">${notes.map((note) => html`<p>${note}</p>`)}</div>`}
       <div class="after">${mineButton(card)}
-        <a class="quiet" href="${cardLink(card)}">${say("كل تفاصيلها", "All its details")}</a></div></div>`);
+        <a class="quiet" href="${cardLink(card)}">${say("تفاصيل البطاقة", "Card details")}</a></div></div>`);
   }, { first: catalog.byId.get(my.cards[0]) });
 }
 

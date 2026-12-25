@@ -2,7 +2,7 @@
 {% from "wallet.html" import wallet with context %}
 {% block page %}my-cards{% endblock %}
 {% block title %}{{ say("بطاقاتي | BestCard", "My cards | BestCard") }}{% endblock %}
-{% block description %}{{ say("حط بطاقاتك في المحفظة، وشوف وين تستخدم كل وحدة وكم ترجّع لك بالسنة.", "Put your cards in the wallet, and see where to use each one and what they pay you back in a year.") }}{% endblock %}
+{% block description %}{{ say("أضف بطاقاتك، واعرف أين تستخدم كل بطاقة وكم ترجع لك في السنة.", "Add your cards, and see where to use each one and what it pays back in a year.") }}{% endblock %}
 {% block head %}
   {{ script("my-cards.js") }}
 {% endblock %}
@@ -10,8 +10,8 @@
 {% block main %}
 <section class="stage" aria-labelledby="title">
   <h1 id="title">{{ say("بطاقاتي", "My cards") }}</h1>
-  <p class="lede if-cards">{{ say("اضغط أي بطاقة وشوف وين تستخدمها.", "Tap a card to see where to use it.") }}</p>
-  <p class="lede if-no-cards">{{ say("محفظتك فاضية. حط بطاقاتك فيها، ونقول لك وين تستخدم كل وحدة.", "Your wallet is empty. Put your cards in it, and we tell you where to use each one.") }}</p>
+  <p class="lede if-cards">{{ say("اضغط على أي بطاقة لتعرف أين تستخدمها.", "Tap a card to see where to use it.") }}</p>
+  <p class="lede if-no-cards">{{ say("أضف بطاقاتك لتعرف أين تستخدم كل بطاقة وكم ترجع لك.", "Add your cards to see where to use each one and what it pays back.") }}</p>
   {% call wallet(say("بطاقاتك", "Your cards")) %}
   <div id="pocket"></div>
   {% endcall %}
@@ -21,20 +21,20 @@
   <section class="band alt">
     <div class="wrap halves">
       <div>
-        <h2>{{ say("وش تستخدم وين", "What to use where") }}</h2>
+        <h2>{{ say("أي بطاقة تستخدم؟", "Which card to use") }}</h2>
         <p class="fine" id="month-note"></p>
         <ul class="routes" id="routes"></ul>
       </div>
       <div>
-        <h2>{{ say("وش تجيب لك كل بطاقة", "What each card brings") }}</h2>
-        <p class="fine">{{ say("اللي ترجّعه لك بالسنة، ناقص رسومها.", "What it pays back in a year, less its fee.") }}</p>
+        <h2>{{ say("الصافي من كل بطاقة", "What you keep from each card") }}</h2>
+        <p class="fine">{{ say("ما يرجع لك في السنة بعد خصم الرسوم السنوية.", "What it pays back in a year, minus its yearly fee.") }}</p>
         <ul class="owned" id="owned"></ul>
       </div>
     </div>
   </section>
   <section class="band" aria-labelledby="advice-title">
     <div class="wrap">
-      <h2 id="advice-title">{{ say("نصيحتنا لك", "Our advice") }}</h2>
+      <h2 id="advice-title">{{ say("اقتراحات لك", "Suggestions for you") }}</h2>
       <ul class="advice" id="advice"></ul>
     </div>
   </section>
@@ -42,7 +42,7 @@
 
 <section class="band alt" id="history" aria-labelledby="history-title">
   <div class="wrap">
-    <h2 id="history-title">{{ say("سجلك", "Your history") }}</h2>
+    <h2 id="history-title">{{ say("سجل مشترياتك", "Your purchases") }}</h2>
     <div class="history" id="months"></div>
   </div>
 </section>

@@ -19,14 +19,14 @@
     <p class="worth-note" id="points-note">{{ first.note[at] }}.</p>
   </div>
   <div>
-    <{{ heading }}>{{ say("ألف نقطة تساوي", "A thousand points make") }}</{{ heading }}>
+    <{{ heading }}>{{ say("قيمة 1,000 نقطة", "What 1,000 points are worth") }}</{{ heading }}>
     <ul class="bars" id="points-bars">
       {% for bar in bars %}
       <li data-program="{{ bar.code }}" {{ 'class="estimate"' | safe if bar.basis == "estimate" }} {{ 'aria-current="true"' | safe if bar == first }} style="--w:{{ '%.3f' % (bar.value / bars[0].value) }}">
         <span class="who">{{ bar.name[at] }}</span><span class="bar">{{ sar(bar.value * 1000, 1) }}</span></li>
       {% endfor %}
     </ul>
-    <p class="estimate-key">{{ say("تقديرنا، لأن البنك ما ينشر سعر النقطة.", "Our estimate, because the bank does not publish a value.") }}</p>
-    <p class="aside">{{ say("هذا سعر النقطة بس. البنك اللي نقطته غالية يعطيك نقاط أقل على كل ريال، فالمقارنة الصح في صفحة قارن.", "This is only the price of a point. Banks with expensive points give fewer of them for each riyal, so compare cards on the Compare page.") }}</p>
+    <p class="estimate-key">{{ say("تقديرنا، لأن البنك لا ينشر قيمة النقطة.", "Our estimate, because the bank does not publish a value.") }}</p>
+    <p class="aside">{{ say("هذه قيمة النقطة فقط. البنك الذي قيمة نقطته أعلى يعطيك غالباً نقاطاً أقل على كل ريال، لذلك قارن بين البطاقات نفسها في", "This is only what a point is worth. A bank whose points are worth more usually gives fewer of them, so compare the cards themselves on the") }} <a href="{{ link('/compare') }}">{{ say("صفحة المقارنة", "Compare page") }}</a>.</p>
   </div>
 </div>

@@ -1,29 +1,86 @@
 {% extends "base.html" %}
+{% from "offer.html" import card_offer, coupon with context %}
+{% from "picture.html" import bank_logo with context %}
+{% from "questions.html" import questions with context %}
 {% block page %}offers{% endblock %}
-{% block title %}{{ say("عروض البطاقات | BestCard", "Card offers | BestCard") }}{% endblock %}
-{% block description %}{{ say("العروض الشغالة الحين على البطاقات السعودية، وعلى أي بطاقة ينطبق كل عرض.", "The offers running now on Saudi cards, and which cards each one is for.") }}{% endblock %}
+{% block title %}{{ say("أحدث عروض البطاقات الائتمانية | BestCard", "The latest credit card offers | BestCard") }}{% endblock %}
+{% block description %}{{ say("عروض البنوك السعودية على البطاقات الائتمانية، وخصومات المطاعم والمتاجر والفنادق عند الدفع بالبطاقة، مع الكود وتاريخ الانتهاء.", "What Saudi banks offer on their credit cards, and the discounts in restaurants, shops and hotels when you pay by card, with the code and the last day.") }}{% endblock %}
+{% block head %}
+  {% if offers %}{{ script("offers.js") }}{% endif %}
+{% endblock %}
 {% block main_class %}page{% endblock %}
 
 {% block main %}
 <div class="wrap">
-  <h1 class="page-title">{{ say("العروض", "Offers") }}</h1>
-  {% if offers %}
-  <p class="lede-2">{{ say("شغالة الحين. إذا العرض على بطاقة عندك، نحسبه لك من نفسه في صفحة وش أستخدم؟", "Running now. When an offer is for a card you have, the Pay page counts it by itself.") }}</p>
-  <ul class="offers">
-    {% for offer in offers %}
-    <li>
-      <h2>{% if lang == "ar" %}{{ offer.title_ar }}{% else %}{{ num(offer.discount_percent) }}% off at {{ offer.merchant.name_en }}{% endif %}</h2>
-      <p>{{ banks[offer.bank.code][at] if offer.bank.code in banks else (offer.bank.name_ar, offer.bank.name_en)[at] }}{{ say("، خصم", ",") }} {{ pct(offer.discount_percent) }}{{ say("", " off") }}{% if offer.max_discount_sar is not none %}{{ say("، أقصى شي", ", at most") }} {{ sar(offer.max_discount_sar) }}{% endif %}{% if offer.min_spend_sar is not none %}{{ say("، إذا اشتريت من", ", when you spend") }} {{ sar(offer.min_spend_sar) }} {{ say("وفوق", "or more") }}{% endif %}.
-        {{ say("تاخذه فوق كاش باك البطاقة.", "It comes on top of the card's own cash back.") if offer.stacks_with_cashback else say("بدل كاش باك البطاقة.", "It replaces the card's own cash back.") }}</p>
-      {% if offer.promo_code %}<p>{{ say("الكود:", "Code:") }} <b><bdi>{{ offer.promo_code }}</bdi></b></p>{% endif %}
-      <p>{{ say("على:", "For:") }} {% for card in offer.cards if card.id in cards %}<a href="{{ card_path(cards[card.id]) }}">{{ cards[card.id].name[at] }}</a>{% if not loop.last %}{{ say("، ", ", ") }}{% endif %}{% endfor %}</p>
-      <p class="from">{{ say("ينتهي", "Ends") }} {{ day(offer.end_date) }}. <a href="{{ offer.source_url }}" target="_blank" rel="noopener">{{ say("صفحته عند البنك", "On the bank's site") }}</a></p>
-    </li>
-    {% endfor %}
-  </ul>
+  <h1 class="page-title">{{ say("أحدث عروض البطاقات الائتمانية", "The latest credit card offers") }}</h1>
+  {% if not offers %}
+  <p class="lede-2">{{ say("لا توجد عروض الآن. نضيف العرض بعد أن نتأكد منه في موقع البنك.", "There are no offers right now. We add one after we check it on the bank's site.") }}</p>
+  <p class="after"><a class="button" href="{{ link('/cards') }}">{{ say("كل البطاقات", "All cards") }}</a></p>
   {% else %}
-  <p class="lede-2">{{ say("ما فيه عروض شغالة الحين. نضيف العرض بعد ما نتأكد منه في موقع البنك.", "No offers are running now. We add one once we have checked it on the bank's site.") }}</p>
-  <p class="after"><a class="button" href="{{ link('/cards') }}">{{ say("شوف كل البطاقات", "See every card") }}</a></p>
+  <p class="lede-2">{{ say("عروض على البطاقات نفسها، مثل الإعفاء من الرسوم السنوية، وخصومات في المطاعم والمتاجر والفنادق عند الدفع ببطاقتك.", "Offers on the cards themselves, such as no yearly fee, and discounts in restaurants, shops and hotels when you pay with your card.") }}</p>
+
+  <div class="finder">
+    <label class="find"><span class="sr">{{ say("ابحث باسم المتجر أو البطاقة", "Search by shop or card") }}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input class="field" type="search" id="find" autocomplete="off" enterkeyhint="search" placeholder="{{ say('اسم المتجر أو البطاقة', 'Shop or card') }}"></label>
+    <div class="bank-keys" id="banks" role="group" aria-label="{{ say('البنك', 'Bank') }}">
+      <button type="button" data-bank="" aria-pressed="true">{{ say("الكل", "All") }}</button>
+      <button class="if-cards" type="button" data-bank="mine" aria-pressed="false">{{ say("بنوكي", "Mine") }}</button>
+      {% for code, name in banks.items() if code in offers.banks %}
+      <button type="button" data-bank="{{ code }}" aria-pressed="false" title="{{ name[at] }}"><img src="/img/banks/{{ bank_logos[code] }}" alt="{{ name[at] }}"></button>
+      {% endfor %}
+    </div>
+    <nav class="jump" id="jump" aria-label="{{ say('أقسام الصفحة', 'Parts of the page') }}">
+      {% if card_offers %}<a href="#cards">{{ say("عروض البطاقات", "Card offers") }}</a>{% endif %}
+      {% for code, name, _, _ in offers.topics %}<a href="#{{ code }}">{{ name[at] }}</a>{% endfor %}
+    </nav>
+  </div>
+  <p class="none-found" id="none-found" role="status" hidden>{{ say("لا توجد عروض بهذا الاختيار. جرّب كلمة أخرى أو بنكاً آخر.", "Nothing matches. Try another word or another bank.") }}</p>
+
+  {% if card_offers %}
+  <section class="part" id="cards" data-part aria-labelledby="cards-title">
+    <h2 id="cards-title">{{ say("عروض على البطاقات", "Offers on the cards") }}</h2>
+    <p>{{ say("تحصل عليها عند إصدار البطاقة أو استخدامها خلال مدة العرض.", "You get these when you take the card, or use it, while the offer is running.") }}</p>
+    <ul class="card-offers">
+      {% for offer, cards in card_offers %}
+      {{ card_offer(offer, cards, today) }}
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if offers.shops %}
+  <section class="part" data-part aria-labelledby="shops-title">
+    <h2 id="shops-title">{{ say("خصومات عند الدفع بالبطاقة", "Discounts when you pay by card") }}</h2>
+    <p>{{ say("اضغط على المتجر لترى الشروط والكود. كثير من هذه الخصومات لا يعمل مع Apple Pay، لذلك أظهر البطاقة نفسها أو أدخل رقمها، واطلب الخصم قبل الدفع.", "Tap a shop for the terms and the code. Many of these discounts do not work with Apple Pay, so show the card itself or type its number, and ask for the discount before you pay.") }}</p>
+    {% for code, name, drawing, shops in offers.topics %}
+    <section class="topic" id="{{ code }}" data-part aria-labelledby="{{ code }}-title">
+      <h3 id="{{ code }}-title"><span class="kind-place" data-kind-icon="{{ drawing }}"></span>{{ name[at] }}</h3>
+      <ul class="coupons">
+        {% for shop in shops %}
+        {{ coupon(shop, today) }}
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section class="part" aria-labelledby="questions-title">
+    <h2 id="questions-title">{{ say("أسئلة عن العروض", "Questions about the offers") }}</h2>
+    {{ questions(["discount", "mada", "cancel"]) }}
+  </section>
+
+  <section class="part" aria-labelledby="lists-title">
+    <h2 id="lists-title">{{ say("كل العروض في مواقع البنوك", "Every offer, on the banks' own sites") }}</h2>
+    <p>{{ say("لدى كل بنك قائمة كاملة بعروضه. لم نضف عروض البنك الفرنسي لأن صفحتها لم تفتح لنا، ولا عروض البنك العربي لأنها منشورة كصور بدون شروط.", "Each bank has a full list of its own. BSF's offers are not here because its page did not open for us, and anb's are not because they are published as pictures without their terms.") }}</p>
+    <ul class="bank-lists">
+      {% for code, address in bank_lists.items() if code in banks %}
+      <li><a href="{{ address }}" target="_blank" rel="noopener">{{ bank_logo(code) }}<span>{{ banks[code][at] }}</span></a></li>
+      {% endfor %}
+    </ul>
+    <p class="fine">{{ say("راجعنا كل العروض في مواقع البنوك في %s. قد يوقف البنك أو المتجر العرض قبل موعده.", "We checked every offer on the banks' sites on %s. A bank or a shop can stop an offer early.") % day(offers.checked_on) }}</p>
+  </section>
   {% endif %}
 </div>
 {% endblock %}

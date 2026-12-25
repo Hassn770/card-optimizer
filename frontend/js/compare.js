@@ -4,7 +4,7 @@
 */
 
 import { loadCatalog, sayNoCards } from "./data.js";
-import { choiceNote, inWhole, limitNote, minimumNote, notCash, pointsNote } from "./explain.js";
+import { choiceNote, inWhole, limitNote, minimumNote, notCash, pointsNote, yearInOneLine } from "./explain.js";
 import { picture } from "./face.js";
 import { kindIcon } from "./icons.js";
 import { mineButton } from "./mine-button.js";
@@ -51,7 +51,7 @@ function startingMonth() {
 /* Under the title: whose month this is, and where it is kept. */
 function sayWhose() {
   $("whose").textContent = my.month === null
-    ? say("هذي أرقام مثال. حرّكها لين تصير مثل صرفك.", "Example amounts. Set them to yours.")
+    ? say("هذه أرقام للمثال. غيّرها حسب صرفك.", "These are example amounts. Change them to yours.")
     : my.signedIn ? say("محفوظ في حسابك.", "Saved in your account.") : say("محفوظ في هذا المتصفح.", "Saved in this browser.");
 }
 
@@ -76,9 +76,9 @@ function drawLines() {
   draw($("lines"), codes.filter((code) => code in month).map((code) => html`<div class="line" data-kind="${code}">
     ${kindIcon(code)}<label for="line-${code}">${catalog.kind[code]}</label>
     <input type="range" id="line-${code}" min="0" max="${STEPS.length - 1}" value="${nearest(month[code])}">
-    <input class="value" inputmode="numeric" autocomplete="off" aria-label="${say(`${catalog.kind[code]}، ريال بالشهر`, `${catalog.kind[code]}, riyals a month`)}" value="${number(month[code])}"></div>`));
+    <input class="value" inputmode="numeric" autocomplete="off" aria-label="${say(`${catalog.kind[code]}، ريال في الشهر`, `${catalog.kind[code]}, riyals a month`)}" value="${number(month[code])}"></div>`));
   for (const line of $("lines").children) paintSlider(line.querySelector("[type=range]"), month[line.dataset.kind]);
-  draw($("add-line"), [html`<option value="">${say("زد بند", "Add a line")}</option>`,
+  draw($("add-line"), [html`<option value="">${say("أضف نوعاً آخر", "Add another kind")}</option>`,
     ...codes.filter((code) => !(code in month)).map((code) => html`<option value="${code}">${catalog.kind[code]}</option>`)]);
 }
 
@@ -151,26 +151,20 @@ let shown = FIRST_SHOWN;
 let open = null; // the id of the card whose sums are open
 let rows = new Map(); // card id -> its <li>
 
-const yearlyFee = (fee) => (fee === null ? say("البنك ما نشرها", "Not published")
+const yearlyFee = (fee) => (fee === null ? say("غير منشورة", "Not published")
   : fee ? sar(-fee) : say("بدون رسوم", "No fee"));
 
-function summary({ back, fee }) {
-  if (fee === null) return html`${say("ترجّع", "Pays")} ${sar(back)}${say("، ورسومها غير منشورة", ", fee not published")}`;
-  if (fee === 0) return html`${say("ترجّع", "Pays")} ${sar(back)}${say("، بدون رسوم", ", no fee")}`;
-  return html`${say("ترجّع", "Pays")} ${sar(back)}${say("، رسومها", ", costs")} ${sar(fee)}`;
-}
-
 function lineNote(card, line) {
-  if (line.excluded) return say("مستثناة من البنك", "left out by the bank");
-  if (!line.rate) return say("ما ترجّع شي", "pays nothing");
+  if (line.excluded) return say("البنك يستثني هذه المشتريات", "left out by the bank");
+  if (!line.rate) return say("لا ترجع لك شيئاً", "pays nothing");
   const { min_purchase: minimum, purchase_cap: each } = line.rule;
   return listed([
-    html`${pct(line.rate)} ${say("من", "of")} ${sar(line.earning)} ${say("بالشهر", "a month")}`,
+    html`${pct(line.rate)} ${say("من", "of")} ${sar(line.earning)} ${say("في الشهر", "a month")}`,
     line.earning < line.amount && say("والباقي فوق حدك الائتماني", "the rest is above your credit limit"),
-    line.capped && each == null && say("وصلت السقف", "limit reached"),
-    minimum != null && html`${say("للعمليات من", "on purchases of")} ${sar(minimum)} ${say("وفوق", "or more")}`,
-    each != null && html`${say("أقصى شي", "at most")} ${sar(each, 2)} ${say("للعملية", "a purchase")}`,
-    line.abroad > 0 && html`${say("بعد رسوم العمليات الدولية", "after the foreign purchase fee of")} ${pct(card.abroad_fee)}`,
+    line.capped && each == null && say("وصلت إلى الحد الأقصى", "limit reached"),
+    minimum != null && html`${say("للعمليات من", "on purchases of")} ${sar(minimum)} ${say("فأكثر", "or more")}`,
+    each != null && html`${say("بحد أقصى", "at most")} ${sar(each, 2)} ${say("للعملية", "a purchase")}`,
+    line.abroad > 0 && html`${say("بعد خصم رسوم العمليات الدولية", "after the foreign purchase fee of")} ${pct(card.abroad_fee)}`,
   ]);
 }
 
@@ -180,12 +174,12 @@ function sums(result) {
   const notes = [choiceNote(catalog, result.month.chosen), limitNote(card, my.limit, result.month), program && pointsNote(program)];
   return html`<div class="detail"><table><tbody>
     ${lines.map((line) => html`<tr><th scope="row">${catalog.kind[line.category]}<small>${lineNote(card, line)}</small></th><td>${sar(line.year)}</td></tr>`)}
-    <tr class="line-above"><th scope="row">${say("ترجّع بالسنة", "Pays back in a year")}</th><td>${sar(back)}</td></tr>
+    <tr class="line-above"><th scope="row">${say("يرجع لك في السنة", "Pays back in a year")}</th><td>${sar(back)}</td></tr>
     <tr><th scope="row">${say("الرسوم السنوية", "Yearly fee")}</th><td>${yearlyFee(fee)}</td></tr>
-    <tr class="line-above"><th scope="row">${say("يبقى لك بالسنة", "You keep in a year")}</th><td>${sar(net)}</td></tr></tbody></table>
-    ${minimumNote(card) && html`<p class="note">${minimumNote(card)}${result.month.belowMinimum ? say(" وصرفك أقل، فما ترجّع شي.", " Your month is below that, so it pays nothing.") : ""}</p>`}
+    <tr class="line-above"><th scope="row">${say("الصافي لك في السنة", "You keep in a year")}</th><td>${sar(net)}</td></tr></tbody></table>
+    ${minimumNote(card) && html`<p class="note">${minimumNote(card)}${result.month.belowMinimum ? say(" صرفك أقل من ذلك، لذلك لا ترجع لك شيئاً.", " Your spending is below that, so it pays nothing.") : ""}</p>`}
     ${notes.filter(Boolean).map((note) => html`<p class="note">${note}</p>`)}
-    <div class="after">${mineButton(card)}<a class="quiet" href="${cardLink(card)}">${say("كل تفاصيلها", "All its details")}</a></div></div>`;
+    <div class="after">${mineButton(card)}<a class="quiet" href="${cardLink(card)}">${say("تفاصيل البطاقة", "Card details")}</a></div></div>`;
 }
 
 function rowHead({ card, whole }, longest) {
@@ -195,7 +189,7 @@ function rowHead({ card, whole }, longest) {
     <span class="name">${card.name[at]}<span class="bank">${listed([catalog.bank[card.bank], program && notCash(program)])}</span></span>
     <strong class="net ${whole.net < 0 ? "loss" : ""}">${sar(whole.net)}</strong>
     <span class="meter" aria-hidden="true"><i class="keep" style="width:${(kept / longest) * 100}%"></i><i class="cost" style="width:${(cost / longest) * 100}%"></i></span>
-    <span class="why">${summary(whole)}</span>`;
+    <span class="why">${yearInOneLine(whole)}</span>`;
 }
 
 function newRow(card) {
@@ -231,8 +225,8 @@ function drawResults() {
   if (!top.length) {
     rows = new Map();
     draw($("ranking"), html`<li class="none">${total > 0
-      ? say("ما فيه بطاقة بهالشروط. وسّع اختيارك فوق.", "No card fits. Widen your choice above.")
-      : say("اكتب كم تصرف بالشهر، وترتب البطاقات هنا.", "Write what you spend in a month, and the cards line up here.")}</li>`);
+      ? say("لا توجد بطاقة بهذه الشروط. غيّر اختياراتك في الأعلى.", "No card fits. Change your choices above.")
+      : say("اكتب كم تصرف في الشهر، وتظهر البطاقات هنا مرتبة.", "Enter what you spend in a month, and the cards appear here in order.")}</li>`);
     return;
   }
   const longest = Math.max(1, ...top.map(({ whole }) => Math.max(whole.back, whole.fee ?? 0)));
@@ -269,8 +263,8 @@ function move(places) {
 /* On a phone the ranking is below the receipt, so the receipt ends with its first. */
 function drawWinner(best) {
   draw($("winner"), best && html`${picture(best.card, catalog.bank[best.card.bank])}
-    <p>${say("أعلى بطاقة لصرفك", "Best card for your spending")}: ${best.card.name[at]}
-      <strong>${sar(best.whole.net)} <small>${say("بالسنة", "a year")}</small></strong></p>`);
+    <p>${say("أفضل بطاقة لصرفك", "Best card for your spending")}: ${best.card.name[at]}
+      <strong>${sar(best.whole.net)} <small>${say("في السنة", "a year")}</small></strong></p>`);
   $("winner").hidden = !best;
 }
 

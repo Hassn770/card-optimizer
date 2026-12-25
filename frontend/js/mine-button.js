@@ -10,8 +10,8 @@ import { draw, html, say } from "./words.js";
 
 const inside = (id) => (my.has(id)
   ? html`<span class="mine-yes">${checkSign} ${say("من بطاقاتك", "One of your cards")}</span>
-      <button class="quiet" type="button">${say("شيلها", "Remove it")}</button>`
-  : html`<button class="button" type="button">${say("أضفها لبطاقاتي", "Add it to my cards")}</button>`);
+      <button class="quiet" type="button">${say("إزالة", "Remove it")}</button>`
+  : html`<button class="button" type="button">${say("أضف إلى بطاقاتي", "Add it to my cards")}</button>`);
 
 export const mineButton = (card) => html`<span class="mine-button" data-mine="${card.id}">${inside(card.id)}</span>`;
 

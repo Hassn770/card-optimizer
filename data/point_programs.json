@@ -6,7 +6,7 @@
     "unit": "point",
     "value_sar": 0.004,
     "basis": "partner",
-    "note_ar": "كل 250 نقطة بريال عند شركاء البرنامج",
+    "note_ar": "كل 250 نقطة تساوي ريالاً لدى شركاء البرنامج",
     "note_en": "250 points make one riyal at the programme's partners",
     "source_url": "https://www.key.sa/program-rewards",
     "verified_at": "2026-12-24"
@@ -18,8 +18,8 @@
     "unit": "point",
     "value_sar": 0.0033,
     "basis": "bank",
-    "note_ar": "البنك يقول 9 نقاط ترجع 2.97%، يعني النقطة 0.33 هللة",
-    "note_en": "The bank says 9 points pay back 2.97%, so a point is 0.33 halalas",
+    "note_ar": "حسب البنك، 9 نقاط على كل ريال تعادل 2.97%، أي أن النقطة تساوي 0.33 هللة",
+    "note_en": "The bank says 9 points on each riyal come to 2.97%, so a point is 0.33 halalas",
     "source_url": "https://www.bankalbilad.com/en/personal/cards/travelpass/pages/travelpassinfinite.aspx",
     "verified_at": "2026-12-24"
   },
@@ -30,7 +30,7 @@
     "unit": "point",
     "value_sar": 0.00170068,
     "basis": "bank",
-    "note_ar": "سعر الاسترداد النقدي عند البنك، وأعلى منه عند بعض الشركاء",
+    "note_ar": "قيمة الاسترداد النقدي لدى البنك. بعض الشركاء يعطونك قيمة أعلى",
     "note_en": "The bank's cash rate. Some partners give more",
     "source_url": "https://www.alinma.com/retail/akthr-merchants",
     "verified_at": "2026-12-24"
@@ -42,7 +42,7 @@
     "unit": "point",
     "value_sar": 0.005,
     "basis": "estimate",
-    "note_ar": "البنك لا ينشرها. تقدير من أسعار القسائم",
+    "note_ar": "البنك لا ينشر القيمة. هذا تقدير من أسعار القسائم",
     "note_en": "Not published by the bank. Estimated from voucher prices",
     "source_url": "https://bankkie.com/en/cards/baj-ajwaa-visa-signature",
     "verified_at": "2026-12-24"
@@ -54,7 +54,7 @@
     "unit": "point",
     "value_sar": 0.007,
     "basis": "bank",
-    "note_ar": "سعر الاسترداد النقدي. كقسيمة: كل 100 نقطة بريال",
+    "note_ar": "قيمة الاسترداد النقدي. إذا استبدلتها بقسيمة، كل 100 نقطة تساوي ريالاً",
     "note_en": "The cash rate. As a voucher, 100 points make one riyal",
     "source_url": "https://anb.com.sa/web/anb/anb-rewards-calculator",
     "verified_at": "2026-12-24"
@@ -66,7 +66,7 @@
     "unit": "point",
     "value_sar": 0.005,
     "basis": "partner",
-    "note_ar": "للطيران الداخلي. في الفنادق كل 100 نقطة بريال",
+    "note_ar": "عند حجز الطيران الداخلي. في الفنادق، كل 100 نقطة تساوي ريالاً",
     "note_en": "For domestic flights. For hotels, 100 points make one riyal",
     "source_url": "https://almatar.com/blog/?p=11186",
     "verified_at": "2026-12-24"
@@ -78,7 +78,7 @@
     "unit": "point",
     "value_sar": 0.01,
     "basis": "bank",
-    "note_ar": "كل 100 نقطة بريال حسب البنك",
+    "note_ar": "كل 100 نقطة تساوي ريالاً حسب البنك",
     "note_en": "100 points make one riyal, says the bank",
     "source_url": "https://bsf.sa/english/personal/cards/short-duration/credit-card-offers/jana-usage-with-jahez-offer",
     "verified_at": "2026-12-24"
@@ -102,7 +102,7 @@
     "unit": "point",
     "value_sar": 0.01,
     "basis": "estimate",
-    "note_ar": "البنك لا ينشرها. تقدير من أسعار القسائم",
+    "note_ar": "البنك لا ينشر القيمة. هذا تقدير من أسعار القسائم",
     "note_en": "Not published by the bank. Estimated from voucher prices",
     "source_url": "https://bankkie.com/en/cards/meem-signature-credit",
     "verified_at": "2026-12-24"
@@ -114,7 +114,7 @@
     "unit": "point",
     "value_sar": 0.01,
     "basis": "estimate",
-    "note_ar": "البنك لا ينشرها. قسيمة 100 ريال بـ 10,000 نقطة",
+    "note_ar": "البنك لا ينشر القيمة. قسيمة 100 ريال مقابل 10,000 نقطة",
     "note_en": "Not published by the bank. A 100 riyal voucher costs 10,000 points",
     "source_url": "https://bankkie.com/en/cards/riyad-visa-signature",
     "verified_at": "2026-12-24"
@@ -126,7 +126,7 @@
     "unit": "point",
     "value_sar": 0.07,
     "basis": "bank",
-    "note_ar": "سعر الاسترداد النقدي. كقسيمة: كل 10 نقاط بريال",
+    "note_ar": "قيمة الاسترداد النقدي. إذا استبدلتها بقسيمة، كل 10 نقاط تساوي ريالاً",
     "note_en": "The cash rate. As a voucher, 10 points make one riyal",
     "source_url": "https://www.sab.com/ar/personal/icsab-plus/",
     "verified_at": "2026-12-24"
@@ -138,7 +138,7 @@
     "unit": "point",
     "value_sar": 0.01,
     "basis": "bank",
-    "note_ar": "كل 100 نقطة بريال حسب البنك",
+    "note_ar": "كل 100 نقطة تساوي ريالاً حسب البنك",
     "note_en": "100 points make one riyal, says the bank",
     "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/",
     "verified_at": "2026-12-24"
@@ -150,7 +150,7 @@
     "unit": "point",
     "value_sar": 0.002,
     "basis": "bank",
-    "note_ar": "كل 5,000 نقطة بـ 10 ريال حسب البنك",
+    "note_ar": "كل 5,000 نقطة تساوي 10 ريال حسب البنك",
     "note_en": "5,000 points make 10 riyals, says the bank",
     "source_url": "https://saib.com.sa/en/woow-faq",
     "verified_at": "2026-12-24"
@@ -162,7 +162,7 @@
     "unit": "point",
     "value_sar": 0.008,
     "basis": "estimate",
-    "note_ar": "البنك لا ينشرها. كاش: كل 1,000 نقطة بـ 8 ريال",
+    "note_ar": "البنك لا ينشر القيمة. نقداً، كل 1,000 نقطة تساوي 8 ريال",
     "note_en": "Not published by the bank. As cash, 1,000 points make 8 riyals",
     "source_url": "https://bankkie.com/en/cards/snb-alahli-titanium",
     "verified_at": "2026-12-24"
@@ -174,7 +174,7 @@
     "unit": "mile",
     "value_sar": 0.04,
     "basis": "estimate",
-    "note_ar": "تقدير متحفظ. يعتمد على الرحلة التي تحجزها",
+    "note_ar": "تقدير متحفظ، ويعتمد على الرحلة التي تحجزها",
     "note_en": "A careful estimate. It depends on the flight you book",
     "source_url": "https://www.alinma.com/retail/akthr-merchants",
     "verified_at": "2026-12-24"
@@ -186,7 +186,7 @@
     "unit": "mile",
     "value_sar": 0.05,
     "basis": "estimate",
-    "note_ar": "تقدير من سعر تحويل نقاط العربي لها",
+    "note_ar": "تقدير من سعر تحويل نقاط العربي إليها",
     "note_en": "Estimated from the rate anb converts its points at",
     "source_url": "https://anb.com.sa/web/anb/anb-rewards-calculator",
     "verified_at": "2026-12-24"
@@ -198,7 +198,7 @@
     "unit": "mile",
     "value_sar": 0.0375,
     "basis": "estimate",
-    "note_ar": "تقدير: سنت أمريكي للميل",
+    "note_ar": "تقدير: سنت أمريكي واحد لكل ميل",
     "note_en": "Estimated at one US cent a mile",
     "source_url": "https://www.nerdwallet.com/travel/learn/airline-miles-and-hotel-points-valuations",
     "verified_at": "2026-12-24"
@@ -210,7 +210,7 @@
     "unit": "mile",
     "value_sar": 0.045,
     "basis": "estimate",
-    "note_ar": "تقدير: 1.2 سنت أمريكي للوحدة",
+    "note_ar": "تقدير: 1.2 سنت أمريكي لكل وحدة",
     "note_en": "Estimated at 1.2 US cents each",
     "source_url": "https://www.nerdwallet.com/travel/learn/airline-miles-and-hotel-points-valuations",
     "verified_at": "2026-12-24"
@@ -222,7 +222,7 @@
     "unit": "point",
     "value_sar": 0.026,
     "basis": "estimate",
-    "note_ar": "تقدير: 0.7 سنت أمريكي للنقطة",
+    "note_ar": "تقدير: 0.7 سنت أمريكي لكل نقطة",
     "note_en": "Estimated at 0.7 US cents a point",
     "source_url": "https://www.nerdwallet.com/travel/learn/airline-miles-and-hotel-points-valuations",
     "verified_at": "2026-12-24"
@@ -234,7 +234,7 @@
     "unit": "point",
     "value_sar": 0.05,
     "basis": "partner",
-    "note_ar": "كل 500 نقطة بـ 5 جنيه إسترليني عند هارودز",
+    "note_ar": "كل 500 نقطة تساوي 5 جنيهات إسترلينية في هارودز",
     "note_en": "500 points make 5 pounds at Harrods",
     "source_url": "https://www.harrods.com/en-us/harrods-rewards",
     "verified_at": "2026-12-24"

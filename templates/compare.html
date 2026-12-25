@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block page %}compare{% endblock %}
-{% block title %}{{ say("قارن البطاقات على صرفك | BestCard", "Compare cards on your spending | BestCard") }}{% endblock %}
-{% block description %}{{ say("اكتب كم تصرف بالشهر، ونرتب لك %d بطاقة سعودية حسب اللي يبقى لك بالسنة بعد الرسوم.", "Write what you spend in a month, and see %d Saudi cards ranked by what you keep in a year after fees.") % (catalog.data.cards | length) }}{% endblock %}
+{% block title %}{{ say("قارن بين البطاقات حسب صرفك | BestCard", "Compare cards on your spending | BestCard") }}{% endblock %}
+{% block description %}{{ say("اكتب كم تصرف في الشهر، وتظهر لك %d بطاقة سعودية مرتبة حسب ما يبقى لك في السنة بعد الرسوم.", "Enter what you spend in a month and see %d Saudi cards ranked by what you keep in a year after fees.") % (catalog.data.cards | length) }}{% endblock %}
 {% block head %}
   {{ script("compare.js") }}
 {% endblock %}
@@ -16,46 +16,46 @@
 {%- endmacro %}
 
 {% block main %}
-<h1 class="sr">{{ say("قارن البطاقات على صرفك", "Compare cards on your spending") }}</h1>
+<h1 class="sr">{{ say("قارن بين البطاقات حسب صرفك", "Compare cards on your spending") }}</h1>
 <div class="columns">
   <section class="bill" aria-labelledby="bill-title">
     <div class="paper">
-      <h2 id="bill-title">{{ say("صرفك بالشهر", "Your month") }}</h2>
-      <p class="examples" id="examples">{{ say("مثال جاهز:", "Examples:") }}
+      <h2 id="bill-title">{{ say("صرفك في الشهر", "Your monthly spending") }}</h2>
+      <p class="examples" id="examples">{{ say("أمثلة:", "Examples:") }}
         <button type="button" data-example="single">{{ say("عازب", "Single") }}</button>
         <button type="button" data-example="family">{{ say("عائلة", "Family") }}</button>
         <button type="button" data-example="flyer">{{ say("كثير السفر", "Traveller") }}</button></p>
       <p class="fine" id="whose">&nbsp;</p>
       <div class="lines" id="lines"></div>
-      <span class="select add-line"><select id="add-line" aria-label="{{ say('زد بند', 'Add a line') }}"></select></span>
+      <span class="select add-line"><select id="add-line" aria-label="{{ say('أضف نوعاً آخر', 'Add another kind') }}"></select></span>
       <p class="total"><span>{{ say("المجموع", "Total") }}</span><b id="total">&nbsp;</b></p>
       <div class="how-much">
         <label for="limit">{{ say("حدك الائتماني (اختياري)", "Your credit limit (optional)") }}</label>
         <span class="field money-field" dir="ltr"><i aria-hidden="true">&#x20c1;</i><input id="limit" inputmode="numeric" autocomplete="off" aria-describedby="limit-note"></span>
       </div>
-      <p class="fine" id="limit-note">{{ say("كثير من البطاقات ما ترجّع شي على الصرف اللي فوق الحد، حتى لو سددتها بنص الشهر. نحفظه في هذا المتصفح بس.", "Many cards pay nothing on spending above the limit, even if you pay them off halfway through the month. We keep it in this browser only.") }}</p>
+      <p class="fine" id="limit-note">{{ say("كثير من البطاقات لا ترجع لك شيئاً على الصرف فوق الحد، حتى لو سددتها خلال الشهر. نحفظ هذا الرقم في متصفحك فقط.", "Many cards pay nothing on spending above the limit, even if you pay them off during the month. We keep this number in your browser only.") }}</p>
       <div class="winner" id="winner" aria-live="polite"></div>
     </div>
   </section>
 
   <section class="results" aria-label="{{ say('البطاقات مرتبة', 'The cards, ranked') }}">
-    <p class="sentence" id="wants">{{ say("ورّني", "Show me") }}
+    <p class="sentence" id="wants">{{ say("اعرض", "Show me") }}
       {{ word("type", say("نوع البطاقة", "Kind of card"), [
         ("", say("كل البطاقات", "all cards")),
-        ("credit", say("الائتمانية بس", "credit cards")),
-        ("other", say("المسبقة ومدى بس", "prepaid and mada cards"))]) }}
+        ("credit", say("البطاقات الائتمانية فقط", "credit cards")),
+        ("other", say("المسبقة الدفع ومدى فقط", "prepaid and mada cards"))]) }}
       {{ say("من", "from") }}
       {{ word("bank", say("البنك", "Bank"), [("", say("كل البنوك", "any bank"))] + bank_choices) }}
-      {{ say("ترجّع", "that pay back") }}
-      {{ word("reward", say("كاش أو نقاط", "Cash or points"), [
-        ("", say("كاش أو نقاط", "cash or points")),
-        ("cashback", say("كاش بس", "cash only")),
-        ("points", say("نقاط أو أميال بس", "points or miles only"))]) }}{{ say("،", ",") }}
+      {{ say("بمكافأة", "that pay back") }}
+      {{ word("reward", say("نوع المكافأة", "Cashback or points"), [
+        ("", say("كاش باك أو نقاط", "cashback or points")),
+        ("cashback", say("كاش باك فقط", "cashback only")),
+        ("points", say("نقاط أو أميال فقط", "points or miles only"))]) }}{{ say("،", ",") }}
       {{ word("fee", say("الرسوم السنوية", "Yearly fee"), [
-        ("", say("برسوم أو بدون", "with or without a fee")),
+        ("", say("برسوم سنوية أو بدونها", "with or without a yearly fee")),
         ("none", say("بدون رسوم سنوية", "with no yearly fee"))]) }}{{ "." }}</p>
     <ol class="ranking" id="ranking"></ol>
-    <button class="button show-more" id="show-more" type="button" hidden>{{ say("اعرض باقي البطاقات", "Show the other cards") }}</button>
+    <button class="button show-more" id="show-more" type="button" hidden>{{ say("عرض بطاقات أكثر", "Show more cards") }}</button>
   </section>
 </div>
 {% endblock %}

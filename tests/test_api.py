@@ -240,7 +240,7 @@ def test_catalog_has_what_the_browser_needs_to_compare(client):
         "rules": [{"category": "dining", "rate": 5.0, "cap": 100.0}, {"rate": 1.0}],
     }
     assert flat["fee"] == 0.0  # free, and not "unknown"
-    assert body["categories"][0] == {"code": "dining", "name": ["مطاعم", "Dining"]}
+    assert body["categories"][0] == {"code": "dining", "name": ["المطاعم", "Dining"]}
     assert body["checked_on"] == "2026-11-15"
 
 

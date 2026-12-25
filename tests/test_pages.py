@@ -5,6 +5,7 @@ the bank never published, a limit that three kinds share, a picture that
 stands upright.
 """
 
+import json
 import re
 import xml.etree.ElementTree as ET
 from datetime import date
@@ -15,11 +16,11 @@ import pytest
 import backend.pages as pages
 from backend.catalog import PICTURES
 from backend.database import PROJECT_ROOT
-from backend.main import PAGE_EVENTS, app
+from backend.main import PAGE_EVENTS, app, get_today
 from backend.names import BANK_LOGOS, BANKS, KINDS, SHOPS, short_card_names
 
-PATHS = ["/", "/compare", "/pay", "/my-cards", "/account", "/cards", "/points", "/about",
-         "/privacy", "/offers"]
+PATHS = ["/", "/get-card", "/offers", "/compare", "/pay", "/my-cards", "/account", "/cards",
+         "/points", "/about", "/privacy"]
 FRONTEND = PROJECT_ROOT / "frontend"
 SOURCES = sorted([
     *(PROJECT_ROOT / "templates").glob("*.html"), *FRONTEND.glob("*.html"),
@@ -65,6 +66,26 @@ def test_the_scripts_ask_only_for_what_the_server_has():
     assert {path + "x" if path.endswith("/") else path for path in asked} <= known
 
 
+# Words of one dialect. The site is written in simple standard Arabic, which
+# everyone in the country reads without effort.
+DIALECT = re.compile(
+    r"(?<![\u0621-\u0652])[وف]?(?:اللي|وش|ليش|وين|مو|بس|لين|الحين|عشان|شي|شوي|هذي|هال\w+|ما فيه|ما فيها|"
+    r"مثل ما|قبل ما|تلقى|يطلع|تطلع|شوف|تشوف|تبي|تسوي|تسوى|ياخذ|تاخذ|برا|بكرة|[تي]رجّع)(?![\u0621-\u0652])"
+)
+
+
+def test_the_site_speaks_plainly():
+    """What the site itself says: not the notes about each card in data/cards."""
+    written = [file for file in SOURCES if file.name not in ("admin.html", "admin.js")]
+    written += [PROJECT_ROOT / "backend" / name for name in
+                ("names.py", "wording.py", "pages.py", "account_api.py", "code_senders.py")]
+    written += [PROJECT_ROOT / "data" / name for name in ("offers.json", "point_programs.json")]
+    for file in written:
+        for number, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
+            assert not DIALECT.search(line), f"{file.name}:{number}: {line.strip()}"
+            assert "\u2014" not in line, f"{file.name}:{number}: a long dash"
+
+
 def test_an_english_page_has_no_arabic_left_in_it(site):
     for path in PATHS:
         page = re.sub(r'<(a|b|bdi)\b[^>]*lang="ar"[^>]*>.*?</\1>', "", site.get("/en" + path).text)
@@ -83,19 +104,17 @@ def test_every_card_has_a_page_in_both_languages(site):
             assert re.search(r'class="from">\s*<a href="https://', page.text), address
             assert not re.search(r"\b(None|nan|undefined)\b", words(page.text)), address
             if "fee" not in card:
-                assert ("البنك ما نشرها" if address == path else "not published") in page.text
+                assert ("غير منشورة" if address == path else "not published") in page.text
 
 
-def test_a_card_page_gives_each_figure_with_its_source_and_date(client, monkeypatch):
-    monkeypatch.setitem(pages.BANKS, "DEMO", ("بنك تجريبي", "Demo Bank"))
-    monkeypatch.setitem(pages.BANK_LOGOS, "DEMO", "demo.svg")
+def test_a_card_page_gives_each_figure_with_its_source_and_date(client):
     page = client.get("/card/1-dining").text
 
     text = words(page)
     assert "5%" in text and "1%" in text
-    assert "أقصى شي \u20c1 100" in text
+    assert "بحد أقصى \u20c1 100" in text
     assert "الرسوم السنوية \u20c1 300" in text
-    assert "لازم تصرف بها بالشهر على الأقل \u20c1 1,000" in text
+    assert "الحد الأدنى للصرف بها في الشهر \u20c1 1,000" in text
     assert "الوقود مستثنى" in text
     assert "نسبة عالية في المطاعم" in text and "رسوم سنوية" in text
     # The fee comes from another page than the rest, checked on another day.
@@ -103,12 +122,8 @@ def test_a_card_page_gives_each_figure_with_its_source_and_date(client, monkeypa
     assert "1 نوفمبر 2026" in text and "15 نوفمبر 2026" in text
 
 
-def test_old_figures_on_a_card_page_say_so(client, monkeypatch):
-    from backend.main import app, get_today
-
-    monkeypatch.setitem(pages.BANKS, "DEMO", ("بنك تجريبي", "Demo Bank"))
-    monkeypatch.setitem(pages.BANK_LOGOS, "DEMO", "demo.svg")
-    warning = "آخر مرة تأكدنا من هذي الأرقام"
+def test_old_figures_on_a_card_page_say_so(client):
+    warning = "قد تكون تغيّرت، فتأكد من البنك"
     assert warning not in client.get("/card/1-dining").text
     app.dependency_overrides[get_today] = lambda: date(2027, 2, 1)
     assert warning in client.get("/card/1-dining").text
@@ -141,8 +156,8 @@ def test_a_card_address_counts_only_the_number(site):
 
 def test_an_unknown_address_gets_a_page_or_an_answer(site):
     person = {"Accept": "text/html"}
-    assert "هالصفحة مو موجودة" in site.get("/nothing", headers=person).text
-    assert "There is no such page" in site.get("/en/nothing", headers=person).text
+    assert "هذه الصفحة غير موجودة" in site.get("/nothing", headers=person).text
+    assert "This page does not exist" in site.get("/en/nothing", headers=person).text
     script = site.get("/api/nothing", headers=person)
     assert (script.status_code, script.headers["content-type"]) == (404, "application/json")
 
@@ -162,7 +177,7 @@ def test_search_engines_are_given_every_page(site):
     rows = ET.fromstring(site.get("/sitemap.xml").content)
     found = [row[0].text for row in rows]
     cards = site.get("/api/catalog").json()["cards"]
-    assert len(found) == len(set(found)) == 2 * (7 + len(cards))
+    assert len(found) == len(set(found)) == 2 * (9 + len(cards))
     for address in found[:20]:
         assert site.get(address.removeprefix(pages.SITE_URL)).status_code == 200
 
@@ -250,6 +265,32 @@ def test_every_bank_kind_and_shop_has_its_names(site):
     assert shops <= set(SHOPS.values())
 
 
+# ------------------------------------------------------------- get a card
+
+
+def test_a_suggested_card_can_be_asked_for(site):
+    """Every card /get-card can show has a page at its bank, and a known fee."""
+    page = site.get("/get-card").text
+    [choices] = re.findall(r'<script type="application/json" id="choices">(.*?)</script>', page, re.S)
+    choices = {int(card_id): choice for card_id, choice in json.loads(choices).items()}
+    cards = {card["id"]: card for card in site.get("/api/catalog").json()["cards"]}
+    assert len(choices) > 100
+    for card_id, choice in choices.items():
+        assert cards[card_id]["type"] == "credit" and "fee" in cards[card_id]
+        assert choice["page"].startswith("https://") and ".pdf" not in choice["page"].lower()
+    # The offers on the cards come with them.
+    assert any("offers" in choice for choice in choices.values())
+
+
+def test_cards_that_few_can_have_are_not_suggested(site):
+    page = site.get("/get-card").text
+    ids = app.state.catalog.ids
+    # A card that was renamed in data/cards would be suggested again unnoticed.
+    assert pages.NOT_FOR_EVERYONE | set(pages.CONDITIONS) <= set(ids)
+    for key in pages.NOT_FOR_EVERYONE:
+        assert f'"{ids[key]}": {{' not in page
+
+
 # ----------------------------------------------------------------- offers
 
 
@@ -262,7 +303,8 @@ def test_the_offers_page_shows_only_what_runs_today(client):
 
 
 def test_without_offers_the_page_says_so_and_nothing_links_to_it(site):
-    assert "ما فيه عروض شغالة الحين" in site.get("/offers").text
+    app.dependency_overrides[get_today] = lambda: date(2030, 1, 1)  # all of them have ended
+    assert "لا توجد عروض الآن" in site.get("/offers").text
     assert 'href="/offers"' not in site.get("/about").text
 
 

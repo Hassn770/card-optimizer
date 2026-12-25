@@ -2,70 +2,70 @@
 {% set has_accounts = sign_in.email or sign_in.phone %}
 {% block page %}privacy{% endblock %}
 {% block title %}{{ say("الخصوصية | BestCard", "Privacy | BestCard") }}{% endblock %}
-{% block description %}{{ say("وش نحفظ عنك في BestCard، وليش، وكيف تحذفه.", "What BestCard keeps about you, why, and how to delete it.") }}{% endblock %}
+{% block description %}{{ say("ماذا نحفظ عنك في BestCard، ولماذا، وكيف تحذفه.", "What BestCard keeps about you, why, and how to delete it.") }}{% endblock %}
 {% block main_class %}page{% endblock %}
 
 {% block main %}
 <div class="wrap prose">
   <h1 class="page-title">{{ say("الخصوصية", "Privacy") }}</h1>
-  <p class="lede-2">{{ say("كل الموقع يشتغل بدون حساب، وبطاقاتك تبقى في متصفحك. الحساب اختياري، وتحذفه أنت متى ما تبي.", "The whole site works without an account, and your cards stay in your browser. An account is optional, and you can delete it yourself at any time.") }}</p>
+  <p class="lede-2">{{ say("يعمل الموقع كله بدون حساب، وتبقى بطاقاتك في متصفحك. الحساب اختياري، ويمكنك حذفه في أي وقت.", "The whole site works without an account, and your cards stay in your browser. An account is optional, and you can delete it at any time.") }}</p>
 
   <section class="mark">
-    <h2>{{ say("ما نطلبها منك أبداً", "What we never ask for") }}</h2>
-    <p>{{ say("رقم البطاقة، ولا تاريخ انتهائها، ولا الرقم السري، ولا دخول حسابك في البنك، ولا اسمك أو هويتك. إذا أحد طلبها باسمنا فهو نصاب.", "Your card number, its expiry date, your PIN, your bank login, your name or your ID. Anyone who asks for them in our name is a fraud.") }}</p>
+    <h2>{{ say("ما لا نطلبه منك أبداً", "What we never ask for") }}</h2>
+    <p>{{ say("رقم البطاقة، أو تاريخ انتهائها، أو الرقم السري، أو بيانات الدخول إلى حسابك في البنك، أو اسمك، أو هويتك. إذا طلبها أحد باسمنا فهو محتال.", "Your card number, its expiry date, your PIN, your bank login, your name or your ID. Anyone who asks for them in our name is a fraud.") }}</p>
   </section>
 
   <section>
-    <h2>{{ say("إذا ما عندك حساب", "Without an account") }}</h2>
-    <p>{{ say("بطاقاتك (اسمها بس) وصرفك وحدك الائتماني إذا كتبته وسجل مشترياتك محفوظة في متصفحك وما عندنا نسخة منها. لما تسأل أي بطاقة تستخدم، يرسل متصفحك أسماء بطاقاتك والمتجر والمبلغ وحدك الائتماني وكم صرفت بكل بطاقة هذا الشهر عشان نحسبها، وما نحفظها. وإذا مسحت بيانات المتصفح راحت.", "Your cards (their names only), your spending, your credit limit if you wrote it, and your purchases are kept in your browser, and we have no copy. When you ask which card to use, your browser sends us the names of your cards, the shop, the amount, your credit limit and what you spent on each card this month so that we can work it out. We do not keep them. If you clear your browser's data, they are gone.") }}</p>
+    <h2>{{ say("بدون حساب", "Without an account") }}</h2>
+    <p>{{ say("تُحفظ بطاقاتك (أسماؤها فقط) وصرفك وحدك الائتماني إذا كتبته وسجل مشترياتك في متصفحك، وليس لدينا نسخة منها. عندما تسأل أي بطاقة تستخدم، يرسل لنا متصفحك أسماء بطاقاتك والمتجر والمبلغ وحدك الائتماني وكم صرفت بكل بطاقة هذا الشهر لنحسب النتيجة، ولا نحفظها. إذا مسحت بيانات المتصفح، فستُحذف كلها.", "Your cards (their names only), your spending, your credit limit if you wrote it, and your purchases are kept in your browser, and we have no copy. When you ask which card to use, your browser sends us the names of your cards, the shop, the amount, your credit limit and what you spent on each card this month so that we can work it out. We do not keep them. If you clear your browser's data, they are all deleted.") }}</p>
   </section>
 
   <section>
-    <h2>{{ say("إذا سويت حساب", "With an account") }}</h2>
+    <h2>{{ say("مع حساب", "With an account") }}</h2>
     {% if not has_accounts %}
-    <p>{{ say("الحسابات متوقفة الحين. لما تشتغل، هذا اللي نحفظه:", "Accounts are off right now. Once they are on, this is what we keep:") }}</p>
+    <p>{{ say("الحسابات متوقفة الآن. عند تشغيلها سنحفظ ما يلي:", "Accounts are off right now. Once they are on, this is what we keep:") }}</p>
     {% endif %}
     <ul class="notes">
-      <li>{{ say("إيميلك أو رقم جوالك، عشان نرسل لك رمز الدخول ونعرف إن الحساب لك. ما نرسل لك أي شي ثاني.", "Your email or mobile number, to send you the sign-in code and to know that the account is yours. We send you nothing else.") }}</li>
-      <li>{{ say("أسماء بطاقاتك، وكم تصرف بالشهر، والمشتريات اللي تسجلها، عشان تلقاها على أي جهاز.", "The names of your cards, what you spend in a month and the purchases you record, so that they are there on any device.") }} {{ say("حدك الائتماني ما نحفظه في الحساب، يبقى في متصفحك.", "Your credit limit is not kept in the account. It stays in your browser.") }}</li>
-      <li>{{ say("إنك داخل من هذا الجهاز، لمدة 90 يوم أو لين تطلع.", "That you are signed in on this device, for 90 days or until you sign out.") }}</li>
+      <li>{{ say("بريدك الإلكتروني أو رقم جوالك، لنرسل لك رمز الدخول ونتأكد أن الحساب لك. لا نرسل لك أي شيء آخر.", "Your email or mobile number, to send you the sign-in code and to know that the account is yours. We send you nothing else.") }}</li>
+      <li>{{ say("أسماء بطاقاتك، وكم تصرف في الشهر، والمشتريات التي تسجلها، حتى تجدها على أي جهاز.", "The names of your cards, what you spend in a month and the purchases you record, so that you have them on any device.") }} {{ say("لا نحفظ حدك الائتماني في الحساب، بل يبقى في متصفحك فقط.", "Your credit limit is not kept in the account. It stays in your browser only.") }}</li>
+      <li>{{ say("أنك سجلت الدخول من هذا الجهاز، لمدة 90 يوماً أو حتى تسجل الخروج.", "That you are signed in on this device, for 90 days or until you sign out.") }}</li>
     </ul>
-    <p>{{ say("نحفظها على أساس موافقتك لما تسوي الحساب. ما تبي تعطينا إيميل أو رقم؟ عادي، يفوتك الحفظ على أكثر من جهاز بس.", "We keep them on the basis of the consent you give when you make the account. If you would rather not give us an email or a number, all you miss is having your things on more than one device.") }}</p>
+    <p>{{ say("نحفظها بناءً على موافقتك عند إنشاء الحساب. إذا كنت لا تريد إعطاءنا بريدك أو رقمك، فاستخدم الموقع بدون حساب. الفرق الوحيد أن بياناتك لن تظهر على أجهزتك الأخرى.", "We keep them on the basis of the consent you give when you make the account. If you do not want to give us your email or number, use the site without an account. The only difference is that your data will not be on your other devices.") }}</p>
   </section>
 
   <section>
-    <h2>{{ say("أشياء ثانية نحفظها بدون ما نعرف مين أنت", "Other things we keep, without knowing who you are") }}</h2>
+    <h2>{{ say("بيانات أخرى نحفظها بدون أن نعرف من أنت", "Other things we keep, without knowing who you are") }}</h2>
     <ul class="notes">
-      <li>{{ say("كم مرة انفتحت كل صفحة في اليوم. عدّاد بس.", "How many times each page was opened in a day. Only a number.") }}</li>
-      <li>{{ say("إذا صححت نوع متجر، نحفظ التصحيح مع رمز عشوائي من متصفحك عشان ما ينحسب صوتك مرتين.", "If you correct the kind of a shop, we keep the correction with a random code from your browser, so that your vote is not counted twice.") }}</li>
-      <li>{{ say("ما نستخدم إعلانات ولا كوكيز تتبع. الكوكيز عندنا لشيئين بس: تتذكر لغتك، وتخليك داخل حسابك.", "No ads and no tracking cookies. Our cookies do two things: they remember your language and keep you signed in.") }}</li>
+      <li>{{ say("عدد مرات فتح كل صفحة في اليوم. نحفظ العدد فقط.", "How many times each page was opened in a day. We keep only the number.") }}</li>
+      <li>{{ say("إذا صححت نوع متجر، نحفظ التصحيح مع رمز عشوائي من متصفحك، حتى لا يُحسب تصحيحك مرتين.", "If you correct the kind of a shop, we keep the correction with a random code from your browser, so that it is not counted twice.") }}</li>
+      <li>{{ say("لا نستخدم إعلانات ولا كوكيز تتبع. نستخدم الكوكيز لشيئين فقط: تذكّر لغتك، وإبقاء دخولك إلى حسابك.", "No ads and no tracking cookies. Our cookies do two things: they remember your language and keep you signed in.") }}</li>
     </ul>
   </section>
 
   <section>
-    <h2>{{ say("وين تنحفظ، ومين يوصل لها", "Where it is kept, and who can reach it") }}</h2>
-    <p>{{ say("الموقع وقاعدة البيانات في فرانكفورت بألمانيا، يعني بيانات حسابك تنحفظ برا السعودية. نستخدم هذي الشركات، وكل وحدة توصلها البيانات اللي تحتاجها لشغلها بس:", "The site and its database are in Frankfurt, Germany, so the data of your account is kept outside Saudi Arabia. We use these companies, and each one gets only the data its job needs:") }}</p>
+    <h2>{{ say("أين تُحفظ بياناتك، ومن يصل إليها", "Where your data is kept, and who can reach it") }}</h2>
+    <p>{{ say("الموقع وقاعدة البيانات في فرانكفورت بألمانيا، أي أن بيانات حسابك تُحفظ خارج السعودية. نستخدم خدمات الشركات التالية، ولا يصل إلى كل شركة إلا البيانات التي تحتاجها لعملها:", "The site and its database are in Frankfurt, Germany, so the data of your account is kept outside Saudi Arabia. We use these companies, and each one gets only the data its job needs:") }}</p>
     <ul class="notes">
-      <li>{{ say("Render وCloudflare: يشغلون الموقع ويوصلونه لك، ويشوفون عنوان الإنترنت (IP) لجهازك مثل أي موقع تفتحه.", "Render and Cloudflare run the site and bring it to you. They see your device's internet address (IP), as with any site you open.") }}</li>
-      <li>{{ say("Neon: قاعدة البيانات.", "Neon holds the database.") }}</li>
-      <li>{{ say("Brevo يرسل رمز الدخول بالإيميل، وTawked يرسله برسالة جوال.", "Brevo sends the sign-in code by email, and Tawked sends it by text message.") }}</li>
+      <li>{{ say("Render وCloudflare لتشغيل الموقع وإيصاله إليك. يظهر لهما عنوان الإنترنت (IP) لجهازك، مثل أي موقع تفتحه.", "Render and Cloudflare run the site and bring it to you. They see your device's internet address (IP), as with any site you open.") }}</li>
+      <li>{{ say("Neon لقاعدة البيانات.", "Neon holds the database.") }}</li>
+      <li>{{ say("Brevo لإرسال رمز الدخول بالبريد الإلكتروني، وTawked لإرساله برسالة نصية.", "Brevo sends the sign-in code by email, and Tawked sends it by text message.") }}</li>
     </ul>
-    <p>{{ say("ما نبيع بياناتك، ولا نعطيها لبنك أو معلن.", "We do not sell your data, or give it to a bank or an advertiser.") }}</p>
+    <p>{{ say("لا نبيع بياناتك، ولا نعطيها لأي بنك أو معلن.", "We do not sell your data, or give it to a bank or an advertiser.") }}</p>
   </section>
 
   <section>
-    <h2>{{ say("كم تبقى، وكيف تحذفها", "How long it stays, and how to delete it") }}</h2>
-    <p>{{ say("تبقى لين تحذفها أنت. من", "It stays until you delete it. On") }} <a href="{{ link('/account') }}">{{ say("صفحة حسابك", "your account page") }}</a> {{ say("تقدر تشوف بياناتك، وتنزلها كلها في ملف، وتعدلها، وتحذف الحساب. الحذف فوري، وتبقى نسخة احتياطية عند Neon لمدة 6 ساعات وبعدها تروح.", "you can see your data, download all of it in one file, change it, and delete the account. Deleting takes effect at once. Neon holds a backup for 6 more hours, and then that is gone too.") }}</p>
-    <p>{{ say("رموز الدخول تنمسح بعد يوم.", "Sign-in codes are removed after a day.") }}</p>
+    <h2>{{ say("مدة الحفظ، وكيف تحذف بياناتك", "How long it stays, and how to delete it") }}</h2>
+    <p>{{ say("نحفظ بياناتك حتى تحذفها أنت. من", "Your data stays until you delete it. On") }} <a href="{{ link('/account') }}">{{ say("صفحة حسابك", "your account page") }}</a> {{ say("يمكنك أن ترى بياناتك، وتحمّلها كلها في ملف، وتعدّلها، وتحذف الحساب. يُحذف الحساب فوراً، وتبقى نسخة احتياطية لدى Neon لمدة 6 ساعات ثم تُحذف.", "you can see your data, download all of it in one file, change it, and delete the account. The account is deleted at once. Neon holds a backup for 6 more hours, and then that is deleted too.") }}</p>
+    <p>{{ say("تُحذف رموز الدخول بعد يوم.", "Sign-in codes are deleted after a day.") }}</p>
   </section>
 
   <section>
     <h2>{{ say("حقوقك", "Your rights") }}</h2>
-    <p>{{ say("نظام حماية البيانات الشخصية السعودي يعطيك حق تعرف وش عندنا عنك، وتاخذ نسخة، وتصححه، وتحذفه، وتسحب موافقتك.", "The Saudi Personal Data Protection Law gives you the right to know what we hold about you, to get a copy, to correct it, to delete it and to withdraw your consent.") }}
+    <p>{{ say("يعطيك نظام حماية البيانات الشخصية السعودي الحق في أن تعرف ما نحفظه عنك، وأن تحصل على نسخة منه، وتصححه، وتحذفه، وتسحب موافقتك.", "The Saudi Personal Data Protection Law gives you the right to know what we hold about you, to get a copy, to correct it, to delete it and to withdraw your consent.") }}
       {% if contact_email %}{{ say("راسلنا على", "Write to us at") }} <a href="mailto:{{ contact_email }}"><bdi>{{ contact_email }}</bdi></a>.{% endif %}
-      {{ say("وإذا ما رضيت بردنا، تقدر تشتكي لسدايا من", "If our answer does not satisfy you, you can complain to SDAIA on the") }} <a href="https://dgp.sdaia.gov.sa" target="_blank" rel="noopener">{{ say("منصة حوكمة البيانات الوطنية", "National Data Governance Platform") }}</a>.</p>
+      {{ say("إذا لم يكن ردنا كافياً، يمكنك تقديم شكوى إلى سدايا من", "If our answer does not satisfy you, you can complain to SDAIA on the") }} <a href="https://dgp.sdaia.gov.sa" target="_blank" rel="noopener">{{ say("منصة حوكمة البيانات الوطنية", "National Data Governance Platform") }}</a>.</p>
   </section>
 
-  <p class="fine">{{ say("آخر تعديل على هذي الصفحة:", "This page was last changed on") }} {{ day(changed_on) }}</p>
+  <p class="fine">{{ say("آخر تعديل على هذه الصفحة:", "This page was last changed on") }} {{ day(changed_on) }}</p>
 </div>
 {% endblock %}

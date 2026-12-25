@@ -17,23 +17,22 @@ function drawYear(catalog) {
   const results = catalog.engine.rank(catalog.cards, month, my.limit);
   const total = Object.values(month).reduce((sum, amount) => sum + amount, 0);
   const best = results[0], rank = results.findIndex((result) => result.card.id === id) + 1;
-  const spending = html`${say("لو صرفت", "If you spend")} ${sar(total)} ${say("بالشهر", "a month")}`;
-  const change = html`<a href="${link("/compare")}">${say("غيّر الصرف وقارن", "Change the amounts and compare")}</a>`;
+  const change = html`<a href="${link("/compare")}">${say("غيّر المبالغ وقارن", "Change the amounts and compare")}</a>`;
 
   if (!card || !results.length) return draw(place, "");
   if (!rank) {
-    return draw(place, html`<p>${say("هذي البطاقة ما ترجّع شي.", "This card pays nothing back.")} ${spending}${say("، أعلى بطاقة ترجّع لك", ", the best card leaves you")} ${sar(inWhole(best).net)} ${say("بالسنة:", "a year:")} <a href="${cardLink(best.card)}">${best.card.name[at]}</a>.</p><p class="fine">${change}</p>`);
+    return draw(place, html`<p>${say("هذه البطاقة لا ترجع لك شيئاً. إذا صرفت", "This card pays nothing back. If you spend")} ${sar(total)} ${say("في الشهر، فأفضل بطاقة هي", "a month, the best card is")} <a href="${cardLink(best.card)}">${best.card.name[at]}</a>${say("، والصافي لك منها", ", which leaves you")} ${sar(inWhole(best).net)} ${say("في السنة.", "a year.")}</p><p class="fine">${change}</p>`);
   }
   const result = results[rank - 1], { back, fee, net } = inWhole(result);
   const notes = [choiceNote(catalog, result.month.chosen), result.month.overLimit && limitNote(card, my.limit, result.month)];
-  return draw(place, html`<p>${spending}${say("، بالسنة:", ", in a year:")}</p>
-    <dl class="sum"><div><dt>${say("ترجّع لك", "It pays")}</dt><dd>${sar(back)}</dd></div>
-      <div><dt>${say("رسومها", "Its fee")}</dt><dd>${fee === null ? say("ما نعرفها", "unknown") : fee ? sar(-fee) : say("بدون", "none")}</dd></div>
-      <div class="net"><dt>${say("يبقى لك", "You keep")}</dt><dd class="${net < 0 ? "loss" : ""}">${sar(net)}</dd></div></dl>
+  return draw(place, html`<p>${say("في السنة، إذا صرفت", "In a year, if you spend")} ${sar(total)} ${say("في الشهر:", "a month:")}</p>
+    <dl class="sum"><div><dt>${say("يرجع لك", "Pays back")}</dt><dd>${sar(back)}</dd></div>
+      <div><dt>${say("الرسوم السنوية", "Yearly fee")}</dt><dd>${fee === null ? say("غير منشورة", "not published") : fee ? sar(-fee) : say("بدون رسوم", "none")}</dd></div>
+      <div class="net"><dt>${say("الصافي لك", "You keep")}</dt><dd class="${net < 0 ? "loss" : ""}">${sar(net)}</dd></div></dl>
     ${notes.filter(Boolean).map((note) => html`<p class="fine">${note}</p>`)}
     <p class="fine">${fee === null
-      ? say("ما نرتبها لأن رسومها غير معروفة.", "Not ranked, because its fee is unknown.")
-      : say(`ترتيبها ${number(rank)} من ${number(results.length)} بطاقة على هذا الصرف.`, `Number ${number(rank)} of ${number(results.length)} cards for that spending.`)} ${change}</p>`);
+      ? say("لا ندخلها في الترتيب لأن رسومها السنوية غير منشورة.", "Not ranked, because its yearly fee is not published.")
+      : say(`ترتيبها ${number(rank)} من ${number(results.length)} بطاقة حسب هذا الصرف.`, `Number ${number(rank)} of ${number(results.length)} cards for this spending.`)} ${change}</p>`);
 }
 
 loadCatalog().then((catalog) => {

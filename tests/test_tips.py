@@ -85,11 +85,12 @@ def test_the_day_of_a_post_is_in_its_number():
 
 @pytest.fixture
 def page(site, ids):
-    """The text of a card's page, by the name of its file."""
+    """A card's page, by the name of its file. Percentages stand in a <bdi> of
+    their own, which would cut the sentences in two."""
     def read(stem, lang=""):
         answer = site.get(f"{lang}/card/{ids[stem]}", follow_redirects=True)
         assert answer.status_code == 200
-        return unescape(answer.text)
+        return re.sub(r"</?bdi[^>]*>", "", unescape(answer.text))
 
     return read
 

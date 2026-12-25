@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block page %}pay{% endblock %}
-{% block title %}{{ say("أي بطاقة تدفع بها؟ | BestCard", "Which card to pay with | BestCard") }}{% endblock %}
-{% block description %}{{ say("اكتب اسم المتجر أو اختر نوعه، ونقول لك أي بطاقة من بطاقاتك ترجّع لك أكثر.", "Type a shop or choose its kind, and see which of your cards pays you back most there.") }}{% endblock %}
+{% block title %}{{ say("أي بطاقة أستخدم عند الدفع؟ | BestCard", "Which card to pay with | BestCard") }}{% endblock %}
+{% block description %}{{ say("اكتب اسم المتجر أو اختر نوعه، واعرف أي بطاقة من بطاقاتك ترجع لك أكثر.", "Enter a shop or choose its kind, and see which of your cards pays back most there.") }}{% endblock %}
 {% block head %}
   {{ script("pay.js") }}
 {% endblock %}
@@ -12,9 +12,9 @@
   <section class="terminal" id="terminal" aria-labelledby="pay-title">
     <p class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
     <div class="screen">
-      <h1 id="pay-title">{{ say("وين بتدفع؟", "Where are you paying?") }}</h1>
+      <h1 id="pay-title">{{ say("أين ستدفع؟", "Where are you paying?") }}</h1>
       <div class="search">
-        <input class="field" id="shop" type="search" placeholder="{{ say('اكتب اسم المتجر', 'Type the shop') }}" aria-labelledby="pay-title"
+        <input class="field" id="shop" type="search" placeholder="{{ say('اسم المتجر', 'Shop name') }}" aria-labelledby="pay-title"
           autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"
           role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="shops">
         <ul class="shops" id="shops" role="listbox" aria-label="{{ say('المتاجر', 'Shops') }}" hidden></ul>
@@ -24,9 +24,9 @@
         <label for="paid">{{ say("المبلغ", "Amount") }}</label>
         <span class="field money-field" dir="ltr"><i aria-hidden="true">&#x20c1;</i><input id="paid" inputmode="decimal" autocomplete="off" placeholder="100"></span>
       </div>
-      <label class="tick"><input type="checkbox" id="abroad"><span>{{ say("برا السعودية أو بعملة ثانية", "Abroad, or in another currency") }}</span></label>
+      <label class="tick"><input type="checkbox" id="abroad"><span>{{ say("خارج السعودية أو بعملة أخرى", "Abroad, or in another currency") }}</span></label>
     </div>
-    <p class="keys-title" id="keys-title">{{ say("أو اختر نوعه", "Or choose its kind") }}</p>
+    <p class="keys-title" id="keys-title">{{ say("أو اختر نوع المتجر", "Or choose the kind of shop") }}</p>
     <div class="keys" id="keys" role="group" aria-labelledby="keys-title">
       {% for kind in ("groceries", "dining", "fuel", "online_shopping", "travel", "food_delivery", "pharmacy", "fashion", "telecom", "electronics", "education", "other") %}
       <button class="key" type="button" data-kind="{{ kind }}" aria-pressed="false"><span class="kind-place" data-kind-icon="{{ kind }}"></span><span>{{ say(*kinds[kind]) }}</span></button>
@@ -36,7 +36,7 @@
 
   <div class="results">
     <p class="sr" id="spoken" role="status"></p>
-    <section id="answer" aria-label="{{ say('الجواب', 'The answer') }}"></section>
+    <section id="answer" aria-label="{{ say('النتيجة', 'The result') }}"></section>
     <section id="own" aria-labelledby="own-title" hidden></section>
   </div>
 </div>
