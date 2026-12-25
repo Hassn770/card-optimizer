@@ -1095,7 +1095,7 @@ h2 {
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - var(--on));
 }
-/* the box opens to its sides: each flap unfolds from the edge it hangs on */
+/* the box opens: one flap to the left and one to the right */
 .drawn .tape {
   opacity: calc(1 - var(--on));
 }
@@ -1104,15 +1104,15 @@ h2 {
   opacity: var(--on);
 }
 .drawn .flap-left {
-  transform: matrix(calc(1 - 0.23 * var(--shut)), calc(-0.3 * var(--shut)), calc(-0.52 * var(--shut)), calc(1 - 0.67 * var(--shut)), 0, 0);
-  transform-origin: 9px 35px;
+  transform: matrix(calc(1 - 0.7 * var(--shut)), calc(-0.35 * var(--shut)), calc(-0.39 * var(--shut)), calc(1 - 0.2 * var(--shut)), 0, 0);
+  transform-origin: 15px 33px;
 }
 .drawn .flap-right {
-  transform: matrix(calc(1 - 0.23 * var(--shut)), calc(0.3 * var(--shut)), calc(0.52 * var(--shut)), calc(1 - 0.67 * var(--shut)), 0, 0);
-  transform-origin: 63px 35px;
+  transform: matrix(calc(1 - 0.7 * var(--shut)), calc(0.35 * var(--shut)), calc(0.39 * var(--shut)), calc(1 - 0.2 * var(--shut)), 0, 0);
+  transform-origin: 57px 33px;
 }
 .drawn .gift {
-  transform: translateY(calc(4px * (1 - var(--on))));
+  transform: translateY(calc(17px * (1 - var(--on))));
 }
 /* the tank fills, and its needle turns */
 .drawn .tank {
