@@ -1095,36 +1095,22 @@ h2 {
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - var(--on));
 }
-/* the box opens along its tape, one flap to the left and one to the right:
-   --x and --y are how far a flap's free edge still is from where it ends */
-.drawn :is(.tape, .side) {
+/* the box arrives: a map pin grows out of its gold dot */
+.drawn .tape {
   opacity: calc(1 - var(--on));
 }
-.drawn .side {
-  transition: opacity 0.1s 0.2s; /* until the left flap hangs over it */
+.drawn .pin {
+  opacity: calc(var(--on) * 3);
+  transform: scale(var(--on));
+  transform-origin: 36px 36px;
 }
-.drawn :is(.flap-left, .flap-right) {
-  --fold: var(--on);
-  --lift: calc(var(--fold) * (1 - var(--fold)));
-  opacity: calc(var(--fold) * 6);
-  transition: --fold 0.6s var(--out);
+.drawn .eye {
+  transform: translateY(calc(-19.5px * var(--on)));
 }
-.drawn .flap-left {
-  --x: calc(20.5 * (1 - var(--fold)));
-  --y: calc(-12.5 * (1 - var(--fold)) - 44 * var(--lift));
-  transform: matrix(calc(1 - 0.0462 * var(--x)), calc(-0.0462 * var(--y)), calc(0.104 * var(--x)), calc(1 + 0.104 * var(--y)), 0, 0);
-  transform-origin: 9px 35px;
-}
-.drawn .flap-right {
-  --x: calc(-20 * (1 - var(--fold)));
-  --y: calc(14 * (1 - var(--fold)) - 24 * var(--lift));
-  transform: matrix(calc(1 + 0.0408 * var(--x)), calc(0.0408 * var(--y)), calc(-0.0918 * var(--x)), calc(1 - 0.0918 * var(--y)), 0, 0);
-  transform-origin: 63px 35px;
-}
-@property --fold {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
+.drawn :is(.pin, .eye) {
+  transition:
+    transform 0.5s var(--spring),
+    opacity 0.15s;
 }
 /* the tank fills, and its needle turns */
 .drawn .tank {
