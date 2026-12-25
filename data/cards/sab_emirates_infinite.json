@@ -78,6 +78,18 @@
       "points_per_sar": 0.08,
       "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/",
       "verified_at": "2026-12-14"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/sab-emirates-signature-credit-card/",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "real_estate",
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/sab-emirates-signature-credit-card/",
+      "verified_at": "2026-12-25"
     }
   ],
   "fees": [
@@ -141,7 +153,7 @@
     "الإنفاق بالريال يكسب ميلاً لكل 3.75 ريال حتى لو كان خارج المملكة",
     "رسوم العمليات الدولية 2% تنطبق حتى على الدفع بالريال لتاجر أجنبي (الشروط العامة للبنك، البند 13)",
     "السحب النقدي 3% للمبالغ أقل من 2,500 ريال وبحد أقصى 75 ريال (قبل الضريبة)",
-    "الفئات المخفضة: ميل لكل 12.5 ريال محلياً عبر نقاط البيع",
+    "المقاضي والمطاعم والملابس والتاكسي والنقل والتعليم والسيارات والإيجار: ميل لكل 12.5 ريال فقط عند الشراء من المحل داخل السعودية",
     "لا أميال على تحويل الرصيد والأقساط والسحب وسداد والرسوم المالية والمحافظ"
   ]
 }

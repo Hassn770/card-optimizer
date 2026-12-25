@@ -73,6 +73,18 @@
       "points_per_sar": 0.08,
       "source_url": "https://www.sab.com/content/dam/sabpws/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/terms-and-conditions-of-sab-muse-world-credit-card.pdf",
       "verified_at": "2026-12-14"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "real_estate",
+      "points_per_sar": 0.08,
+      "source_url": "https://www.sab.com/en/personal/compare-credit-cards/miles-credit-cards/sab-muse-world-credit-card/",
+      "verified_at": "2026-12-25"
     }
   ],
   "fees": [
@@ -105,7 +117,7 @@
   "cons": [
     "رسوم سنوية 750 ريال قبل الضريبة من السنة الأولى",
     "نحسب علامات ميوز 6% (المعدل الدائم)؛ في أول 24 شهراً يصل إلى 9%",
-    "البقالة والمطاعم والملابس والتاكسي والنقل والتعليم: نقطة لكل 12.5 ريال فقط (0.08%)",
+    "المقاضي والمطاعم والملابس والتاكسي والنقل والتعليم والسيارات والإيجار: نقطة لكل 12.5 ريال فقط (0.08%)",
     "البطاقة غير مذكورة بالاسم في جدول الرسوم، فرسوم العمليات الدولية والسحب النقدي ومعدل الربح غير موضحة",
     "لا نقاط على تحويل الرصيد والأقساط والسحب النقدي وسداد والمحافظ (STC Pay وURPAY)",
     "البنك لا يوضح عدد زيارات الصالات",

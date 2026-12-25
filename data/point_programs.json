@@ -42,7 +42,7 @@
     "unit": "point",
     "value_sar": 0.005,
     "basis": "estimate",
-    "note_ar": "البنك ما ينشرها. تقدير من أسعار القسائم",
+    "note_ar": "البنك لا ينشرها. تقدير من أسعار القسائم",
     "note_en": "Not published by the bank. Estimated from voucher prices",
     "source_url": "https://bankkie.com/en/cards/baj-ajwaa-visa-signature",
     "verified_at": "2026-12-24"
@@ -90,7 +90,7 @@
     "unit": "riyal",
     "value_sar": 1,
     "basis": "bank",
-    "note_ar": "رصيد بالريال تستخدمه في المسافر بس",
+    "note_ar": "رصيد بالريال تستخدمه في المسافر فقط",
     "note_en": "Riyals you can spend in Almosafer only",
     "source_url": "https://bsf.sa/arabic/personal/cards/credit/almosafer-visa-infinite",
     "verified_at": "2026-12-24"
@@ -102,7 +102,7 @@
     "unit": "point",
     "value_sar": 0.01,
     "basis": "estimate",
-    "note_ar": "البنك ما ينشرها. تقدير من أسعار القسائم",
+    "note_ar": "البنك لا ينشرها. تقدير من أسعار القسائم",
     "note_en": "Not published by the bank. Estimated from voucher prices",
     "source_url": "https://bankkie.com/en/cards/meem-signature-credit",
     "verified_at": "2026-12-24"
@@ -114,7 +114,7 @@
     "unit": "point",
     "value_sar": 0.01,
     "basis": "estimate",
-    "note_ar": "البنك ما ينشرها. قسيمة 100 ريال بـ 10,000 نقطة",
+    "note_ar": "البنك لا ينشرها. قسيمة 100 ريال بـ 10,000 نقطة",
     "note_en": "Not published by the bank. A 100 riyal voucher costs 10,000 points",
     "source_url": "https://bankkie.com/en/cards/riyad-visa-signature",
     "verified_at": "2026-12-24"
@@ -162,7 +162,7 @@
     "unit": "point",
     "value_sar": 0.008,
     "basis": "estimate",
-    "note_ar": "البنك ما ينشرها. كاش: كل 1,000 نقطة بـ 8 ريال",
+    "note_ar": "البنك لا ينشرها. كاش: كل 1,000 نقطة بـ 8 ريال",
     "note_en": "Not published by the bank. As cash, 1,000 points make 8 riyals",
     "source_url": "https://bankkie.com/en/cards/snb-alahli-titanium",
     "verified_at": "2026-12-24"
@@ -174,7 +174,7 @@
     "unit": "mile",
     "value_sar": 0.04,
     "basis": "estimate",
-    "note_ar": "تقدير متحفظ. يعتمد على الرحلة اللي تحجزها",
+    "note_ar": "تقدير متحفظ. يعتمد على الرحلة التي تحجزها",
     "note_en": "A careful estimate. It depends on the flight you book",
     "source_url": "https://www.alinma.com/retail/akthr-merchants",
     "verified_at": "2026-12-24"

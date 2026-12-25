@@ -69,6 +69,24 @@
       "points_per_sar": 0.08,
       "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-signature-credit-card",
       "verified_at": "2026-12-14"
+    },
+    {
+      "category": "public_transport",
+      "points_per_sar": 0.08,
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-signature-credit-card",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 0.08,
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-signature-credit-card",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "real_estate",
+      "points_per_sar": 0.08,
+      "source_url": "https://www.riyadbank.com/ar/personal-banking/credit-cards/alfursan/al-fursan-visa-signature-credit-card",
+      "verified_at": "2026-12-25"
     }
   ],
   "fees": [

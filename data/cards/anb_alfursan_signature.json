@@ -81,6 +81,19 @@
       "points_per_sar": 0.0667,
       "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
       "verified_at": "2026-12-14"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 0.0667,
+      "per_transaction_cap_points": 10000,
+      "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "real_estate",
+      "points_per_sar": 0.0667,
+      "source_url": "https://anb.com.sa/documents/55607/0/Alfursan+Cards+contract+EN.pdf/0ef75d65-9bff-eaa6-a811-056ef851beea?t=1761475974182",
+      "verified_at": "2026-12-14"
     }
   ],
   "fees": [

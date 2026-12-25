@@ -70,6 +70,18 @@
       "points_per_sar": 0.5,
       "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
       "verified_at": "2026-12-14"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "category": "real_estate",
+      "points_per_sar": 0.5,
+      "source_url": "https://www.riyadbank.com/documents/20121/5037176/TC-Hasad.pdf",
+      "verified_at": "2026-12-14"
     }
   ],
   "fees": [

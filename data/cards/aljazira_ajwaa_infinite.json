@@ -93,6 +93,20 @@
       "verified_at": "2026-12-14"
     },
     {
+      "mcc": null,
+      "category": "cars",
+      "description_ar": "السيارات وصيانتها",
+      "source_url": "https://www.aljazirabank.com.sa/-/media/project/baj/files/credit-cards/mcc-category.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "mcc": null,
+      "category": "real_estate",
+      "description_ar": "مكاتب العقار",
+      "source_url": "https://www.aljazirabank.com.sa/-/media/project/baj/files/credit-cards/mcc-category.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
       "mcc": "9311",
       "category": null,
       "description_ar": "مدفوعات الضرائب",
@@ -131,20 +145,6 @@
       "mcc": "6011",
       "category": null,
       "description_ar": "السحب النقدي",
-      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-infinite",
-      "verified_at": "2026-12-14"
-    },
-    {
-      "mcc": "5511",
-      "category": null,
-      "description_ar": "وكالات السيارات",
-      "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-infinite",
-      "verified_at": "2026-12-14"
-    },
-    {
-      "mcc": "5521",
-      "category": null,
-      "description_ar": "معارض السيارات المستعملة",
       "source_url": "https://www.aljazirabank.com.sa/ar-sa/personal/credit-cards/ajwaa-visa-infinite",
       "verified_at": "2026-12-14"
     },

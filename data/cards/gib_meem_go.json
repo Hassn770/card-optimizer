@@ -28,6 +28,49 @@
       "points_per_sar": 1.25,
       "source_url": "https://meem.com.sa/meem-go-platinum/",
       "verified_at": "2026-12-15"
+    },
+    {
+      "category": "groceries",
+      "points_per_sar": 0.3333,
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "dining",
+      "points_per_sar": 0.3333,
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "fashion",
+      "points_per_sar": 0.3333,
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "telecom",
+      "points_per_sar": 0.3333,
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "education",
+      "points_per_sar": 0.3333,
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "public_transport",
+      "points_per_sar": 0.3333,
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "cars",
+      "points_per_sar": 0.3333,
+      "per_transaction_cap_points": 40000,
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
     }
   ],
   "fees": [
@@ -69,7 +112,15 @@
     }
   ],
   "spending_limits": [],
-  "exclusions": [],
+  "exclusions": [
+    {
+      "mcc": null,
+      "category": "fuel",
+      "description_ar": "محطات الوقود",
+      "source_url": "https://meem.com.sa/media/fh4h1azq/ajeeb-english-005-final-copy-updated-04052026.pdf",
+      "verified_at": "2026-12-25"
+    }
+  ],
   "pros": [
     "بلا رسوم عمليات دولية (0%)",
     "بلا رسوم سنوية",
@@ -82,8 +133,11 @@
     "رسوم إصدار 50 ريال قبل الضريبة، والإضافية 15 ريال",
     "السحب النقدي 3% بحد أقصى 75 ريال",
     "معدلات النقاط من الصفحة فقط، وجدول شروط عجيب لا يذكرها",
+    "نقطة واحدة لكل 3 ريالات فقط على المقاضي والمطاعم والوجبات السريعة والملابس والتعليم والاتصالات والنقل العام والتأمين والسيارات، داخل السعودية وخارجها",
+    "الفنادق وتأجير السيارات: نقطة لكل 3 ريالات أيضاً، وهذه لا تدخل في حسابنا. والمدفوعات الحكومية والفواتير بحد أقصى 100 نقطة للعملية",
     "عدد زيارات الصالات غير منشور",
     "تتطلب حساب OnePack",
-    "لا نقاط على سداد والفواتير والسحب النقدي والتحويلات، وشحن المحافظ الرقمية قد لا يكسب نقاطاً"
+    "لا نقاط على سداد والفواتير والسحب النقدي والتحويلات، وشحن المحافظ الرقمية قد لا يكسب نقاطاً",
+    "صلاحية النقاط سنتان حسب شروط البرنامج، وصفحة البرنامج تذكر 3 سنوات"
   ]
 }
