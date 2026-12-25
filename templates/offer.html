@@ -11,7 +11,7 @@
 {%- endmacro %}
 
 {# What a bank gives with the card itself. #}
-{% macro card_offer(offer, cards, today, whole=true) %}
+{% macro card_offer(offer, cards, today) %}
 <li class="card-offer" data-find="{{ banks[offer.bank] | join(' ') }}{% for card in cards %} {{ card.name | join(' ') }}{% endfor %}" data-bank="{{ offer.bank }}">
   <p class="whose">{{ bank_logo(offer.bank) }}<span>{{ banks[offer.bank][at] }}</span>{{ ending(offer, today) }}</p>
   <h3>{{ with_percents(offer.deal[at]) }}</h3>
@@ -20,12 +20,19 @@
     <li><a href="{{ card_path(card) }}">{{ small_picture(card) }}<span>{{ card.name[at] }}</span></a></li>
     {% endfor %}
   </ul>
-  {% if whole %}
   <ul class="notes">{% for line in offer.text %}<li>{{ with_percents(line[at]) }}</li>{% endfor %}</ul>
   {% if offer.watch %}<p class="warning">{{ with_percents(offer.watch[at]) }}</p>{% endif %}
   <p class="from">{{ say("ينتهي في", "Ends on") }} {{ day(offer.end) }}. {{ source(offer) }}</p>
-  {% endif %}
 </li>
+{% endmacro %}
+
+{# The same on the home page: only what it is, with a link to the rest. #}
+{% macro card_offer_link(offer, cards, today) %}
+<li><a class="offer-link" href="{{ link('/offers') }}#cards">
+  <span class="hand">{% for card in cards[:3] %}{{ small_picture(card) }}{% endfor %}</span>
+  <b>{{ with_percents(offer.deal[at]) }}</b>
+  <span class="until">{{ banks[offer.bank][at] }}{{ say("، حتى", ", until") }} {{ day(offer.end) }}</span>
+</a></li>
 {% endmacro %}
 
 {# The face of a coupon: the shop, and what the cards of each bank get there. #}
@@ -36,6 +43,11 @@
   <span class="deal" data-bank="{{ offer.bank }}">{{ bank_logo(offer.bank) }}<span><b>{{ with_percents(offer.deal[at]) }}</b>{{ ending(offer, today) }}</span></span>
   {% endfor %}
 </span>
+{% endmacro %}
+
+{# On the home page a coupon leads to itself on the offers page. #}
+{% macro coupon_link(shop, today) %}
+<li><a class="coupon" href="{{ link('/offers') }}#{{ shop.id }}">{{ coupon_face(shop, today) }}</a></li>
 {% endmacro %}
 
 {# The whole coupon. It opens in its place and shows the terms. #}

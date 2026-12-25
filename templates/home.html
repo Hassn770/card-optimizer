@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 {% from "wallet.html" import wallet with context %}
+{% from "offer.html" import card_offer_link, coupon_link with context %}
+{% from "questions.html" import questions with context %}
 {% block page %}home{% endblock %}
 {% block title %}{{ say("BestCard | أي بطاقة ترجّع لك أكثر؟", "BestCard | Which card pays you back most?") }}{% endblock %}
 {% block head %}
@@ -25,6 +27,42 @@
   {% endcall %}
 </section>
 
+<section class="band alt" aria-labelledby="get-title">
+  <div class="wrap">
+    <h2 id="get-title">{{ say("احصل على بطاقة ائتمانية", "Get a credit card") }}</h2>
+    <p class="under">{{ say("على ماذا تصرف أكثر؟ اختر، ونقترح عليك البطاقة الائتمانية التي تناسب نمط حياتك.", "What do you spend most on? Choose, and we suggest the credit cards that fit your lifestyle.") }}</p>
+    <ul class="lives">
+      {% for life in ("groceries", "dining", "travel", "online_shopping", "fuel", "mixed") %}
+      <li><a href="{{ link('/get-card') }}?for={{ life }}"><span class="kind-place" data-kind-icon="{{ 'other' if life == 'mixed' else life }}"></span><span>{{ say("من كل شيء", "A bit of all") if life == "mixed" else say(*kinds[life]) }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% if card_offers or shops %}
+<section class="band" aria-labelledby="offers-title">
+  <div class="wrap">
+    <h2 id="offers-title">{{ say("أحدث عروض البطاقات الائتمانية", "The latest credit card offers") }}</h2>
+    <p class="under">{{ say("عروض على البطاقات نفسها، وخصومات في المتاجر والمطاعم عند الدفع بها.", "Offers on the cards themselves, and discounts in shops and restaurants when you pay with them.") }}</p>
+    {% if card_offers %}
+    <ul class="offer-links">
+      {% for offer, cards in card_offers[:3] %}
+      {{ card_offer_link(offer, cards, today) }}
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if shops %}
+    <ul class="coupons">
+      {% for shop in shops[:6] %}
+      {{ coupon_link(shop, today) }}
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <p class="after"><a class="button" href="{{ link('/offers') }}">{{ say("كل العروض", "All offers") }}</a></p>
+  </div>
+</section>
+{% endif %}
+
 <section class="band alt" aria-labelledby="mine-title">
   <div class="wrap">
     <h2 id="mine-title">{{ say("عندك بطاقة؟ شوف وين تستخدمها", "Got a card? See where to use it") }}</h2>
@@ -41,6 +79,13 @@
     <h2 id="points-title">{{ say("كم تسوى نقاطك؟", "What are your points worth?") }}</h2>
     {% include "points-converter.html" %}
     <p class="after"><a class="quiet" href="{{ link('/points') }}">{{ say("كل برامج النقاط ومصادر أسعارها", "Every points programme, and where its value comes from") }}</a></p>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="questions-title">
+  <div class="wrap">
+    <h2 id="questions-title">{{ say("أسئلة عن البطاقات الائتمانية", "Questions about credit cards") }}</h2>
+    {{ questions(["best", "choose", "apply", "salary", "apr", "points", "no-fee", "abroad", "cancel", "kinds", "independent"]) }}
   </div>
 </section>
 {% endblock %}
