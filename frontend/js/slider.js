@@ -11,7 +11,8 @@ export function paintSlider(slider, amount) {
   slider.setAttribute("aria-valuetext", spokenSar(amount));
 }
 
-/* Tells the logos of the sections inside "place" how full to be. */
+/* Tells the logos of the sections inside "place" how full to be. The smallest
+   amount is half full: a small month is still a month of shopping. */
 export function fillLogos(place, { value, min, max }) {
-  place.style.setProperty("--amount", (value - min) / (max - min));
+  place.style.setProperty("--amount", 0.5 + (value - min) / (max - min) / 2);
 }

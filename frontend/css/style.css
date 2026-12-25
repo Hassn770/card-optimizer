@@ -1041,17 +1041,17 @@ h2 {
   width: 100%;
   height: 100%;
 }
-/* The logos of the sections: --level goes from 0 to 1 with the amount on the
+/* The logos of the sections: --level goes from 0.5 to 1 with the amount on the
    page's slider, and a part of the logo is there once the amount reaches it.
    The ones not chosen wait partly filled, and fill when pointed at. */
 .kind-icon {
   --level: 1;
 }
 :is(.answer, .kind, .lives) .kind-icon {
-  --level: 0.65;
+  --level: 0.8;
 }
 :is(.answer:has(:checked), .kind[aria-pressed="true"]) .kind-icon {
-  --level: var(--amount, 0.65);
+  --level: var(--amount, 0.8);
 }
 @media (hover: hover) and (pointer: fine) {
   :is(.answer:not(:has(:checked)), .kind[aria-pressed="false"], .lives a):hover .kind-icon {
@@ -1072,11 +1072,11 @@ h2 {
   transform: translateY(calc(60% - 60% * var(--there)));
 }
 .p1 { --from: -1; }
-.p2 { --from: 0.12; }
-.p3 { --from: 0.28; }
-.p4 { --from: 0.44; }
-.p5 { --from: 0.62; }
-.p6 { --from: 0.8; }
+.p2 { --from: 0.2; }
+.p3 { --from: 0.4; }
+.p4 { --from: 0.6; }
+.p5 { --from: 0.75; }
+.p6 { --from: 0.9; }
 .needle {
   transform: rotate(calc(-78deg + 156deg * var(--level)));
   transform-origin: 28px 31px;
