@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "offer.html" import card_offer, coupon with context %}
 {% from "picture.html" import bank_logo with context %}
+{% from "questions.html" import questions with context %}
 {% block page %}offers{% endblock %}
 {% block title %}{{ say("أحدث عروض البطاقات الائتمانية | BestCard", "The latest credit card offers | BestCard") }}{% endblock %}
 {% block description %}{{ say("عروض البنوك السعودية على البطاقات الائتمانية، وخصومات المطاعم والمتاجر والفنادق عند الدفع بالبطاقة، مع الكود وتاريخ الانتهاء.", "What Saudi banks offer on their credit cards, and the discounts in restaurants, shops and hotels when you pay by card, with the code and the last day.") }}{% endblock %}
@@ -64,6 +65,11 @@
     {% endfor %}
   </section>
   {% endif %}
+
+  <section class="part" aria-labelledby="questions-title">
+    <h2 id="questions-title">{{ say("أسئلة عن العروض", "Questions about the offers") }}</h2>
+    {{ questions(["discount", "mada", "cancel"]) }}
+  </section>
 
   <section class="part" aria-labelledby="lists-title">
     <h2 id="lists-title">{{ say("كل العروض في مواقع البنوك", "Every offer, on the banks' own sites") }}</h2>

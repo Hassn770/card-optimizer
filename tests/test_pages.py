@@ -5,6 +5,7 @@ the bank never published, a limit that three kinds share, a picture that
 stands upright.
 """
 
+import json
 import re
 import xml.etree.ElementTree as ET
 from datetime import date
@@ -18,8 +19,8 @@ from backend.database import PROJECT_ROOT
 from backend.main import PAGE_EVENTS, app, get_today
 from backend.names import BANK_LOGOS, BANKS, KINDS, SHOPS, short_card_names
 
-PATHS = ["/", "/compare", "/pay", "/my-cards", "/account", "/cards", "/points", "/about",
-         "/privacy", "/offers"]
+PATHS = ["/", "/get-card", "/offers", "/compare", "/pay", "/my-cards", "/account", "/cards",
+         "/points", "/about", "/privacy"]
 FRONTEND = PROJECT_ROOT / "frontend"
 SOURCES = sorted([
     *(PROJECT_ROOT / "templates").glob("*.html"), *FRONTEND.glob("*.html"),
@@ -156,7 +157,7 @@ def test_search_engines_are_given_every_page(site):
     rows = ET.fromstring(site.get("/sitemap.xml").content)
     found = [row[0].text for row in rows]
     cards = site.get("/api/catalog").json()["cards"]
-    assert len(found) == len(set(found)) == 2 * (7 + len(cards))
+    assert len(found) == len(set(found)) == 2 * (9 + len(cards))
     for address in found[:20]:
         assert site.get(address.removeprefix(pages.SITE_URL)).status_code == 200
 
@@ -242,6 +243,32 @@ def test_every_bank_kind_and_shop_has_its_names(site):
     shops = {tuple(shop) for card in catalog["cards"] for rule in card.get("rules", [])
              for shop in rule.get("shops", [])}
     assert shops <= set(SHOPS.values())
+
+
+# ------------------------------------------------------------- get a card
+
+
+def test_a_suggested_card_can_be_asked_for(site):
+    """Every card /get-card can show has a page at its bank, and a known fee."""
+    page = site.get("/get-card").text
+    [choices] = re.findall(r'<script type="application/json" id="choices">(.*?)</script>', page, re.S)
+    choices = {int(card_id): choice for card_id, choice in json.loads(choices).items()}
+    cards = {card["id"]: card for card in site.get("/api/catalog").json()["cards"]}
+    assert len(choices) > 100
+    for card_id, choice in choices.items():
+        assert cards[card_id]["type"] == "credit" and "fee" in cards[card_id]
+        assert choice["page"].startswith("https://") and ".pdf" not in choice["page"].lower()
+    # The offers on the cards come with them.
+    assert any("offers" in choice for choice in choices.values())
+
+
+def test_cards_that_few_can_have_are_not_suggested(site):
+    page = site.get("/get-card").text
+    ids = app.state.catalog.ids
+    # A card that was renamed in data/cards would be suggested again unnoticed.
+    assert pages.NOT_FOR_EVERYONE | set(pages.CONDITIONS) <= set(ids)
+    for key in pages.NOT_FOR_EVERYONE:
+        assert f'"{ids[key]}": {{' not in page
 
 
 # ----------------------------------------------------------------- offers

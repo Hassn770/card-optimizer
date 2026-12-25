@@ -378,7 +378,7 @@ def catalog(
 
 # Events counted by /api/usage and by the endpoints themselves.
 PAGE_EVENTS = {
-    "home", "compare", "pay", "my-cards", "cards", "card", "points", "offers",
+    "home", "get-card", "offers", "compare", "pay", "my-cards", "cards", "card", "points",
     "account", "about", "privacy",
 }
 

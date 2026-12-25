@@ -227,7 +227,7 @@ def test_an_approved_offer_joins_the_coupon_of_its_shop(client, monkeypatch):
     shop = offers.Shop(("مطعم تجريبي", "Demo Diner"), "food", (from_file,))
     monkeypatch.setattr(offers, "read_file", lambda: {"cards": (), "shops": (shop,), "lists": {}})
     text = client.get("/offers").text
-    assert text.count("<details") == 1
+    assert text.count('class="coupon"') == 1
     assert "FROMFILE" in text and "FAKE10" in text
 
 

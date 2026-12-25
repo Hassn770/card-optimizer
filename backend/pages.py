@@ -152,6 +152,11 @@ def long_date(lang: str, day: date) -> str:
     return f"{day.day} {MONTHS[lang][day.month - 1]} {day.year}"
 
 
+# The lowest and the highest yearly rate (APR) we found on the banks' own
+# sites for a card that is not paid in full. The lowest is an example on
+# Al Rajhi's page of prices, from 29 October 2026.
+YEARLY_COST = (31, 44)
+
 SOON = 7  # days
 
 
@@ -218,6 +223,7 @@ def render(
         banks=BANKS,
         bank_logos=BANK_LOGOS,
         card_types=CARD_TYPES,
+        yearly_cost=YEARLY_COST,
         contact_email=CONTACT_EMAIL,
         sign_in={"email": code_senders.email_is_on(), "phone": code_senders.phone_is_on()},
         has_offers=bool(getattr(request.app.state, "offers", (0, None))[1]),
@@ -355,6 +361,46 @@ def with_cards(catalog: Catalog, offers: Offers) -> list[tuple[CardOffer, list[d
         for offer in offers.cards
     ]
     return [(offer, cards) for offer, cards in found if cards]
+
+
+# What someone has to know before asking for one of these, besides what its
+# figures say. (bank, English name as in data/cards)
+CONDITIONS = {
+    ("RIYAD", "Level Up Low Limit Digital Credit Card"): (
+        "حدها الائتماني منخفض ولا يمكن رفعه.", "Its credit limit is low and cannot be raised."),
+}
+
+# Credit cards that most people cannot get, or cannot use as one, so /get-card
+# does not suggest them. /compare still ranks them.
+NOT_FOR_EVERYONE = {
+    # For a Premier account: a salary of 40,000 riyals or a balance of 500,000.
+    ("SAB", "SAB Premier Mastercard Credit Card"),
+    # For an Advance account: an income of 20,000 riyals or a balance of 100,000.
+    ("SAB", "SAB Advance Visa Credit Card"),
+    # For the bank's Private and Diamond customers only.
+    ("RIYAD", "World Elite Mastercard Islamic Credit Card"),
+    ("RIYAD", "World Mastercard Islamic Credit Card"),
+    # Its credit limit is one riyal: it is loaded before it is used.
+    ("GIB", "meem Go Credit Card"),
+}
+
+
+@page("/get-card")
+def get_card(request: Request, catalog: Catalog = Depends(get_catalog)):
+    left_out = {catalog.ids.get(key) for key in NOT_FOR_EVERYONE}
+    choices = {
+        card["id"]: {"page": catalog.bank_pages[card["id"]]} for card in catalog.data["cards"]
+        if card["type"] == "credit" and "fee" in card and card["id"] not in left_out
+    }
+    for key, sentence in CONDITIONS.items():
+        if (card_id := catalog.ids.get(key)) in choices:
+            choices[card_id]["condition"] = sentence
+    for offer, cards in with_cards(catalog, request.app.state.offers[1]):
+        for card in cards:
+            if card["id"] in choices:
+                choices[card["id"]].setdefault("offers", []).append(
+                    {"deal": offer.deal, "until": offer.end.isoformat()})
+    return render(request, "get-card.html", "/get-card", catalog, choices=choices)
 
 
 @page("/offers")

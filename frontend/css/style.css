@@ -2,8 +2,8 @@
   BestCard styles, for every page except the admin one (admin.css).
 
   Order: fonts, tokens, base, buttons and fields, header, wallet, sections of
-  the home page, inner pages, compare, pay, cards, card, my cards, text pages,
-  sign-in and account.
+  the home page, compare, get a card, pay, all cards, one card, points, text
+  pages, questions, offers, my cards, sign-in and account.
 
   The page is right-to-left in Arabic and left-to-right in English, so spacing
   uses "inline-start/end" and never left/right. Colours come only from the
@@ -2100,6 +2100,341 @@ input[type="range"]:active::-webkit-slider-thumb {
   }
 }
 
+/* ---------- get a card: a form on a clipboard and the cards it leads to ---------- */
+.page > .wrap + .columns {
+  margin-top: 46px;
+}
+.clipboard {
+  position: sticky;
+  top: 30px;
+  padding: 22px 14px 14px;
+  border-radius: 22px;
+  background: linear-gradient(var(--device), var(--device-end));
+  box-shadow:
+    0 6px 0 var(--device-edge),
+    0 26px 34px -18px rgba(var(--shadow), 0.6);
+}
+/* The clip, with a hole to hang the board by. */
+.clipboard::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -16px;
+  inset-inline: 0;
+  width: 138px;
+  height: 50px;
+  margin-inline: auto;
+  border-radius: 16px 16px 9px 9px;
+  background:
+    radial-gradient(circle at 50% 15px, var(--device-end) 5px, #0000 5.5px),
+    linear-gradient(#0000 34px, rgba(0, 0, 0, 0.16) 34px 36px, #0000 36px),
+    linear-gradient(#edf2f1, #b9c9cc);
+  box-shadow:
+    0 5px 8px -3px rgba(0, 0, 0, 0.4),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.14);
+}
+.form {
+  padding: 40px 20px 20px;
+  border-radius: 5px 5px 10px 10px;
+  background: var(--surface);
+}
+.form > div:not(.winner) + div:not(.winner) {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--line);
+}
+.answers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+.answer {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 46px;
+  padding: 10px 4px;
+  font-weight: 550;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+.answer input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* The answer is circled with a pen. */
+.answer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 40% 46% 42% 38% / 46% 40% 50% 42%;
+  opacity: 0;
+  transform: rotate(-9deg) scale(0.86);
+  transition:
+    transform 0.2s var(--out),
+    opacity 0.12s;
+  pointer-events: none;
+}
+.answer:has(:checked) {
+  font-weight: 750;
+}
+.answer:has(:checked)::after {
+  opacity: 1;
+  transform: rotate(-2deg);
+}
+.answer:has(:focus-visible) {
+  outline: 3px solid var(--field);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+.month-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.month-line output {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.month-line input::-webkit-slider-runnable-track {
+  background: linear-gradient(var(--to, to left), var(--ink) var(--p), var(--soft) var(--p));
+}
+.month-line input::-moz-range-track {
+  background: linear-gradient(var(--to, to left), var(--ink) var(--p), var(--soft) var(--p));
+}
+.check-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-top: 14px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.check-line input {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border: 2.5px solid var(--field);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.check-line input::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 6px;
+  top: -9px;
+  width: 11px;
+  height: 24px;
+  border: solid var(--ink);
+  border-width: 0 4px 4px 0;
+  border-radius: 2px;
+  opacity: 0;
+  transform: rotate(38deg) scale(0.6);
+  transition:
+    transform 0.16s var(--out),
+    opacity 0.1s;
+}
+.check-line input:checked::after {
+  opacity: 1;
+  transform: rotate(38deg);
+}
+.form .winner {
+  display: none; /* beside the form there is no need for it */
+}
+.results h2 {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+}
+.results > .fine {
+  max-width: 66ch;
+}
+.results > .fine + .fine {
+  margin-top: 8px;
+}
+.results a {
+  text-underline-offset: 5px;
+}
+.picks {
+  display: grid;
+  gap: 14px;
+  min-height: 60svh; /* until the cards come */
+  align-content: start;
+  margin: 18px 0 20px;
+}
+.pick-card {
+  padding: 18px 22px 22px;
+  border-radius: 20px;
+  background: var(--surface);
+}
+.pick-head {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 18px;
+}
+.pick-head .picture {
+  grid-row: auto;
+  width: 100%;
+  border-radius: 9px;
+}
+.pick-head h3 {
+  font-size: 1.1875rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.pick-head h3 a {
+  text-decoration: none;
+}
+.pick-head .bank {
+  color: var(--ink-2);
+}
+.pick-head .net {
+  text-align: end;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.pick-head strong {
+  font-size: 1.75rem;
+  font-weight: 850;
+  line-height: 1.15;
+}
+.pick-head .net span {
+  display: block;
+}
+.pick-head small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-weight: 450;
+}
+.pick-card.first .pick-head {
+  grid-template-columns: 172px minmax(0, 1fr) auto;
+}
+.pick-card.first h3 {
+  font-size: 1.375rem;
+}
+.pick-card.first strong {
+  font-size: 2.3rem;
+}
+.pick-card .uses {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--line);
+}
+.pick-card .uses li {
+  grid-template-columns: 36px 3.1em minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.pick-card .uses li > svg {
+  width: 36px;
+  height: 36px;
+}
+.pick-card .uses :is(b, .rate) {
+  font-size: 1.125rem;
+  line-height: 36px;
+}
+.pick-card .uses b {
+  font-weight: 650;
+}
+.pick-card .uses .room {
+  margin-top: -6px;
+}
+.pick-card .uses .room:empty {
+  display: none;
+}
+.pick-card .notes {
+  gap: 4px;
+  margin-top: 16px;
+  color: var(--ink-2);
+}
+.now {
+  margin-top: 16px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--gold) 24%, var(--surface));
+}
+.now a {
+  white-space: nowrap;
+}
+.pick-card .after {
+  margin-top: 18px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pick-head h3 a:hover {
+    text-decoration: underline;
+  }
+}
+@media (max-width: 959px) {
+  .page > .wrap + .columns {
+    margin-top: 40px;
+  }
+  .clipboard {
+    position: relative;
+    top: 0;
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+  .form .winner:not(:empty) {
+    display: grid;
+  }
+}
+@media (max-width: 559px) {
+  .clipboard {
+    padding: 20px 10px 10px;
+  }
+  .form {
+    padding: 36px 14px 16px;
+  }
+  .pick-card {
+    padding: 16px 16px 20px;
+  }
+  .pick-head,
+  .pick-card.first .pick-head {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 10px 14px;
+  }
+  .pick-card.first h3 {
+    font-size: 1.1875rem;
+  }
+  .pick-head .net {
+    grid-column: 1/-1;
+    text-align: start;
+  }
+  .pick-head small {
+    display: inline;
+  }
+  .pick-head small + small::before {
+    content: "\b7";
+    margin-inline: 8px;
+  }
+  .pick-card.first strong {
+    font-size: 2rem;
+  }
+  .pick-card .uses {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
 /* ---------- which to use: a card terminal and its answer ---------- */
 .terminal {
   position: sticky;
@@ -3279,6 +3614,62 @@ p.from {
   .prose .mark {
     padding: 20px 18px 22px;
   }
+}
+
+/* ---------- questions ---------- */
+.questions {
+  margin-top: 14px;
+  max-width: 48rem;
+}
+.question {
+  border-top: 2px dashed var(--line);
+  scroll-margin-top: 16px;
+}
+.question:last-child {
+  border-bottom: 2px dashed var(--line);
+}
+.question summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 60px;
+  padding: 12px 0;
+  list-style: none;
+  cursor: pointer;
+}
+.question summary::-webkit-details-marker {
+  display: none;
+}
+.question h3 {
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.question summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 8px;
+  border: solid var(--ink-2);
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 0.2s var(--out);
+}
+.question[open] summary::after {
+  transform: translateY(25%) rotate(225deg);
+}
+.question > div {
+  max-width: 64ch;
+  padding: 0 0 20px;
+  line-height: 1.75;
+}
+.question > div > * + * {
+  margin-top: 10px;
+}
+.question a {
+  text-underline-offset: 5px;
 }
 
 /* ---------- offers ---------- */

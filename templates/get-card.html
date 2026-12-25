@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "questions.html" import questions with context %}
+{% block page %}get-card{% endblock %}
+{% block title %}{{ say("احصل على البطاقة الائتمانية التي تناسبك | BestCard", "Get the credit card that suits you | BestCard") }}{% endblock %}
+{% block description %}{{ say("أجب عن ثلاثة أسئلة عن صرفك، وتظهر لك البطاقات الائتمانية السعودية الأنسب لك، مع ما يرجع لك في السنة والرسوم ورابط التقديم.", "Answer three questions about your spending and see which Saudi credit cards suit you, with what you get back in a year, the fee and where to apply.") }}{% endblock %}
+{% block head %}
+  {{ script("get-card.js") }}
+{% endblock %}
+{% block main_class %}page{% endblock %}
+
+{% block main %}
+<div class="wrap">
+  <h1 class="page-title">{{ say("احصل على البطاقة الائتمانية التي تناسب نمط حياتك", "Get the credit card that fits your lifestyle") }}</h1>
+  <p class="lede-2">{{ say("أجب عن ثلاثة أسئلة، وتظهر لك أنسب البطاقات من %d بطاقة ائتمانية سعودية.", "Answer three questions and see the best matches among %d Saudi credit cards.") % (choices | length) }}</p>
+</div>
+<div class="columns get-card">
+  <section class="clipboard" aria-label="{{ say('الأسئلة الثلاثة', 'The three questions') }}">
+    <form class="form" id="form">
+      <div role="radiogroup" aria-labelledby="ask-for">
+        <p class="ask" id="ask-for">{{ say("على ماذا تصرف أكثر؟", "What do you spend most on?") }}</p>
+        <div class="answers">
+          {% for life in ("groceries", "dining", "travel", "online_shopping", "fuel", "mixed") %}
+          <label class="answer"><input type="radio" name="for" value="{{ life }}" {% if life == "mixed" %}checked{% endif %}><span class="kind-place" data-kind-icon="{{ 'other' if life == 'mixed' else life }}"></span><span>{{ say("من كل شيء", "A bit of all") if life == "mixed" else say(*kinds[life]) }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="month-line">
+        <label class="ask" for="month">{{ say("كم تصرف في الشهر؟", "How much a month?") }}</label>
+        <output id="amount" for="month">{{ sar(5000) }}</output>
+        <input type="range" id="month" min="0" max="14" value="7">
+      </div>
+      <div role="radiogroup" aria-labelledby="ask-reward">
+        <p class="ask" id="ask-reward">{{ say("ماذا تفضّل؟", "What would you rather get?") }}</p>
+        <div class="answers">
+          {% for value, text in [("cashback", say("كاش باك", "Cashback")), ("points", say("نقاط وأميال", "Points")), ("", say("لا فرق", "Either"))] %}
+          <label class="answer"><input type="radio" name="reward" value="{{ value }}" {% if not value %}checked{% endif %}><span>{{ text }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+      <label class="check-line"><input type="checkbox" name="fee" value="none"><span>{{ say("بطاقات بدون رسوم سنوية فقط", "Only cards with no yearly fee") }}</span></label>
+      <div class="winner" id="winner" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section class="results" aria-labelledby="picks-title">
+    <h2 id="picks-title">{{ say("أنسب البطاقات لك", "The best cards for you") }}</h2>
+    <p class="fine">{{ say("مرتبة حسب ما يبقى لك في السنة بعد الرسوم السنوية.", "Ranked by what you keep in a year after the yearly fee.") }}</p>
+    <ol class="picks" id="picks"></ol>
+    <p class="fine" id="assumed"></p>
+    <p class="fine">{{ say("لا نقترح البطاقات المخصصة لفئة معينة من عملاء البنك. مثلاً، بطاقة الأول بريميير تتطلب راتباً لا يقل عن 40,000 ريال أو رصيداً بقيمة 500,000 ريال.", "We leave out cards that a bank keeps for some of its customers. SAB Premier, for example, needs a salary of at least 40,000 riyals or a balance of 500,000.") }}</p>
+  </section>
+</div>
+<div class="wrap">
+  <section class="part" aria-labelledby="questions-title">
+    <h2 id="questions-title">{{ say("أسئلة قبل التقديم", "Before you apply") }}</h2>
+    {{ questions(["apply", "salary", "apr", "no-fee", "cancel"]) }}
+  </section>
+</div>
+<script type="application/json" id="choices">{{ choices | tojson }}</script>
+{% endblock %}

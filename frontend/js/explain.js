@@ -16,6 +16,14 @@ export function inWhole({ month, fee }) {
   return { lines, back, fee: wholeFee, net: back - (wholeFee ?? 0) };
 }
 
+/* Those figures in one line. */
+export function yearInOneLine({ back, fee }) {
+  const paysBack = html`${say("يرجع لك", "Pays back")} ${sar(back)}`;
+  if (fee === null) return html`${paysBack}${say("، والرسوم السنوية غير منشورة", ", yearly fee not published")}`;
+  if (fee === 0) return html`${paysBack}${say("، بدون رسوم سنوية", ", no yearly fee")}`;
+  return html`${paysBack}${say("، والرسوم السنوية", ", yearly fee")} ${sar(fee)}`;
+}
+
 export const CARD_TYPES = {
   credit: say("بطاقة ائتمانية", "credit card"),
   prepaid: say("بطاقة مسبقة الدفع", "prepaid card"),
@@ -33,30 +41,30 @@ export function forOneRiyal(program) {
 }
 
 export const notCash = (program) => ({
-  point: say("نقاط مو كاش", "points, not cash"),
-  mile: say("أميال مو كاش", "miles, not cash"),
-  riyal: say("رصيد للمسافر بس", "Almosafer credit, not cash"),
+  point: say("نقاط وليست كاش", "points, not cash"),
+  mile: say("أميال وليست كاش", "miles, not cash"),
+  riyal: say("رصيد في المسافر فقط", "Almosafer credit, not cash"),
 })[program.unit];
 
 /* How the points of this card were turned into riyals. */
 export function pointsNote(program) {
   if (program.unit === "riyal") {
-    return say("هذا رصيد بالريال تستخدمه في المسافر بس، مو كاش.", "This is credit in riyals that you can spend in Almosafer only, not cash.");
+    return say("يرجع لك رصيد بالريال تستخدمه في المسافر فقط، وليس كاش.", "You get credit in riyals to spend at Almosafer only, not cash.");
   }
   const basis = {
     bank: say("حسب البنك", "as the bank states"),
     partner: say("حسب شركاء البرنامج", "as the programme's partners state"),
-    estimate: say("وهذا تقديرنا لأن البنك ما ينشرها", "our estimate, because the bank does not publish it"),
+    estimate: say("وهذا تقديرنا لأن البنك لا ينشر القيمة", "our estimate, because the bank does not publish the value"),
   }[program.basis];
   return say(
-    `هذي ${notCash(program)}. حسبنا كل ${forOneRiyal(program)} بريال، ${basis}.`,
-    `These are ${notCash(program)}. We count ${forOneRiyal(program)} as one riyal, ${basis}.`);
+    `يرجع لك ${notCash(program)}. حسبنا كل ${forOneRiyal(program)} بريال، ${basis}.`,
+    `You get ${notCash(program)}. We count ${forOneRiyal(program)} as one riyal, ${basis}.`);
 }
 
 /* ---------- conditions ---------- */
 
-export const minimumNote = (card) => (card.min_month == null ? null : html`${say("الشرط: تصرف بها", "Only if you spend")}
-  ${sar(card.min_month)} ${say("على الأقل بالشهر.", "or more a month on it.")}`);
+export const minimumNote = (card) => (card.min_month == null ? null : html`${say("الشرط: أن تصرف بها", "Only if you spend")}
+  ${sar(card.min_month)} ${say("على الأقل في الشهر.", "or more a month on it.")}`);
 
 /* ---------- where to use a card ---------- */
 
@@ -101,10 +109,10 @@ export function reach(card, { rate, cap, purchaseCap, minPurchase }) {
   const spending = limit === null ? Infinity : Math.round((limit / rate) * 100);
   return listed([
     spending < 20000
-      ? html`${say("إلى", "Up to")} ${sar(spending)} ${say("صرف بالشهر، وبعدها ما ترجّع شي", "of spending a month. After that it pays nothing")}`
-      : say("بدون سقف", "No limit"),
-    minPurchase !== null && html`${say("العمليات من", "purchases of")} ${sar(minPurchase)} ${say("وفوق بس", "or more only")}`,
-    purchaseCap !== null && html`${say("أقصى شي", "at most")} ${sar(purchaseCap, 2)} ${say("للعملية", "a purchase")}`,
+      ? html`${say("على أول", "On the first")} ${sar(spending)} ${say("في الشهر فقط", "a month only")}`
+      : say("بدون حد أقصى", "No limit"),
+    minPurchase !== null && html`${say("للعمليات من", "on purchases of")} ${sar(minPurchase)} ${say("فأكثر", "or more")}`,
+    purchaseCap !== null && html`${say("بحد أقصى", "at most")} ${sar(purchaseCap, 2)} ${say("للعملية", "a purchase")}`,
   ]);
 }
 
@@ -122,10 +130,10 @@ export function usesList(catalog, card, { rows }, atMost = Infinity) {
 export function useNotes(catalog, card, { nothing, abroad }) {
   const notes = [];
   if (nothing.length) {
-    notes.push(html`${say("لا تستخدمها في:", "Do not use it for:")} ${listed(nothing.map((kind) => catalog.kind[kind]))}. ${say("ما ترجّع لك فيها شي.", "It pays nothing there.")}`);
+    notes.push(html`${say("لا تستخدمها في:", "Do not use it for:")} ${listed(nothing.map((kind) => catalog.kind[kind]))}. ${say("لا ترجع لك شيئاً فيها.", "It pays nothing there.")}`);
   }
   if (card.abroad_fee > abroad) {
-    notes.push(html`${say("برا السعودية تاخذ رسوم", "Abroad it charges")} ${pct(card.abroad_fee)} ${say("على كل عملية، وترجّع", "on every purchase and pays back")} ${pct(abroad)}.`);
+    notes.push(html`${say("خارج السعودية تأخذ رسوم", "Abroad it charges")} ${pct(card.abroad_fee)} ${say("على كل عملية، وترجع لك", "on every purchase and pays back")} ${pct(abroad)}.`);
   }
   if (card.program) notes.push(pointsNote(catalog.program[card.program]));
   notes.push(minimumNote(card));
