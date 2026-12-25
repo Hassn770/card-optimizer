@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% from "picture.html" import small_picture with context %}
 {% block page %}cards{% endblock %}
-{% block title %}{{ say("كل البطاقات السعودية | BestCard", "Every Saudi card | BestCard") }}{% endblock %}
-{% block description %}{{ say("%d بطاقة من %d بنك سعودي: كم ترجّع كل وحدة وكم رسومها.", "%d cards from %d Saudi banks: what each one pays back and what it costs.") % (catalog.data.cards | length, groups | length) }}{% endblock %}
+{% block title %}{{ say("كل البطاقات السعودية | BestCard", "All Saudi cards | BestCard") }}{% endblock %}
+{% block description %}{{ say("%d بطاقة من %d بنك سعودي: كم ترجع لك كل بطاقة وكم رسومها السنوية.", "%d cards from %d Saudi banks: what each one pays back and its yearly fee.") % (catalog.data.cards | length, groups | length) }}{% endblock %}
 {% block head %}
   {{ script("cards.js") }}
 {% endblock %}
@@ -10,26 +10,26 @@
 
 {% macro pays(card) %}
 {% set rate = best_rate(card)[0] %}
-{% if not rate %}{{ say("ما ترجّع شي", "Pays nothing back") }}
-{% elif card.reward == "points" %}{{ say("نقاط، حتى", "Points, up to") }} {{ pct(rate) }}
-{% else %}{{ say("كاش باك، حتى", "Cash back, up to") }} {{ pct(rate) }}
+{% if not rate %}{{ say("بدون كاش باك أو نقاط", "No cashback or points") }}
+{% elif card.reward == "points" %}{{ say("نقاط حتى", "Points up to") }} {{ pct(rate) }}
+{% else %}{{ say("كاش باك حتى", "Cashback up to") }} {{ pct(rate) }}
 {% endif %}
 {% endmacro %}
 
 {% macro costs(card) %}
-{% if card.fee is not defined %}{{ say("رسومها غير منشورة", "Fee not published") }}
+{% if card.fee is not defined %}{{ say("الرسوم السنوية غير منشورة", "Yearly fee not published") }}
 {% elif not card.fee %}{{ say("بدون رسوم سنوية", "No yearly fee") }}
-{% else %}{{ sar(card.fee) }} {{ say("بالسنة", "a year") }}
+{% else %}{{ sar(card.fee) }} {{ say("في السنة", "a year") }}
 {% endif %}
 {% endmacro %}
 
 {% block main %}
 <div class="wrap">
-  <h1 class="page-title">{{ say("كل البطاقات", "Every card") }}</h1>
-  <p class="lede-2">{{ say("%d بطاقة من %d بنك. علّم على اللي عندك، ونقول لك وش تستخدم وين.", "%d cards from %d banks. Mark the ones you have, and we tell you which to use where.") % (catalog.data.cards | length, groups | length) }}</p>
+  <h1 class="page-title">{{ say("كل البطاقات", "All cards") }}</h1>
+  <p class="lede-2">{{ say("%d بطاقة من %d بنك. اختر البطاقات التي لديك، واعرف أين تستخدم كل بطاقة.", "%d cards from %d banks. Mark the ones you have, and see where to use each one.") % (catalog.data.cards | length, groups | length) }}</p>
 
   <div class="finder" id="finder">
-    <label class="find"><span class="sr">{{ say("دوّر باسم البطاقة أو البنك", "Search by card or bank") }}</span>
+    <label class="find"><span class="sr">{{ say("ابحث باسم البطاقة أو البنك", "Search by card or bank") }}</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
       <input class="field" type="search" id="find" autocomplete="off" enterkeyhint="search" placeholder="{{ say('اسم البطاقة أو البنك', 'Card or bank') }}"></label>
     <div class="bank-keys" id="banks" role="group" aria-label="{{ say('البنك', 'Bank') }}">
@@ -39,7 +39,7 @@
       {% endfor %}
     </div>
   </div>
-  <p class="none-found" id="none-found" role="status" hidden>{{ say("ما لقينا بطاقة بهذا الاسم. جرّب كلمة وحدة، أو اختر البنك.", "No card by that name. Try one word, or choose the bank.") }}</p>
+  <p class="none-found" id="none-found" role="status" hidden>{{ say("لا توجد بطاقة بهذا الاسم. جرّب كلمة واحدة، أو اختر البنك.", "No card with that name. Try one word, or choose the bank.") }}</p>
 
   {% for bank, cards in groups %}
   <section class="group" id="{{ bank.code }}" data-find="{{ bank.name | join(' ') }} {{ banks_also.get(bank.code, '') }}" aria-labelledby="name-{{ bank.code }}">
@@ -49,13 +49,13 @@
       <li class="tile" data-find="{{ card.name | join(' ') }}">
         <a href="{{ card_path(card) }}">{{ small_picture(card) }}<b>{{ card.name[at] }}</b></a>
         <p><span>{{ pays(card) }}</span> <span>{{ costs(card) }}</span></p>
-        <button class="own" type="button" data-own="{{ card.id }}" aria-pressed="false" aria-label="{{ say('عندي: ', 'Mine: ') }}{{ card.name[at] }}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="plus" d="M10 4v12M4 10h12"/><path class="check" d="m4.5 10.5 3.7 3.8 7.3-8"/></svg>{{ say("عندي", "Mine") }}</button>
+        <button class="own" type="button" data-own="{{ card.id }}" aria-pressed="false" aria-label="{{ say('لديّ: ', 'Mine: ') }}{{ card.name[at] }}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="plus" d="M10 4v12M4 10h12"/><path class="check" d="m4.5 10.5 3.7 3.8 7.3-8"/></svg>{{ say("لديّ", "Mine") }}</button>
       </li>
       {% endfor %}
     </ul>
   </section>
   {% endfor %}
 
-  <p class="have" id="have" hidden><span id="have-count" aria-live="polite"></span> <a class="button" href="{{ link('/my-cards') }}">{{ say("افتح محفظتك", "Open wallet") }}</a></p>
+  <p class="have" id="have" hidden><span id="have-count" aria-live="polite"></span> <a class="button" href="{{ link('/my-cards') }}">{{ say("بطاقاتي", "My cards") }}</a></p>
 </div>
 {% endblock %}

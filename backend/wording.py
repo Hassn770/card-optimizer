@@ -16,59 +16,59 @@ _SENTENCES = {
     # --- what the card pays on this purchase ---
     "cashback_shop": ("كاش باك {rate}% في هذا المتجر", "{rate}% cashback at this shop"),
     "cashback_category": (
-        "كاش باك {rate}% على هذا النوع من الصرف",
+        "كاش باك {rate}% على هذا النوع من المشتريات",
         "{rate}% cashback on this kind of spending",
     ),
     "cashback_base": ("كاش باك {rate}% على كل المشتريات", "{rate}% cashback on everything"),
     "points": (
-        "{points}، قيمتها حوالي {rate}% من المبلغ",
-        "{points}, worth about {rate}% of the amount",
+        "تكسب {points}، وقيمتها حوالي {rate}% من المبلغ",
+        "You earn {points}, worth about {rate}% of the amount",
     ),
     "wallet": (
-        "{points} ريال من {program}، يعني {rate}% من المبلغ",
+        "يرجع لك {points} ريال في {program}، أي {rate}% من المبلغ",
         "{points} riyals of {program} credit, {rate}% of the amount",
     ),
     "our_estimate": (
-        "{text} (وهذا تقديرنا، البنك ما ينشر القيمة)",
-        "{text} (our estimate, the bank does not publish the value)",
+        "{text} (هذا تقديرنا، لأن البنك لا ينشر القيمة)",
+        "{text} (our estimate, because the bank does not publish the value)",
     ),
     # --- caps ---
     "per_purchase_cap": (
-        "{text}، وأقصى شي للعملية {cap} ريال",
+        "{text}، بحد أقصى {cap} ريال للعملية",
         "{text}, up to {cap} riyals a purchase",
     ),
     "cap_used_up": (
-        "{text}، بس سقف هذا الشهر خلص",
-        "{text}, but this month's cap is used up",
+        "{text}، لكنك وصلت إلى الحد الأقصى لهذا الشهر",
+        "{text}, but you have reached this month's limit",
     ),
     "cap_left": (
-        "{text}، بس باقي من سقف هذا الشهر {left} ريال",
-        "{text}, but only {left} riyals are left of this month's cap",
+        "{text}، لكن بقي {left} ريال فقط من الحد الأقصى لهذا الشهر",
+        "{text}, but only {left} riyals are left of this month's limit",
     ),
     # --- nothing earned ---
     "excluded": (
-        "البنك مستثني هذا النوع من الصرف، ما يرجّع عليه شي",
+        "البنك يستثني هذا النوع من المشتريات، فلا يرجع لك شيء",
         "The bank leaves this kind of spending out, so it pays nothing",
     ),
     "no_rule": (
-        "هذي البطاقة ما ترجّع شي على هذا النوع من الصرف",
+        "هذه البطاقة لا ترجع لك شيئاً على هذا النوع من المشتريات",
         "This card pays nothing on this kind of spending",
     ),
     "below_first_tier": (
-        "ما ترجّع شي إلا إذا زاد صرفك عليها بالشهر",
+        "لا ترجع لك شيئاً إلا إذا زاد صرفك بها في الشهر",
         "It pays nothing until you spend more on it in the month",
     ),
     "no_rewards": (
-        "هذي البطاقة ما فيها كاش باك ولا نقاط",
+        "ليس في هذه البطاقة كاش باك ولا نقاط",
         "This card has no cashback and no points",
     ),
     # --- offers ---
     "offer_instead": (
-        "خصم {rate}% ({discount} ريال) بدل الكاش باك",
+        "خصم {rate}% ({discount} ريال) بدلاً من الكاش باك",
         "{rate}% off ({discount} riyals) in place of cashback",
     ),
     "offer_and_cashback": (
-        "خصم {rate}% ({discount} ريال) وفوقه كاش باك {cashback} ريال",
+        "خصم {rate}% ({discount} ريال) مع كاش باك {cashback} ريال",
         "{rate}% off ({discount} riyals) plus {cashback} riyals back",
     ),
     "offer_only": (
@@ -77,28 +77,28 @@ _SENTENCES = {
     ),
     # --- abroad ---
     "foreign_fee": (
-        "{text}، ناقص {fee} ريال رسوم الشراء من برا",
-        "{text}, less the {fee} riyal fee for buying abroad",
+        "{text}، تُخصم منه رسوم العمليات الدولية {fee} ريال",
+        "{text}, less the {fee} riyal foreign purchase fee",
     ),
     "foreign_fee_only": (
-        "{text}، وتاخذ منك {fee} ريال رسوم الشراء من برا",
-        "{text}, and it charges a {fee} riyal fee for buying abroad",
+        "{text}، وتدفع رسوم العمليات الدولية {fee} ريال",
+        "{text}, and it charges a {fee} riyal foreign purchase fee",
     ),
     # --- conditions ---
     "tiers": (
-        "النسبة تعتمد على كل اللي تصرفه على البطاقة بالشهر. حسبناها على {total} ريال "
-        "(اللي سجّلته مع هذي العملية)، والبنك يحسبها على الشهر كامل",
+        "تعتمد النسبة على مجموع صرفك بالبطاقة في الشهر. حسبناها على {total} ريال "
+        "(ما سجّلته مع هذه العملية)، والبنك يحسبها على الشهر كاملاً",
         "The rate depends on your whole month on this card. We used {total} riyals "
-        "(what you recorded, with this purchase); the bank uses the full month",
+        "(what you recorded, with this purchase). The bank uses the full month",
     ),
     "minimum_reached": (
-        "ما ترجّع إلا إذا صرفت عليها {minimum} ريال بالشهر، "
-        "واللي سجّلته مع هذي العملية يكفي",
+        "لا ترجع لك شيئاً إلا إذا صرفت بها {minimum} ريال في الشهر، "
+        "وما سجّلته مع هذه العملية يكفي",
         "It pays only if you spend {minimum} riyals on it in the month, "
         "and what you recorded with this purchase is enough",
     ),
     "minimum_left": (
-        "ما ترجّع إلا إذا صرفت عليها {minimum} ريال بالشهر. باقي لك {left} ريال",
+        "لا ترجع لك شيئاً إلا إذا صرفت بها {minimum} ريال في الشهر. بقي لك {left} ريال",
         "It pays only if you spend {minimum} riyals on it in the month. {left} riyals to go",
     ),
 }

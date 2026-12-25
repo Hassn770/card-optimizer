@@ -67,8 +67,8 @@ const owns = [...document.querySelectorAll("[data-own]")];
 function mark() {
   owns.forEach((button) => button.setAttribute("aria-pressed", String(my.has(Number(button.dataset.own)))));
   $("have").hidden = my.cards.length === 0;
-  $("have-count").textContent = say("عندك ", "You have ") +
-    count(my.cards.length, ["بطاقة وحدة", "بطاقتين", "بطاقات", "بطاقة"], ["card", "cards"]);
+  $("have-count").textContent = say("لديك ", "You have ") +
+    count(my.cards.length, ["بطاقة واحدة", "بطاقتان", "بطاقات", "بطاقة"], ["card", "cards"]);
 }
 
 document.querySelector(".wrap .group").parentElement.addEventListener("click", (event) => {

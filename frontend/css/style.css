@@ -1334,7 +1334,10 @@ input[type="range"]:active::-webkit-slider-thumb {
   }
   .sum div,
   .sum .net {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0; /* a long name takes two lines, and the amounts stay on one */
     margin: 0;
     padding: 0;
     border: 0;
@@ -2287,7 +2290,7 @@ a.coupon {
 .answer::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -2px -3px -7px;
   border: 2.5px solid var(--ink);
   border-radius: 40% 46% 42% 38% / 46% 40% 50% 42%;
   opacity: 0;
@@ -2371,6 +2374,9 @@ a.coupon {
 }
 .results h2 {
   font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+}
+.results {
+  container-type: inline-size;
 }
 .results > .fine {
   max-width: 66ch;
@@ -2460,14 +2466,13 @@ a.coupon {
   height: 36px;
 }
 .pick-card .uses :is(b, .rate) {
+  padding-top: 5px; /* the first line is level with the icon's middle */
   font-size: 1.125rem;
-  line-height: 36px;
+  line-height: 26px;
 }
 .pick-card .uses b {
+  display: block;
   font-weight: 650;
-}
-.pick-card .uses .room {
-  margin-top: -6px;
 }
 .pick-card .uses .room:empty {
   display: none;
@@ -2516,6 +2521,9 @@ a.coupon {
   .form {
     padding: 36px 14px 16px;
   }
+}
+/* On a phone, and beside the form on a small laptop. */
+@container (max-width: 620px) {
   .pick-card {
     padding: 16px 16px 20px;
   }
@@ -2941,7 +2949,7 @@ a.coupon {
   }
   .key {
     min-height: 68px;
-    padding: 4px 1px 6px;
+    padding: 4px 5px 6px;
     font-size: 0.8125rem;
   }
   .key .kind-place {
@@ -3303,7 +3311,7 @@ a.coupon {
   color: var(--ink-2);
 }
 .year-box {
-  min-height: 236px; /* its height once the script has filled it */
+  min-height: 239px; /* its height once the script has filled it */
   margin-top: 18px;
   padding: 16px 18px 14px;
   border-radius: 18px;
@@ -3460,7 +3468,7 @@ p.from {
     margin-inline: auto;
   }
   .year-box {
-    min-height: 186px;
+    min-height: 187px;
   }
   .facts {
     padding: 22px 18px 26px;

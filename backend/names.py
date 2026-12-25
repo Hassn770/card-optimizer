@@ -51,27 +51,28 @@ BANK_LOGOS = {
     "SNB": "snb.svg", "STCBANK": "stcbank.png", "VISION": "vision.svg",
 }
 
-# The kinds of spending, in the order the pages offer them.
+# The kinds of spending, in the order the pages offer them. In Arabic with their
+# "the", so that they fit both on a button and in a sentence: "على المطاعم".
 KINDS = {
-    "groceries": ("مقاضي", "Groceries"),
-    "dining": ("مطاعم", "Dining"),
-    "fuel": ("بنزين", "Fuel"),
-    "online_shopping": ("أونلاين", "Online"),
-    "travel": ("سفر", "Travel"),
-    "food_delivery": ("توصيل أكل", "Food delivery"),
-    "pharmacy": ("صيدلية", "Pharmacy"),
-    "fashion": ("ملابس", "Fashion"),
-    "telecom": ("جوال ونت", "Phone, internet"),
-    "education": ("تعليم", "Education"),
-    "international": ("برا السعودية", "Abroad"),
-    "electronics": ("إلكترونيات", "Electronics"),
+    "groceries": ("المقاضي", "Groceries"),
+    "dining": ("المطاعم", "Dining"),
+    "fuel": ("البنزين", "Fuel"),
+    "online_shopping": ("الأونلاين", "Online"),
+    "travel": ("السفر", "Travel"),
+    "food_delivery": ("توصيل الطعام", "Food delivery"),
+    "pharmacy": ("الصيدلية", "Pharmacy"),
+    "fashion": ("الملابس", "Fashion"),
+    "telecom": ("الجوال والإنترنت", "Phone, internet"),
+    "education": ("التعليم", "Education"),
+    "international": ("خارج السعودية", "Abroad"),
+    "electronics": ("الإلكترونيات", "Electronics"),
     "ride_hailing": ("أوبر وكريم", "Ride apps"),
-    "entertainment": ("ترفيه", "Going out"),
-    "cars": ("سيارات وصيانة", "Car care"),
-    "gaming": ("ألعاب", "Gaming"),
-    "public_transport": ("نقل عام", "Transit"),
-    "real_estate": ("إيجار وعقار", "Rent, property"),
-    "other": ("كل شي ثاني", "All the rest"),
+    "entertainment": ("الترفيه", "Going out"),
+    "cars": ("السيارات والصيانة", "Car care"),
+    "gaming": ("الألعاب", "Gaming"),
+    "public_transport": ("النقل العام", "Transit"),
+    "real_estate": ("الإيجار والعقار", "Rent, property"),
+    "other": ("باقي المشتريات", "Everything else"),
 }
 
 # Shops that some cards pay more at. The card files write them in English.

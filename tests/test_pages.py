@@ -66,6 +66,26 @@ def test_the_scripts_ask_only_for_what_the_server_has():
     assert {path + "x" if path.endswith("/") else path for path in asked} <= known
 
 
+# Words of one dialect. The site is written in simple standard Arabic, which
+# everyone in the country reads without effort.
+DIALECT = re.compile(
+    r"(?<![\u0621-\u0652])[وف]?(?:اللي|وش|ليش|وين|مو|بس|لين|الحين|عشان|شي|شوي|هذي|هال\w+|ما فيه|ما فيها|"
+    r"مثل ما|قبل ما|تلقى|يطلع|تطلع|شوف|تشوف|تبي|تسوي|تسوى|ياخذ|تاخذ|برا|بكرة|[تي]رجّع)(?![\u0621-\u0652])"
+)
+
+
+def test_the_site_speaks_plainly():
+    """What the site itself says: not the notes about each card in data/cards."""
+    written = [file for file in SOURCES if file.name not in ("admin.html", "admin.js")]
+    written += [PROJECT_ROOT / "backend" / name for name in
+                ("names.py", "wording.py", "pages.py", "account_api.py", "code_senders.py")]
+    written += [PROJECT_ROOT / "data" / name for name in ("offers.json", "point_programs.json")]
+    for file in written:
+        for number, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
+            assert not DIALECT.search(line), f"{file.name}:{number}: {line.strip()}"
+            assert "\u2014" not in line, f"{file.name}:{number}: a long dash"
+
+
 def test_an_english_page_has_no_arabic_left_in_it(site):
     for path in PATHS:
         page = re.sub(r'<(a|b|bdi)\b[^>]*lang="ar"[^>]*>.*?</\1>', "", site.get("/en" + path).text)
@@ -84,7 +104,7 @@ def test_every_card_has_a_page_in_both_languages(site):
             assert re.search(r'class="from">\s*<a href="https://', page.text), address
             assert not re.search(r"\b(None|nan|undefined)\b", words(page.text)), address
             if "fee" not in card:
-                assert ("البنك ما نشرها" if address == path else "not published") in page.text
+                assert ("غير منشورة" if address == path else "not published") in page.text
 
 
 def test_a_card_page_gives_each_figure_with_its_source_and_date(client):
@@ -92,9 +112,9 @@ def test_a_card_page_gives_each_figure_with_its_source_and_date(client):
 
     text = words(page)
     assert "5%" in text and "1%" in text
-    assert "أقصى شي \u20c1 100" in text
+    assert "بحد أقصى \u20c1 100" in text
     assert "الرسوم السنوية \u20c1 300" in text
-    assert "لازم تصرف بها بالشهر على الأقل \u20c1 1,000" in text
+    assert "الحد الأدنى للصرف بها في الشهر \u20c1 1,000" in text
     assert "الوقود مستثنى" in text
     assert "نسبة عالية في المطاعم" in text and "رسوم سنوية" in text
     # The fee comes from another page than the rest, checked on another day.
@@ -103,7 +123,7 @@ def test_a_card_page_gives_each_figure_with_its_source_and_date(client):
 
 
 def test_old_figures_on_a_card_page_say_so(client):
-    warning = "آخر مرة تأكدنا من هذي الأرقام"
+    warning = "قد تكون تغيّرت، فتأكد من البنك"
     assert warning not in client.get("/card/1-dining").text
     app.dependency_overrides[get_today] = lambda: date(2027, 2, 1)
     assert warning in client.get("/card/1-dining").text
@@ -136,8 +156,8 @@ def test_a_card_address_counts_only_the_number(site):
 
 def test_an_unknown_address_gets_a_page_or_an_answer(site):
     person = {"Accept": "text/html"}
-    assert "هالصفحة مو موجودة" in site.get("/nothing", headers=person).text
-    assert "There is no such page" in site.get("/en/nothing", headers=person).text
+    assert "هذه الصفحة غير موجودة" in site.get("/nothing", headers=person).text
+    assert "This page does not exist" in site.get("/en/nothing", headers=person).text
     script = site.get("/api/nothing", headers=person)
     assert (script.status_code, script.headers["content-type"]) == (404, "application/json")
 

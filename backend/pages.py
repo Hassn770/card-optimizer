@@ -344,7 +344,7 @@ def about(request: Request, catalog: Catalog = Depends(get_catalog)):
     return render(request, "about.html", "/about", catalog)
 
 
-PRIVACY_CHANGED_ON = date(2026, 12, 24)  # change it with templates/privacy.html
+PRIVACY_CHANGED_ON = date(2026, 12, 25)  # change it with templates/privacy.html
 
 
 @page("/privacy")

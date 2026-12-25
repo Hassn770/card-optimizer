@@ -74,7 +74,7 @@ function bestCards(catalog, answers, month) {
 }
 
 /* What it pays back on, the most money first. Kinds that one rule covers, or
-   that share a limit, are one line. */
+   that share a limit, are one line, and "everything else" ends that line. */
 function pays(catalog, { card, month }) {
   const { engine, kind } = catalog, rows = new Map();
   for (const line of month.lines) {
@@ -85,9 +85,10 @@ function pays(catalog, { card, month }) {
     rows.get(key).kept += line.kept;
   }
   const most = [...rows.values()].sort((a, b) => b.kept - a.kept).slice(0, 4);
+  const named = (kinds) => [...kinds].sort((a, b) => (a === "other") - (b === "other"));
   return html`<ul class="uses">${most.map(({ kinds, rate, rule }) => {
     const cap = engine.capOf(rule, month.total);
-    return html`<li>${kindIcon(kinds[0])}<span class="rate">${pct(rate)}</span><div><b>${listed(kinds.map((code) => kind[code]))}</b>
+    return html`<li>${kindIcon(kinds[0])}<span class="rate">${pct(rate)}</span><div><b>${listed(named(kinds).map((code) => kind[code]))}</b>
       <span class="room">${listed([
         cap !== null && html`${say("بحد أقصى", "Up to")} ${sar(cap)} ${say("في الشهر", "a month")}`,
         rule.purchase_cap != null && html`${say("بحد أقصى", "Up to")} ${sar(rule.purchase_cap, 2)} ${say("للعملية", "a purchase")}`,

@@ -16,9 +16,9 @@ const root = document.documentElement;
 const ways = () => (root.dataset.ways ?? "").split(" ").filter(Boolean);
 
 const FIELD = {
-  both: { label: say("رقم جوالك أو إيميلك", "Your mobile number or email"), example: "05XXXXXXXX", keys: "email" },
-  phone: { label: say("رقم جوالك", "Your mobile number"), example: "05XXXXXXXX", keys: "tel" },
-  email: { label: say("إيميلك", "Your email"), example: "name@example.com", keys: "email" },
+  both: { label: say("رقم الجوال أو البريد الإلكتروني", "Your mobile number or email"), example: "05XXXXXXXX", keys: "email" },
+  phone: { label: say("رقم الجوال", "Your mobile number"), example: "05XXXXXXXX", keys: "tel" },
+  email: { label: say("البريد الإلكتروني", "Your email"), example: "name@example.com", keys: "email" },
 };
 
 /* The code that was asked for, until it is used. Reading the message takes a
@@ -75,15 +75,15 @@ export function signInForm(node, done) {
   function askContact() {
     clearInterval(timer);
     draw(node, html`<form novalidate>
-      <h2 id="sign-in-title">${say("ادخل لحسابك", "Sign in")}</h2>
-      <p>${say("بدون كلمة سر. يوصلك رمز من 6 أرقام، وتلقى بطاقاتك وسجلك على أي جهاز.", "No password. You get a 6 digit code, and your cards and history are there on any device.")}</p>
+      <h2 id="sign-in-title">${say("تسجيل الدخول", "Sign in")}</h2>
+      <p>${say("بدون كلمة مرور. نرسل لك رمزاً من 6 أرقام، وبعد الدخول تجد بطاقاتك وسجلك على أي جهاز.", "No password. We send you a 6 digit code, and then your cards and history are there on any device.")}</p>
       <label for="contact">${field.label}</label>
       <input class="field" id="contact" dir="ltr" inputmode="${field.keys}" autocomplete="${field === FIELD.phone ? "tel" : "username"}"
         autocapitalize="none" spellcheck="false" placeholder="${field.example}" value="${contact}" aria-describedby="sign-in-trouble">
       <p class="trouble" id="sign-in-trouble" role="alert" hidden></p>
-      <button class="button" type="submit">${say("أرسل لي الرمز", "Send me a code")}</button>
-      <p class="fine">${say("أول مرة؟ نفس الخطوة تسوي لك حساب.", "First time? The same step makes your account.")}
-        <a href="${link("/privacy")}">${say("وش نحفظ عنك", "What we keep about you")}</a></p>
+      <button class="button" type="submit">${say("إرسال الرمز", "Send me a code")}</button>
+      <p class="fine">${say("إذا لم يكن لديك حساب، فسيُنشأ لك حساب بهذه الخطوة نفسها.", "If you have no account yet, this same step makes one.")}
+        <a href="${link("/privacy")}">${say("ماذا نحفظ عنك", "What we keep about you")}</a></p>
     </form>`);
     const form = node.querySelector("form"), input = form.querySelector("input");
     form.addEventListener("submit", (event) => {
@@ -105,13 +105,13 @@ export function signInForm(node, done) {
   function askCode(sent) {
     draw(node, html`<form novalidate>
       <h2 id="sign-in-title">${say("اكتب الرمز", "Enter the code")}</h2>
-      <p>${say("أرسلناه إلى", "We sent it to")} <bdi dir="ltr">${sent.sent_to}</bdi>${sent.kind === "email" ? say("، وممكن تلقاه في البريد غير المهم.", ". Look in the spam folder too.") : "."}</p>
+      <p>${say("أرسلناه إلى", "We sent it to")} <bdi dir="ltr">${sent.sent_to}</bdi>${sent.kind === "email" ? say("، وقد تجده في مجلد الرسائل غير المرغوب فيها.", ". Look in the spam folder too.") : "."}</p>
       <label class="sr" for="code">${say("الرمز، 6 أرقام", "The code, 6 digits")}</label>
       <input class="field code" id="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-describedby="sign-in-trouble">
       <p class="trouble" id="sign-in-trouble" role="alert" hidden></p>
-      <button class="button" type="submit">${say("ادخل", "Sign in")}</button>
+      <button class="button" type="submit">${say("دخول", "Sign in")}</button>
       <p class="fine links"><button class="quiet" type="button" id="again" disabled></button>
-        <button class="quiet" type="button" id="change">${say("غيّر الرقم أو الإيميل", "Change it")}</button></p>
+        <button class="quiet" type="button" id="change">${say("تغيير الرقم أو البريد", "Change it")}</button></p>
     </form>`);
     const form = node.querySelector("form"), input = form.querySelector("input");
     const submit = form.querySelector("[type=submit]"), again = form.querySelector("#again");
@@ -120,7 +120,7 @@ export function signInForm(node, done) {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (submit.disabled) return;
-      if (digits().length !== 6) { trouble(say("الرمز 6 أرقام.", "The code has 6 digits.")); input.focus(); return; }
+      if (digits().length !== 6) { trouble(say("الرمز مكوّن من 6 أرقام.", "The code has 6 digits.")); input.focus(); return; }
       during(submit, async () => {
         await signIn(sent.challenge, digits());
         clearInterval(timer);
@@ -140,7 +140,7 @@ export function signInForm(node, done) {
     const tick = () => { // by the clock: timers stop while they read the message
       const left = Math.ceil(sent.resend_in_seconds - (Date.now() - sent.at) / 1000);
       again.disabled = left > 0;
-      again.textContent = left > 0 ? say(`أرسل رمز ثاني بعد ${left} ثانية`, `Send another in ${left} seconds`) : say("أرسل رمز ثاني", "Send another code");
+      again.textContent = left > 0 ? say(`إرسال رمز جديد بعد ${left} ثانية`, `Send another in ${left} seconds`) : say("إرسال رمز جديد", "Send another code");
       if (left <= 0) clearInterval(timer);
     };
     clearInterval(timer);

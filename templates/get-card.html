@@ -20,7 +20,7 @@
         <p class="ask" id="ask-for">{{ say("على ماذا تصرف أكثر؟", "What do you spend most on?") }}</p>
         <div class="answers">
           {% for life in ("groceries", "dining", "travel", "online_shopping", "fuel", "mixed") %}
-          <label class="answer"><input type="radio" name="for" value="{{ life }}" {% if life == "mixed" %}checked{% endif %}><span class="kind-place" data-kind-icon="{{ 'other' if life == 'mixed' else life }}"></span><span>{{ say("من كل شيء", "A bit of all") if life == "mixed" else say(*kinds[life]) }}</span></label>
+          <label class="answer"><input type="radio" name="for" value="{{ life }}" {% if life == "mixed" %}checked{% endif %}><span class="kind-place" data-kind-icon="{{ 'other' if life == 'mixed' else life }}"></span><span>{{ say("متنوع", "A mix") if life == "mixed" else say(*kinds[life]) }}</span></label>
           {% endfor %}
         </div>
       </div>

@@ -233,7 +233,7 @@ def test_excluded_mcc_returns_zero(restaurant):
     results = run(restaurant, 500, [card])
 
     assert results[0].amount_returned_sar == D("0.00")
-    assert "مستثني" in results[0].reason
+    assert "البنك يستثني" in results[0].reason
 
 
 def test_excluded_category_returns_zero(restaurant):
@@ -633,4 +633,4 @@ def test_card_without_rewards_says_so(restaurant):
     [result] = run(restaurant, 100, [card])
     assert result.amount_returned_sar == D("0")
     assert result.points_earned is None
-    assert "ما فيها كاش باك" in result.reason
+    assert "ليس في هذه البطاقة كاش باك" in result.reason

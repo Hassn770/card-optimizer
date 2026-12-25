@@ -45,7 +45,7 @@ if (my.signedIn) refresh().catch(() => {});
 
 /* ---------- a change that was not saved in the account ---------- */
 
-onTrouble((error) => notify(say("ما انحفظ في حسابك. ", "Not saved to your account. ") + said(error)));
+onTrouble((error) => notify(say("لم يُحفظ التغيير في حسابك. ", "Not saved to your account. ") + said(error)));
 
 /* ---------- drawings the server left a place for ---------- */
 
